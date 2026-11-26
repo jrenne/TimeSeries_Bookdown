@@ -18,20 +18,10 @@ formats <- c(html = "bookdown::gitbook", pdf = "bookdown::pdf_book")
 if (length(mode) != 1L || !mode %in% c("all", names(formats))) stop("Choose all, html, or pdf")
 if (mode != "all") formats <- formats[mode]
 
-if (!requireNamespace("callr", quietly = TRUE)) stop("Package 'callr' is required to isolate successive book builds")
-render_format <- function(format, output_dir = NULL) {
-  callr::r(
-    function(format, output_dir) {
-      if (is.null(output_dir)) {
-        bookdown::render_book("index.Rmd", output_format = format, clean = TRUE)
-      } else {
-        bookdown::render_book("index.Rmd", output_format = format, output_dir = output_dir, clean = TRUE)
-      }
-    },
-    args = list(format = unname(format), output_dir = output_dir),
-    libpath = .libPaths(), wd = getwd(), show = TRUE
-  )
-}
+source("R/companion-packages.R")
+use_companion_packages()
+check_course_environment()
+render_format <- render_course_format
 
 if (show_solutions) {
   stage <- private_build_stage(root)

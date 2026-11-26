@@ -642,8 +642,11 @@ irf.function <- function(THETA){
   sigma <- THETA[1+p+q+1]
   r <- dim(Matrix.of.Exog)[2] - 1
   beta <- THETA[(1+p+q+1+1):(1+p+q+1+(r+1))]
+  beta.by.horizon <- numeric(max(vec.lags) + 1)
+  beta.by.horizon[vec.lags + 1] <- beta
   
-  irf <- sim.arma(0,phi,beta,sigma=sd(USmonthly$BRW,na.rm=TRUE),T=60,
+  irf <- sim.arma(0,phi,beta.by.horizon,
+                  sigma=sd(USmonthly$BRW,na.rm=TRUE),T=60,
                   y.0=rep(0,length(x$phi)),nb.sim=1,make.IRF=1,
                   X=NaN,beta=NaN)
   return(irf)}

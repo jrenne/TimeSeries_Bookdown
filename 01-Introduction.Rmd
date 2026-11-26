@@ -7,37 +7,38 @@ output:
 
 ## Shocks and lag operator
 
-A time series is an infinite sequence of random variables indexed by time: $\{y_t\}_{t=-\infty}^{+\infty}=\{\dots, y_{-2},y_{-1},y_{0},y_{1},\dots,y_t,\dots\}$, $y_i \in \mathbb{R}^k$. In practice, we only observe samples, typically: $\{y_{1},\dots,y_T\}$.
+A time series is a sequence of random variables indexed by time, $\{y_t\}_{t\in\mathbb{Z}}$. The process may be scalar or vector-valued; in this chapter, $y_t$ is scalar. In applications, we observe only a finite sample, typically $\{y_1,\dots,y_T\}$.
 
-Standard time series models are built using **shocks** that we will often denote by $\varepsilon_t$. Typically, $\mathbb{E}(\varepsilon_t)=0$. In many models, the shocks are supposed to be i.i.d., but there exist other (less restrictive) notions of shocks. In particular, the definition of many processes is based on white noises:
+Let $\mathcal{I}_t$ denote the information available at date $t$, including observations dated $t$ and earlier, and write $\mathbb{E}_t(\cdot)=\mathbb{E}(\cdot\mid\mathcal{I}_t)$. Time-series models are commonly expressed in terms of **shocks**, denoted by $\varepsilon_t$. These disturbances are usually centered at zero. The restrictions imposed on them determine whether they are merely serially uncorrelated or genuinely unpredictable from past information.
 
 :::{.definition #whitenoise name="White noise"}
-The process $\{\varepsilon_t\}_{t \in] -\infty,+\infty[}$ is a white noise if, for all $t$:
+The process $\{\varepsilon_t\}_{t\in\mathbb{Z}}$ is a white noise if, for every $t$:
 
 a. $\mathbb{E}(\varepsilon_t)=0$,
 b. $\mathbb{E}(\varepsilon_t^2)=\sigma^2<\infty$,
 c. for all $s\ne t$, $\mathbb{E}(\varepsilon_t \varepsilon_s)=0$.
 :::
 
-Another type of shocks that are commonly used are Martingale Difference Sequences:
+White noise imposes zero serial correlation, but not necessarily serial independence. A different and important notion is that of a martingale difference sequence.
 
 :::{.definition #MDS name="Martingale Difference Sequence"}
-The process $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a martingale difference sequence (MDS) if $\mathbb{E}(|\varepsilon_{t}|)<\infty$ and if, for all $t$,
+The process $\{\varepsilon_t\}_{t\in\mathbb{Z}}$ is a martingale difference sequence (MDS) with respect to $\{\mathcal{I}_t\}$ if $\mathbb{E}(|\varepsilon_t|)<\infty$ and, for every $t$,
 $$
-\underbrace{\mathbb{E}_{t-1}(\varepsilon_{t})}_{\mbox{conditional on the past}}=0.
+\mathbb{E}_{t-1}(\varepsilon_t)=0.
 $$
 :::
 
-By definition, if $y_t$ is a martingale, then $y_{t}-y_{t-1}$ is a MDS.
+Thus, an MDS is unpredictable from past information. In particular, if $y_t$ is a martingale, then $y_t-y_{t-1}$ is an MDS.
 
 :::{.example #ARCH name="ARCH process"}
-The Autoregressive conditional heteroskedasticity process---studied in Section \@ref(ARCHGARCH)---is an example of shock that satisfies the white noise and MDS definitions, but that is not i.i.d.:
+The autoregressive conditional heteroskedasticity process---studied in Section \@ref(ARCHGARCH)---provides an innovation that is both white noise and an MDS, but is not i.i.d.:
 $$
 \varepsilon_{t} = \sigma_t \times z_{t},
 $$
 where $z_t \sim i.i.d.\,\mathcal{N}(0,1)$ and $\sigma_t^2 = w + \alpha \varepsilon_{t-1}^2$ (with $w>0$ and $0 \leq \alpha <1$).
 
 ```{r simulGARCHointro, fig.cap="Simulated ARCH(1) innovation $\\varepsilon_t=\\sigma_tz_t$ with $z_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$ and $\\sigma_t^2=1+0.98\\varepsilon_{t-1}^2$. The sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+set.seed(101)
 T <- 500
 w <- 1; alpha <- .98
 all_epsilon <- NULL; epsilon_1 <- 0
@@ -55,33 +56,42 @@ plot(all_epsilon,type="l",lwd=2,
 :::
 
 :::{.example #whiteNotMDS}
-A white noise process is not necessarily a MDS. This is for instance the case for following process:
+A white noise process need not be an MDS. For example, let
 $$
 \varepsilon_{t} = z_t + z_{t-1}z_{t-2},
 $$
-where $z_t \sim i.i.d.\mathcal{N}(0,1)$.
+where $z_t \sim i.i.d.\,\mathcal{N}(0,1)$, and let $\mathcal{I}_t$ contain the current and past values of $z_t$.
 
-Indeed, it can be shown that the $\varepsilon_t$'s are not correlated through time, we have $\mathbb{E}_{t-1}(\varepsilon_t)=z_{t-1}z_{t-2} \ne 0$.
+The innovations $\varepsilon_t$ are serially uncorrelated, but
+$$
+\mathbb{E}_{t-1}(\varepsilon_t)=z_{t-1}z_{t-2}\ne0.
+$$
+Hence, $\varepsilon_t$ is white noise but not an MDS with respect to $\{\mathcal{I}_t\}$.
 :::
 
 
-In the following, to simplify the exposition, we will essentially consider **strong white noises**. A strong white noise is a particular case of white noise where the $\varepsilon_{t}$'s are serially independent. Using the law of iterated expectation, it can be shown that a strong white noise is a martingale difference sequence. Indeed, when the $\varepsilon_{t}$'s are serially independent, we have that $\mathbb{E}(\varepsilon_{t}|\varepsilon_{t-1},\varepsilon_{t-2},\dots)=\mathbb{E}(\varepsilon_{t})=0$, as $f_{\mathcal{E}_t}(\varepsilon_t|\varepsilon_{t-1},\varepsilon_{t-2},\dots)=f_{\mathcal{E}_t}(\varepsilon_t)$.
+Unless stated otherwise, the shocks used below will be **strong white noise**: they are white noise and serially independent. Independence implies
+$$
+\mathbb{E}(\varepsilon_t\mid\varepsilon_{t-1},\varepsilon_{t-2},\dots)
+=\mathbb{E}(\varepsilon_t)=0,
+$$
+so a strong white noise is also an MDS with respect to its natural information set.
 
 
-Let us now introduce the lag operator. The lag operator, denoted by $L$, is defined on the time series space and is defined by:
+The **lag operator**, denoted by $L$, shifts a time series back by one period:
 \begin{equation}
-L: \{y_t\}_{t=-\infty}^{+\infty} \rightarrow \{w_t\}_{t=-\infty}^{+\infty} \quad \mbox{with} \quad w_t = y_{t-1}.(\#eq:lagOp)
+Ly_t:=y_{t-1}.(\#eq:lagOp)
 \end{equation}
 
-It is easily seen that we have $L^2 y_t =L(L y_t) = y_{t-2}$ and, more generally, $L^k y_t = y_{t-k}$.
+Applying it repeatedly gives $L^2y_t=L(Ly_t)=y_{t-2}$ and, more generally, $L^ky_t=y_{t-k}$.
 
-Consider a process $y_t$ whose law of motion is $y_t = \mu + \phi y_{t-1} + \varepsilon_t$, where the $\varepsilon_t$'s are i.i.d. $\mathcal{N}(0,\sigma^2)$ (this is an AR(1) process, as we will see in Section \@ref(Univariate)). Using the lag operator, the dynamics of $y_t$ can be expressed as follows:
+For example, consider $y_t=\mu+\phi y_{t-1}+\varepsilon_t$, where $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,\sigma^2)$. This is an AR(1) process, studied in Section \@ref(Univariate). Its dynamics can be written compactly as
 $$
 (1-\phi L) y_t = \mu + \varepsilon_t.
 $$
 
 
-## Moments and stationarity: the practical view {#conditional-and-unconditional-moments}
+## Moments and stationarity {#conditional-and-unconditional-moments}
 
 Moments are numerical summaries of a time series. In practice, we will use them to answer three questions:
 
@@ -89,14 +99,14 @@ Moments are numerical summaries of a time series. In practice, we will use them 
 2. How uncertain or volatile is it?
 3. How strongly is its current value related to its past values?
 
-Let $\mathcal{I}_t$ denote the information available at date $t$, including the current and past observations of the series. We distinguish two perspectives:
+The information set $\mathcal{I}_t$ introduced above leads to two complementary perspectives:
 
 | Perspective | Relevant moments | Interpretation |
 |:--|:--|:--|
 | Unconditional | $\mathbb{E}(y_t)$ and $\mathbb{V}ar(y_t)$ | The typical level and dispersion across all possible histories |
 | Conditional on $\mathcal{I}_t$ | $\mathbb{E}_t(y_{t+h}) := \mathbb{E}(y_{t+h}\mid\mathcal{I}_t)$ and $\mathbb{V}ar_t(y_{t+h}) := \mathbb{V}ar(y_{t+h}\mid\mathcal{I}_t)$ | The forecast at date $t$ and the uncertainty surrounding it |
 
-There is no need to write these moments as integrals for the methods developed in this course. What matters is the distinction between a **long-run description** of the process and a **forecast based on today's information**.
+Unconditional moments describe the distribution of the process without reference to a particular observed history. Conditional moments incorporate the information available today and are therefore the relevant objects for forecasting.
 
 For example, consider the stationary AR(1) process
 $$
@@ -115,11 +125,11 @@ $$
 \qquad\mbox{and}\qquad
 \mathbb{V}ar_t(y_{t+1})=\sigma^2.
 $$
-Thus, a stationary process can have a constant unconditional mean even though its forecast changes with the latest observation.
+The process therefore fluctuates around the fixed long-run mean $m$, while its forecast varies with the latest observation $y_t$.
 
 :::{.definition #autocov name="Autocovariance"}
 
-The $j^{th}$ autocovariance of $y_t$ measures the linear association between observations separated by $j$ periods:
+For an integer $j$, the $j^{th}$ autocovariance of $y_t$ measures the linear association between observations separated by $|j|$ periods:
 $$
 \gamma_{j,t} := \mathbb{C}ov(y_t,y_{t-j})
 = \mathbb{E}\bigl([y_t-\mathbb{E}(y_t)][y_{t-j}-\mathbb{E}(y_{t-j})]\bigr).
@@ -138,9 +148,10 @@ $$
 
 For a covariance-stationary process, $\mathbb{V}ar(y_t)=\gamma_0$ at every date. Notice that stationarity does **not** imply that conditional moments or forecasts must be constant.
 
-Figure \@ref(fig:NONNstat1) displays the simulation of a process that is not covariance stationary. This process follows $y_t = 0.1t + \varepsilon_t$, where $\varepsilon_t \sim\,i.i.d.\,\mathcal{N}(0,1)$. Indeed, for such a process, we have: $\mathbb{E}(y_t)=0.1t$, which depends on $t$.
+Figure \@ref(fig:NONNstat1) illustrates a process that is not covariance stationary. For $y_t=0.1t+\varepsilon_t$, where $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,1)$, the unconditional mean is $\mathbb{E}(y_t)=0.1t$ and therefore changes over time.
 
 ```{r NONNstat1, fig.cap="Simulated nonstationary process $y_t=0.1t+\\varepsilon_t$, where $\\varepsilon_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$. Its unconditional mean increases linearly with time, so the process is not covariance stationary.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+set.seed(102)
 T <- 200
 y <- 0.1*(1:T) + rnorm(T)
 par(plt=c(.1,.95,.1,.95))
@@ -158,19 +169,23 @@ A stronger concept, **strict stationarity**, requires the entire joint distribut
 If $y_t$ is covariance stationary, then $\gamma_j = \gamma_{-j}$.
 :::
 :::{.proof}
-Since $y_t$ is covariance stationary, the covariance between $y_t$ and $y_{t-j}$ (i.e., $\gamma_j$) is the same as that between $y_{t+j}$ and $y_{t+j-j}$ (i.e. $\gamma_{-j}$).
+By symmetry of covariance and covariance stationarity,
+$$
+\gamma_{-j}=\mathbb{C}ov(y_t,y_{t+j})
+=\mathbb{C}ov(y_{t+j},y_t)=\gamma_j.
+$$
 :::
 
 
-:::{.definition #autocor name="Auto-correlation"}
-The $j^{th}$ auto-correlation of a covariance-stationary process is:
+:::{.definition #autocor name="Autocorrelation"}
+The $j^{th}$ autocorrelation of a covariance-stationary process is
 $$
 \rho_j = \frac{\gamma_j}{\gamma_0}.
 $$
 :::
 
 
-Consider a long historical time series of the Swiss GDP growth, taken from the @JST_2017 dataset.[^FootnoteJST] 
+The long historical series for Swiss real-GDP growth in Figure \@ref(fig:autocov) provides an empirical illustration. The data are taken from the @JST_2017 dataset.[^FootnoteJST]
 
 [^FootnoteJST]: Version 6 of the dataset, available on [this website](https://www.macrohistory.net).
 
@@ -184,13 +199,12 @@ plot(data$year,data$growth,type="l",xlab="",ylab="",lwd=2)
 abline(h=mean(data$growth,na.rm = TRUE),col="grey45",lty=2,xlab="",ylab="")
 ```
 
-Figure \@ref(fig:autocov2) shows two scatter plots. In the first one, the coordinates of each point are of the form $(y_{t-1},y_t)$. Hence, the slope of the OLS regression line is $\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})$ (where the hats indicate that these moments are the sample ones). Assuming that the process is covariance stationary, the slope therefore is an estimate of the auto-correlation of order one. By the same logic, the slope of the line in the second plot is an estimate of the auto-correlation of order three.
+Figure \@ref(fig:autocov2) relates current GDP growth to its own lagged values. In panel (a), each point has coordinates $(y_{t-1},y_t)$. The slope of the OLS line is $\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})$. Under covariance stationarity, it estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation.
 
 
 ```{r autocov2, echo=FALSE, fig.cap="Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\\hat{\\gamma}_j/\\widehat{\\mathbb{V}ar}(y_t)$, where hats denote sample moments.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
 y <- data$growth
 j <- 1;y_1 <- c(rep(NaN,j),y[1:(T-j)])
-j <- 2;y_2 <- c(rep(NaN,j),y[1:(T-j)])
 j <- 3;y_3 <- c(rep(NaN,j),y[1:(T-j)])
 par(mfrow=c(1,2))
 plot(y_1,y,xlim=c(-.3,.3),ylim=c(-.3,.3),main="(a) order: one",
@@ -204,50 +218,67 @@ abline(lm(y~y_3),col="black",lwd=2)
 ```
 
 
-## Central Limit Theorem (CLT) for persistent processes
+## Central Limit Theorem (CLT) under serial dependence
 
-This subsection shows that the Central Limit Theorem (CLT, see Theorem \@ref(thm:LindbergLevyCLT)) can be extended to cases where the observations are auto-correlated. 
+Serial dependence changes the precision with which a sample mean estimates a population mean. Under suitable conditions, a Central Limit Theorem (CLT; see Theorem \@ref(thm:LindbergLevyCLT)) continues to apply, but its asymptotic variance depends on all the autocovariances of the process.
 
 :::{.theorem #CLTcovstat name="Central Limit Theorem for covariance-stationary processes"}
 
-If process $y_t$ is covariance stationary and if the series of autocovariances is absolutely summable ($\sum_{j=-\infty}^{+\infty} |\gamma_j| <\infty$), then:
+Suppose that $y_t$ is covariance stationary, its autocovariances are absolutely summable,
+$$
+\sum_{j=-\infty}^{+\infty}|\gamma_j|<\infty,
+$$
+and the process satisfies regularity conditions ensuring a CLT, such as appropriate mixing and moment conditions. Then
 \begin{eqnarray}
 \bar{y}_T \overset{m.s.}{\rightarrow} \mu &=& \mathbb{E}(y_t) (\#eq:TCL20)\\
 \mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] &=& \sum_{j=-\infty}^{+\infty} \gamma_j (\#eq:TCL2)\\
 \sqrt{T}(\bar{y}_T - \mu) &\overset{d}{\rightarrow}& \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) (\#eq:TCL4ts).
 \end{eqnarray}
 
-[Mean square (m.s.) and distribution (d.) convergences: see Definitions \@ref(def:cvgceDistri) and \@ref(def:convergenceLr).]
+Here, m.s. and d. denote mean-square and distributional convergence; see Definitions \@ref(def:cvgceDistri) and \@ref(def:convergenceLr).
 :::
 
 :::{.proof}
-The absolute value of the series of the autocovariances is finite as it is lower than the sum of the absolute values of the autocovariances which is finite by the absolute summability assumption. As a result, there exists a finite $M \in \mathbb{R}$ such that $\sum_{j=-\infty}^{+\infty} \gamma_j=M$ and Eq. \@ref(eq:TCL2) implies Eq. \@ref(eq:TCL20). For Eq. \@ref(eq:TCL2), see Appendix \@ref(AppendixProof). For Eq. \@ref(eq:TCL4ts), see @Anderson_1971, p. 429.
+For a covariance-stationary process,
+$$
+\mathbb{V}ar(\bar y_T)
+=\frac{1}{T}\left[\gamma_0+2\sum_{j=1}^{T-1}
+\left(1-\frac{j}{T}\right)\gamma_j\right].
+$$
+Absolute summability implies Eqs. \@ref(eq:TCL20) and \@ref(eq:TCL2); see Appendix \@ref(AppendixProof). Equation \@ref(eq:TCL4ts) follows from the additional CLT regularity conditions; see @Anderson_1971, p. 429.
 :::
 
 :::{.definition #LRV name="Long-run variance"}
-Under the assumptions of Theorem \@ref(thm:CLTcovstat), the limit appearing in Eq. \@ref(eq:TCL2) exists and is called **long-run variance**. It is denoted by $S$, i.e.:
+Under the assumptions of Theorem \@ref(thm:CLTcovstat), the limit in Eq. \@ref(eq:TCL2) is the **long-run variance**, denoted by $S$:
 $$
-S = \Sigma_{j=-\infty}^{+\infty} \gamma_j  = \mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}[(\bar{y}_T - \mu)^2].
+S = \sum_{j=-\infty}^{+\infty}\gamma_j
+= \lim_{T\rightarrow+\infty}T\mathbb{E}[(\bar y_T-\mu)^2].
 $$
 :::
 
 
-If $y_t$ is ergodic for second moments (see Def. \@ref(def:ergod2nd)), a natural estimator of $S$ is:
+If $y_t$ is ergodic for second moments (see Definition \@ref(def:ergod2nd)), the autocovariances can be estimated by
+$$
+\hat\gamma_\nu=\frac{1}{T}\sum_{t=\nu+1}^{T}
+(y_t-\bar y)(y_{t-\nu}-\bar y).
+$$
+A truncated estimator of $S$ is then
 \begin{equation}
 \hat\gamma_0 + 2 \sum_{\nu=1}^{q} \hat\gamma_\nu, (\#eq:covSmplMean)
 \end{equation}
-where $\hat\gamma_\nu = \frac{1}{T}\sum_{\nu+1}^{T} (y_t - \bar{y})(y_{t-\nu} - \bar{y})$.
+where the truncation lag $q$ may increase slowly with the sample size.
 
-However, for small samples, Eq. \@ref(eq:covSmplMean) does not necessarily result in a positive definite matrix. @Newey_West_1987 have proposed an estimator that does not have this defect. Their estimator is given by:
+In finite samples, however, the estimate in Eq. \@ref(eq:covSmplMean) can be negative. The @Newey_West_1987 estimator avoids this problem by applying Bartlett weights:
 \begin{equation}
 S^{NW}=\hat\gamma_0 + 2 \sum_{\nu=1}^{q}\left(1-\frac{\nu}{q+1}\right) \hat\gamma_\nu.(\#eq:NWest)
 \end{equation}
 
-Loosely speaking, Theorem \@ref(thm:CLTcovstat) says that, for a given sample size, the higher the "persistency" of a process, the lower the accuracy of the sample mean as an estimate of the population mean. To illustrate, consider three processes that feature the same marginal variance (equal to one, say), but different autocorrelations: 0\%, 70\%, and 99.9\%. Figure \@ref(fig:TVTCL) displays simulated paths of such three processes. It indeed appears that, the larger the autocorrelation of the process, the further the sample mean (dashed line) from the population mean (solid line).
+When autocorrelations are positive, greater persistence raises the long-run variance and reduces the precision of the sample mean for a given sample size. Figure \@ref(fig:TVTCL) illustrates this point using three AR(1) processes with the same unconditional variance, equal to one, but autocorrelations of 0, 0.7, and 0.999. As persistence increases, a sample path can remain above or below the population mean for a long time, and its sample mean can consequently be far from the population mean.
 
 The same type of simulations can be performed using [this web interface](https://jrenne.shinyapps.io/MacroEc/) (use panel "AR(1)").
 
-```{r TVTCL, echo=FALSE, fig.cap="Simulated AR(1) processes $x_t = \\mu + \\rho(x_{t-1}-\\mu)+\\sqrt{1-\\rho^2}\\varepsilon_t$, with $\\varepsilon_t\\sim\\mathcal{N}(0,1)$, $\\mu=2$, and $\\mathbb{V}ar(x_t)=1$: (a) $\\rho=0$; (b) $\\rho=0.7$; and (c) $\\rho=0.999$. In each panel, the solid black line marks the population mean and the dashed grey line the sample mean.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+```{r TVTCL, echo=FALSE, fig.cap="Simulated AR(1) processes $x_t = \\mu + \\rho(x_{t-1}-\\mu)+\\sqrt{1-\\rho^2}\\varepsilon_t$, with $\\varepsilon_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$, $\\mu=2$, and $\\mathbb{V}ar(x_t)=1$: (a) $\\rho=0$; (b) $\\rho=0.7$; and (c) $\\rho=0.999$. In each panel, the solid black line marks the population mean and the dashed grey line the sample mean.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+set.seed(103)
 all.rho <- c(0,.7,.999)
 par(plt=c(0.1,0.95,0.2,0.75))
 par(mfrow=c(3,1))
@@ -260,7 +291,7 @@ for(rho in all.rho){
   N <- 200
   X <- NULL
   mu <- 2
-  X <- 2.5
+  X <- rnorm(1,mean=mu,sd=1)
   sigma <- sqrt(1-rho^2)
   for(i in 2:N){
     X <- c(X,mu + rho*(X[length(X)]-mu) + sigma*rnorm(1))

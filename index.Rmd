@@ -36,12 +36,15 @@ configure_code_display(params$show_code_in_pdf)
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by [Jean-Paul Renne](https://www.jprenne.com) and [Alain Monfort](https://faculty.crest.fr/amonfort/).
 
-Codes associated with this course are part of the `IdSS` package, which is available on GitHub. To load a package from GitHub, you need to use function `install_github` from the `devtools` package:
+The computational examples use **IdSS 0.2.1**. The checked source
+archive is supplied in this course's `packages/` directory. From the complete
+course source directory, first run `Rscript --vanilla scripts/setup.R` to
+restore the recorded environment. The following R commands then select the
+course's private package installation. See the repository README for details.
 
-```{r installIdSS, eval=FALSE}
-install.packages("devtools") # in case you do not have that one.
-library(devtools)
-install_github("jrenne/IdSS")
+```{r installCompanion, eval=FALSE}
+source("R/companion-packages.R")
+use_companion_packages()
 library(IdSS)
 ```
 

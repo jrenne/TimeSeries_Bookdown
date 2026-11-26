@@ -157,7 +157,7 @@
 
 \title{Introduction to Time Series}
 \author{Jean-Paul Renne}
-\date{2026-10-11}
+\date{2026-11-26}
 
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}[chapter]
@@ -189,7 +189,11 @@
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by \href{https://www.jprenne.com}{Jean-Paul Renne} and \href{https://faculty.crest.fr/amonfort/}{Alain Monfort}.
 
-Codes associated with this course are part of the \texttt{IdSS} package, which is available on GitHub. To load a package from GitHub, you need to use function \texttt{install\_github} from the \texttt{devtools} package:
+The computational examples use \textbf{IdSS 0.2.1}. The checked source
+archive is supplied in this course's \texttt{packages/} directory. From the complete
+course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R} to
+restore the recorded environment. The following R commands then select the
+course's private package installation. See the repository README for details.
 
 \textbf{Useful (R) links:}
 
@@ -222,14 +226,14 @@ Codes associated with this course are part of the \texttt{IdSS} package, which i
 
 \section{Shocks and lag operator}\label{shocks-and-lag-operator}
 
-A time series is an infinite sequence of random variables indexed by time: \(\{y_t\}_{t=-\infty}^{+\infty}=\{\dots, y_{-2},y_{-1},y_{0},y_{1},\dots,y_t,\dots\}\), \(y_i \in \mathbb{R}^k\). In practice, we only observe samples, typically: \(\{y_{1},\dots,y_T\}\).
+A time series is a sequence of random variables indexed by time, \(\{y_t\}_{t\in\mathbb{Z}}\). The process may be scalar or vector-valued; in this chapter, \(y_t\) is scalar. In applications, we observe only a finite sample, typically \(\{y_1,\dots,y_T\}\).
 
-Standard time series models are built using \textbf{shocks} that we will often denote by \(\varepsilon_t\). Typically, \(\mathbb{E}(\varepsilon_t)=0\). In many models, the shocks are supposed to be i.i.d., but there exist other (less restrictive) notions of shocks. In particular, the definition of many processes is based on white noises:
+Let \(\mathcal{I}_t\) denote the information available at date \(t\), including observations dated \(t\) and earlier, and write \(\mathbb{E}_t(\cdot)=\mathbb{E}(\cdot\mid\mathcal{I}_t)\). Time-series models are commonly expressed in terms of \textbf{shocks}, denoted by \(\varepsilon_t\). These disturbances are usually centered at zero. The restrictions imposed on them determine whether they are merely serially uncorrelated or genuinely unpredictable from past information.
 
 \begin{definition}[White noise]
 \protect\hypertarget{def:whitenoise}{}\label{def:whitenoise}
 
-The process \(\{\varepsilon_t\}_{t \in] -\infty,+\infty[}\) is a white noise if, for all \(t\):
+The process \(\{\varepsilon_t\}_{t\in\mathbb{Z}}\) is a white noise if, for every \(t\):
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -244,21 +248,21 @@ The process \(\{\varepsilon_t\}_{t \in] -\infty,+\infty[}\) is a white noise if,
 
 \end{definition}
 
-Another type of shocks that are commonly used are Martingale Difference Sequences:
+White noise imposes zero serial correlation, but not necessarily serial independence. A different and important notion is that of a martingale difference sequence.
 
 \begin{definition}[Martingale Difference Sequence]
-\protect\hypertarget{def:MDS}{}\label{def:MDS}The process \(\{\varepsilon_t\}_{t = -\infty}^{+\infty}\) is a martingale difference sequence (MDS) if \(\mathbb{E}(|\varepsilon_{t}|)<\infty\) and if, for all \(t\),
+\protect\hypertarget{def:MDS}{}\label{def:MDS}The process \(\{\varepsilon_t\}_{t\in\mathbb{Z}}\) is a martingale difference sequence (MDS) with respect to \(\{\mathcal{I}_t\}\) if \(\mathbb{E}(|\varepsilon_t|)<\infty\) and, for every \(t\),
 \[
-\underbrace{\mathbb{E}_{t-1}(\varepsilon_{t})}_{\mbox{conditional on the past}}=0.
+\mathbb{E}_{t-1}(\varepsilon_t)=0.
 \]
 \end{definition}
 
-By definition, if \(y_t\) is a martingale, then \(y_{t}-y_{t-1}\) is a MDS.
+Thus, an MDS is unpredictable from past information. In particular, if \(y_t\) is a martingale, then \(y_t-y_{t-1}\) is an MDS.
 
 \begin{example}[ARCH process]
 \protect\hypertarget{exm:ARCH}{}\label{exm:ARCH}
 
-The Autoregressive conditional heteroskedasticity process---studied in Section \ref{ARCHGARCH}---is an example of shock that satisfies the white noise and MDS definitions, but that is not i.i.d.:
+The autoregressive conditional heteroskedasticity process---studied in Section \ref{ARCHGARCH}---provides an innovation that is both white noise and an MDS, but is not i.i.d.:
 \[
 \varepsilon_{t} = \sigma_t \times z_{t},
 \]
@@ -271,30 +275,39 @@ where \(z_t \sim i.i.d.\,\mathcal{N}(0,1)\) and \(\sigma_t^2 = w + \alpha \varep
 \end{example}
 
 \begin{example}
-\protect\hypertarget{exm:whiteNotMDS}{}\label{exm:whiteNotMDS}A white noise process is not necessarily a MDS. This is for instance the case for following process:
+\protect\hypertarget{exm:whiteNotMDS}{}\label{exm:whiteNotMDS}A white noise process need not be an MDS. For example, let
 \[
 \varepsilon_{t} = z_t + z_{t-1}z_{t-2},
 \]
-where \(z_t \sim i.i.d.\mathcal{N}(0,1)\).
+where \(z_t \sim i.i.d.\,\mathcal{N}(0,1)\), and let \(\mathcal{I}_t\) contain the current and past values of \(z_t\).
 
-Indeed, it can be shown that the \(\varepsilon_t\)'s are not correlated through time, we have \(\mathbb{E}_{t-1}(\varepsilon_t)=z_{t-1}z_{t-2} \ne 0\).
+The innovations \(\varepsilon_t\) are serially uncorrelated, but
+\[
+\mathbb{E}_{t-1}(\varepsilon_t)=z_{t-1}z_{t-2}\ne0.
+\]
+Hence, \(\varepsilon_t\) is white noise but not an MDS with respect to \(\{\mathcal{I}_t\}\).
 \end{example}
 
-In the following, to simplify the exposition, we will essentially consider \textbf{strong white noises}. A strong white noise is a particular case of white noise where the \(\varepsilon_{t}\)'s are serially independent. Using the law of iterated expectation, it can be shown that a strong white noise is a martingale difference sequence. Indeed, when the \(\varepsilon_{t}\)'s are serially independent, we have that \(\mathbb{E}(\varepsilon_{t}|\varepsilon_{t-1},\varepsilon_{t-2},\dots)=\mathbb{E}(\varepsilon_{t})=0\), as \(f_{\mathcal{E}_t}(\varepsilon_t|\varepsilon_{t-1},\varepsilon_{t-2},\dots)=f_{\mathcal{E}_t}(\varepsilon_t)\).
+Unless stated otherwise, the shocks used below will be \textbf{strong white noise}: they are white noise and serially independent. Independence implies
+\[
+\mathbb{E}(\varepsilon_t\mid\varepsilon_{t-1},\varepsilon_{t-2},\dots)
+=\mathbb{E}(\varepsilon_t)=0,
+\]
+so a strong white noise is also an MDS with respect to its natural information set.
 
-Let us now introduce the lag operator. The lag operator, denoted by \(L\), is defined on the time series space and is defined by:
+The \textbf{lag operator}, denoted by \(L\), shifts a time series back by one period:
 \begin{equation}
-L: \{y_t\}_{t=-\infty}^{+\infty} \rightarrow \{w_t\}_{t=-\infty}^{+\infty} \quad \mbox{with} \quad w_t = y_{t-1}.\label{eq:lagOp}
+Ly_t:=y_{t-1}.\label{eq:lagOp}
 \end{equation}
 
-It is easily seen that we have \(L^2 y_t =L(L y_t) = y_{t-2}\) and, more generally, \(L^k y_t = y_{t-k}\).
+Applying it repeatedly gives \(L^2y_t=L(Ly_t)=y_{t-2}\) and, more generally, \(L^ky_t=y_{t-k}\).
 
-Consider a process \(y_t\) whose law of motion is \(y_t = \mu + \phi y_{t-1} + \varepsilon_t\), where the \(\varepsilon_t\)'s are i.i.d. \(\mathcal{N}(0,\sigma^2)\) (this is an AR(1) process, as we will see in Section \ref{Univariate}). Using the lag operator, the dynamics of \(y_t\) can be expressed as follows:
+For example, consider \(y_t=\mu+\phi y_{t-1}+\varepsilon_t\), where \(\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,\sigma^2)\). This is an AR(1) process, studied in Section \ref{Univariate}. Its dynamics can be written compactly as
 \[
 (1-\phi L) y_t = \mu + \varepsilon_t.
 \]
 
-\section{Moments and stationarity: the practical view}\label{conditional-and-unconditional-moments}
+\section{Moments and stationarity}\label{conditional-and-unconditional-moments}
 
 Moments are numerical summaries of a time series. In practice, we will use them to answer three questions:
 
@@ -309,7 +322,7 @@ Moments are numerical summaries of a time series. In practice, we will use them 
   How strongly is its current value related to its past values?
 \end{enumerate}
 
-Let \(\mathcal{I}_t\) denote the information available at date \(t\), including the current and past observations of the series. We distinguish two perspectives:
+The information set \(\mathcal{I}_t\) introduced above leads to two complementary perspectives:
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -331,7 +344,7 @@ Unconditional & \(\mathbb{E}(y_t)\) and \(\mathbb{V}ar(y_t)\) & The typical leve
 Conditional on \(\mathcal{I}_t\) & \(\mathbb{E}_t(y_{t+h}) := \mathbb{E}(y_{t+h}\mid\mathcal{I}_t)\) and \(\mathbb{V}ar_t(y_{t+h}) := \mathbb{V}ar(y_{t+h}\mid\mathcal{I}_t)\) & The forecast at date \(t\) and the uncertainty surrounding it \\
 \end{longtable}
 
-There is no need to write these moments as integrals for the methods developed in this course. What matters is the distinction between a \textbf{long-run description} of the process and a \textbf{forecast based on today's information}.
+Unconditional moments describe the distribution of the process without reference to a particular observed history. Conditional moments incorporate the information available today and are therefore the relevant objects for forecasting.
 
 For example, consider the stationary AR(1) process
 \[
@@ -350,10 +363,10 @@ By contrast, its one-step-ahead conditional moments are
 \qquad\mbox{and}\qquad
 \mathbb{V}ar_t(y_{t+1})=\sigma^2.
 \]
-Thus, a stationary process can have a constant unconditional mean even though its forecast changes with the latest observation.
+The process therefore fluctuates around the fixed long-run mean \(m\), while its forecast varies with the latest observation \(y_t\).
 
 \begin{definition}[Autocovariance]
-\protect\hypertarget{def:autocov}{}\label{def:autocov}The \(j^{th}\) autocovariance of \(y_t\) measures the linear association between observations separated by \(j\) periods:
+\protect\hypertarget{def:autocov}{}\label{def:autocov}For an integer \(j\), the \(j^{th}\) autocovariance of \(y_t\) measures the linear association between observations separated by \(|j|\) periods:
 \[
 \gamma_{j,t} := \mathbb{C}ov(y_t,y_{t-j})
 = \mathbb{E}\bigl([y_t-\mathbb{E}(y_t)][y_{t-j}-\mathbb{E}(y_{t-j})]\bigr).
@@ -372,7 +385,7 @@ In particular, note that \(\gamma_{0,t} = \mathbb{V}ar(y_t)\).
 
 For a covariance-stationary process, \(\mathbb{V}ar(y_t)=\gamma_0\) at every date. Notice that stationarity does \textbf{not} imply that conditional moments or forecasts must be constant.
 
-Figure \ref{fig:NONNstat1} displays the simulation of a process that is not covariance stationary. This process follows \(y_t = 0.1t + \varepsilon_t\), where \(\varepsilon_t \sim\,i.i.d.\,\mathcal{N}(0,1)\). Indeed, for such a process, we have: \(\mathbb{E}(y_t)=0.1t\), which depends on \(t\).
+Figure \ref{fig:NONNstat1} illustrates a process that is not covariance stationary. For \(y_t=0.1t+\varepsilon_t\), where \(\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,1)\), the unconditional mean is \(\mathbb{E}(y_t)=0.1t\) and therefore changes over time.
 
 \begin{figure}
 \includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/NONNstat1-1} \caption{Simulated nonstationary process $y_t=0.1t+\varepsilon_t$, where $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,1)$. Its unconditional mean increases linearly with time, so the process is not covariance stationary.}\label{fig:NONNstat1}
@@ -387,71 +400,91 @@ A stronger concept, \textbf{strict stationarity}, requires the entire joint dist
 \end{proposition}
 
 \begin{proof}
-Since \(y_t\) is covariance stationary, the covariance between \(y_t\) and \(y_{t-j}\) (i.e., \(\gamma_j\)) is the same as that between \(y_{t+j}\) and \(y_{t+j-j}\) (i.e.~\(\gamma_{-j}\)).
+By symmetry of covariance and covariance stationarity,
+\[
+\gamma_{-j}=\mathbb{C}ov(y_t,y_{t+j})
+=\mathbb{C}ov(y_{t+j},y_t)=\gamma_j.
+\]
 \end{proof}
 
-\begin{definition}[Auto-correlation]
-\protect\hypertarget{def:autocor}{}\label{def:autocor}The \(j^{th}\) auto-correlation of a covariance-stationary process is:
+\begin{definition}[Autocorrelation]
+\protect\hypertarget{def:autocor}{}\label{def:autocor}The \(j^{th}\) autocorrelation of a covariance-stationary process is
 \[
 \rho_j = \frac{\gamma_j}{\gamma_0}.
 \]
 \end{definition}
 
-Consider a long historical time series of the Swiss GDP growth, taken from the \citet{JST_2017} dataset.\footnote{Version 6 of the dataset, available on \href{https://www.macrohistory.net}{this website}.}
+The long historical series for Swiss real-GDP growth in Figure \ref{fig:autocov} provides an empirical illustration. The data are taken from the \citet{JST_2017} dataset.\footnote{Version 6 of the dataset, available on \href{https://www.macrohistory.net}{this website}.}
 
 \begin{figure}
 \includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/autocov-1} \caption{Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.}\label{fig:autocov}
 \end{figure}
 
-Figure \ref{fig:autocov2} shows two scatter plots. In the first one, the coordinates of each point are of the form \((y_{t-1},y_t)\). Hence, the slope of the OLS regression line is \(\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})\) (where the hats indicate that these moments are the sample ones). Assuming that the process is covariance stationary, the slope therefore is an estimate of the auto-correlation of order one. By the same logic, the slope of the line in the second plot is an estimate of the auto-correlation of order three.
+Figure \ref{fig:autocov2} relates current GDP growth to its own lagged values. In panel (a), each point has coordinates \((y_{t-1},y_t)\). The slope of the OLS line is \(\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})\). Under covariance stationarity, it estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation.
 
 \begin{figure}
 \includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/autocov2-1} \caption{Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\hat{\gamma}_j/\widehat{\mathbb{V}ar}(y_t)$, where hats denote sample moments.}\label{fig:autocov2}
 \end{figure}
 
-\section{Central Limit Theorem (CLT) for persistent processes}\label{central-limit-theorem-clt-for-persistent-processes}
+\section{Central Limit Theorem (CLT) under serial dependence}\label{central-limit-theorem-clt-under-serial-dependence}
 
-This subsection shows that the Central Limit Theorem (CLT, see Theorem \ref{thm:LindbergLevyCLT}) can be extended to cases where the observations are auto-correlated.
+Serial dependence changes the precision with which a sample mean estimates a population mean. Under suitable conditions, a Central Limit Theorem (CLT; see Theorem \ref{thm:LindbergLevyCLT}) continues to apply, but its asymptotic variance depends on all the autocovariances of the process.
 
 \begin{theorem}[Central Limit Theorem for covariance-stationary processes]
-\protect\hypertarget{thm:CLTcovstat}{}\label{thm:CLTcovstat}If process \(y_t\) is covariance stationary and if the series of autocovariances is absolutely summable (\(\sum_{j=-\infty}^{+\infty} |\gamma_j| <\infty\)), then:
+\protect\hypertarget{thm:CLTcovstat}{}\label{thm:CLTcovstat}Suppose that \(y_t\) is covariance stationary, its autocovariances are absolutely summable,
+\[
+\sum_{j=-\infty}^{+\infty}|\gamma_j|<\infty,
+\]
+and the process satisfies regularity conditions ensuring a CLT, such as appropriate mixing and moment conditions. Then
 \begin{eqnarray}
 \bar{y}_T \overset{m.s.}{\rightarrow} \mu &=& \mathbb{E}(y_t) \label{eq:TCL20}\\
 \mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] &=& \sum_{j=-\infty}^{+\infty} \gamma_j \label{eq:TCL2}\\
 \sqrt{T}(\bar{y}_T - \mu) &\overset{d}{\rightarrow}& \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) \label{eq:TCL4ts}.
 \end{eqnarray}
 
-{[}Mean square (m.s.) and distribution (d.) convergences: see Definitions \ref{def:cvgceDistri} and \ref{def:convergenceLr}.{]}
+Here, m.s. and d.~denote mean-square and distributional convergence; see Definitions \ref{def:cvgceDistri} and \ref{def:convergenceLr}.
 \end{theorem}
 
 \begin{proof}
-The absolute value of the series of the autocovariances is finite as it is lower than the sum of the absolute values of the autocovariances which is finite by the absolute summability assumption. As a result, there exists a finite \(M \in \mathbb{R}\) such that \(\sum_{j=-\infty}^{+\infty} \gamma_j=M\) and Eq. \eqref{eq:TCL2} implies Eq. \eqref{eq:TCL20}. For Eq. \eqref{eq:TCL2}, see Appendix \ref{AppendixProof}. For Eq. \eqref{eq:TCL4ts}, see \citet{Anderson_1971}, p.~429.
+For a covariance-stationary process,
+\[
+\mathbb{V}ar(\bar y_T)
+=\frac{1}{T}\left[\gamma_0+2\sum_{j=1}^{T-1}
+\left(1-\frac{j}{T}\right)\gamma_j\right].
+\]
+Absolute summability implies Eqs. \eqref{eq:TCL20} and \eqref{eq:TCL2}; see Appendix \ref{AppendixProof}. Equation \eqref{eq:TCL4ts} follows from the additional CLT regularity conditions; see \citet{Anderson_1971}, p.~429.
 \end{proof}
 
 \begin{definition}[Long-run variance]
-\protect\hypertarget{def:LRV}{}\label{def:LRV}Under the assumptions of Theorem \ref{thm:CLTcovstat}, the limit appearing in Eq. \eqref{eq:TCL2} exists and is called \textbf{long-run variance}. It is denoted by \(S\), i.e.:
+\protect\hypertarget{def:LRV}{}\label{def:LRV}Under the assumptions of Theorem \ref{thm:CLTcovstat}, the limit in Eq. \eqref{eq:TCL2} is the \textbf{long-run variance}, denoted by \(S\):
 \[
-S = \Sigma_{j=-\infty}^{+\infty} \gamma_j  = \mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}[(\bar{y}_T - \mu)^2].
+S = \sum_{j=-\infty}^{+\infty}\gamma_j
+= \lim_{T\rightarrow+\infty}T\mathbb{E}[(\bar y_T-\mu)^2].
 \]
 \end{definition}
 
-If \(y_t\) is ergodic for second moments (see Def. \ref{def:ergod2nd}), a natural estimator of \(S\) is:
+If \(y_t\) is ergodic for second moments (see Definition \ref{def:ergod2nd}), the autocovariances can be estimated by
+\[
+\hat\gamma_\nu=\frac{1}{T}\sum_{t=\nu+1}^{T}
+(y_t-\bar y)(y_{t-\nu}-\bar y).
+\]
+A truncated estimator of \(S\) is then
 \begin{equation}
 \hat\gamma_0 + 2 \sum_{\nu=1}^{q} \hat\gamma_\nu, \label{eq:covSmplMean}
 \end{equation}
-where \(\hat\gamma_\nu = \frac{1}{T}\sum_{\nu+1}^{T} (y_t - \bar{y})(y_{t-\nu} - \bar{y})\).
+where the truncation lag \(q\) may increase slowly with the sample size.
 
-However, for small samples, Eq. \eqref{eq:covSmplMean} does not necessarily result in a positive definite matrix. \citet{Newey_West_1987} have proposed an estimator that does not have this defect. Their estimator is given by:
+In finite samples, however, the estimate in Eq. \eqref{eq:covSmplMean} can be negative. The \citet{Newey_West_1987} estimator avoids this problem by applying Bartlett weights:
 \begin{equation}
 S^{NW}=\hat\gamma_0 + 2 \sum_{\nu=1}^{q}\left(1-\frac{\nu}{q+1}\right) \hat\gamma_\nu.\label{eq:NWest}
 \end{equation}
 
-Loosely speaking, Theorem \ref{thm:CLTcovstat} says that, for a given sample size, the higher the ``persistency'' of a process, the lower the accuracy of the sample mean as an estimate of the population mean. To illustrate, consider three processes that feature the same marginal variance (equal to one, say), but different autocorrelations: 0\%, 70\%, and 99.9\%. Figure \ref{fig:TVTCL} displays simulated paths of such three processes. It indeed appears that, the larger the autocorrelation of the process, the further the sample mean (dashed line) from the population mean (solid line).
+When autocorrelations are positive, greater persistence raises the long-run variance and reduces the precision of the sample mean for a given sample size. Figure \ref{fig:TVTCL} illustrates this point using three AR(1) processes with the same unconditional variance, equal to one, but autocorrelations of 0, 0.7, and 0.999. As persistence increases, a sample path can remain above or below the population mean for a long time, and its sample mean can consequently be far from the population mean.
 
 The same type of simulations can be performed using \href{https://jrenne.shinyapps.io/MacroEc/}{this web interface} (use panel ``AR(1)'').
 
 \begin{figure}
-\includegraphics[width=1\linewidth]{TimeSeries_files/figure-latex/TVTCL-1} \caption{Simulated AR(1) processes $x_t = \mu + \rho(x_{t-1}-\mu)+\sqrt{1-\rho^2}\varepsilon_t$, with $\varepsilon_t\sim\mathcal{N}(0,1)$, $\mu=2$, and $\mathbb{V}ar(x_t)=1$: (a) $\rho=0$; (b) $\rho=0.7$; and (c) $\rho=0.999$. In each panel, the solid black line marks the population mean and the dashed grey line the sample mean.}\label{fig:TVTCL}
+\includegraphics[width=1\linewidth]{TimeSeries_files/figure-latex/TVTCL-1} \caption{Simulated AR(1) processes $x_t = \mu + \rho(x_{t-1}-\mu)+\sqrt{1-\rho^2}\varepsilon_t$, with $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,1)$, $\mu=2$, and $\mathbb{V}ar(x_t)=1$: (a) $\rho=0$; (b) $\rho=0.7$; and (c) $\rho=0.999$. In each panel, the solid black line marks the population mean and the dashed grey line the sample mean.}\label{fig:TVTCL}
 \end{figure}
 
 \section{Exercises from past exams}\label{introduction-exercises}
@@ -529,6 +562,8 @@ State whether each assertion is true or false and justify your answer.
 
 \chapter{Univariate processes}\label{Univariate}
 
+This chapter develops models for the dynamics of a single time series. Moving-average (MA) models describe the series directly as a function of current and past shocks, while autoregressive (AR) models relate it to its own past. ARMA models combine the two approaches. The Wold decomposition then provides the common language behind these models: under broad conditions, a stationary series can be represented as the accumulation of current and past forecast errors. This representation connects model dynamics, forecasting, and impulse responses. Throughout the chapter, AR and ARMA representations are understood to be \textbf{causal}: current values may depend on current and past shocks, but not on future shocks.
+
 \section{Moving Average (MA) processes}\label{moving-average-ma-processes}
 
 Moving average (MA) processes are important basic processes. The moving-average process of order one (MA(1)) is defined as follows:
@@ -541,19 +576,20 @@ y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1},\label{eq:MA1111}
 where \(\{\varepsilon_t\}_{t = -\infty}^{+\infty}\) is a white noise process (see Def. \ref{def:whitenoise}).
 \end{definition}
 
-If \(\mathbb{E}(\varepsilon_t^2)=\sigma^2\), it is easily obtained that the unconditional mean and variance of \(y_t\) are:
+If \(\mathbb{E}(\varepsilon_t^2)=\sigma^2\), the unconditional mean and variance are
 \[
 \mathbb{E}(y_t) = \mu, \quad \mathbb{V}ar(y_t) = (1+\theta^2)\sigma^2.
 \]
 
-The first auto-covariance is:
+The first autocovariance is
 \[
-\gamma_1=\mathbb{E}\{(y_t - \mu)(y_{t-1} - \mu)\}=\mathbb{E}\{(\varepsilon_t + \theta {\color{red}\varepsilon_{t-1}})({\color{red}\varepsilon_{t-1}} + \theta \varepsilon_{t-2})\} = \theta \sigma^2.
+\gamma_1=\mathbb{E}\{(\varepsilon_t+\theta\varepsilon_{t-1})
+(\varepsilon_{t-1}+\theta\varepsilon_{t-2})\}=\theta\sigma^2.
 \]
 
-It is easily seen that higher-order auto-covariances are zero (\(\gamma_j=0\) for \(j>1\)). Therefore: An MA(1) process is covariance-stationary (Def. \ref{def:covstat}).
+For \(j>1\), \(y_t\) and \(y_{t-j}\) contain no common innovation, so \(\gamma_j=0\). The mean is constant and every autocovariance depends only on the lag; hence, an MA(1) process is covariance stationary.
 
-From what precedes, the autocorrelation of order \(j\) (see Def. \ref{def:autocor}) of an MA(1) process is given by:
+The autocorrelation of order \(j\) (see Definition \ref{def:autocor}) is therefore
 \[
 \rho_j =
 \left\{
@@ -565,11 +601,11 @@ From what precedes, the autocorrelation of order \(j\) (see Def. \ref{def:autoco
 \right.
 \]
 
-Notice that process \(y_t\) defined through Eq. \eqref{eq:MA1111}, with \(\mathbb{V}ar(\varepsilon_t)=\sigma^2\), has the same mean and autocovariances as
+The process in Eq. \eqref{eq:MA1111}, with \(\mathbb{V}ar(\varepsilon_t)=\sigma^2\), has the same mean and autocovariances as
 \[
 y_t = \mu + \varepsilon^*_t +\frac{1}{\theta}\varepsilon^*_{t-1},
 \]
-where \(\mathbb{V}ar(\varepsilon^*_t)=\theta^2\sigma^2\). That is, knowing the mean and auto-covariances of an MA(1) process is not sufficient to identify the process, since two different processes possess the same moments. Only one of these two specifications is said to be \emph{fundamental}, that is the one that satisfies \(|\theta_1|<1\) (see Eq. \eqref{eq:invertible}).
+where \(\mathbb{V}ar(\varepsilon^*_t)=\theta^2\sigma^2\). Thus, second moments alone cannot distinguish the coefficients \(\theta\) and \(1/\theta\). The representation satisfying \(|\theta|<1\) is the \textbf{invertible}, or \textbf{fundamental}, one: its innovations can be recovered from current and past observations of \(y_t\).
 
 \begin{definition}[MA(q) process]
 \protect\hypertarget{def:MAq}{}\label{def:MAq}A \(q^{th}\)-order Moving Average process \(\{y_t\}\) is defined through:
@@ -590,12 +626,11 @@ where we use the notation \(\theta_0=1\), and \(\mathbb{V}ar(\varepsilon_t)=\sig
 \end{proposition}
 
 \begin{proof}
-The unconditional expectation of \(y_t\) does not depend on time, since \(\mathbb{E}(y_t)=\mu\). Turning to the autocovariances, we can extend the series of \(\theta_j\)'s by setting \(\theta_j=0\) for \(j>q\). We then have:
-\begin{eqnarray*}
-\mathbb{E}((y_t-\mu)(y_{t-j}-\mu)) &=& \mathbb{E}\left[(\theta_0 \varepsilon_t +\theta_1 \varepsilon_{t-1} + \dots +\theta_j {\color{red}\varepsilon_{t-j}}+\theta_{j+1} {\color{blue}\varepsilon_{t-j-1}} + \dots) \right.\times \\
-&&\left. (\theta_0 {\color{red}\varepsilon_{t-j}} +\theta_1 {\color{blue}\varepsilon_{t-j-1}} + \dots)\right].
-\end{eqnarray*}
-Using the fact that \(\mathbb{E}(\varepsilon_t\varepsilon_s)=0\) if \(t \ne s\) (because \(\{\varepsilon_t\}_{t = -\infty}^{+\infty}\) is a white noise process) leads to the result.
+The mean is \(\mathbb{E}(y_t)=\mu\). Set \(\theta_0=1\) and \(\theta_i=0\) for \(i>q\). Since innovations dated differently are uncorrelated,
+\[
+\gamma_j=\sigma^2\sum_{i=0}^{q-j}\theta_i\theta_{i+j}
+\]
+for \(0\le j\le q\). When \(j>q\), the two variables share no common innovation and \(\gamma_j=0\).
 \end{proof}
 
 Figure \ref{fig:simMA} displays simulated paths of two MA processes (an MA(1) and an MA(4)). Such simulations can also be produced by using panel ``ARMA(p,q)'' of \href{https://jrenne.shinyapps.io/MacroEc/}{this web interface}.
@@ -604,7 +639,7 @@ Figure \ref{fig:simMA} displays simulated paths of two MA processes (an MA(1) an
 \includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/simMA-1} \caption{Simulated moving-average processes with unit innovation variance and intercept equal to one: (a) MA(1) process with $\theta_0=\theta_1=1$; (b) MA(4) process with $\theta_0=\cdots=\theta_4=1$. The horizontal line marks the intercept.}\label{fig:simMA}
 \end{figure}
 
-What if the order \(q\) of an MA(q) process gets infinite? The notion of \textbf{infinite-order Moving Average process} exists and is important in time series analysis, as it relates to impulse response functions (as illustrated in Section \ref{IRFARMA}). The (infinite) sequence of \(\theta_j\) has to satisfy some conditions for such a process to be well-defined (see Theorem \ref{thm:infMA} below). These conditions relate to the ``summability'' of the components of the sequence \(\{\theta_{i}\}_{i\in\mathbb{N}}\):
+Finite-order MA models allow shocks to affect the series for only a finite number of periods. To describe effects that decay gradually, consider an infinite-order moving-average process, MA(\(\infty\)). Its coefficients must decrease sufficiently fast for the infinite sum to be well defined. This requirement is expressed through summability.
 
 \begin{definition}[Absolute and square summability]
 \protect\hypertarget{def:summability}{}\label{def:summability}The sequence \(\{\theta_{i}\}_{i\in\mathbb{N}}\) is absolutely summable if \(\sum_{i=0}^{\infty}|\theta_i| < + \infty\), and it is square summable if \(\sum_{i=0}^{\infty} \theta_i^2 < + \infty\).
@@ -613,19 +648,19 @@ What if the order \(q\) of an MA(q) process gets infinite? The notion of \textbf
 According to Prop. \ref{prp:absMs} (in the appendix), absolute summability implies square summability.
 
 \begin{theorem}[Existence condition for an infinite MA process]
-\protect\hypertarget{thm:infMA}{}\label{thm:infMA}If \(\{\theta_{i}\}_{i\in\mathbb{N}}\) is square summable (see Def. \ref{def:summability}) and if \(\{\varepsilon_t\}_{t = -\infty}^{+\infty}\) is a white noise process (see Def. \ref{def:whitenoise}), then
+\protect\hypertarget{thm:infMA}{}\label{thm:infMA}If \(\{\theta_{i}\}_{i\in\mathbb{N}}\) is square summable and \(\{\varepsilon_t\}\) is white noise, then the infinite sum
 \[
 \mu + \sum_{i=0}^{+\infty} \theta_{i} \varepsilon_{t-i}
 \]
-defines a well-behaved {[}covariance-stationary{]} process, called infinite-order MA process (MA(\(\infty\))).
+converges in mean square and defines a covariance-stationary MA(\(\infty\)) process.
 \end{theorem}
 
 \begin{proof}
-See Appendix 3.A in Hamilton. ``Well behaved'' means that \(\Sigma_{i=0}^{T} \theta_{t-i} \varepsilon_{t-i}\) converges in mean square (Def. \ref{def:convergenceLr}) to some random variable \(Z_t\). The proof makes use of the fact that:
+See Appendix 3.A in Hamilton (1994). Let \(Z_{t,T}=\sum_{i=0}^{T}\theta_i\varepsilon_{t-i}\). The proof uses
 \[
 \mathbb{E}\left[\left(\sum_{i=N}^{M}\theta_{i} \varepsilon_{t-i}\right)^2\right] = \sum_{i=N}^{M}|\theta_{i}|^2 \sigma^2,
 \]
-and that, when \(\{\theta_{i}\}\) is square summable, \(\forall \eta>0\), \(\exists N\) s.t. the right-hand-side term in the last equation is lower than \(\eta\) for all \(M \ge N\) (static Cauchy criterion, Theorem \ref{thm:cauchycritstatic}). This implies that \(\Sigma_{i=0}^{T} \theta_{i} \varepsilon_{t-i}\) converges in mean square (stochastic Cauchy criterion, see Theorem \ref{thm:cauchycritstochastic}).
+and square summability to establish the mean-square Cauchy criterion; see Theorems \ref{thm:cauchycritstatic} and \ref{thm:cauchycritstochastic}.
 \end{proof}
 
 \begin{proposition}[First two moments of an infinite MA process]
@@ -644,7 +679,7 @@ If \(\{\theta_{i}\}_{i\in\mathbb{N}}\) is absolutely summable, i.e., if \(\sum_{
   \gamma_j = \mathbb{E}([y_t-\mu][y_{t-j}-\mu]) &=& \sigma^2(\theta_0\theta_j + \theta_{1}\theta_{j+1} + \dots).
   \end{eqnarray*}
 \item
-  Process \(y_t\) has absolutely summable auto-covariances, which implies that the results of Theorem \ref{thm:CLTcovstat} (Central Limit) apply.
+  Process \(y_t\) has absolutely summable autocovariances, so its long-run variance is finite. The CLT in Theorem \ref{thm:CLTcovstat} applies when its additional regularity conditions are also satisfied.
 \end{enumerate}
 
 \end{proposition}
@@ -663,38 +698,37 @@ y_t = c + \phi y_{t-1} + \varepsilon_t,
 where \(\{\varepsilon_t\}_{t = -\infty}^{+\infty}\) is a white noise process (see Def. \ref{def:whitenoise}).
 \end{definition}
 
-If \(|\phi|\ge1\), \(y_t\) is not stationary. Indeed, we have:
-\begin{eqnarray*}
-y_{t+k} &=& c + \varepsilon_{t+k} + \phi  ( c + \varepsilon_{t+k-1})+ \phi^2  ( c + \varepsilon_{t+k-2})+ \dots + \\
-&& \phi^{k-1}  ( c + \varepsilon_{t+1}) + \phi^k y_t.
-\end{eqnarray*}
-Therefore, the conditional variance
+Repeated substitution gives
 \[
-\mathbb{V}ar_t(y_{t+k}) = \sigma^2(1 + \phi^2 + \phi^4 + \dots + \phi^{2(k-1)})
+y_t=c\sum_{i=0}^{k-1}\phi^i
++\sum_{i=0}^{k-1}\phi^i\varepsilon_{t-i}
++\phi^k y_{t-k}.
 \]
-(where \(\sigma^2\) is the variance of \(\varepsilon_t\)) does not converge when \(k\) gets infinitely large. This implies that \(\mathbb{V}ar(y_{t})\) does not exist.\footnote{Indeed, by the law of total variance \(\mathbb{V}ar(y_{t})=\mathbb{V}ar(\mathbb{E}_{t-k}(y_{t}))+\mathbb{E}(\mathbb{V}ar_{t-k}(y_{t}))>\). Since we have \(\mathbb{V}ar(\mathbb{E}_{t-k}(y_{t})) \ge 0\) and \(\mathbb{E}(\mathbb{V}ar_{t-k}(y_{t}))=\mathbb{V}ar_{t-k}(y_{t})\) that goes to \(+\infty\) (by what precedes), it comes that \(\mathbb{V}ar(y_{t})\) is not finite.} By contrast, if \(|\phi| < 1\), we have:
+If \(|\phi|<1\), the final term vanishes in mean square as \(k\) increases, and the causal stationary solution is
 \[
-y_t = c + \varepsilon_t + \phi  ( c + \varepsilon_{t-1})+ \phi^2  ( c + \varepsilon_{t-2})+ \dots + \phi^k  ( c + \varepsilon_{t-k}) + \dots
+y_t=\mu+\sum_{i=0}^{+\infty}\phi^i\varepsilon_{t-i},
+\qquad \mu=\frac{c}{1-\phi}.
 \]
-Hence, if \(|\phi| < 1\), the unconditional mean and variance of \(y_t\) are:
+The coefficients \(\{\phi^i\}\) are square summable, so Theorem \ref{thm:infMA} applies. Consequently,
 \[
-\mathbb{E}(y_t) = \frac{c}{1-\phi} =: \mu \quad \mbox{and} \quad \mathbb{V}ar(y_t) = \frac{\sigma^2}{1-\phi^2}.
+\mathbb{E}(y_t)=\mu
+\qquad\mbox{and}\qquad
+\mathbb{V}ar(y_t)=\frac{\sigma^2}{1-\phi^2}.
 \]
+If \(|\phi|\ge1\), the coefficients are not square summable and no causal covariance-stationary solution exists.
 
-Let us compute the \(j^{th}\) autocovariance of the AR(1) process:
-\begin{eqnarray*}
-\mathbb{E}([y_{t} - \mu][y_{t-j} - \mu]) &=& \mathbb{E}([\varepsilon_t + \phi  \varepsilon_{t-1}+ \phi^2 \varepsilon_{t-2} + \dots + {\color{red}\phi^j \varepsilon_{t-j}} + {\color{blue}\phi^{j+1} \varepsilon_{t-j-1}} \dots]\times \\
-&&[{\color{red}\varepsilon_{t-j}} + {\color{blue}\phi \varepsilon_{t-j-1}} + \phi^2 \varepsilon_{t-j-2} + \dots + \phi^k \varepsilon_{t-j-k} + \dots])\\
-&=& \mathbb{E}({\color{red}\phi^j \varepsilon_{t-j}^2}+{\color{blue}\phi^{j+2} \varepsilon_{t-j-1}^2}+\phi^{j+4} \varepsilon_{t-j-2}^2+\dots)\\
-&=& \frac{\phi^j \sigma^2}{1 - \phi^2}.
-\end{eqnarray*}
-
-Therefore, the auto-correlation is given by \(\rho_j = \phi^j\).
-
-By what precedes, we have:
+The autocovariances follow without expanding the infinite sums. Since
+\[
+y_t-\mu=\phi(y_{t-1}-\mu)+\varepsilon_t
+\]
+and \(\varepsilon_t\) is uncorrelated with past values, multiplying by \(y_{t-j}-\mu\) and taking expectations gives, for \(j\ge1\),
+\[
+\gamma_j=\phi\gamma_{j-1}.
+\]
+Therefore, \(\gamma_j=\phi^j\gamma_0\) and the autocorrelation is \(\rho_j=\phi^j\).
 
 \begin{proposition}[Covariance-stationarity of an AR(1) process]
-\protect\hypertarget{prp:statioAR1}{}\label{prp:statioAR1}The AR(1) process, as defined in Def. \ref{def:AR1}, is covariance-stationary iff \(|\phi|<1\).
+\protect\hypertarget{prp:statioAR1}{}\label{prp:statioAR1}The AR(1) process in Definition \ref{def:AR1} has a causal covariance-stationary solution if and only if \(|\phi|<1\).
 \end{proposition}
 
 \begin{definition}[AR(p) process]
@@ -769,7 +803,7 @@ These four statements are equivalent:
 \def\labelenumi{\roman{enumi}.}
 \tightlist
 \item
-  Process \(\{y_t\}\), defined in Def. \ref{def:ARp}, is covariance-stationary.
+  Process \(\{y_t\}\), defined in Definition \ref{def:ARp}, has a causal covariance-stationary solution.
 \item
   The eigenvalues of \(F\) (as defined Eq. \eqref{eq:F}) lie strictly within the unit circle.
 \item
@@ -795,9 +829,9 @@ Let's introduce \(\mathbf{d} = P^{-1}\mathbf{c}\), \(\mathbf{z}_t = P^{-1}\mathb
 \[
 \mathbf{z}_{t} = \mathbf{d} + D \mathbf{z}_{t-1} + \boldsymbol\eta_{t}.
 \]
-Because \(D\) is diagonal, the different component of \(\mathbf{z}_t\), denoted by \(z_{i,t}\), follow AR(1) processes. The (scalar) autoregressive parameters of these AR(1) processes are the diagonal entries of \(D\)---which also are the eigenvalues of \(F\)---that we denote by \(\lambda_i\).
+Because \(D\) is diagonal, the components of \(\mathbf{z}_t\), denoted by \(z_{i,t}\), follow AR(1) processes. Their autoregressive parameters are the diagonal entries of \(D\), which are also the eigenvalues of \(F\) and are denoted by \(\lambda_i\).
 
-Process \(y_t\) is covariance-stationary iff \(\mathbf{y}_{t}\) also is covariance-stationary, which is the case iff all \(z_{i,t}\), \(i \in \{1,\dots,p\}\), are covariance-stationary. By Prop. \ref{prp:statioAR1}, process \(z_{i,t}\) is covariance-stationary iff \(|\lambda_i|<1\). This proves that (i) is equivalent to (ii). Prop. \ref{prp:Feigen} further proves that (ii) is equivalent to (iv). Finally, it is easily seen that (iii) is equivalent to (iv) (as long as \(\phi_p \ne 0\)\footnote{If \(\phi_p \ne 0\) and \(\lambda\) solves Eq. \eqref{eq:inside} with \(|\lambda|<1\), then \(\lambda \ne 0\). If we define \(z=\frac{1}{\lambda}\), then \(z\) solves Eq. \eqref{eq:outside} and \(|z|>1\); Conversely, if \(\phi_p \ne 0\) and \(z\) solves Eq. \eqref{eq:outside} with \(|z|>1\), then \(z \ne 0\) .If we define \(\lambda=\frac{1}{z}\), then \(\lambda\) solves Eq. \eqref{eq:inside} and \(|\lambda|<1\)}).
+The transformation \(P^{-1}\) is nonsingular, so \(\mathbf{y}_t\) is covariance stationary if and only if every \(z_{i,t}\) is covariance stationary. By Proposition \ref{prp:statioAR1}, this requires \(|\lambda_i|<1\) for every \(i\), proving the equivalence of (i) and (ii). Proposition \ref{prp:Feigen} establishes the equivalence of (ii) and (iv). Finally, (iii) and (iv) are equivalent because their roots are reciprocals when \(\phi_p\ne0\).
 \end{proof}
 
 Using the lag operator (see Eq \eqref{eq:lagOp}), if \(y_t\) is a covariance-stationary AR(p) process (Def. \ref{def:ARp}), we can write:
@@ -813,7 +847,7 @@ and
 \mu = \mathbb{E}(y_t) = \dfrac{c}{1-\phi_1 -\dots - \phi_p}.\label{eq:EAR}
 \end{equation}
 
-In the following lines of codes, we compute the eigenvalues of the \(F\) matrices associated with the following processes (where \(\varepsilon_t\) is a white noise):
+The following example computes the eigenvalues of the companion matrices associated with four AR(2) processes:
 \begin{eqnarray*}
 x_t &=& 0.9 x_{t-1} -0.2 x_{t-2} + \varepsilon_t\\
 y_t &=& 1.1 y_{t-1} -0.3 y_{t-2} + \varepsilon_t\\
@@ -890,11 +924,11 @@ where \(\{\varepsilon_t\}_{t \in ] -\infty,+\infty[}\), of variance \(\sigma^2\)
 \end{definition}
 
 \begin{proposition}[Stationarity of an ARMA(p,q) process]
-\protect\hypertarget{prp:statioARMApq}{}\label{prp:statioARMApq}The ARMA(\(p\),\(q\)) process defined in \ref{def:ARMApq} is covariance stationary iff the roots of
+\protect\hypertarget{prp:statioARMApq}{}\label{prp:statioARMApq}The ARMA(\(p\),\(q\)) process defined in \ref{def:ARMApq} has a causal covariance-stationary solution if and only if the roots of
 \[
 1 - \phi_1 z - \dots - \phi_p z^p=0
 \]
-lie strictly outside the unit circle or, equivalently, iff those of
+lie strictly outside the unit circle or, equivalently, if and only if those of
 \[
 \lambda^p - \phi_1 \lambda^{p-1} - \dots - \phi_p=0
 \]
@@ -902,7 +936,7 @@ lie strictly within the unit circle.
 \end{proposition}
 
 \begin{proof}
-The proof of Prop. \ref{prp:stability} can be adapted to the present case. The MA part of the ARMA process is not problematic for this process to be covariance-stationary. Only the AR part matters and needs to be checked (i.e.~check if all the eigenvalues of the underlying \(F\) matrix are stictly lower than \(1\) in absolute value) to make sure that this process is stationary.
+The proof of Proposition \ref{prp:stability} applies directly. A finite MA polynomial is always covariance stationary, so causality and stationarity depend on the AR polynomial alone. Equivalently, every eigenvalue of the companion matrix \(F\) must have modulus strictly below one.
 \end{proof}
 
 We can write:
@@ -919,18 +953,20 @@ where
 \psi(L) = \frac{1 + \theta_1 L + \dots + \theta_q L^q}{1 - \phi_1 L - \dots - \phi_p L^p} \quad and \quad \mu = \dfrac{c}{1-\phi_1 -\dots - \phi_p}.
 \]
 
-Eq. \eqref{eq:ARMAwold} is the \textbf{Wold representation} of this ARMA process (see Theorem \ref{thm:Wold} below). In Section \ref{IRFARMA} (and more precisely in Proposition \ref{prp:computPsi}), we will see how to obtain the first \(h\) terms of the infinite polynomial \(\Psi(L)\).
+Equation \eqref{eq:ARMAwold} is a causal MA(\(\infty\)) representation. If the MA polynomial is invertible, \(\varepsilon_t\) can be recovered from current and past observations and coincides with the one-step forecast innovation. In that case, Eq. \eqref{eq:ARMAwold} is the \textbf{Wold representation} of the ARMA process. If the MA polynomial is not invertible, an observationally equivalent invertible representation delivers the Wold innovations.
+
+Section \ref{IRFARMA}, and in particular Proposition \ref{prp:computPsi}, shows how to compute the coefficients of \(\psi(L)\) recursively.
 
 Importantly, note that the stationarity of the process depends only on the AR specification (or on the eigenvalues of matrix \(F\), exactly as in Prop. \ref{prp:stability}). When an ARMA process is stationary, the weights in \(\psi(L)\) decay at a geometric rate.
 
 \section{PACF approach to identify AR/MA processes}\label{PACFapproach}
 
-We have seen that the \(k^{th}\)-order auto-correlation of an MA(q) process is null if \(k>q\). This is exploited, in practice, to determine the order of an MA process. Moreover, since this is not the case for an AR process, this can be used to distinguish an AR from an MA process.
+For an MA(q) process, the autocorrelation is zero beyond lag \(q\), whereas the autocorrelations of an AR process generally decay gradually. This difference provides a first diagnostic for distinguishing MA and AR dynamics and selecting their orders.
 
-There exists an equivalent condition that is satisfied by AR processes, and that can be used to determine whether a time series process can be modeled as an AR process. This condition relates to partial auto-correlations:
+AR processes have a complementary cutoff property involving partial autocorrelations.
 
-\begin{definition}[Partial auto-correlation]
-\protect\hypertarget{def:partialAC}{}\label{def:partialAC}The partial auto-correlation (\(\phi_{h,h}\)) of process \(\{y_t\}\) is defined as the partial correlation of \(y_{t+h}\) and \(y_t\) given \(y_{t+h-1},\dots,y_{t+1}\). (see Def. \ref{def:partialcorrel} for the definition of partial correlation.)
+\begin{definition}[Partial autocorrelation]
+\protect\hypertarget{def:partialAC}{}\label{def:partialAC}The partial autocorrelation \(\phi_{h,h}\) is the correlation between \(y_{t+h}\) and \(y_t\) after removing their linear dependence on the intermediate observations \(y_{t+1},\dots,y_{t+h-1}\); see Definition \ref{def:partialcorrel}.
 \end{definition}
 
 If \(h>p\), the regression of \(y_{t+h}\) on \(y_{t+h-1},\dots,y_{t+1}\) is:
@@ -941,84 +977,127 @@ The residuals of the latter regressions (\(\varepsilon_{t+h}\)) are uncorrelated
 
 Besides, it can be shown that \(\phi_{p,p}=\phi_p\). Hence \(\phi_{p,p}=\phi_p\) but \(\phi_{h,h}=0\) for \(h>p\). This can be used to determine the order of an AR process. By contrast (importantly) if \(y_t\) follows an MA(q) process, then \(\phi_{k,k}\) asymptotically approaches zero instead of cutting off abruptly.
 
-As illustrated below, the functions \texttt{acf} and \texttt{pacf} of R allow us to conveniently implement the (P)ACF approach. (In these lines of codes, note also the use of function \texttt{sim.arma} to simulate ARMA processes.)
+The R functions \texttt{acf} and \texttt{pacf} implement these diagnostics. Figure \ref{fig:pacf} contrasts their characteristic patterns for simulated MA(2) and AR(1) processes.
 
 \begin{figure}
 \includegraphics[width=1\linewidth]{TimeSeries_files/figure-latex/pacf-1} \caption{Simulated samples and correlograms for two processes, each with 1,000 observations. Left column: (a) simulated MA(2) process, (c) its sample autocorrelation function, and (e) its sample partial autocorrelation function. Right column: (b) simulated AR(1) process, (d) its sample autocorrelation function, and (f) its sample partial autocorrelation function.}\label{fig:pacf}
 \end{figure}
 
-\section{Wold decomposition}\label{wold-decomposition}
+\section{Wold decomposition}\label{WoldSection}
 
-The Wold decomposition is an important result in time series analysis:
+The MA(\(\infty\)) representation introduced above is not a peculiarity of ARMA models. The Wold theorem shows that it is the natural representation of any covariance-stationary process. Its importance is practical: it identifies the new information arriving at each date and traces how that information affects the future.
+
+Let \(\widehat y_{t\mid t-1}\) denote the best \textbf{linear} forecast of \(y_t\) constructed from \(1,y_{t-1},y_{t-2},\dots\). The associated one-step-ahead forecast error is
+\[
+\varepsilon_t:=y_t-\widehat y_{t\mid t-1}.
+\]
+By construction, \(\varepsilon_t\) is uncorrelated with every variable used in the forecast. It is therefore the part of \(y_t\) that could not have been inferred linearly from its past.
 
 \begin{theorem}[Wold decomposition]
 \protect\hypertarget{thm:Wold}{}\label{thm:Wold}
 
-Any covariance-stationary process admits the following representation:
-\[
-y_t = \mu + \sum_{0}^{+\infty} \psi_i \varepsilon_{t-i} + \kappa_t,
-\]
+Every covariance-stationary process can be written uniquely as
+\begin{equation}
+y_t=\mu+\kappa_t+\sum_{j=0}^{+\infty}\psi_j\varepsilon_{t-j}.\label{eq:WoldRepresentation}
+\end{equation}
 where
 
 \begin{itemize}
 \tightlist
 \item
-  \(\psi_0 = 1\), \(\sum_{i=0}^{\infty} \psi_i^2 < +\infty\) (square summability, see Def. \ref{def:summability}).
+  \(\mu=\mathbb{E}(y_t)\), \(\psi_0=1\), and \(\sum_{j=0}^{\infty}\psi_j^2<\infty\);
 \item
-  \(\{\varepsilon_t\}\) is a white noise (see Def. \ref{def:whitenoise}); \(\varepsilon_t\) is the error made when forecasting \(y_t\) based on a linear combination of lagged \(y_t\)'s (\(\varepsilon_t = y_t - \hat{\mathbb{E}}[y_t|y_{t-1},y_{t-2},\dots]\)).
+  \(\varepsilon_t=y_t-\widehat y_{t\mid t-1}\) is the one-step-ahead linear forecast error, and \(\{\varepsilon_t\}\) is white noise;
 \item
-  For any \(j \ge 1\), \(\kappa_t\) is not correlated with \(\varepsilon_{t-j}\); but \(\kappa_t\) can be perfectly forecasted based on a linear combination of lagged \(y_t\)'s (i.e.~\(\kappa_t = \hat{\mathbb{E}}(\kappa_t|y_{t-1},y_{t-2},\dots)\)). \(\kappa_t\) is called the \textbf{deterministic component} of \(y_t\).
+  \(\kappa_t\) is the mean-zero deterministic component: it is uncorrelated with the innovations and can be predicted exactly from the infinite past of the process.
 \end{itemize}
 
 \end{theorem}
 
 \begin{proof}
-See \citet{Anderson_1971}. Partial proof in \href{http://faculty.wcas.northwestern.edu/~lchrist/finc520/wold.pdf}{L. Christiano}'s lecture notes.
+See \citet{Anderson_1971}. A partial proof is also available in \href{http://faculty.wcas.northwestern.edu/~lchrist/finc520/wold.pdf}{L. Christiano's lecture notes}.
 \end{proof}
 
-For an ARMA process, the Wold representation is given by Eq. \eqref{eq:ARMAwold}. As detailed in Prop. \ref{prp:computPsi}, it can be computed by recursively replacing the lagged \(y_t\)'s in Eq. \eqref{eq:ARMApq}. In this case, the deterministic component (\(\kappa\)) is null.
+The adjective \emph{deterministic} does not mean that \(\kappa_t\) must be a time trend. It means that this component contains no new forecast error: once the infinite past is known, its future is known. Most of the stationary ARMA processes used below are \textbf{purely nondeterministic}, so \(\kappa_t=0\).
+
+\subsection{What the Wold representation provides}\label{what-the-wold-representation-provides}
+
+For a purely nondeterministic process, Eq. \eqref{eq:WoldRepresentation} becomes
+\[
+y_t=\mu+\varepsilon_t+\psi_1\varepsilon_{t-1}
++\psi_2\varepsilon_{t-2}+\cdots.
+\]
+This equation gives a direct interpretation to each coefficient. The value \(\psi_h\) measures how an innovation occurring today contributes to the series \(h\) periods later. Large coefficients at long horizons indicate persistent effects; rapidly declining coefficients indicate transitory effects.
+
+The same representation also produces forecasts. At date \(t\), future innovations have mean zero and past innovations are known from the history of the process. The best linear forecast at horizon \(h\) is therefore
+\begin{equation}
+\widehat y_{t+h\mid t}
+=\mu+\sum_{j=h}^{+\infty}\psi_j\varepsilon_{t+h-j}.\label{eq:WoldForecast}
+\end{equation}
+and the forecast error is
+\begin{equation}
+y_{t+h}-\widehat y_{t+h\mid t}
+=\sum_{j=0}^{h-1}\psi_j\varepsilon_{t+h-j}.\label{eq:WoldForecastError}
+\end{equation}
+If \(\mathbb{V}ar(\varepsilon_t)=\sigma_\varepsilon^2\), the corresponding forecast-error variance is
+\begin{equation}
+\mathbb{V}ar(y_{t+h}-\widehat y_{t+h\mid t})
+=\sigma_\varepsilon^2\sum_{j=0}^{h-1}\psi_j^2.\label{eq:WoldForecastVariance}
+\end{equation}
+Thus, the Wold coefficients determine both the propagation of shocks and the accumulation of forecast uncertainty. These are best linear forecasts; they coincide with conditional expectations when the process is Gaussian.
+
+\begin{example}[Wold representation of an AR(1) process]
+\protect\hypertarget{exm:WoldAR1}{}\label{exm:WoldAR1}Consider
+\[
+y_t=\mu+\phi(y_{t-1}-\mu)+\varepsilon_t,
+\qquad |\phi|<1.
+\]
+Repeated substitution gives
+\[
+y_t=\mu+\varepsilon_t+\phi\varepsilon_{t-1}
++\phi^2\varepsilon_{t-2}+\cdots.
+\]
+Hence, \(\psi_j=\phi^j\). It follows immediately that
+\[
+\widehat y_{t+h\mid t}=\mu+\phi^h(y_t-\mu)
+\]
+and
+\[
+\mathbb{V}ar(y_{t+h}-\widehat y_{t+h\mid t})
+=\sigma_\varepsilon^2\sum_{j=0}^{h-1}\phi^{2j}.
+\]
+The same coefficient \(\phi^h\) measures the effect at horizon \(h\) of a unit innovation at date \(t\). If \(|\phi|\) is close to one, both the effect of the innovation and the information contained in the current observation dissipate slowly.
+\end{example}
+
+Figure \ref{fig:WoldAR1figure} displays the two uses of the same Wold coefficients. Their individual values trace the response to an innovation, while their accumulated squares determine forecast uncertainty.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/WoldAR1figure-1} \caption{Two implications of the Wold representation for a stationary AR(1) process with $\phi=0.8$ and innovation standard deviation equal to one: (a) the coefficient $\psi_h=\phi^h$, which is also the response at horizon $h$ to a unit innovation; and (b) the standard deviation of the $h$-step forecast error, $[\sum_{j=0}^{h-1}\psi_j^2]^{1/2}$. The dashed grey line is the unconditional standard deviation of the process.}\label{fig:WoldAR1figure}
+\end{figure}
+
+For a stationary and invertible ARMA process, the Wold representation is Eq. \eqref{eq:ARMAwold}. ARMA modeling is therefore a parsimonious way to estimate the infinite sequence \(\{\psi_j\}\) from a finite number of parameters. Proposition \ref{prp:computPsi} below shows how to compute these coefficients recursively.
 
 \section{Impulse Response Functions (IRFs) in ARMA models}\label{IRFARMA}
 
-Consider the ARMA(p,q) process defined in Def. \ref{def:ARMApq}. Let us construct a novel (counterfactual) sequence of shocks \(\{\tilde\varepsilon_t^{(s)}\}\):
-\[
-\tilde\varepsilon_t^{(s)} = \left\{
-\begin{array}{lcc}
-\varepsilon_{t} & if & t \ne s,\\
-\varepsilon_{t} + 1 &if& t=s.
-\end{array}
-\right.
-\]
-Hence, the only difference between processes \(\{\varepsilon_t^{(s)}\}\) and \(\{\tilde\varepsilon_t^{(s)}\}\) pertains to date \(s\), where \(\varepsilon_s\) is replaced with \(\varepsilon_s + 1\) in \(\{\tilde\varepsilon_t^{(s)}\}\).
+The Wold representation has already shown how innovations enter forecast errors. It also answers a second question: how does a one-unit innovation today affect the future path of the series?
 
-We denote by \(\{\tilde{y}_t^{(s)}\}\) the process following Eq. \eqref{eq:ARMApq} where \(\{\varepsilon_t\}\) is replaced with \(\{\tilde\varepsilon_t^{(s)}\}\). The time series \(\{\tilde{y}_t^{(s)}\}\) is the counterfactual series \(\{y_t\}\) that would have prevailed if \(\varepsilon_t\) had been shifted by one unit on date \(s\) (and that would be the only change).
-
-The relationship between \(\{y_t\}\) and \(\{\tilde{y}_t^{(s)}\}\) defines the \textbf{dynamic multipliers} of \(\{y_t\}\). The dynamic multiplier \(\frac{\partial y_t}{\partial \varepsilon_{s}}\) corresponds to the impact on \(y_t\) of a unit increase in \(\varepsilon_s\) (on date \(s\)). Using the notation introduced before for \(\tilde{y}_t^{(s)}\), we have:
-\[
-\tilde{y}_t^{(s)} = y_t + \frac{\partial y_t}{\partial \varepsilon_{s}}.
-\]
-Let us show that the dynamic multipliers are closely related to the infinite MA representation (or \textbf{Wold decomposition}, Theorem \ref{thm:Wold}) of \(y_t\):
+Consider the purely nondeterministic representation
 \[
 y_t = \mu + \sum_{i=0}^{+\infty} \psi_i \varepsilon_{t-i}.
 \]
-For \(t<s\), we have \(y_t = \tilde{y}_t^{(s)}\) (because \(\tilde{\varepsilon}_{t-i}= \varepsilon_{t-i}\) for all \(i \ge 0\) if \(t<s\)).
-
-For \(t \ge s\):
+Construct a counterfactual path by increasing \(\varepsilon_t\) by one unit while holding every other innovation fixed. Since \(\varepsilon_t\) enters \(y_{t+h}\) with coefficient \(\psi_h\), the difference between the counterfactual and original paths at horizon \(h\) is
 \[
-\tilde{y}_t^{(s)} = \mu + \left( \sum_{i=0}^{t-s-1} \psi_i \varepsilon_{t-i} \right) + \psi_{t-s}(\varepsilon_{s}+1) + \left( \sum_{i=t-s+1}^{+\infty} \psi_i \varepsilon_{t-i} \right)=y_t + \frac{\partial y_t}{\partial \varepsilon_{s}}.
+\frac{\partial y_{t+h}}{\partial\varepsilon_t}=\psi_h,
+\qquad h=0,1,2,\dots.
 \]
-Therefore, it comes that the only difference between \(\tilde{y}_t^{(s)}\) and \(y_t\) is \(\psi_{t-s}\). As a result, for \(t \ge s\), we have:
-\[
-\boxed{\dfrac{\partial y_t}{\partial \varepsilon_{s}}=\psi_{t-s}.}
-\]
-That is, \(\{y_t\}\)'s dynamic multiplier of order \(k\) is the same object as the \(k^{th}\) loading \(\psi_k\) in the Wold decomposition of \(\{y_t\}\). The sequence \(\left\{\dfrac{\partial y_{t+h}}{\partial \varepsilon_{t}}\right\}_{h \ge 0} \equiv \left\{\psi_h\right\}_{h \ge 0}\) defines the \textbf{impulse response function (IRF)} of \(y_t\) to the shock \(\varepsilon_t\).
+The sequence \(\{\psi_h\}_{h\ge0}\) is therefore the \textbf{impulse response function (IRF)} of \(y_t\) to its innovation. The impact response is normalized to \(\psi_0=1\); \(\psi_1\) is the effect one period later, and so forth. An IRF is thus not an additional object imposed on the model: it is the Wold representation read as a dynamic counterfactual.
 
-For ARMA processes, one can compute the IRFs (or the Wold decomposition) by using a simple recursive algorithm:
+For ARMA processes, the IRF coefficients can be computed with a simple recursive algorithm.
 
 \begin{proposition}[IRF of an ARMA(p,q) process]
 \protect\hypertarget{prp:computPsi}{}\label{prp:computPsi}
 
-The coefficients \(\psi_h\), that define the IRF of process \(y_t\) to \(\varepsilon_t\), can be computed recursively as follows:
+The coefficients \(\psi_h\) defining the IRF of \(y_t\) to \(\varepsilon_t\) can be computed recursively as follows:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1030,7 +1109,7 @@ The coefficients \(\psi_h\), that define the IRF of process \(y_t\) to \(\vareps
   \[
   \psi_h = \phi_1 \psi_{h-1} + \dots + \phi_p \psi_{h-p} + \theta_h,
   \]
-  where \(\theta_h = 0\) for \(h>q\).
+  where \(\theta_0=1\) and \(\theta_h=0\) for \(h>q\).
 \end{enumerate}
 
 \end{proposition}
@@ -1042,9 +1121,9 @@ y_{t+h} = c + \phi_1 y_{t+h-1} + \dots + \phi_p y_{t+h-p} + \varepsilon_{t+h} + 
 \]
 \end{proof}
 
-Note that Proposition \ref{prp:computPsi} constitutes a simple way to compute the MA(\(\infty\)) representation (or Wold representation) of an ARMA process.
+Proposition \ref{prp:computPsi} computes the MA(\(\infty\)) representation of a causal ARMA process and, when the model is invertible, its Wold representation.
 
-One can use function \texttt{sim.arma} of package \texttt{IdSS} to compute ARMA's IRFs (with the argument \texttt{make.IRF\ =\ 1}):
+The function \texttt{sim.arma} in package \texttt{IdSS} computes ARMA impulse responses when \texttt{make.IRF\ =\ 1}.
 
 \begin{figure}
 \includegraphics[width=1\linewidth]{TimeSeries_files/figure-latex/IRFarma-1} \caption{IRFs associated with the three processes. Process 1 (MA(2)): $y_t = \varepsilon_t + \varepsilon_{t-1} + \varepsilon_{t-2}$. Process 2 (ARMA(1,1)): $y_{t}=0.6y_{t-1} + \varepsilon_t + 0.5\varepsilon_{t-1}$. Process 3 (ARMA(4,2)): $y_{t}=0.5y_{t-3} + 0.4y_{t-4} + \varepsilon_t + \varepsilon_{t-1} + \varepsilon_{t-2}$.}\label{fig:IRFarma}
@@ -1068,9 +1147,9 @@ The same kind of algorithm (as in Prop. \ref{prp:computPsi}) can be used to comp
 
 \subsection{Definitions (ARMA-X)}\label{ARMAXDef}
 
-ARMA processes do not allow to investigate the influence of an exogenous variable (say \(x_t\)) on the variable of interest (say \(y_t\)). When \(x_t\) and \(y_t\) have reciprocal influences, the Vector Autoregressive (VAR) model may be used (this tools will be studied later, in Section \ref{VAR}). However, when one suspects that \(x_t\) has an ``exogenous'' influence on \(y_t\), then a simple extension of the ARMA processes may be considered. Loosely speaking, \(x_t\) has an ``exogenous'' influence on \(y_t\) if \(y_t\) does not affect \(x_t\). This extension is referred to as ARMA-X.
+An ARMA model describes the internal dynamics of \(y_t\) but does not include an observed external variable \(x_t\). If \(x_t\) influences \(y_t\) and can be treated as exogenous, the model can be extended to an ARMA-X specification. If the two variables influence each other, their joint dynamics should instead be modeled with a vector autoregression, introduced in Section \ref{VAR}.
 
-To begin with, let us formalize this notion of exogeneity. Consider a white noise sequence \(\{\varepsilon_t\}\) (Def. \ref{def:whitenoise}). This white noise will enter the dynamics of \(y_t\), alongside with \(x_t\); but \(x_t\) will be exogenous to \(\varepsilon_t\). (We will also say that \(x_t\) is exogenous to \(y_t\).)
+To formalize exogeneity, let \(\{\varepsilon_t\}\) denote the innovation entering the dynamics of \(y_t\) alongside \(x_t\).
 
 \begin{definition}[Exogeneity]
 \protect\hypertarget{def:exogeneity}{}\label{def:exogeneity}We say that \(x_t\) is (strictly) exogenous to \(\{\varepsilon_t\}\) if
@@ -1079,7 +1158,7 @@ To begin with, let us formalize this notion of exogeneity. Consider a white nois
 \]
 \end{definition}
 
-Hence, if \(\{x_t\}\) is strictly exogenous to \(\varepsilon_t\), then past, present and future values of \(x_t\) do not allow to predict the \(\varepsilon_t\)'s.
+Thus, past, present, and future values of a strictly exogenous variable do not predict the innovations in the equation for \(y_t\).
 
 In the following, we assume that \(\{x_t\}\) is a covariance stationary process.
 
@@ -1136,14 +1215,14 @@ One can recursively compute the dynamic multipliers \(\frac{\partial y_{t+h}}{\p
 
 \end{proposition}
 
-Remark that the resulting dynamic multipliers are the same as those obtained for an ARMA(p,r) model where the \(\theta_i\)'s are replaced with \(\beta_i\)'s (see Proposition \ref{prp:computPsi} in Section \ref{ARMAIRF}).
+The recursion is the same as for the ARMA impulse responses in Proposition \ref{prp:computPsi}, with the coefficients \(\beta_i\) replacing \(\theta_i\).
 
-It has to be stressed that the definition of the dynamic multipliers (Eq. \eqref{eq:dynmultX}) does not reflect a potential persistency of the shock occuring on date \(t\) in process \(\{x\}\) itself. Going in this direction would necessitate to model the joint dynamics of \(x_t\) (for instance using a VAR model, see Section \ref{VAR}).
+These dynamic multipliers compare paths that differ only in \(x_t\) at one date. They do not incorporate any persistence of \(x_t\) itself. Doing so requires a model for the joint dynamics of \(x_t\) and \(y_t\), such as a VAR model.
 
 \begin{example}[Influence of the number of freezing days on the price of orange juice]
 \protect\hypertarget{exm:OrangeJuice}{}\label{exm:OrangeJuice}
 
-This example is based on data used in \citet{Stock_Watson_2003} (Chapter 16). The objective is to study the influence of the number of freezing days on the price of orange juice. Let us first estimate a ARMA-X(0,0,3) model:
+This example uses the data in \citet{Stock_Watson_2003} (Chapter 16) to study how freezing weather affects orange-juice prices. We first estimate an ARMA-X(0,0,3) model.
 
 \begin{figure}
 \centering
@@ -1189,13 +1268,15 @@ Figure \ref{fig:freez4} shows the IRF associated with each of the two models.
 \begin{example}[Real effect of a monetary policy shock]
 \protect\hypertarget{exm:Ramey1}{}\label{exm:Ramey1}
 
-In this example, we use the monthly monetary-policy shock developed by Bu, Rogers, and Wu. The series is distributed by the Board of Governors of the Federal Reserve System and is included in the redistributable \texttt{USmonthly} dataset of \texttt{IdSS}.
+In this example, we use the monthly monetary-policy shock proposed by \citet{Bu_Rogers_Wu_2021}. The \href{https://doi.org/10.1016/j.jmoneco.2020.11.002}{published article}, the \href{https://www.federalreserve.gov/econres/feds/a-unified-measure-of-fed-monetary-policy-shocks.htm}{working paper, documentation, and shock series} are available online. The series can also be loaded from the \texttt{USmonthly} dataset in \texttt{IdSS}.
 
 \begin{figure}
 \includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/Ramey1fig-1} \caption{U.S. industrial production and monetary-policy shocks. The solid black line is the year-on-year growth rate of industrial production; the dashed grey line is the monthly BRW monetary-policy shock multiplied by 40 for readability. The common sample begins in 1994. Sources: U.S. government macroeconomic series via FRED and Bu, Rogers, and Wu shock series via the Board of Governors.}\label{fig:Ramey1fig}
 \end{figure}
 
-Figure \ref{fig:Ramey3} displays the resulting IRF, with a 95\% confidence band. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix \ref{Delta}).\footnote{This method consists in approximating \(\mathbb{V}ar(f(\theta))\) with \(\frac{\partial f(\theta)}{\partial \theta}' \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}\).}
+The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not something inferred by \texttt{estim.armax} from the order of the columns in \texttt{Matrix.of.Exog}.
+
+Figure \ref{fig:Ramey3} displays the resulting dynamic multiplier, with a 95\% confidence band. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix \ref{Delta}).\footnote{This method consists in approximating \(\mathbb{V}ar(f(\theta))\) with \(\frac{\partial f(\theta)}{\partial \theta}' \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}\).}
 
 \begin{figure}
 \includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/Ramey3-1} \caption{Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are pointwise bands equal to the estimate plus or minus two standard errors, computed with the delta method.}\label{fig:Ramey3}
@@ -1467,13 +1548,13 @@ In this context, a consistent estimate of the conditional log-likelihood is stil
 Note that we could determine the exact likelihood of an MA process. Indeed, vector \(\mathbf{y} = [y_1,\dots,y_T]'\) is a Gaussian-distributed vector of mean \(\boldsymbol\mu = [\mu,\dots,\mu]'\) and of variance:
 \[
 \boldsymbol\Omega = \left[\begin{array}{ccccccc}
-\gamma_0 & \gamma_1&\dots&\gamma_q&{\color{red}0}&{\color{red}\dots}&{\color{red}0}\\
-\gamma_1 & \gamma_0&\gamma_1&&\ddots&{\color{red}\ddots}&{\color{red}\vdots}\\
-\vdots & \gamma_1&\ddots&\ddots&&\ddots&{\color{red}0}\\
+\gamma_0 & \gamma_1&\dots&\gamma_q&0&\dots&0\\
+\gamma_1 & \gamma_0&\gamma_1&&\ddots&\ddots&\vdots\\
+\vdots & \gamma_1&\ddots&\ddots&&\ddots&0\\
 \gamma_q &&\ddots&&&&\gamma_q\\
-{\color{red}0} &&&\ddots&\ddots&\ddots&\vdots\\
-{\color{red}\vdots}&{\color{red}\ddots}&\ddots&&\gamma_1&\gamma_0&\gamma_1\\
-{\color{red}0}&{\color{red}\dots}&{\color{red}0}&\gamma_q&\dots&\gamma_1&\gamma_0
+0 &&&\ddots&\ddots&\ddots&\vdots\\
+\vdots&\ddots&\ddots&&\gamma_1&\gamma_0&\gamma_1\\
+0&\dots&0&\gamma_q&\dots&\gamma_1&\gamma_0
 \end{array}\right],
 \]
 where the \(\gamma_j\)'s are given by Eq. \eqref{eq:autocovMA}. The p.d.f. of \(\mathbf{y}\) is then given by (see Prop. \ref{prp:pdfMultivarGaussian}):
@@ -1612,8 +1693,31 @@ Hence \(\hat{k}^{(i)} \approx \underset{k}{\mbox{argmin}} \quad  \log(SSR/T) + \
 ## [1] 1 0
 \end{verbatim}
 
-The best specification therefore is an AR(1) model. That is, although an AR(2) (say) would result in a better fit of the data, the fit improvement is not be large enough to compensate for the additional AIC cost associated with an additional parameter.
+The selected specification is therefore an AR(1). Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.
 \end{example}
+
+\section{Chapter summary}\label{chapter-summary}
+
+The main ideas of the chapter can be organized around the role of innovations:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An MA(q) model specifies directly how the current and last \(q\) innovations affect \(y_t\); its autocorrelation function cuts off after lag \(q\).
+\item
+  An AR(p) model specifies how \(y_t\) depends on its own lags. A causal stationary solution exists when the roots of the AR polynomial lie outside the unit circle; its partial autocorrelation function cuts off after lag \(p\).
+\item
+  Invertibility makes model shocks recoverable from current and past observations. In an invertible representation, these shocks are the one-step forecast innovations.
+\item
+  The Wold theorem shows that every covariance-stationary process has an MA(\(\infty\)) representation in its forecast innovations, up to a perfectly predictable component.
+\item
+  The Wold coefficient \(\psi_h\) has two immediate uses: it is the response at horizon \(h\) to a unit innovation, and it enters the variance of the \(h\)-step forecast error.
+\item
+  ARMA models estimate the infinite Wold coefficient sequence parsimoniously, while ARMA-X models extend the analysis to an observed exogenous variable.
+\item
+  ACF and PACF diagnostics suggest candidate models; likelihood methods estimate them; information criteria balance fit against complexity.
+\end{enumerate}
 
 \section{Exercises}\label{univariate-exercises}
 
@@ -5337,6 +5441,17 @@ alpha = 0.99 &  &  &  &  &  &  &  &  &  & \\
 \hline
 \end{tabular}
 \end{table}
+
+\clearpage
+
+\chapter*{Copyright and licence}\label{copyright-and-licence}
+\addcontentsline{toc}{chapter}{Copyright and licence}
+
+© 2026 Jean-Paul Renne and Alain Monfort.
+
+Except where otherwise indicated, the original text, exercises, figures, and code in this course are licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International licence (CC BY 4.0)}. Reuse and adaptation are permitted provided that appropriate credit is given, a link to the licence is supplied, and any changes are indicated.
+
+Third-party datasets, figures, quotations, software, and other materials remain subject to their respective licences and terms of use. Their inclusion in this course does not place them under CC BY 4.0.
 
   \bibliography{book.bib,packages.bib}
 
