@@ -1064,7 +1064,7 @@ where we use the notation <span class="math inline">\(\beta_h=0\)</span> if <spa
 <span id="cb14-17"><a href="Univariate.html#cb14-17" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(c) Number of freezing days (x)&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure"><span style="display:block;" id="fig:freez"></span>
-<img src="TimeSeries_files/figure-html/freez-1.png" alt="Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)." width="672" />
+<img src="TimeSeries_files/figure-html/freez-1.png" alt="Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)." width="95%" />
 <p class="caption">
 Figure 2.7: Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003).
 </p>
@@ -1248,7 +1248,14 @@ f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_p,\dots,Y_1}(y_p,\dots
 \end{equation}\]</span></p>
 <p>In the time series context, if process <span class="math inline">\(y_t\)</span> is Markovian, then there exists a useful way to rewrite the likelihood <span class="math inline">\(\mathcal{L}(\boldsymbol\theta;\mathbf{y})\)</span>. Let us first recall the definition of a Markovian process:</p>
 <div class="definition">
-<p><span id="def:Markov" class="definition"><strong>Definition 2.10  (Markovian process) </strong></span>Process <span class="math inline">\(y_t\)</span> is Markovian of order one if <span class="math inline">\(f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1}}\)</span>. More generally, it is Markovian of order <span class="math inline">\(k\)</span> if <span class="math inline">\(f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1},\dots,Y_{t-k}}\)</span>.</p>
+<p><span id="def:Markov" class="definition"><strong>Definition 2.10  (Markovian process) </strong></span>Process <span class="math inline">\(y_t\)</span> is Markovian of order one if
+<span class="math display">\[
+f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1}}.
+\]</span>
+More generally, it is Markovian of order <span class="math inline">\(k\)</span> if
+<span class="math display">\[
+f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1},\dots,Y_{t-k}}.
+\]</span></p>
 </div>
 </div>
 <div id="estimAR" class="section level3 hasAnchor" number="2.8.2">
@@ -1384,7 +1391,15 @@ where <span class="math inline">\(\mathbf{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p}
 <span class="math display">\[
 \sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  (X&#39;X/T)^{-1}\sqrt{T}(X&#39;\boldsymbol\varepsilon/T).
 \]</span>
-Let us consider the autocovariances of <span class="math inline">\(\mathbf{v}_t = \mathbf{x}_t \varepsilon_t\)</span>, denoted by <span class="math inline">\(\gamma^v_j\)</span>. Using the fact that <span class="math inline">\(\mathbf{x}_t\)</span> is a linear combination of past <span class="math inline">\(\varepsilon_t\)</span>’s and that <span class="math inline">\(\varepsilon_t\)</span> is a white noise, we get that <span class="math inline">\(\mathbb{E}(\varepsilon_t\mathbf{x}_t)=\mathbb{E}(\mathbb{E}_{t-1}(\varepsilon_t\mathbf{x}_t))=\mathbb{E}(\underbrace{\mathbb{E}_{t-1}(\varepsilon_t|\mathbf{x}_t)}_{=0}\mathbf{x}_t)=0\)</span>. Therefore
+Let us consider the autocovariances of <span class="math inline">\(\mathbf{v}_t = \mathbf{x}_t \varepsilon_t\)</span>, denoted by <span class="math inline">\(\gamma^v_j\)</span>. Since <span class="math inline">\(\mathbf{x}_t\)</span> is a linear combination of past innovations,
+<span class="math display">\[
+\begin{aligned}
+\mathbb{E}(\varepsilon_t\mathbf{x}_t)
+&amp;= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\mathbf{x}_t)\bigr]\\
+&amp;= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\mid\mathbf{x}_t)\mathbf{x}_t\bigr]=0.
+\end{aligned}
+\]</span>
+Therefore
 <span class="math display">\[
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}\mathbf{x}_t\mathbf{x}_{t-j}&#39;).
 \]</span>
@@ -1521,7 +1536,7 @@ c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k)
 \]</span>
 with <span class="math inline">\((i) \in\{AIC,HQ,BIC\}\)</span> and where <span class="math inline">\(\hat{\boldsymbol\theta}_T(k)\)</span> denotes the ML estimate of <span class="math inline">\(\boldsymbol\theta_0(k)\)</span>, which is a vector of parameters of length <span class="math inline">\(k\)</span>.</p>
 <table>
-<caption>(#tabcriteria) This table shows <span class="math inline">\(\phi\)</span> functions used by the different criteria.</caption>
+<caption><span id="tab:criteria">Table 2.1: </span> This table shows <span class="math inline">\(\phi\)</span> functions used by the different criteria.</caption>
 <thead>
 <tr class="header">
 <th>Criterion</th>
@@ -1575,7 +1590,18 @@ Hence, if <span class="math inline">\(\lim_{T \rightarrow \infty} \phi(T)/T = 0\
 <span class="math display">\[
 2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\right) \sim \chi^2(k-k_0).
 \]</span>
-If <span class="math inline">\(\lim_{T \rightarrow \infty} \phi(T) = \infty\)</span>, we have: <span class="math inline">\(\mbox{plim}_{T \rightarrow \infty} -2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\right)/\phi(T) = 0\)</span>. Hence <span class="math inline">\(\mbox{plim}_{T \rightarrow \infty} T[c(k_0) - c(k)]/\phi(T) \le -1\)</span> and <span class="math inline">\(\lim_{T \rightarrow \infty} \mathbb{P}(c(k_0) \ge c(k)) \rightarrow 0\)</span>, which implies, in the same spirit as before, that <span class="math inline">\(\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}&gt;k_0) = 0\)</span>.</li>
+If <span class="math inline">\(\lim_{T \rightarrow \infty} \phi(T) = \infty\)</span>, we have
+<span class="math display">\[
+\underset{T\to\infty}{\operatorname{plim}}\,
+\frac{-2\bigl(\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})
+-\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\bigr)}{\phi(T)}=0.
+\]</span>
+Hence <span class="math inline">\(\operatorname{plim}_{T\to\infty}T[c(k_0)-c(k)]/\phi(T)\le-1\)</span>, so
+<span class="math display">\[
+\mathbb P\bigl(c(k_0)\ge c(k)\bigr)\longrightarrow0.
+\]</span>
+As in the preceding case, this implies
+<span class="math inline">\(\lim_{T\to\infty}\mathbb P(\hat k&gt;k_0)=0\)</span>.</li>
 </ul>
 <p>Therefore, <span class="math inline">\(\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}=k_0) = 1\)</span>.</p>
 </div>
@@ -1938,7 +1964,7 @@ Stock, James, and Mark W. Watson. 2003. <em>Introduction to Econometrics</em>. N
 <li id="fn3"><p>Indeed, the sample autocorrelation coefficients, (<span class="math inline">\(\rho_j\)</span>), are statistically significant for <span class="math inline">\(j \leq 2\)</span> where <span class="math inline">\(\rho_2\)</span> is barely significant<a href="Univariate.html#fnref3" class="footnote-back">↩︎</a></p></li>
 <li id="fn4"><p>Indeed, the sample partial autocorrelation coefficients, <span class="math inline">\(\rho_{j,j}\)</span>, are statistically significant for <span class="math inline">\(j=1\)</span> only<a href="Univariate.html#fnref4" class="footnote-back">↩︎</a></p></li>
 <li id="fn5"><p>This method consists in approximating <span class="math inline">\(\mathbb{V}ar(f(\theta))\)</span> with <span class="math inline">\(\frac{\partial f(\theta)}{\partial \theta}&#39; \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}\)</span>.<a href="Univariate.html#fnref5" class="footnote-back">↩︎</a></p></li>
-<li id="fn6"><p>Indeed, <span class="math inline">\((Y-X[c,\phi_1]&#39;)&#39;(Y-X[c,\phi_1]&#39;)=Y&#39;Y-[c,\phi_1]X&#39;Y-Y&#39;X[c,\phi_1]&#39;+[c,\phi_1]X&#39;X[c,\phi_1]&#39;\)</span>. If we use the notation <span class="math inline">\(\beta=[c,\phi_1]&#39;\)</span>, then <span class="math inline">\((Y-X[c,\phi_1]&#39;)&#39;(Y-X[c,\phi_1]&#39;)=Y&#39;Y-\beta&#39;X&#39;Y-Y&#39;X\beta+\beta&#39;X&#39;X\beta\)</span> whose derivative with respect to <span class="math inline">\(\beta\)</span> corresponds to <span class="math inline">\(-2X&#39;Y+2X&#39;X\beta\)</span>. If <span class="math inline">\(\hat{\beta}\)</span> maximizes the log-likelihood, then <span class="math inline">\(X&#39;X\hat{\beta}=X&#39;Y \Leftrightarrow \hat{\beta}=[\hat{c},\hat{\phi}_1]&#39;=(X&#39;X)^{-1}X&#39;Y\)</span><a href="Univariate.html#fnref6" class="footnote-back">↩︎</a></p></li>
+<li id="fn6"><p>Writing <span class="math inline">\(\beta=[c,\phi_1]&#39;\)</span>, the residual sum of squares is <span class="math inline">\(Y&#39;Y-2\beta&#39;X&#39;Y+\beta&#39;X&#39;X\beta\)</span>. Its derivative is <span class="math inline">\(-2X&#39;Y+2X&#39;X\beta\)</span>. The first-order condition gives <span class="math inline">\(X&#39;X\hat\beta=X&#39;Y\)</span>, hence <span class="math inline">\(\hat\beta=[\hat c,\hat\phi_1]&#39;=(X&#39;X)^{-1}X&#39;Y\)</span>.<a href="Univariate.html#fnref6" class="footnote-back">↩︎</a></p></li>
 <li id="fn7"><p>The Gauss-Markov theorem’s strict exogeneity assumption is therefore not satisfied.<a href="Univariate.html#fnref7" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>

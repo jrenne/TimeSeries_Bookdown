@@ -340,8 +340,8 @@ plot(x,dcauchy(x),type="l",lwd=2,xlab="",ylab="")
 ```
 :::
 
-:::{.proposition #waldtypeproduct name="Inner product of a multivariate Gaussian variable"}
-Let $X$ be a $n$-dimensional multivariate Gaussian variable: $X \sim \mathcal{N}(0,\Sigma)$. We have:
+:::{.proposition #waldtypeproduct name="Quadratic form of a Gaussian vector"}
+Let $X\sim\mathcal N(0,\Sigma)$ be an $n$-dimensional Gaussian vector. Then
 $$
 X' \Sigma^{-1}X \sim \chi^2(n).
 $$
@@ -357,7 +357,10 @@ It remains to note that $Y'Y=X'PD^{-1}P'X=X'\mathbb{V}ar(X)^{-1}X$ to conclude.
 
 
 :::{.definition #convergenceproba name="Convergence in probability"}
-The random variable sequence $x_n$ converges in probability to a constant $c$ if $\forall \varepsilon$, $\lim_{n \rightarrow \infty} \mathbb{P}(|x_n - c|>\varepsilon) = 0$.
+A sequence $x_n$ converges in probability to $c$ if
+$$
+\forall\varepsilon,\qquad \lim_{n\to\infty}\mathbb P(|x_n-c|>\varepsilon)=0.
+$$
 
 It is denoted as: $\mbox{plim } x_n = c$.
 :::
@@ -440,7 +443,11 @@ $$
 $$
 :::
 :::{.proof}
-Let us introduce the r.v. $Y_n:= \sqrt{n}(\bar{X}_n - \mu)$. We have $\phi_{Y_n}(u) = \left[ \mathbb{E}\left( \exp(i \frac{1}{\sqrt{n}} u (X_1 - \mu)) \right) \right]^n$. We have:
+Let us introduce the r.v. $Y_n:=\sqrt n(\bar X_n-\mu)$. Its characteristic function is
+$$
+\phi_{Y_n}(u)=\left[\mathbb E\left(\exp\left(i\frac{u(X_1-\mu)}{\sqrt n}\right)\right)\right]^n.
+$$
+We have:
 \begin{eqnarray*}
 &&\left[ \mathbb{E}\left( \exp\left(i \frac{1}{\sqrt{n}} u (X_1 - \mu)\right) \right) \right]^n\\
 &=& \left[ \mathbb{E}\left( 1 + i \frac{1}{\sqrt{n}} u (X_1 - \mu) - \frac{1}{2n} u^2 (X_1 - \mu)^2 + o(u^2) \right) \right]^n \\
@@ -459,49 +466,40 @@ Therefore $\phi_{Y_n}(u) \underset{n \rightarrow \infty}{\rightarrow} \exp \left
 **Proof of Eq. \@ref(eq:TCL2)**
 
 :::{.proof}
-We have:
-\begin{eqnarray*}
-&&T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right]\\
-&=& T\mathbb{E}\left[\left(\frac{1}{T}\sum_{t=1}^T(y_t - \mu)\right)^2\right] = \frac{1}{T} \mathbb{E}\left[\sum_{t=1}^T(y_t - \mu)^2+2\sum_{s<t\le T}(y_t - \mu)(y_s - \mu)\right]\\
-&=& \gamma_0 +\frac{2}{T}\left(\sum_{t=2}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-1} - \mu)\right]\right) +\frac{2}{T}\left(\sum_{t=3}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-2} - \mu)\right]\right) + \dots \\
-&&+ \frac{2}{T}\left(\sum_{t=T-1}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-2)} - \mu)\right]\right) + \frac{2}{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-1)} - \mu)\right]\\
-&=&  \gamma_0 + 2 \frac{T-1}{T}\gamma_1 + \dots + 2 \frac{1}{T}\gamma_{T-1} .
-\end{eqnarray*}
-Therefore:
-\begin{eqnarray*}
-&& T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j \\
-&=& - 2\frac{1}{T}\gamma_1 - 2\frac{2}{T}\gamma_2 - \dots - 2\frac{T-1}{T}\gamma_{T-1} - 2\gamma_T - 2 \gamma_{T+1} + \dots
-\end{eqnarray*}
-And then:
-\begin{eqnarray*}
-&& \left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\\
-&\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}
-
-For any $q \le T$, we have:
-\begin{eqnarray*}
-\left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right| &\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{q-1}{T}|\gamma_{q-1}| +2\frac{q}{T}|\gamma_q| +\\
-&&2\frac{q+1}{T}|\gamma_{q+1}| + \dots  + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots\\
-&\le& \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q-1)|\gamma_{q-1}| +q|\gamma_q|\right) +\\
-&&2|\gamma_{q+1}| + \dots  + 2|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}
-
-Consider $\varepsilon > 0$. The fact that the autocovariances are absolutely summable implies that there exists $q_0$ such that (Cauchy criterion, Theorem \@ref(thm:cauchycritstatic)):
+Grouping covariance pairs by their lag gives
 $$
-2|\gamma_{q_0+1}|+2|\gamma_{q_0+2}|+2|\gamma_{q_0+3}|+\dots < \varepsilon/2.
+\begin{aligned}
+T\mathbb E[(\bar y_T-\mu)^2]
+ &=\frac1T\mathbb E\left[\left(\sum_{t=1}^T(y_t-\mu)\right)^2\right]\\
+ &=\gamma_0+2\sum_{j=1}^{T-1}\frac{T-j}{T}\gamma_j.
+\end{aligned}
 $$
-Then, if $T > q_0$, it comes that:
+Write $D_T$ for the difference from the long-run variance:
 $$
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) + \varepsilon/2.
+\begin{aligned}
+D_T&:=T\mathbb E[(\bar y_T-\mu)^2]-\sum_{j=-\infty}^{\infty}\gamma_j\\
+ &=-\frac2T\sum_{j=1}^{T-1}j\gamma_j-2\sum_{j=T}^{\infty}\gamma_j.
+\end{aligned}
 $$
-If $T \ge 2\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right)/(\varepsilon/2)$ ($= f(q_0)$, say) then
+For any integer $q<T$, the triangle inequality yields
 $$
-\frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) \le \varepsilon/2.
+\begin{aligned}
+|D_T|&\le\frac2T\sum_{j=1}^{q}j|\gamma_j|
+ +\frac2T\sum_{j=q+1}^{T-1}j|\gamma_j|+2\sum_{j=T}^{\infty}|\gamma_j|\\
+ &\le\frac2T\sum_{j=1}^{q}j|\gamma_j|+2\sum_{j=q+1}^{\infty}|\gamma_j|.
+\end{aligned}
 $$
-Then, if $T>f(q_0)$ and $T>q_0$, i.e. if $T>\max(f(q_0),q_0)$, we have:
+Consider $\varepsilon>0$. Absolute summability implies that there exists $q_0$
+such that (Cauchy criterion, Theorem \@ref(thm:cauchycritstatic))
 $$
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \varepsilon.
+2\sum_{j=q_0+1}^{\infty}|\gamma_j|<\varepsilon/2.
 $$
+Define
+$$
+f(q_0):=\frac4\varepsilon\sum_{j=1}^{q_0}j|\gamma_j|.
+$$
+If $T>\max\{q_0,f(q_0)\}$, the first term in the bound for $|D_T|$ is below
+$\varepsilon/2$, as is the second. Hence $|D_T|<\varepsilon$, which proves the result.
 :::
 
 **Proof of Proposition \@ref(prp:smallestMSE)**
@@ -582,7 +580,18 @@ Let us consider the autocovariances of $\bv{v}_t = x_t \varepsilon_t$, denoted b
 $$
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}').
 $$
-If $j>0$, we have $\mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}')=\mathbb{E}(\mathbb{E}[\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}'|\varepsilon_{t-j},x_t,x_{t-j}])=$ $\mathbb{E}(\varepsilon_{t-j}x_tx_{t-j}'\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}])=0$. Note that we have $\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}]=0$ because $\{\varepsilon_t\}$ is an i.i.d. white noise sequence. If $j=0$, we have:
+If $j>0$, the iterated-expectation argument gives
+$$
+\begin{aligned}
+&\mathbb E(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}')\\
+&\quad=\mathbb E\left[\mathbb E\left(
+ \varepsilon_t\varepsilon_{t-j}x_tx_{t-j}'
+ \mid\varepsilon_{t-j},x_t,x_{t-j}\right)\right]\\
+&\quad=\mathbb E\left[\varepsilon_{t-j}x_tx_{t-j}'
+ \mathbb E(\varepsilon_t\mid\varepsilon_{t-j},x_t,x_{t-j})\right]=0.
+\end{aligned}
+$$
+The inner conditional expectation is zero because $\{\varepsilon_t\}$ is an i.i.d. white noise sequence. If $j=0$, we have:
 $$
 \gamma^v_0 = \mathbb{E}(\varepsilon_t^2x_tx_{t}')= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(x_tx_{t}')=\sigma^2\bv{Q}.
 $$
@@ -706,14 +715,14 @@ Perform $N$ replications and report the median impulse response (and its confide
 
 ```{r Normal,echo=FALSE}
 columns <- (0:9)/100
-rows    <- (0:30)/10
-
-max <- 3
-table_N01 <- pnorm(seq(0,max-.01,by=.01))
-table_N01 <- matrix(table_N01,ncol=10)
-colnames(table_N01) <- (0:9)/100
-rownames(table_N01) <- seq(0,max-.01,by=.1)
-knitr::kable(table_N01, caption = "Quantiles of the $\\mathcal{N}(0,1)$ distribution. If $a$ and $b$ are respectively the row and column number; then the corresponding cell gives $\\mathbb{P}(0<X\\le a+b)$, where $X \\sim \\mathcal{N}(0,1)$.", digits=4)
+rows <- (0:29)/10
+# Each cell is Phi(row + column); construct the grid before evaluating the CDF.
+table_N01 <- pnorm(outer(rows, columns, "+"))
+colnames(table_N01) <- sprintf("%.2f", columns)
+rownames(table_N01) <- sprintf("%.1f", rows)
+stopifnot(abs(table_N01[1, 2] - 0.503989356) < 1e-8,
+          abs(table_N01[20, 7] - 0.975002105) < 1e-8)
+statistical_table(table_N01, caption = "Cumulative probabilities of the $\\mathcal{N}(0,1)$ distribution. The row gives $a$ and the column gives $b$; each cell is $\\mathbb{P}(X\\le a+b)$ for $X \\sim \\mathcal{N}(0,1)$.", digits=4)
 ```
 
 
@@ -729,7 +738,7 @@ for(df in all.df){
 }
 colnames(table_Student) <- all.alpha
 rownames(table_Student) <- all.df
-knitr::kable(table_Student, caption = "Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\\mathbb{P}(-q<X<q)=z$, with $X \\sim t(\\nu)$.", digits=3)
+statistical_table(table_Student, caption = "Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\\mathbb{P}(-q<X<q)=z$, with $X \\sim t(\\nu)$.", digits=3)
 ```
 
 
@@ -745,7 +754,7 @@ for(df in all.df){
 }
 colnames(table_chi2) <- all.alpha
 rownames(table_chi2) <- all.df
-knitr::kable(table_chi2, caption = "Quantiles of the $\\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.", digits=3)
+statistical_table(table_chi2, caption = "Quantiles of the $\\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.", digits=3)
 ```
 
 
@@ -773,5 +782,5 @@ for(alpha in all.alpha){
 }
 colnames(table_F) <- 1:max.n1
 rownames(table_F) <- RowNames
-knitr::kable(table_F, caption = "Quantiles of the $\\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\\alpha$) The corresponding cell gives $z$ that is s.t. $\\mathbb{P}(X \\le z)=\\alpha$, with $X \\sim \\mathcal{F}(n_1,n_2)$.", digits=3)
+statistical_table(table_F, caption = "Quantiles of the $\\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\\alpha$) The corresponding cell gives $z$ that is s.t. $\\mathbb{P}(X \\le z)=\\alpha$, with $X \\sim \\mathcal{F}(n_1,n_2)$.", digits=3)
 ```

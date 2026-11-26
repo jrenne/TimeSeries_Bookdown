@@ -186,7 +186,7 @@ h_t &=& (1-\delta_1 - \delta_2 - \dots - \delta_r) \zeta + \nonumber \\
 &&\delta_1 h_{t-1} + \delta_2 h_{t-2} + \dots + \delta_r h_{t-r} + \nonumber \\
 &&\alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2. (\#eq:hGARCH)
 \end{eqnarray}
-This generalised autoregressive conditional heteroskedasticity model is denoted by GARCH(r,m). Non-negativity is satisfied as soon as $\kappa>0$, $\alpha_j \ge 0$, $\delta_j \ge 0$ for $j \le p$.
+This generalisation of the ARCH model is denoted by GARCH(r,m). Non-negativity is satisfied as soon as $\kappa>0$, $\alpha_j \ge 0$, $\delta_j \ge 0$ for $j \le p$.
 
 Denoting $u_t^2 - h_t$ by $w_t$, and $(1-\delta_1 - \dots - \delta_r) \zeta$ by $\kappa$, it can be checked that:^[Note that $w_t=h_t(v_t^2 - 1)$ is a martingale difference sequence (see Def. \@ref(def:MDS)) because $v_t$ is a zero-mean unit-root i.i.d. sequence.]
 \begin{eqnarray}
@@ -235,7 +235,7 @@ knitr::kable(tab.results,caption = "GARCH(1,1) maximum-likelihood estimates.
 ```{r estimGARCH3X, echo=FALSE, fig.cap="Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025.", fig.align = 'left-aligned'}
 par(mfrow=c(1,1))
 par(plt=c(0.15,0.95,0.2,0.95))
-plot(fx$Date,sqrt(estim.arch$h),ylab="Conditional s.d. (percent)",type="l")
+plot(fx$Date,sqrt(estim.arch$h),xlab="Date",ylab="Conditional s.d. (percent)",type="l")
 lines(fx$Date,sqrt(estim.garch$h),type="l",col="grey45",lty=2)
 ```
 

@@ -1072,7 +1072,14 @@ f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_p,\dots,Y_1}(y_p,\dots
 In the time series context, if process $y_t$ is Markovian, then there exists a useful way to rewrite the likelihood $\mathcal{L}(\boldsymbol\theta;\bv{y})$. Let us first recall the definition of a Markovian process:
 
 :::{.definition #Markov name="Markovian process"}
-Process $y_t$ is Markovian of order one if $f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1}}$. More generally, it is Markovian of order $k$ if $f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1},\dots,Y_{t-k}}$.
+Process $y_t$ is Markovian of order one if
+$$
+f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1}}.
+$$
+More generally, it is Markovian of order $k$ if
+$$
+f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1},\dots,Y_{t-k}}.
+$$
 :::
 
 ### Maximum Likelihood Estimation of AR processes {#estimAR}
@@ -1136,7 +1143,7 @@ Eq. \@ref(eq:Lstar) then rewrites:
 \log \mathcal{L}^*(\boldsymbol\theta;\bv{y})  &=& - \frac{T-1}{2} \log(2\pi) - (T-1)\log(\sigma) \nonumber \\
 && - \frac{1}{2\sigma^2} \underbrace{(Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')}_{=\displaystyle \sum_{t=2}^T (y_t-c-\phi_1 y_{t-1})^2},
 \end{eqnarray}
-which is maximised for^[Indeed, $(Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')=Y'Y-[c,\phi_1]X'Y-Y'X[c,\phi_1]'+[c,\phi_1]X'X[c,\phi_1]'$. If we use the notation $\beta=[c,\phi_1]'$, then $(Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')=Y'Y-\beta'X'Y-Y'X\beta+\beta'X'X\beta$ whose derivative with respect to $\beta$ corresponds to $-2X'Y+2X'X\beta$. If $\hat{\beta}$ maximizes the log-likelihood, then $X'X\hat{\beta}=X'Y \Leftrightarrow \hat{\beta}=[\hat{c},\hat{\phi}_1]'=(X'X)^{-1}X'Y$]:
+which is maximised for^[Writing $\beta=[c,\phi_1]'$, the residual sum of squares is $Y'Y-2\beta'X'Y+\beta'X'X\beta$. Its derivative is $-2X'Y+2X'X\beta$. The first-order condition gives $X'X\hat\beta=X'Y$, hence $\hat\beta=[\hat c,\hat\phi_1]'=(X'X)^{-1}X'Y$.]:
 \begin{eqnarray}
 [\hat{c},\hat\phi_1]' &=& (X'X)^{-1}X'Y (\#eq:AROLSmean) \\
 \hat{\sigma^2} &=& \frac{1}{T-1} \sum_{t=2}^T (y_t - \hat{c} - \hat{\phi_1}y_{t-1})^2 \nonumber \\
@@ -1215,7 +1222,15 @@ Rearranging Eq. \@ref(eq:olsar1), we have:
 $$
 \sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  (X'X/T)^{-1}\sqrt{T}(X'\boldsymbol\varepsilon/T).
 $$
-Let us consider the autocovariances of $\bv{v}_t = \bv{x}_t \varepsilon_t$, denoted by $\gamma^v_j$. Using the fact that $\bv{x}_t$ is a linear combination of past $\varepsilon_t$'s and that $\varepsilon_t$ is a white noise, we get that $\mathbb{E}(\varepsilon_t\bv{x}_t)=\mathbb{E}(\mathbb{E}_{t-1}(\varepsilon_t\bv{x}_t))=\mathbb{E}(\underbrace{\mathbb{E}_{t-1}(\varepsilon_t|\bv{x}_t)}_{=0}\bv{x}_t)=0$. Therefore
+Let us consider the autocovariances of $\bv{v}_t = \bv{x}_t \varepsilon_t$, denoted by $\gamma^v_j$. Since $\bv{x}_t$ is a linear combination of past innovations,
+$$
+\begin{aligned}
+\mathbb{E}(\varepsilon_t\bv{x}_t)
+ &= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\bv{x}_t)\bigr]\\
+ &= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\mid\bv{x}_t)\bv{x}_t\bigr]=0.
+\end{aligned}
+$$
+Therefore
 $$
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}\bv{x}_t\bv{x}_{t-j}').
 $$
@@ -1354,7 +1369,7 @@ c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k)
 $$
 with  $(i) \in\{AIC,HQ,BIC\}$ and where $\hat{\boldsymbol\theta}_T(k)$ denotes the ML estimate of $\boldsymbol\theta_0(k)$, which is a vector of parameters of length $k$.
 
-Table: (\#tabcriteria) This table shows $\phi$ functions used by the different criteria.
+Table: (\#tab:criteria) This table shows $\phi$ functions used by the different criteria.
 
 | Criterion |  | $\phi^{(i)}(T)$ |
 |---------|---------------|---------------|
@@ -1395,7 +1410,18 @@ $$
 $$
 2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\bv{y})\right) \sim \chi^2(k-k_0).
 $$
-If $\lim_{T \rightarrow \infty} \phi(T) = \infty$, we have: $\mbox{plim}_{T \rightarrow \infty} -2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\bv{y})\right)/\phi(T) = 0$. Hence $\mbox{plim}_{T \rightarrow \infty} T[c(k_0) - c(k)]/\phi(T) \le -1$ and $\lim_{T \rightarrow \infty} \mathbb{P}(c(k_0) \ge c(k)) \rightarrow 0$, which implies, in the same spirit as before, that $\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}>k_0) = 0$.
+If $\lim_{T \rightarrow \infty} \phi(T) = \infty$, we have
+$$
+\underset{T\to\infty}{\operatorname{plim}}\,
+\frac{-2\bigl(\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv y)
+-\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\bv y)\bigr)}{\phi(T)}=0.
+$$
+Hence $\operatorname{plim}_{T\to\infty}T[c(k_0)-c(k)]/\phi(T)\le-1$, so
+$$
+\mathbb P\bigl(c(k_0)\ge c(k)\bigr)\longrightarrow0.
+$$
+As in the preceding case, this implies
+$\lim_{T\to\infty}\mathbb P(\hat k>k_0)=0$.
 
 Therefore, $\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}=k_0) = 1$.
 :::

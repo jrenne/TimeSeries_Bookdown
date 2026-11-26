@@ -476,7 +476,7 @@ Data: daily EUR/USD log returns, in percent.</caption>
 </tbody>
 </table>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:estimGARCH3"></span>
-<img src="TimeSeries_files/figure-html/estimGARCH3-1.png" alt="Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\pm 2\sqrt{h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025." width="672" />
+<img src="TimeSeries_files/figure-html/estimGARCH3-1.png" alt="Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\pm 2\sqrt{h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025." width="95%" />
 <p class="caption">
 Figure 7.2: Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show <span class="math inline">\(\pm 2\sqrt{h_t}\)</span>. The estimation sample runs from 5 January 1999 through 31 December 2025.
 </p>
@@ -491,7 +491,7 @@ h_t &amp;=&amp; (1-\delta_1 - \delta_2 - \dots - \delta_r) \zeta + \nonumber \\
 &amp;&amp;\delta_1 h_{t-1} + \delta_2 h_{t-2} + \dots + \delta_r h_{t-r} + \nonumber \\
 &amp;&amp;\alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2. \tag{7.7}
 \end{eqnarray}\]</span>
-This generalised autoregressive conditional heteroskedasticity model is denoted by GARCH(r,m). Non-negativity is satisfied as soon as <span class="math inline">\(\kappa&gt;0\)</span>, <span class="math inline">\(\alpha_j \ge 0\)</span>, <span class="math inline">\(\delta_j \ge 0\)</span> for <span class="math inline">\(j \le p\)</span>.</p>
+This generalisation of the ARCH model is denoted by GARCH(r,m). Non-negativity is satisfied as soon as <span class="math inline">\(\kappa&gt;0\)</span>, <span class="math inline">\(\alpha_j \ge 0\)</span>, <span class="math inline">\(\delta_j \ge 0\)</span> for <span class="math inline">\(j \le p\)</span>.</p>
 <p>Denoting <span class="math inline">\(u_t^2 - h_t\)</span> by <span class="math inline">\(w_t\)</span>, and <span class="math inline">\((1-\delta_1 - \dots - \delta_r) \zeta\)</span> by <span class="math inline">\(\kappa\)</span>, it can be checked that:<a href="#fn17" class="footnote-ref" id="fnref17"><sup>17</sup></a>
 <span class="math display">\[\begin{eqnarray}
 u_t^2 &amp;=&amp; \kappa + (\delta_1 + \alpha_1)u_{t-1}^2 + (\delta_2 + \alpha_2)u_{t-2}^2 + \dots \nonumber \\
@@ -550,7 +550,7 @@ Data: daily EUR/USD log returns, in percent.</caption>
 </tbody>
 </table>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:estimGARCH3X"></span>
-<img src="TimeSeries_files/figure-html/estimGARCH3X-1.png" alt="Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025." width="672" />
+<img src="TimeSeries_files/figure-html/estimGARCH3X-1.png" alt="Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025." width="95%" />
 <p class="caption">
 Figure 7.3: Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025.
 </p>

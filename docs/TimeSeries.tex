@@ -90,6 +90,10 @@
 \raggedbottom
 \usepackage{needspace}
 \input{pdf-boxes.tex}
+
+% Measure captions after geometry and inside the current theorem/list width.
+\AtBeginEnvironment{longtable}{\setlength{\LTcapwidth}{\linewidth}}
+\usepackage{ragged2e}
 % Modern PDF typography, initially used by the Basic Statistical Results pilot.
 % XeLaTeX: use Arial when installed, otherwise the portable Helvetica-like Heros.
 \usepackage{fontspec}
@@ -128,6 +132,9 @@
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}
   {-2.5ex plus -.8ex minus -.2ex}{1ex plus .2ex}
   {\normalfont\large\bfseries\color{TextbookInk}}}
+% Reserve enough room for three-digit page numbers in the table of contents.
+\renewcommand{\@pnumwidth}{2em}
+\renewcommand{\@tocrmarg}{3em}
 \makeatother
 \usepackage{geometry}
 \geometry{reset,a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=14pt,headsep=8mm}
@@ -262,7 +269,7 @@ Thus, an MDS is unpredictable from past information. In particular, if \(y_t\) i
 \begin{example}[ARCH process]
 \protect\hypertarget{exm:ARCH}{}\label{exm:ARCH}
 
-The autoregressive conditional heteroskedasticity process---studied in Section \ref{ARCHGARCH}---provides an innovation that is both white noise and an MDS, but is not i.i.d.:
+The ARCH process studied in Section \ref{ARCHGARCH} has innovations that are both white noise and an MDS, but are not i.i.d.:
 \[
 \varepsilon_{t} = \sigma_t \times z_{t},
 \]
@@ -1225,9 +1232,7 @@ These dynamic multipliers compare paths that differ only in \(x_t\) at one date.
 This example uses the data in \citet{Stock_Watson_2003} (Chapter 16) to study how freezing weather affects orange-juice prices. We first estimate an ARMA-X(0,0,3) model.
 
 \begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio]{TimeSeries_files/figure-latex/freez-1.pdf}}
-\caption{\label{fig:freez}Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003).}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/freez-1} \caption{Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003).}\label{fig:freez}
 \end{figure}
 
 \begin{verbatim}
@@ -1309,7 +1314,14 @@ f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_p,\dots,Y_1}(y_p,\dots
 In the time series context, if process \(y_t\) is Markovian, then there exists a useful way to rewrite the likelihood \(\mathcal{L}(\boldsymbol\theta;\mathbf{y})\). Let us first recall the definition of a Markovian process:
 
 \begin{definition}[Markovian process]
-\protect\hypertarget{def:Markov}{}\label{def:Markov}Process \(y_t\) is Markovian of order one if \(f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1}}\). More generally, it is Markovian of order \(k\) if \(f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1},\dots,Y_{t-k}}\).
+\protect\hypertarget{def:Markov}{}\label{def:Markov}Process \(y_t\) is Markovian of order one if
+\[
+f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1}}.
+\]
+More generally, it is Markovian of order \(k\) if
+\[
+f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1},\dots,Y_{t-k}}.
+\]
 \end{definition}
 
 \subsection{Maximum Likelihood Estimation of AR processes}\label{estimAR}
@@ -1383,7 +1395,7 @@ Eq. \eqref{eq:Lstar} then rewrites:
 \log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})  &=& - \frac{T-1}{2} \log(2\pi) - (T-1)\log(\sigma) \nonumber \\
 && - \frac{1}{2\sigma^2} \underbrace{(Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')}_{=\displaystyle \sum_{t=2}^T (y_t-c-\phi_1 y_{t-1})^2},
 \end{eqnarray}
-which is maximised for\footnote{Indeed, \((Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')=Y'Y-[c,\phi_1]X'Y-Y'X[c,\phi_1]'+[c,\phi_1]X'X[c,\phi_1]'\). If we use the notation \(\beta=[c,\phi_1]'\), then \((Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')=Y'Y-\beta'X'Y-Y'X\beta+\beta'X'X\beta\) whose derivative with respect to \(\beta\) corresponds to \(-2X'Y+2X'X\beta\). If \(\hat{\beta}\) maximizes the log-likelihood, then \(X'X\hat{\beta}=X'Y \Leftrightarrow \hat{\beta}=[\hat{c},\hat{\phi}_1]'=(X'X)^{-1}X'Y\)}:
+which is maximised for\footnote{Writing \(\beta=[c,\phi_1]'\), the residual sum of squares is \(Y'Y-2\beta'X'Y+\beta'X'X\beta\). Its derivative is \(-2X'Y+2X'X\beta\). The first-order condition gives \(X'X\hat\beta=X'Y\), hence \(\hat\beta=[\hat c,\hat\phi_1]'=(X'X)^{-1}X'Y\).}:
 \begin{eqnarray}
 [\hat{c},\hat\phi_1]' &=& (X'X)^{-1}X'Y \label{eq:AROLSmean} \\
 \hat{\sigma^2} &=& \frac{1}{T-1} \sum_{t=2}^T (y_t - \hat{c} - \hat{\phi_1}y_{t-1})^2 \nonumber \\
@@ -1462,7 +1474,15 @@ Rearranging Eq. \eqref{eq:olsar1}, we have:
 \[
 \sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  (X'X/T)^{-1}\sqrt{T}(X'\boldsymbol\varepsilon/T).
 \]
-Let us consider the autocovariances of \(\mathbf{v}_t = \mathbf{x}_t \varepsilon_t\), denoted by \(\gamma^v_j\). Using the fact that \(\mathbf{x}_t\) is a linear combination of past \(\varepsilon_t\)'s and that \(\varepsilon_t\) is a white noise, we get that \(\mathbb{E}(\varepsilon_t\mathbf{x}_t)=\mathbb{E}(\mathbb{E}_{t-1}(\varepsilon_t\mathbf{x}_t))=\mathbb{E}(\underbrace{\mathbb{E}_{t-1}(\varepsilon_t|\mathbf{x}_t)}_{=0}\mathbf{x}_t)=0\). Therefore
+Let us consider the autocovariances of \(\mathbf{v}_t = \mathbf{x}_t \varepsilon_t\), denoted by \(\gamma^v_j\). Since \(\mathbf{x}_t\) is a linear combination of past innovations,
+\[
+\begin{aligned}
+\mathbb{E}(\varepsilon_t\mathbf{x}_t)
+ &= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\mathbf{x}_t)\bigr]\\
+ &= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\mid\mathbf{x}_t)\mathbf{x}_t\bigr]=0.
+\end{aligned}
+\]
+Therefore
 \[
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}\mathbf{x}_t\mathbf{x}_{t-j}').
 \]
@@ -1612,7 +1632,7 @@ c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k)
 with \((i) \in\{AIC,HQ,BIC\}\) and where \(\hat{\boldsymbol\theta}_T(k)\) denotes the ML estimate of \(\boldsymbol\theta_0(k)\), which is a vector of parameters of length \(k\).
 
 \begin{longtable}[]{@{}lll@{}}
-\caption{(\#tabcriteria) This table shows \(\phi\) functions used by the different criteria.}\tabularnewline
+\caption{\label{tab:criteria} This table shows \(\phi\) functions used by the different criteria.}\tabularnewline
 \toprule\noalign{}
 Criterion & & \(\phi^{(i)}(T)\) \\
 \midrule\noalign{}
@@ -1663,7 +1683,18 @@ The true number of lags is denoted by \(k_0\). We will show that \(\lim_{T \righ
   \[
   2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\right) \sim \chi^2(k-k_0).
   \]
-  If \(\lim_{T \rightarrow \infty} \phi(T) = \infty\), we have: \(\mbox{plim}_{T \rightarrow \infty} -2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\right)/\phi(T) = 0\). Hence \(\mbox{plim}_{T \rightarrow \infty} T[c(k_0) - c(k)]/\phi(T) \le -1\) and \(\lim_{T \rightarrow \infty} \mathbb{P}(c(k_0) \ge c(k)) \rightarrow 0\), which implies, in the same spirit as before, that \(\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}>k_0) = 0\).
+  If \(\lim_{T \rightarrow \infty} \phi(T) = \infty\), we have
+  \[
+  \underset{T\to\infty}{\operatorname{plim}}\,
+  \frac{-2\bigl(\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})
+  -\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\bigr)}{\phi(T)}=0.
+  \]
+  Hence \(\operatorname{plim}_{T\to\infty}T[c(k_0)-c(k)]/\phi(T)\le-1\), so
+  \[
+  \mathbb P\bigl(c(k_0)\ge c(k)\bigr)\longrightarrow0.
+  \]
+  As in the preceding case, this implies
+  \(\lim_{T\to\infty}\mathbb P(\hat k>k_0)=0\).
 \end{itemize}
 
 Therefore, \(\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}=k_0) = 1\).
@@ -2337,7 +2368,7 @@ In particular, we have \(B = \Psi_0\). Matrix \(B\) indeed captures the contempo
 
 Consider the following VARMA(1,1) model:
 \begin{eqnarray}
-\quad y_t &=&
+y_t &=&
 \underbrace{\left[\begin{array}{cc}
 0.5 & 0.3 \\
 -0.4 & 0.7
@@ -2943,9 +2974,7 @@ where \(\Theta_{ij}\) is the element \((i,j)\) of \(\Theta\).
 The original dataset of \citet{Blanchard_Quah_1989} is quarterly and their VAR features eight lags. The application below uses the open \texttt{IdSS} reconstruction based on public BEA real-GNP and BLS unemployment series, transformed in the same spirit as the original variables.
 
 \begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio]{TimeSeries_files/figure-latex/BQ1-1.pdf}}
-\caption{\label{fig:BQ1}Open reconstruction of the quarterly U.S. variables used in the Blanchard--Quah long-run-restriction example: (a) demeaned real-GNP log growth and (b) linearly detrended unemployment. Sample: 1948 Q2--1987 Q4. Sources: U.S. Bureau of Economic Analysis and Bureau of Labor Statistics via FRED.}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/BQ1-1} \caption{Open reconstruction of the quarterly U.S. variables used in the Blanchard--Quah long-run-restriction example: (a) demeaned real-GNP log growth and (b) linearly detrended unemployment. Sample: 1948 Q2--1987 Q4. Sources: U.S. Bureau of Economic Analysis and Bureau of Labor Statistics via FRED.}\label{fig:BQ1}
 \end{figure}
 
 Estimate a reduced-form VAR(8) model:
@@ -4454,7 +4483,7 @@ alpha2 & -0.1224 & 0.0153 & -8.0204\\
 \end{table}
 
 \begin{figure}
-\includegraphics{TimeSeries_files/figure-latex/estimGARCH3-1} \caption{Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\pm 2\sqrt{h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025.}\label{fig:estimGARCH3}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/estimGARCH3-1} \caption{Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\pm 2\sqrt{h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025.}\label{fig:estimGARCH3}
 \end{figure}
 
 \section{The GARCH model}\label{GARCH}
@@ -4465,7 +4494,7 @@ h_t &=& (1-\delta_1 - \delta_2 - \dots - \delta_r) \zeta + \nonumber \\
 &&\delta_1 h_{t-1} + \delta_2 h_{t-2} + \dots + \delta_r h_{t-r} + \nonumber \\
 &&\alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2. \label{eq:hGARCH}
 \end{eqnarray}
-This generalised autoregressive conditional heteroskedasticity model is denoted by GARCH(r,m). Non-negativity is satisfied as soon as \(\kappa>0\), \(\alpha_j \ge 0\), \(\delta_j \ge 0\) for \(j \le p\).
+This generalisation of the ARCH model is denoted by GARCH(r,m). Non-negativity is satisfied as soon as \(\kappa>0\), \(\alpha_j \ge 0\), \(\delta_j \ge 0\) for \(j \le p\).
 
 Denoting \(u_t^2 - h_t\) by \(w_t\), and \((1-\delta_1 - \dots - \delta_r) \zeta\) by \(\kappa\), it can be checked that:\footnote{Note that \(w_t=h_t(v_t^2 - 1)\) is a martingale difference sequence (see Def. \ref{def:MDS}) because \(v_t\) is a zero-mean unit-root i.i.d. sequence.}
 \begin{eqnarray}
@@ -4521,7 +4550,7 @@ delta1 & 0.8600 & NaN & NaN\\
 \end{table}
 
 \begin{figure}
-\includegraphics{TimeSeries_files/figure-latex/estimGARCH3X-1} \caption{Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025.}\label{fig:estimGARCH3X}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/estimGARCH3X-1} \caption{Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025.}\label{fig:estimGARCH3X}
 \end{figure}
 
 \section{ARCH-in-mean}\label{arch-in-mean}
@@ -4606,7 +4635,7 @@ To run a PCA, one simply has to apply function \texttt{prcomp} to a matrix of da
 Let us know visualize some results. The first plot of Figure \ref{fig:USydsPCA1} shows the share of total variance explained by the different principal components (PCs). The second plot shows the factor loadings. The two bottom plots show how yields (in black) are fitted by linear combinations of the first two PCs only.
 
 \begin{figure}
-\includegraphics{TimeSeries_files/figure-latex/USydsPCA1-1} \caption{Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED.}\label{fig:USydsPCA1}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/USydsPCA1-1} \caption{Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED.}\label{fig:USydsPCA1}
 \end{figure}
 
 \section{Linear algebra: definitions and results}\label{LinAlgebra}
@@ -4871,8 +4900,8 @@ The mean and variance of this distribution are undefined.
 
 \end{definition}
 
-\begin{proposition}[Inner product of a multivariate Gaussian variable]
-\protect\hypertarget{prp:waldtypeproduct}{}\label{prp:waldtypeproduct}Let \(X\) be a \(n\)-dimensional multivariate Gaussian variable: \(X \sim \mathcal{N}(0,\Sigma)\). We have:
+\begin{proposition}[Quadratic form of a Gaussian vector]
+\protect\hypertarget{prp:waldtypeproduct}{}\label{prp:waldtypeproduct}Let \(X\sim\mathcal N(0,\Sigma)\) be an \(n\)-dimensional Gaussian vector. Then
 \[
 X' \Sigma^{-1}X \sim \chi^2(n).
 \]
@@ -4887,7 +4916,10 @@ It remains to note that \(Y'Y=X'PD^{-1}P'X=X'\mathbb{V}ar(X)^{-1}X\) to conclude
 \subsection{Stochastic convergences}\label{StochConvergences}
 
 \begin{definition}[Convergence in probability]
-\protect\hypertarget{def:convergenceproba}{}\label{def:convergenceproba}The random variable sequence \(x_n\) converges in probability to a constant \(c\) if \(\forall \varepsilon\), \(\lim_{n \rightarrow \infty} \mathbb{P}(|x_n - c|>\varepsilon) = 0\).
+\protect\hypertarget{def:convergenceproba}{}\label{def:convergenceproba}A sequence \(x_n\) converges in probability to \(c\) if
+\[
+\forall\varepsilon,\qquad \lim_{n\to\infty}\mathbb P(|x_n-c|>\varepsilon)=0.
+\]
 
 It is denoted as: \(\mbox{plim } x_n = c\).
 \end{definition}
@@ -4967,7 +4999,11 @@ The facts that (a) \(e^{iu\mu}\) is the characteristic function of the constant 
 \end{theorem}
 
 \begin{proof}
-Let us introduce the r.v. \(Y_n:= \sqrt{n}(\bar{X}_n - \mu)\). We have \(\phi_{Y_n}(u) = \left[ \mathbb{E}\left( \exp(i \frac{1}{\sqrt{n}} u (X_1 - \mu)) \right) \right]^n\). We have:
+Let us introduce the r.v. \(Y_n:=\sqrt n(\bar X_n-\mu)\). Its characteristic function is
+\[
+\phi_{Y_n}(u)=\left[\mathbb E\left(\exp\left(i\frac{u(X_1-\mu)}{\sqrt n}\right)\right)\right]^n.
+\]
+We have:
 \begin{eqnarray*}
 &&\left[ \mathbb{E}\left( \exp\left(i \frac{1}{\sqrt{n}} u (X_1 - \mu)\right) \right) \right]^n\\
 &=& \left[ \mathbb{E}\left( 1 + i \frac{1}{\sqrt{n}} u (X_1 - \mu) - \frac{1}{2n} u^2 (X_1 - \mu)^2 + o(u^2) \right) \right]^n \\
@@ -4981,49 +5017,40 @@ Therefore \(\phi_{Y_n}(u) \underset{n \rightarrow \infty}{\rightarrow} \exp \lef
 \textbf{Proof of Eq. \eqref{eq:TCL2}}
 
 \begin{proof}
-We have:
-\begin{eqnarray*}
-&&T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right]\\
-&=& T\mathbb{E}\left[\left(\frac{1}{T}\sum_{t=1}^T(y_t - \mu)\right)^2\right] = \frac{1}{T} \mathbb{E}\left[\sum_{t=1}^T(y_t - \mu)^2+2\sum_{s<t\le T}(y_t - \mu)(y_s - \mu)\right]\\
-&=& \gamma_0 +\frac{2}{T}\left(\sum_{t=2}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-1} - \mu)\right]\right) +\frac{2}{T}\left(\sum_{t=3}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-2} - \mu)\right]\right) + \dots \\
-&&+ \frac{2}{T}\left(\sum_{t=T-1}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-2)} - \mu)\right]\right) + \frac{2}{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-1)} - \mu)\right]\\
-&=&  \gamma_0 + 2 \frac{T-1}{T}\gamma_1 + \dots + 2 \frac{1}{T}\gamma_{T-1} .
-\end{eqnarray*}
-Therefore:
-\begin{eqnarray*}
-&& T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j \\
-&=& - 2\frac{1}{T}\gamma_1 - 2\frac{2}{T}\gamma_2 - \dots - 2\frac{T-1}{T}\gamma_{T-1} - 2\gamma_T - 2 \gamma_{T+1} + \dots
-\end{eqnarray*}
-And then:
-\begin{eqnarray*}
-&& \left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\\
-&\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}
-
-For any \(q \le T\), we have:
-\begin{eqnarray*}
-\left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right| &\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{q-1}{T}|\gamma_{q-1}| +2\frac{q}{T}|\gamma_q| +\\
-&&2\frac{q+1}{T}|\gamma_{q+1}| + \dots  + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots\\
-&\le& \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q-1)|\gamma_{q-1}| +q|\gamma_q|\right) +\\
-&&2|\gamma_{q+1}| + \dots  + 2|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}
-
-Consider \(\varepsilon > 0\). The fact that the autocovariances are absolutely summable implies that there exists \(q_0\) such that (Cauchy criterion, Theorem \ref{thm:cauchycritstatic}):
+Grouping covariance pairs by their lag gives
 \[
-2|\gamma_{q_0+1}|+2|\gamma_{q_0+2}|+2|\gamma_{q_0+3}|+\dots < \varepsilon/2.
+\begin{aligned}
+T\mathbb E[(\bar y_T-\mu)^2]
+ &=\frac1T\mathbb E\left[\left(\sum_{t=1}^T(y_t-\mu)\right)^2\right]\\
+ &=\gamma_0+2\sum_{j=1}^{T-1}\frac{T-j}{T}\gamma_j.
+\end{aligned}
 \]
-Then, if \(T > q_0\), it comes that:
+Write \(D_T\) for the difference from the long-run variance:
 \[
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) + \varepsilon/2.
+\begin{aligned}
+D_T&:=T\mathbb E[(\bar y_T-\mu)^2]-\sum_{j=-\infty}^{\infty}\gamma_j\\
+ &=-\frac2T\sum_{j=1}^{T-1}j\gamma_j-2\sum_{j=T}^{\infty}\gamma_j.
+\end{aligned}
 \]
-If \(T \ge 2\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right)/(\varepsilon/2)\) (\(= f(q_0)\), say) then
+For any integer \(q<T\), the triangle inequality yields
 \[
-\frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) \le \varepsilon/2.
+\begin{aligned}
+|D_T|&\le\frac2T\sum_{j=1}^{q}j|\gamma_j|
+ +\frac2T\sum_{j=q+1}^{T-1}j|\gamma_j|+2\sum_{j=T}^{\infty}|\gamma_j|\\
+ &\le\frac2T\sum_{j=1}^{q}j|\gamma_j|+2\sum_{j=q+1}^{\infty}|\gamma_j|.
+\end{aligned}
 \]
-Then, if \(T>f(q_0)\) and \(T>q_0\), i.e.~if \(T>\max(f(q_0),q_0)\), we have:
+Consider \(\varepsilon>0\). Absolute summability implies that there exists \(q_0\)
+such that (Cauchy criterion, Theorem \ref{thm:cauchycritstatic})
 \[
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \varepsilon.
+2\sum_{j=q_0+1}^{\infty}|\gamma_j|<\varepsilon/2.
 \]
+Define
+\[
+f(q_0):=\frac4\varepsilon\sum_{j=1}^{q_0}j|\gamma_j|.
+\]
+If \(T>\max\{q_0,f(q_0)\}\), the first term in the bound for \(|D_T|\) is below
+\(\varepsilon/2\), as is the second. Hence \(|D_T|<\varepsilon\), which proves the result.
 \end{proof}
 
 \textbf{Proof of Proposition \ref{prp:smallestMSE}}
@@ -5104,7 +5131,18 @@ Let us consider the autocovariances of \(\mathbf{v}_t = x_t \varepsilon_t\), den
 \[
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}').
 \]
-If \(j>0\), we have \(\mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}')=\mathbb{E}(\mathbb{E}[\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}'|\varepsilon_{t-j},x_t,x_{t-j}])=\) \(\mathbb{E}(\varepsilon_{t-j}x_tx_{t-j}'\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}])=0\). Note that we have \(\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}]=0\) because \(\{\varepsilon_t\}\) is an i.i.d. white noise sequence. If \(j=0\), we have:
+If \(j>0\), the iterated-expectation argument gives
+\[
+\begin{aligned}
+&\mathbb E(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}')\\
+&\quad=\mathbb E\left[\mathbb E\left(
+ \varepsilon_t\varepsilon_{t-j}x_tx_{t-j}'
+ \mid\varepsilon_{t-j},x_t,x_{t-j}\right)\right]\\
+&\quad=\mathbb E\left[\varepsilon_{t-j}x_tx_{t-j}'
+ \mathbb E(\varepsilon_t\mid\varepsilon_{t-j},x_t,x_{t-j})\right]=0.
+\end{aligned}
+\]
+The inner conditional expectation is zero because \(\{\varepsilon_t\}\) is an i.i.d. white noise sequence. If \(j=0\), we have:
 \[
 \gamma^v_0 = \mathbb{E}(\varepsilon_t^2x_tx_{t}')= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(x_tx_{t}')=\sigma^2\mathbf{Q}.
 \]
@@ -5206,241 +5244,190 @@ Perform \(N\) replications and report the median impulse response (and its confi
 
 \section{Statistical Tables}\label{statistical-tables}
 
-\begin{table}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
 
-\caption{\label{tab:Normal}Quantiles of the $\mathcal{N}(0,1)$ distribution. If $a$ and $b$ are respectively the row and column number; then the corresponding cell gives $\mathbb{P}(0<X\le a+b)$, where $X \sim \mathcal{N}(0,1)$.}
-\centering
-\begin{tabular}[t]{l|r|r|r|r|r|r|r|r|r|r}
-\hline
-  & 0 & 0.01 & 0.02 & 0.03 & 0.04 & 0.05 & 0.06 & 0.07 & 0.08 & 0.09\\
-\hline
-0 & 0.5000 & 0.6179 & 0.7257 & 0.8159 & 0.8849 & 0.9332 & 0.9641 & 0.9821 & 0.9918 & 0.9965\\
-\hline
-0.1 & 0.5040 & 0.6217 & 0.7291 & 0.8186 & 0.8869 & 0.9345 & 0.9649 & 0.9826 & 0.9920 & 0.9966\\
-\hline
-0.2 & 0.5080 & 0.6255 & 0.7324 & 0.8212 & 0.8888 & 0.9357 & 0.9656 & 0.9830 & 0.9922 & 0.9967\\
-\hline
-0.3 & 0.5120 & 0.6293 & 0.7357 & 0.8238 & 0.8907 & 0.9370 & 0.9664 & 0.9834 & 0.9925 & 0.9968\\
-\hline
-0.4 & 0.5160 & 0.6331 & 0.7389 & 0.8264 & 0.8925 & 0.9382 & 0.9671 & 0.9838 & 0.9927 & 0.9969\\
-\hline
-0.5 & 0.5199 & 0.6368 & 0.7422 & 0.8289 & 0.8944 & 0.9394 & 0.9678 & 0.9842 & 0.9929 & 0.9970\\
-\hline
-0.6 & 0.5239 & 0.6406 & 0.7454 & 0.8315 & 0.8962 & 0.9406 & 0.9686 & 0.9846 & 0.9931 & 0.9971\\
-\hline
-0.7 & 0.5279 & 0.6443 & 0.7486 & 0.8340 & 0.8980 & 0.9418 & 0.9693 & 0.9850 & 0.9932 & 0.9972\\
-\hline
-0.8 & 0.5319 & 0.6480 & 0.7517 & 0.8365 & 0.8997 & 0.9429 & 0.9699 & 0.9854 & 0.9934 & 0.9973\\
-\hline
-0.9 & 0.5359 & 0.6517 & 0.7549 & 0.8389 & 0.9015 & 0.9441 & 0.9706 & 0.9857 & 0.9936 & 0.9974\\
-\hline
-1 & 0.5398 & 0.6554 & 0.7580 & 0.8413 & 0.9032 & 0.9452 & 0.9713 & 0.9861 & 0.9938 & 0.9974\\
-\hline
-1.1 & 0.5438 & 0.6591 & 0.7611 & 0.8438 & 0.9049 & 0.9463 & 0.9719 & 0.9864 & 0.9940 & 0.9975\\
-\hline
-1.2 & 0.5478 & 0.6628 & 0.7642 & 0.8461 & 0.9066 & 0.9474 & 0.9726 & 0.9868 & 0.9941 & 0.9976\\
-\hline
-1.3 & 0.5517 & 0.6664 & 0.7673 & 0.8485 & 0.9082 & 0.9484 & 0.9732 & 0.9871 & 0.9943 & 0.9977\\
-\hline
-1.4 & 0.5557 & 0.6700 & 0.7704 & 0.8508 & 0.9099 & 0.9495 & 0.9738 & 0.9875 & 0.9945 & 0.9977\\
-\hline
-1.5 & 0.5596 & 0.6736 & 0.7734 & 0.8531 & 0.9115 & 0.9505 & 0.9744 & 0.9878 & 0.9946 & 0.9978\\
-\hline
-1.6 & 0.5636 & 0.6772 & 0.7764 & 0.8554 & 0.9131 & 0.9515 & 0.9750 & 0.9881 & 0.9948 & 0.9979\\
-\hline
-1.7 & 0.5675 & 0.6808 & 0.7794 & 0.8577 & 0.9147 & 0.9525 & 0.9756 & 0.9884 & 0.9949 & 0.9979\\
-\hline
-1.8 & 0.5714 & 0.6844 & 0.7823 & 0.8599 & 0.9162 & 0.9535 & 0.9761 & 0.9887 & 0.9951 & 0.9980\\
-\hline
-1.9 & 0.5753 & 0.6879 & 0.7852 & 0.8621 & 0.9177 & 0.9545 & 0.9767 & 0.9890 & 0.9952 & 0.9981\\
-\hline
-2 & 0.5793 & 0.6915 & 0.7881 & 0.8643 & 0.9192 & 0.9554 & 0.9772 & 0.9893 & 0.9953 & 0.9981\\
-\hline
-2.1 & 0.5832 & 0.6950 & 0.7910 & 0.8665 & 0.9207 & 0.9564 & 0.9778 & 0.9896 & 0.9955 & 0.9982\\
-\hline
-2.2 & 0.5871 & 0.6985 & 0.7939 & 0.8686 & 0.9222 & 0.9573 & 0.9783 & 0.9898 & 0.9956 & 0.9982\\
-\hline
-2.3 & 0.5910 & 0.7019 & 0.7967 & 0.8708 & 0.9236 & 0.9582 & 0.9788 & 0.9901 & 0.9957 & 0.9983\\
-\hline
-2.4 & 0.5948 & 0.7054 & 0.7995 & 0.8729 & 0.9251 & 0.9591 & 0.9793 & 0.9904 & 0.9959 & 0.9984\\
-\hline
-2.5 & 0.5987 & 0.7088 & 0.8023 & 0.8749 & 0.9265 & 0.9599 & 0.9798 & 0.9906 & 0.9960 & 0.9984\\
-\hline
-2.6 & 0.6026 & 0.7123 & 0.8051 & 0.8770 & 0.9279 & 0.9608 & 0.9803 & 0.9909 & 0.9961 & 0.9985\\
-\hline
-2.7 & 0.6064 & 0.7157 & 0.8078 & 0.8790 & 0.9292 & 0.9616 & 0.9808 & 0.9911 & 0.9962 & 0.9985\\
-\hline
-2.8 & 0.6103 & 0.7190 & 0.8106 & 0.8810 & 0.9306 & 0.9625 & 0.9812 & 0.9913 & 0.9963 & 0.9986\\
-\hline
-2.9 & 0.6141 & 0.7224 & 0.8133 & 0.8830 & 0.9319 & 0.9633 & 0.9817 & 0.9916 & 0.9964 & 0.9986\\
-\hline
-\end{tabular}
-\end{table}
+\begin{longtable}[t]{lrrrrrrrrrr}
+\caption{\label{tab:Normal}Cumulative probabilities of the $\mathcal{N}(0,1)$ distribution. The row gives $a$ and the column gives $b$; each cell is $\mathbb{P}(X\le a+b)$ for $X \sim \mathcal{N}(0,1)$.}\\
+\toprule
+  & 0.00 & 0.01 & 0.02 & 0.03 & 0.04 & 0.05 & 0.06 & 0.07 & 0.08 & 0.09\\
+\midrule
+\endfirsthead
+\toprule
+  & 0.00 & 0.01 & 0.02 & 0.03 & 0.04 & 0.05 & 0.06 & 0.07 & 0.08 & 0.09\\
+\midrule
+\endhead
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359\\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753\\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141\\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517\\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879\\
+\addlinespace
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224\\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549\\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852\\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133\\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389\\
+\addlinespace
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621\\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830\\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015\\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177\\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9279 & 0.9292 & 0.9306 & 0.9319\\
+\addlinespace
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441\\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545\\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633\\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706\\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767\\
+\addlinespace
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817\\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857\\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890\\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916\\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936\\
+\addlinespace
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952\\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964\\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974\\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981\\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986\\
+\bottomrule
+\end{longtable}
+\endgroup
 
-\begin{table}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
 
-\caption{\label{tab:Student}Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\mathbb{P}(-q<X<q)=z$, with $X \sim t(\nu)$.}
-\centering
-\begin{tabular}[t]{l|r|r|r|r|r|r|r|r}
-\hline
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:Student}Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\mathbb{P}(-q<X<q)=z$, with $X \sim t(\nu)$.}\\
+\toprule
   & 0.05 & 0.1 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 & 0.999\\
-\hline
+\midrule
+\endfirsthead
+\toprule
+  & 0.05 & 0.1 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 & 0.999\\
+\midrule
+\endhead
 1 & 0.079 & 0.158 & 2.414 & 6.314 & 12.706 & 25.452 & 63.657 & 636.619\\
-\hline
 2 & 0.071 & 0.142 & 1.604 & 2.920 & 4.303 & 6.205 & 9.925 & 31.599\\
-\hline
 3 & 0.068 & 0.137 & 1.423 & 2.353 & 3.182 & 4.177 & 5.841 & 12.924\\
-\hline
 4 & 0.067 & 0.134 & 1.344 & 2.132 & 2.776 & 3.495 & 4.604 & 8.610\\
-\hline
 5 & 0.066 & 0.132 & 1.301 & 2.015 & 2.571 & 3.163 & 4.032 & 6.869\\
-\hline
+\addlinespace
 6 & 0.065 & 0.131 & 1.273 & 1.943 & 2.447 & 2.969 & 3.707 & 5.959\\
-\hline
 7 & 0.065 & 0.130 & 1.254 & 1.895 & 2.365 & 2.841 & 3.499 & 5.408\\
-\hline
 8 & 0.065 & 0.130 & 1.240 & 1.860 & 2.306 & 2.752 & 3.355 & 5.041\\
-\hline
 9 & 0.064 & 0.129 & 1.230 & 1.833 & 2.262 & 2.685 & 3.250 & 4.781\\
-\hline
 10 & 0.064 & 0.129 & 1.221 & 1.812 & 2.228 & 2.634 & 3.169 & 4.587\\
-\hline
+\addlinespace
 20 & 0.063 & 0.127 & 1.185 & 1.725 & 2.086 & 2.423 & 2.845 & 3.850\\
-\hline
 30 & 0.063 & 0.127 & 1.173 & 1.697 & 2.042 & 2.360 & 2.750 & 3.646\\
-\hline
 40 & 0.063 & 0.126 & 1.167 & 1.684 & 2.021 & 2.329 & 2.704 & 3.551\\
-\hline
 50 & 0.063 & 0.126 & 1.164 & 1.676 & 2.009 & 2.311 & 2.678 & 3.496\\
-\hline
 60 & 0.063 & 0.126 & 1.162 & 1.671 & 2.000 & 2.299 & 2.660 & 3.460\\
-\hline
+\addlinespace
 70 & 0.063 & 0.126 & 1.160 & 1.667 & 1.994 & 2.291 & 2.648 & 3.435\\
-\hline
 80 & 0.063 & 0.126 & 1.159 & 1.664 & 1.990 & 2.284 & 2.639 & 3.416\\
-\hline
 90 & 0.063 & 0.126 & 1.158 & 1.662 & 1.987 & 2.280 & 2.632 & 3.402\\
-\hline
 100 & 0.063 & 0.126 & 1.157 & 1.660 & 1.984 & 2.276 & 2.626 & 3.390\\
-\hline
 200 & 0.063 & 0.126 & 1.154 & 1.653 & 1.972 & 2.258 & 2.601 & 3.340\\
-\hline
+\addlinespace
 500 & 0.063 & 0.126 & 1.152 & 1.648 & 1.965 & 2.248 & 2.586 & 3.310\\
-\hline
-\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
-\begin{table}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
 
-\caption{\label{tab:Chi2}Quantiles of the $\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.}
-\centering
-\begin{tabular}[t]{l|r|r|r|r|r|r|r|r}
-\hline
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:Chi2}Quantiles of the $\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.}\\
+\toprule
   & 0.05 & 0.1 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 & 0.999\\
-\hline
+\midrule
+\endfirsthead
+\toprule
+  & 0.05 & 0.1 & 0.75 & 0.9 & 0.95 & 0.975 & 0.99 & 0.999\\
+\midrule
+\endhead
 1 & 0.004 & 0.016 & 1.323 & 2.706 & 3.841 & 5.024 & 6.635 & 10.828\\
-\hline
 2 & 0.103 & 0.211 & 2.773 & 4.605 & 5.991 & 7.378 & 9.210 & 13.816\\
-\hline
 3 & 0.352 & 0.584 & 4.108 & 6.251 & 7.815 & 9.348 & 11.345 & 16.266\\
-\hline
 4 & 0.711 & 1.064 & 5.385 & 7.779 & 9.488 & 11.143 & 13.277 & 18.467\\
-\hline
 5 & 1.145 & 1.610 & 6.626 & 9.236 & 11.070 & 12.833 & 15.086 & 20.515\\
-\hline
+\addlinespace
 6 & 1.635 & 2.204 & 7.841 & 10.645 & 12.592 & 14.449 & 16.812 & 22.458\\
-\hline
 7 & 2.167 & 2.833 & 9.037 & 12.017 & 14.067 & 16.013 & 18.475 & 24.322\\
-\hline
 8 & 2.733 & 3.490 & 10.219 & 13.362 & 15.507 & 17.535 & 20.090 & 26.124\\
-\hline
 9 & 3.325 & 4.168 & 11.389 & 14.684 & 16.919 & 19.023 & 21.666 & 27.877\\
-\hline
 10 & 3.940 & 4.865 & 12.549 & 15.987 & 18.307 & 20.483 & 23.209 & 29.588\\
-\hline
+\addlinespace
 20 & 10.851 & 12.443 & 23.828 & 28.412 & 31.410 & 34.170 & 37.566 & 45.315\\
-\hline
 30 & 18.493 & 20.599 & 34.800 & 40.256 & 43.773 & 46.979 & 50.892 & 59.703\\
-\hline
 40 & 26.509 & 29.051 & 45.616 & 51.805 & 55.758 & 59.342 & 63.691 & 73.402\\
-\hline
 50 & 34.764 & 37.689 & 56.334 & 63.167 & 67.505 & 71.420 & 76.154 & 86.661\\
-\hline
 60 & 43.188 & 46.459 & 66.981 & 74.397 & 79.082 & 83.298 & 88.379 & 99.607\\
-\hline
+\addlinespace
 70 & 51.739 & 55.329 & 77.577 & 85.527 & 90.531 & 95.023 & 100.425 & 112.317\\
-\hline
 80 & 60.391 & 64.278 & 88.130 & 96.578 & 101.879 & 106.629 & 112.329 & 124.839\\
-\hline
 90 & 69.126 & 73.291 & 98.650 & 107.565 & 113.145 & 118.136 & 124.116 & 137.208\\
-\hline
 100 & 77.929 & 82.358 & 109.141 & 118.498 & 124.342 & 129.561 & 135.807 & 149.449\\
-\hline
 200 & 168.279 & 174.835 & 213.102 & 226.021 & 233.994 & 241.058 & 249.445 & 267.541\\
-\hline
+\addlinespace
 500 & 449.147 & 459.926 & 520.950 & 540.930 & 553.127 & 563.852 & 576.493 & 603.446\\
-\hline
-\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
-\begin{table}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
 
-\caption{\label{tab:Fstat}Quantiles of the $\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\alpha$) The corresponding cell gives $z$ that is s.t. $\mathbb{P}(X \le z)=\alpha$, with $X \sim \mathcal{F}(n_1,n_2)$.}
-\centering
-\begin{tabular}[t]{l|r|r|r|r|r|r|r|r|r|r}
-\hline
+\begin{longtable}[t]{lrrrrrrrrrr}
+\caption{\label{tab:Fstat}Quantiles of the $\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\alpha$) The corresponding cell gives $z$ that is s.t. $\mathbb{P}(X \le z)=\alpha$, with $X \sim \mathcal{F}(n_1,n_2)$.}\\
+\toprule
   & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
-\hline
+\midrule
+\endfirsthead
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+\endhead
 alpha = 0.9 &  &  &  &  &  &  &  &  &  & \\
-\hline
 5 & 4.060 & 3.780 & 3.619 & 3.520 & 3.453 & 3.405 & 3.368 & 3.339 & 3.316 & 3.297\\
-\hline
 10 & 3.285 & 2.924 & 2.728 & 2.605 & 2.522 & 2.461 & 2.414 & 2.377 & 2.347 & 2.323\\
-\hline
 15 & 3.073 & 2.695 & 2.490 & 2.361 & 2.273 & 2.208 & 2.158 & 2.119 & 2.086 & 2.059\\
-\hline
 20 & 2.975 & 2.589 & 2.380 & 2.249 & 2.158 & 2.091 & 2.040 & 1.999 & 1.965 & 1.937\\
-\hline
+\addlinespace
 50 & 2.809 & 2.412 & 2.197 & 2.061 & 1.966 & 1.895 & 1.840 & 1.796 & 1.760 & 1.729\\
-\hline
 100 & 2.756 & 2.356 & 2.139 & 2.002 & 1.906 & 1.834 & 1.778 & 1.732 & 1.695 & 1.663\\
-\hline
 500 & 2.716 & 2.313 & 2.095 & 1.956 & 1.859 & 1.786 & 1.729 & 1.683 & 1.644 & 1.612\\
-\hline
 alpha = 0.95 &  &  &  &  &  &  &  &  &  & \\
-\hline
 5 & 6.608 & 5.786 & 5.409 & 5.192 & 5.050 & 4.950 & 4.876 & 4.818 & 4.772 & 4.735\\
-\hline
+\addlinespace
 10 & 4.965 & 4.103 & 3.708 & 3.478 & 3.326 & 3.217 & 3.135 & 3.072 & 3.020 & 2.978\\
-\hline
 15 & 4.543 & 3.682 & 3.287 & 3.056 & 2.901 & 2.790 & 2.707 & 2.641 & 2.588 & 2.544\\
-\hline
 20 & 4.351 & 3.493 & 3.098 & 2.866 & 2.711 & 2.599 & 2.514 & 2.447 & 2.393 & 2.348\\
-\hline
 50 & 4.034 & 3.183 & 2.790 & 2.557 & 2.400 & 2.286 & 2.199 & 2.130 & 2.073 & 2.026\\
-\hline
 100 & 3.936 & 3.087 & 2.696 & 2.463 & 2.305 & 2.191 & 2.103 & 2.032 & 1.975 & 1.927\\
-\hline
+\addlinespace
 500 & 3.860 & 3.014 & 2.623 & 2.390 & 2.232 & 2.117 & 2.028 & 1.957 & 1.899 & 1.850\\
-\hline
 alpha = 0.99 &  &  &  &  &  &  &  &  &  & \\
-\hline
 5 & 16.258 & 13.274 & 12.060 & 11.392 & 10.967 & 10.672 & 10.456 & 10.289 & 10.158 & 10.051\\
-\hline
 10 & 10.044 & 7.559 & 6.552 & 5.994 & 5.636 & 5.386 & 5.200 & 5.057 & 4.942 & 4.849\\
-\hline
 15 & 8.683 & 6.359 & 5.417 & 4.893 & 4.556 & 4.318 & 4.142 & 4.004 & 3.895 & 3.805\\
-\hline
+\addlinespace
 20 & 8.096 & 5.849 & 4.938 & 4.431 & 4.103 & 3.871 & 3.699 & 3.564 & 3.457 & 3.368\\
-\hline
 50 & 7.171 & 5.057 & 4.199 & 3.720 & 3.408 & 3.186 & 3.020 & 2.890 & 2.785 & 2.698\\
-\hline
 100 & 6.895 & 4.824 & 3.984 & 3.513 & 3.206 & 2.988 & 2.823 & 2.694 & 2.590 & 2.503\\
-\hline
 500 & 6.686 & 4.648 & 3.821 & 3.357 & 3.054 & 2.838 & 2.675 & 2.547 & 2.443 & 2.356\\
-\hline
-\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
 \clearpage
 

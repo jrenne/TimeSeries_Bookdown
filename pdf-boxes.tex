@@ -9,7 +9,8 @@
   skipabove=10pt,skipbelow=10pt,
   innerleftmargin=10pt,innerrightmargin=10pt,
   innertopmargin=8pt,innerbottommargin=8pt,
-  splittopskip=10pt,splitbottomskip=8pt,
+  splittopskip=10pt,
+  splitbottomskip=\dimexpr8pt+\baselineskip+\pageshrink\relax,
   linewidth=.6pt,roundcorner=0pt,
   nobreak=false
 }
@@ -42,6 +43,7 @@
   topline=true,bottomline=true,leftline=true,rightline=true}
 \makeatletter
 \AtBeginDocument{%
+  \AtBeginEnvironment{exercise}{\RaggedRight}%
   \@ifundefined{example}{}{%
     \surroundwithmdframed[style=exampleframe]{example}%
     \AtBeginEnvironment{example}{\floatplacement{figure}{H}\floatplacement{table}{H}}%

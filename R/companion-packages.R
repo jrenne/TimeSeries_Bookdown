@@ -65,7 +65,7 @@ render_course_format <- function(format, output_dir = NULL) {
   script <- tempfile(fileext = ".R")
   on.exit(unlink(script), add = TRUE)
   writeLines(c(
-    "options(warn=1)",
+    "options(warn=1, tinytex.clean=FALSE)",
     ".libPaths(strsplit(Sys.getenv('COURSE_BUILD_LIBRARIES'), .Platform$path.sep, fixed=TRUE)[[1]])",
     "args <- commandArgs(trailingOnly=TRUE)",
     "if (length(args)>1L) bookdown::render_book('index.Rmd', output_format=args[1], output_dir=args[2], clean=TRUE) else bookdown::render_book('index.Rmd', output_format=args[1], clean=TRUE)"
@@ -78,5 +78,10 @@ render_course_format <- function(format, output_dir = NULL) {
   if (!is.null(output_dir)) args <- c(args, shQuote(output_dir))
   status <- system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", args))
   if (status != 0L) stop("Course build failed for ", format)
+  if (identical(unname(format), "bookdown::pdf_book") && is.null(output_dir)) {
+    status <- system2(file.path(R.home("bin"), "Rscript"),
+      c("--vanilla", shQuote(file.path("scripts", "check-pdf-layout.R"))))
+    if (status != 0L) stop("PDF layout validation failed")
+  }
   invisible(NULL)
 }

@@ -31,7 +31,7 @@ $$
 Thus, an MDS is unpredictable from past information. In particular, if $y_t$ is a martingale, then $y_t-y_{t-1}$ is an MDS.
 
 :::{.example #ARCH name="ARCH process"}
-The autoregressive conditional heteroskedasticity process---studied in Section \@ref(ARCHGARCH)---provides an innovation that is both white noise and an MDS, but is not i.i.d.:
+The ARCH process studied in Section \@ref(ARCHGARCH) has innovations that are both white noise and an MDS, but are not i.i.d.:
 $$
 \varepsilon_{t} = \sigma_t \times z_{t},
 $$

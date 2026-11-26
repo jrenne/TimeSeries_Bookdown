@@ -22,3 +22,7 @@
 \raggedbottom
 \usepackage{needspace}
 \input{pdf-boxes.tex}
+
+% Measure captions after geometry and inside the current theorem/list width.
+\AtBeginEnvironment{longtable}{\setlength{\LTcapwidth}{\linewidth}}
+\usepackage{ragged2e}

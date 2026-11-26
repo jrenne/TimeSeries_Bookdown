@@ -397,7 +397,7 @@ X_{i} &amp; = &amp; \sum_{j}\hat{X}_{i,j}=\sum_{j}p_{ij}F_{j}.
 <span id="cb76-23"><a href="append.html#cb76-23" tabindex="-1"></a><span class="fu">lines</span>(USyields<span class="sc">$</span>date,Y10.hat,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:USydsPCA1"></span>
-<img src="TimeSeries_files/figure-html/USydsPCA1-1.png" alt="Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED." width="672" />
+<img src="TimeSeries_files/figure-html/USydsPCA1-1.png" alt="Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED." width="95%" />
 <p class="caption">
 Figure 8.1: Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED.
 </p>
@@ -600,7 +600,7 @@ Figure 8.2: Pdf of the Cauchy distribution (<span class="math inline">\(\mu=0\)<
 </div>
 </div>
 <div class="proposition">
-<p><span id="prp:waldtypeproduct" class="proposition"><strong>Proposition 8.9  (Inner product of a multivariate Gaussian variable) </strong></span>Let <span class="math inline">\(X\)</span> be a <span class="math inline">\(n\)</span>-dimensional multivariate Gaussian variable: <span class="math inline">\(X \sim \mathcal{N}(0,\Sigma)\)</span>. We have:
+<p><span id="prp:waldtypeproduct" class="proposition"><strong>Proposition 8.9  (Quadratic form of a Gaussian vector) </strong></span>Let <span class="math inline">\(X\sim\mathcal N(0,\Sigma)\)</span> be an <span class="math inline">\(n\)</span>-dimensional Gaussian vector. Then
 <span class="math display">\[
 X&#39; \Sigma^{-1}X \sim \chi^2(n).
 \]</span></p>
@@ -613,7 +613,10 @@ X&#39; \Sigma^{-1}X \sim \chi^2(n).
 <div id="StochConvergences" class="section level3 hasAnchor" number="8.3.3">
 <h3><span class="header-section-number">8.3.3</span> Stochastic convergences<a href="append.html#StochConvergences" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="definition">
-<p><span id="def:convergenceproba" class="definition"><strong>Definition 8.13  (Convergence in probability) </strong></span>The random variable sequence <span class="math inline">\(x_n\)</span> converges in probability to a constant <span class="math inline">\(c\)</span> if <span class="math inline">\(\forall \varepsilon\)</span>, <span class="math inline">\(\lim_{n \rightarrow \infty} \mathbb{P}(|x_n - c|&gt;\varepsilon) = 0\)</span>.</p>
+<p><span id="def:convergenceproba" class="definition"><strong>Definition 8.13  (Convergence in probability) </strong></span>A sequence <span class="math inline">\(x_n\)</span> converges in probability to <span class="math inline">\(c\)</span> if
+<span class="math display">\[
+\forall\varepsilon,\qquad \lim_{n\to\infty}\mathbb P(|x_n-c|&gt;\varepsilon)=0.
+\]</span></p>
 <p>It is denoted as: <span class="math inline">\(\mbox{plim } x_n = c\)</span>.</p>
 </div>
 <div class="definition">
@@ -681,7 +684,11 @@ The facts that (a) <span class="math inline">\(e^{iu\mu}\)</span> is the charact
 \]</span></p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-29" class="proof"><em>Proof</em>. </span>Let us introduce the r.v. <span class="math inline">\(Y_n:= \sqrt{n}(\bar{X}_n - \mu)\)</span>. We have <span class="math inline">\(\phi_{Y_n}(u) = \left[ \mathbb{E}\left( \exp(i \frac{1}{\sqrt{n}} u (X_1 - \mu)) \right) \right]^n\)</span>. We have:
+<p><span id="unlabeled-div-29" class="proof"><em>Proof</em>. </span>Let us introduce the r.v. <span class="math inline">\(Y_n:=\sqrt n(\bar X_n-\mu)\)</span>. Its characteristic function is
+<span class="math display">\[
+\phi_{Y_n}(u)=\left[\mathbb E\left(\exp\left(i\frac{u(X_1-\mu)}{\sqrt n}\right)\right)\right]^n.
+\]</span>
+We have:
 <span class="math display">\[\begin{eqnarray*}
 &amp;&amp;\left[ \mathbb{E}\left( \exp\left(i \frac{1}{\sqrt{n}} u (X_1 - \mu)\right) \right) \right]^n\\
 &amp;=&amp; \left[ \mathbb{E}\left( 1 + i \frac{1}{\sqrt{n}} u (X_1 - \mu) - \frac{1}{2n} u^2 (X_1 - \mu)^2 + o(u^2) \right) \right]^n \\
@@ -695,47 +702,40 @@ Therefore <span class="math inline">\(\phi_{Y_n}(u) \underset{n \rightarrow \inf
 <h2><span class="header-section-number">8.4</span> Proofs<a href="append.html#AppendixProof" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>Proof of Eq. <a href="Intro.html#eq:TCL2">(1.3)</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-30" class="proof"><em>Proof</em>. </span>We have:
-<span class="math display">\[\begin{eqnarray*}
-&amp;&amp;T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right]\\
-&amp;=&amp; T\mathbb{E}\left[\left(\frac{1}{T}\sum_{t=1}^T(y_t - \mu)\right)^2\right] = \frac{1}{T} \mathbb{E}\left[\sum_{t=1}^T(y_t - \mu)^2+2\sum_{s&lt;t\le T}(y_t - \mu)(y_s - \mu)\right]\\
-&amp;=&amp; \gamma_0 +\frac{2}{T}\left(\sum_{t=2}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-1} - \mu)\right]\right) +\frac{2}{T}\left(\sum_{t=3}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-2} - \mu)\right]\right) + \dots \\
-&amp;&amp;+ \frac{2}{T}\left(\sum_{t=T-1}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-2)} - \mu)\right]\right) + \frac{2}{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-1)} - \mu)\right]\\
-&amp;=&amp;  \gamma_0 + 2 \frac{T-1}{T}\gamma_1 + \dots + 2 \frac{1}{T}\gamma_{T-1} .
-\end{eqnarray*}\]</span>
-Therefore:
-<span class="math display">\[\begin{eqnarray*}
-&amp;&amp; T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j \\
-&amp;=&amp; - 2\frac{1}{T}\gamma_1 - 2\frac{2}{T}\gamma_2 - \dots - 2\frac{T-1}{T}\gamma_{T-1} - 2\gamma_T - 2 \gamma_{T+1} + \dots
-\end{eqnarray*}\]</span>
-And then:
-<span class="math display">\[\begin{eqnarray*}
-&amp;&amp; \left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\\
-&amp;\le&amp; 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}\]</span></p>
-<p>For any <span class="math inline">\(q \le T\)</span>, we have:
-<span class="math display">\[\begin{eqnarray*}
-\left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right| &amp;\le&amp; 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{q-1}{T}|\gamma_{q-1}| +2\frac{q}{T}|\gamma_q| +\\
-&amp;&amp;2\frac{q+1}{T}|\gamma_{q+1}| + \dots  + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots\\
-&amp;\le&amp; \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q-1)|\gamma_{q-1}| +q|\gamma_q|\right) +\\
-&amp;&amp;2|\gamma_{q+1}| + \dots  + 2|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}\]</span></p>
-<p>Consider <span class="math inline">\(\varepsilon &gt; 0\)</span>. The fact that the autocovariances are absolutely summable implies that there exists <span class="math inline">\(q_0\)</span> such that (Cauchy criterion, Theorem <a href="append.html#thm:cauchycritstatic">8.2</a>):
+<p><span id="unlabeled-div-30" class="proof"><em>Proof</em>. </span>Grouping covariance pairs by their lag gives
 <span class="math display">\[
-2|\gamma_{q_0+1}|+2|\gamma_{q_0+2}|+2|\gamma_{q_0+3}|+\dots &lt; \varepsilon/2.
+\begin{aligned}
+T\mathbb E[(\bar y_T-\mu)^2]
+&amp;=\frac1T\mathbb E\left[\left(\sum_{t=1}^T(y_t-\mu)\right)^2\right]\\
+&amp;=\gamma_0+2\sum_{j=1}^{T-1}\frac{T-j}{T}\gamma_j.
+\end{aligned}
 \]</span>
-Then, if <span class="math inline">\(T &gt; q_0\)</span>, it comes that:
+Write <span class="math inline">\(D_T\)</span> for the difference from the long-run variance:
 <span class="math display">\[
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) + \varepsilon/2.
+\begin{aligned}
+D_T&amp;:=T\mathbb E[(\bar y_T-\mu)^2]-\sum_{j=-\infty}^{\infty}\gamma_j\\
+&amp;=-\frac2T\sum_{j=1}^{T-1}j\gamma_j-2\sum_{j=T}^{\infty}\gamma_j.
+\end{aligned}
 \]</span>
-If <span class="math inline">\(T \ge 2\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right)/(\varepsilon/2)\)</span> (<span class="math inline">\(= f(q_0)\)</span>, say) then
+For any integer <span class="math inline">\(q&lt;T\)</span>, the triangle inequality yields
 <span class="math display">\[
-\frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) \le \varepsilon/2.
+\begin{aligned}
+|D_T|&amp;\le\frac2T\sum_{j=1}^{q}j|\gamma_j|
++\frac2T\sum_{j=q+1}^{T-1}j|\gamma_j|+2\sum_{j=T}^{\infty}|\gamma_j|\\
+&amp;\le\frac2T\sum_{j=1}^{q}j|\gamma_j|+2\sum_{j=q+1}^{\infty}|\gamma_j|.
+\end{aligned}
 \]</span>
-Then, if <span class="math inline">\(T&gt;f(q_0)\)</span> and <span class="math inline">\(T&gt;q_0\)</span>, i.e. if <span class="math inline">\(T&gt;\max(f(q_0),q_0)\)</span>, we have:
+Consider <span class="math inline">\(\varepsilon&gt;0\)</span>. Absolute summability implies that there exists <span class="math inline">\(q_0\)</span>
+such that (Cauchy criterion, Theorem <a href="append.html#thm:cauchycritstatic">8.2</a>)
 <span class="math display">\[
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \varepsilon.
-\]</span></p>
+2\sum_{j=q_0+1}^{\infty}|\gamma_j|&lt;\varepsilon/2.
+\]</span>
+Define
+<span class="math display">\[
+f(q_0):=\frac4\varepsilon\sum_{j=1}^{q_0}j|\gamma_j|.
+\]</span>
+If <span class="math inline">\(T&gt;\max\{q_0,f(q_0)\}\)</span>, the first term in the bound for <span class="math inline">\(|D_T|\)</span> is below
+<span class="math inline">\(\varepsilon/2\)</span>, as is the second. Hence <span class="math inline">\(|D_T|&lt;\varepsilon\)</span>, which proves the result.</p>
 </div>
 <p><strong>Proof of Proposition <a href="forecasting.html#prp:smallestMSE">4.1</a></strong></p>
 <div class="proof">
@@ -807,7 +807,18 @@ Let us consider the autocovariances of <span class="math inline">\(\mathbf{v}_t 
 <span class="math display">\[
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}&#39;).
 \]</span>
-If <span class="math inline">\(j&gt;0\)</span>, we have <span class="math inline">\(\mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}&#39;)=\mathbb{E}(\mathbb{E}[\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}&#39;|\varepsilon_{t-j},x_t,x_{t-j}])=\)</span> <span class="math inline">\(\mathbb{E}(\varepsilon_{t-j}x_tx_{t-j}&#39;\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}])=0\)</span>. Note that we have <span class="math inline">\(\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}]=0\)</span> because <span class="math inline">\(\{\varepsilon_t\}\)</span> is an i.i.d. white noise sequence. If <span class="math inline">\(j=0\)</span>, we have:
+If <span class="math inline">\(j&gt;0\)</span>, the iterated-expectation argument gives
+<span class="math display">\[
+\begin{aligned}
+&amp;\mathbb E(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}&#39;)\\
+&amp;\quad=\mathbb E\left[\mathbb E\left(
+\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}&#39;
+\mid\varepsilon_{t-j},x_t,x_{t-j}\right)\right]\\
+&amp;\quad=\mathbb E\left[\varepsilon_{t-j}x_tx_{t-j}&#39;
+\mathbb E(\varepsilon_t\mid\varepsilon_{t-j},x_t,x_{t-j})\right]=0.
+\end{aligned}
+\]</span>
+The inner conditional expectation is zero because <span class="math inline">\(\{\varepsilon_t\}\)</span> is an i.i.d. white noise sequence. If <span class="math inline">\(j=0\)</span>, we have:
 <span class="math display">\[
 \gamma^v_0 = \mathbb{E}(\varepsilon_t^2x_tx_{t}&#39;)= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(x_tx_{t}&#39;)=\sigma^2\mathbf{Q}.
 \]</span>
@@ -910,7 +921,7 @@ with <span class="math inline">\(\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^
 <div id="statistical-tables" class="section level2 hasAnchor" number="8.6">
 <h2><span class="header-section-number">8.6</span> Statistical Tables<a href="append.html#statistical-tables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <table style="width:100%;">
-<caption><span id="tab:Normal">Table 8.1: </span>Quantiles of the <span class="math inline">\(\mathcal{N}(0,1)\)</span> distribution. If <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are respectively the row and column number; then the corresponding cell gives <span class="math inline">\(\mathbb{P}(0&lt;X\le a+b)\)</span>, where <span class="math inline">\(X \sim \mathcal{N}(0,1)\)</span>.</caption>
+<caption><span id="tab:Normal">Table 8.1: </span>Cumulative probabilities of the <span class="math inline">\(\mathcal{N}(0,1)\)</span> distribution. The row gives <span class="math inline">\(a\)</span> and the column gives <span class="math inline">\(b\)</span>; each cell is <span class="math inline">\(\mathbb{P}(X\le a+b)\)</span> for <span class="math inline">\(X \sim \mathcal{N}(0,1)\)</span>.</caption>
 <colgroup>
 <col width="5%" />
 <col width="9%" />
@@ -927,7 +938,7 @@ with <span class="math inline">\(\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^
 <thead>
 <tr class="header">
 <th align="left"></th>
-<th align="right">0</th>
+<th align="right">0.00</th>
 <th align="right">0.01</th>
 <th align="right">0.02</th>
 <th align="right">0.03</th>
@@ -941,393 +952,393 @@ with <span class="math inline">\(\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">0</td>
+<td align="left">0.0</td>
 <td align="right">0.5000</td>
-<td align="right">0.6179</td>
-<td align="right">0.7257</td>
-<td align="right">0.8159</td>
-<td align="right">0.8849</td>
-<td align="right">0.9332</td>
-<td align="right">0.9641</td>
-<td align="right">0.9821</td>
-<td align="right">0.9918</td>
-<td align="right">0.9965</td>
+<td align="right">0.5040</td>
+<td align="right">0.5080</td>
+<td align="right">0.5120</td>
+<td align="right">0.5160</td>
+<td align="right">0.5199</td>
+<td align="right">0.5239</td>
+<td align="right">0.5279</td>
+<td align="right">0.5319</td>
+<td align="right">0.5359</td>
 </tr>
 <tr class="even">
 <td align="left">0.1</td>
-<td align="right">0.5040</td>
-<td align="right">0.6217</td>
-<td align="right">0.7291</td>
-<td align="right">0.8186</td>
-<td align="right">0.8869</td>
-<td align="right">0.9345</td>
-<td align="right">0.9649</td>
-<td align="right">0.9826</td>
-<td align="right">0.9920</td>
-<td align="right">0.9966</td>
+<td align="right">0.5398</td>
+<td align="right">0.5438</td>
+<td align="right">0.5478</td>
+<td align="right">0.5517</td>
+<td align="right">0.5557</td>
+<td align="right">0.5596</td>
+<td align="right">0.5636</td>
+<td align="right">0.5675</td>
+<td align="right">0.5714</td>
+<td align="right">0.5753</td>
 </tr>
 <tr class="odd">
 <td align="left">0.2</td>
-<td align="right">0.5080</td>
-<td align="right">0.6255</td>
-<td align="right">0.7324</td>
-<td align="right">0.8212</td>
-<td align="right">0.8888</td>
-<td align="right">0.9357</td>
-<td align="right">0.9656</td>
-<td align="right">0.9830</td>
-<td align="right">0.9922</td>
-<td align="right">0.9967</td>
+<td align="right">0.5793</td>
+<td align="right">0.5832</td>
+<td align="right">0.5871</td>
+<td align="right">0.5910</td>
+<td align="right">0.5948</td>
+<td align="right">0.5987</td>
+<td align="right">0.6026</td>
+<td align="right">0.6064</td>
+<td align="right">0.6103</td>
+<td align="right">0.6141</td>
 </tr>
 <tr class="even">
 <td align="left">0.3</td>
-<td align="right">0.5120</td>
+<td align="right">0.6179</td>
+<td align="right">0.6217</td>
+<td align="right">0.6255</td>
 <td align="right">0.6293</td>
-<td align="right">0.7357</td>
-<td align="right">0.8238</td>
-<td align="right">0.8907</td>
-<td align="right">0.9370</td>
-<td align="right">0.9664</td>
-<td align="right">0.9834</td>
-<td align="right">0.9925</td>
-<td align="right">0.9968</td>
+<td align="right">0.6331</td>
+<td align="right">0.6368</td>
+<td align="right">0.6406</td>
+<td align="right">0.6443</td>
+<td align="right">0.6480</td>
+<td align="right">0.6517</td>
 </tr>
 <tr class="odd">
 <td align="left">0.4</td>
-<td align="right">0.5160</td>
-<td align="right">0.6331</td>
-<td align="right">0.7389</td>
-<td align="right">0.8264</td>
-<td align="right">0.8925</td>
-<td align="right">0.9382</td>
-<td align="right">0.9671</td>
-<td align="right">0.9838</td>
-<td align="right">0.9927</td>
-<td align="right">0.9969</td>
+<td align="right">0.6554</td>
+<td align="right">0.6591</td>
+<td align="right">0.6628</td>
+<td align="right">0.6664</td>
+<td align="right">0.6700</td>
+<td align="right">0.6736</td>
+<td align="right">0.6772</td>
+<td align="right">0.6808</td>
+<td align="right">0.6844</td>
+<td align="right">0.6879</td>
 </tr>
 <tr class="even">
 <td align="left">0.5</td>
-<td align="right">0.5199</td>
-<td align="right">0.6368</td>
-<td align="right">0.7422</td>
-<td align="right">0.8289</td>
-<td align="right">0.8944</td>
-<td align="right">0.9394</td>
-<td align="right">0.9678</td>
-<td align="right">0.9842</td>
-<td align="right">0.9929</td>
-<td align="right">0.9970</td>
+<td align="right">0.6915</td>
+<td align="right">0.6950</td>
+<td align="right">0.6985</td>
+<td align="right">0.7019</td>
+<td align="right">0.7054</td>
+<td align="right">0.7088</td>
+<td align="right">0.7123</td>
+<td align="right">0.7157</td>
+<td align="right">0.7190</td>
+<td align="right">0.7224</td>
 </tr>
 <tr class="odd">
 <td align="left">0.6</td>
-<td align="right">0.5239</td>
-<td align="right">0.6406</td>
+<td align="right">0.7257</td>
+<td align="right">0.7291</td>
+<td align="right">0.7324</td>
+<td align="right">0.7357</td>
+<td align="right">0.7389</td>
+<td align="right">0.7422</td>
 <td align="right">0.7454</td>
-<td align="right">0.8315</td>
-<td align="right">0.8962</td>
-<td align="right">0.9406</td>
-<td align="right">0.9686</td>
-<td align="right">0.9846</td>
-<td align="right">0.9931</td>
-<td align="right">0.9971</td>
+<td align="right">0.7486</td>
+<td align="right">0.7517</td>
+<td align="right">0.7549</td>
 </tr>
 <tr class="even">
 <td align="left">0.7</td>
-<td align="right">0.5279</td>
-<td align="right">0.6443</td>
-<td align="right">0.7486</td>
-<td align="right">0.8340</td>
-<td align="right">0.8980</td>
-<td align="right">0.9418</td>
-<td align="right">0.9693</td>
-<td align="right">0.9850</td>
-<td align="right">0.9932</td>
-<td align="right">0.9972</td>
+<td align="right">0.7580</td>
+<td align="right">0.7611</td>
+<td align="right">0.7642</td>
+<td align="right">0.7673</td>
+<td align="right">0.7704</td>
+<td align="right">0.7734</td>
+<td align="right">0.7764</td>
+<td align="right">0.7794</td>
+<td align="right">0.7823</td>
+<td align="right">0.7852</td>
 </tr>
 <tr class="odd">
 <td align="left">0.8</td>
-<td align="right">0.5319</td>
-<td align="right">0.6480</td>
-<td align="right">0.7517</td>
-<td align="right">0.8365</td>
-<td align="right">0.8997</td>
-<td align="right">0.9429</td>
-<td align="right">0.9699</td>
-<td align="right">0.9854</td>
-<td align="right">0.9934</td>
-<td align="right">0.9973</td>
+<td align="right">0.7881</td>
+<td align="right">0.7910</td>
+<td align="right">0.7939</td>
+<td align="right">0.7967</td>
+<td align="right">0.7995</td>
+<td align="right">0.8023</td>
+<td align="right">0.8051</td>
+<td align="right">0.8078</td>
+<td align="right">0.8106</td>
+<td align="right">0.8133</td>
 </tr>
 <tr class="even">
 <td align="left">0.9</td>
-<td align="right">0.5359</td>
-<td align="right">0.6517</td>
-<td align="right">0.7549</td>
+<td align="right">0.8159</td>
+<td align="right">0.8186</td>
+<td align="right">0.8212</td>
+<td align="right">0.8238</td>
+<td align="right">0.8264</td>
+<td align="right">0.8289</td>
+<td align="right">0.8315</td>
+<td align="right">0.8340</td>
+<td align="right">0.8365</td>
 <td align="right">0.8389</td>
-<td align="right">0.9015</td>
-<td align="right">0.9441</td>
-<td align="right">0.9706</td>
-<td align="right">0.9857</td>
-<td align="right">0.9936</td>
-<td align="right">0.9974</td>
 </tr>
 <tr class="odd">
-<td align="left">1</td>
-<td align="right">0.5398</td>
-<td align="right">0.6554</td>
-<td align="right">0.7580</td>
+<td align="left">1.0</td>
 <td align="right">0.8413</td>
-<td align="right">0.9032</td>
-<td align="right">0.9452</td>
-<td align="right">0.9713</td>
-<td align="right">0.9861</td>
-<td align="right">0.9938</td>
-<td align="right">0.9974</td>
+<td align="right">0.8438</td>
+<td align="right">0.8461</td>
+<td align="right">0.8485</td>
+<td align="right">0.8508</td>
+<td align="right">0.8531</td>
+<td align="right">0.8554</td>
+<td align="right">0.8577</td>
+<td align="right">0.8599</td>
+<td align="right">0.8621</td>
 </tr>
 <tr class="even">
 <td align="left">1.1</td>
-<td align="right">0.5438</td>
-<td align="right">0.6591</td>
-<td align="right">0.7611</td>
-<td align="right">0.8438</td>
-<td align="right">0.9049</td>
-<td align="right">0.9463</td>
-<td align="right">0.9719</td>
-<td align="right">0.9864</td>
-<td align="right">0.9940</td>
-<td align="right">0.9975</td>
+<td align="right">0.8643</td>
+<td align="right">0.8665</td>
+<td align="right">0.8686</td>
+<td align="right">0.8708</td>
+<td align="right">0.8729</td>
+<td align="right">0.8749</td>
+<td align="right">0.8770</td>
+<td align="right">0.8790</td>
+<td align="right">0.8810</td>
+<td align="right">0.8830</td>
 </tr>
 <tr class="odd">
 <td align="left">1.2</td>
-<td align="right">0.5478</td>
-<td align="right">0.6628</td>
-<td align="right">0.7642</td>
-<td align="right">0.8461</td>
-<td align="right">0.9066</td>
-<td align="right">0.9474</td>
-<td align="right">0.9726</td>
-<td align="right">0.9868</td>
-<td align="right">0.9941</td>
-<td align="right">0.9976</td>
+<td align="right">0.8849</td>
+<td align="right">0.8869</td>
+<td align="right">0.8888</td>
+<td align="right">0.8907</td>
+<td align="right">0.8925</td>
+<td align="right">0.8944</td>
+<td align="right">0.8962</td>
+<td align="right">0.8980</td>
+<td align="right">0.8997</td>
+<td align="right">0.9015</td>
 </tr>
 <tr class="even">
 <td align="left">1.3</td>
-<td align="right">0.5517</td>
-<td align="right">0.6664</td>
-<td align="right">0.7673</td>
-<td align="right">0.8485</td>
+<td align="right">0.9032</td>
+<td align="right">0.9049</td>
+<td align="right">0.9066</td>
 <td align="right">0.9082</td>
-<td align="right">0.9484</td>
-<td align="right">0.9732</td>
-<td align="right">0.9871</td>
-<td align="right">0.9943</td>
-<td align="right">0.9977</td>
+<td align="right">0.9099</td>
+<td align="right">0.9115</td>
+<td align="right">0.9131</td>
+<td align="right">0.9147</td>
+<td align="right">0.9162</td>
+<td align="right">0.9177</td>
 </tr>
 <tr class="odd">
 <td align="left">1.4</td>
-<td align="right">0.5557</td>
-<td align="right">0.6700</td>
-<td align="right">0.7704</td>
-<td align="right">0.8508</td>
-<td align="right">0.9099</td>
-<td align="right">0.9495</td>
-<td align="right">0.9738</td>
-<td align="right">0.9875</td>
-<td align="right">0.9945</td>
-<td align="right">0.9977</td>
+<td align="right">0.9192</td>
+<td align="right">0.9207</td>
+<td align="right">0.9222</td>
+<td align="right">0.9236</td>
+<td align="right">0.9251</td>
+<td align="right">0.9265</td>
+<td align="right">0.9279</td>
+<td align="right">0.9292</td>
+<td align="right">0.9306</td>
+<td align="right">0.9319</td>
 </tr>
 <tr class="even">
 <td align="left">1.5</td>
-<td align="right">0.5596</td>
-<td align="right">0.6736</td>
-<td align="right">0.7734</td>
-<td align="right">0.8531</td>
-<td align="right">0.9115</td>
-<td align="right">0.9505</td>
-<td align="right">0.9744</td>
-<td align="right">0.9878</td>
-<td align="right">0.9946</td>
-<td align="right">0.9978</td>
+<td align="right">0.9332</td>
+<td align="right">0.9345</td>
+<td align="right">0.9357</td>
+<td align="right">0.9370</td>
+<td align="right">0.9382</td>
+<td align="right">0.9394</td>
+<td align="right">0.9406</td>
+<td align="right">0.9418</td>
+<td align="right">0.9429</td>
+<td align="right">0.9441</td>
 </tr>
 <tr class="odd">
 <td align="left">1.6</td>
-<td align="right">0.5636</td>
-<td align="right">0.6772</td>
-<td align="right">0.7764</td>
-<td align="right">0.8554</td>
-<td align="right">0.9131</td>
+<td align="right">0.9452</td>
+<td align="right">0.9463</td>
+<td align="right">0.9474</td>
+<td align="right">0.9484</td>
+<td align="right">0.9495</td>
+<td align="right">0.9505</td>
 <td align="right">0.9515</td>
-<td align="right">0.9750</td>
-<td align="right">0.9881</td>
-<td align="right">0.9948</td>
-<td align="right">0.9979</td>
+<td align="right">0.9525</td>
+<td align="right">0.9535</td>
+<td align="right">0.9545</td>
 </tr>
 <tr class="even">
 <td align="left">1.7</td>
-<td align="right">0.5675</td>
-<td align="right">0.6808</td>
-<td align="right">0.7794</td>
-<td align="right">0.8577</td>
-<td align="right">0.9147</td>
-<td align="right">0.9525</td>
-<td align="right">0.9756</td>
-<td align="right">0.9884</td>
-<td align="right">0.9949</td>
-<td align="right">0.9979</td>
+<td align="right">0.9554</td>
+<td align="right">0.9564</td>
+<td align="right">0.9573</td>
+<td align="right">0.9582</td>
+<td align="right">0.9591</td>
+<td align="right">0.9599</td>
+<td align="right">0.9608</td>
+<td align="right">0.9616</td>
+<td align="right">0.9625</td>
+<td align="right">0.9633</td>
 </tr>
 <tr class="odd">
 <td align="left">1.8</td>
-<td align="right">0.5714</td>
-<td align="right">0.6844</td>
-<td align="right">0.7823</td>
-<td align="right">0.8599</td>
-<td align="right">0.9162</td>
-<td align="right">0.9535</td>
-<td align="right">0.9761</td>
-<td align="right">0.9887</td>
-<td align="right">0.9951</td>
-<td align="right">0.9980</td>
+<td align="right">0.9641</td>
+<td align="right">0.9649</td>
+<td align="right">0.9656</td>
+<td align="right">0.9664</td>
+<td align="right">0.9671</td>
+<td align="right">0.9678</td>
+<td align="right">0.9686</td>
+<td align="right">0.9693</td>
+<td align="right">0.9699</td>
+<td align="right">0.9706</td>
 </tr>
 <tr class="even">
 <td align="left">1.9</td>
-<td align="right">0.5753</td>
-<td align="right">0.6879</td>
-<td align="right">0.7852</td>
-<td align="right">0.8621</td>
-<td align="right">0.9177</td>
-<td align="right">0.9545</td>
+<td align="right">0.9713</td>
+<td align="right">0.9719</td>
+<td align="right">0.9726</td>
+<td align="right">0.9732</td>
+<td align="right">0.9738</td>
+<td align="right">0.9744</td>
+<td align="right">0.9750</td>
+<td align="right">0.9756</td>
+<td align="right">0.9761</td>
 <td align="right">0.9767</td>
-<td align="right">0.9890</td>
-<td align="right">0.9952</td>
-<td align="right">0.9981</td>
 </tr>
 <tr class="odd">
-<td align="left">2</td>
-<td align="right">0.5793</td>
-<td align="right">0.6915</td>
-<td align="right">0.7881</td>
-<td align="right">0.8643</td>
-<td align="right">0.9192</td>
-<td align="right">0.9554</td>
+<td align="left">2.0</td>
 <td align="right">0.9772</td>
-<td align="right">0.9893</td>
-<td align="right">0.9953</td>
-<td align="right">0.9981</td>
+<td align="right">0.9778</td>
+<td align="right">0.9783</td>
+<td align="right">0.9788</td>
+<td align="right">0.9793</td>
+<td align="right">0.9798</td>
+<td align="right">0.9803</td>
+<td align="right">0.9808</td>
+<td align="right">0.9812</td>
+<td align="right">0.9817</td>
 </tr>
 <tr class="even">
 <td align="left">2.1</td>
-<td align="right">0.5832</td>
-<td align="right">0.6950</td>
-<td align="right">0.7910</td>
-<td align="right">0.8665</td>
-<td align="right">0.9207</td>
-<td align="right">0.9564</td>
-<td align="right">0.9778</td>
-<td align="right">0.9896</td>
-<td align="right">0.9955</td>
-<td align="right">0.9982</td>
+<td align="right">0.9821</td>
+<td align="right">0.9826</td>
+<td align="right">0.9830</td>
+<td align="right">0.9834</td>
+<td align="right">0.9838</td>
+<td align="right">0.9842</td>
+<td align="right">0.9846</td>
+<td align="right">0.9850</td>
+<td align="right">0.9854</td>
+<td align="right">0.9857</td>
 </tr>
 <tr class="odd">
 <td align="left">2.2</td>
-<td align="right">0.5871</td>
-<td align="right">0.6985</td>
-<td align="right">0.7939</td>
-<td align="right">0.8686</td>
-<td align="right">0.9222</td>
-<td align="right">0.9573</td>
-<td align="right">0.9783</td>
-<td align="right">0.9898</td>
-<td align="right">0.9956</td>
-<td align="right">0.9982</td>
+<td align="right">0.9861</td>
+<td align="right">0.9864</td>
+<td align="right">0.9868</td>
+<td align="right">0.9871</td>
+<td align="right">0.9875</td>
+<td align="right">0.9878</td>
+<td align="right">0.9881</td>
+<td align="right">0.9884</td>
+<td align="right">0.9887</td>
+<td align="right">0.9890</td>
 </tr>
 <tr class="even">
 <td align="left">2.3</td>
-<td align="right">0.5910</td>
-<td align="right">0.7019</td>
-<td align="right">0.7967</td>
-<td align="right">0.8708</td>
-<td align="right">0.9236</td>
-<td align="right">0.9582</td>
-<td align="right">0.9788</td>
+<td align="right">0.9893</td>
+<td align="right">0.9896</td>
+<td align="right">0.9898</td>
 <td align="right">0.9901</td>
-<td align="right">0.9957</td>
-<td align="right">0.9983</td>
+<td align="right">0.9904</td>
+<td align="right">0.9906</td>
+<td align="right">0.9909</td>
+<td align="right">0.9911</td>
+<td align="right">0.9913</td>
+<td align="right">0.9916</td>
 </tr>
 <tr class="odd">
 <td align="left">2.4</td>
-<td align="right">0.5948</td>
-<td align="right">0.7054</td>
-<td align="right">0.7995</td>
-<td align="right">0.8729</td>
-<td align="right">0.9251</td>
-<td align="right">0.9591</td>
-<td align="right">0.9793</td>
-<td align="right">0.9904</td>
-<td align="right">0.9959</td>
-<td align="right">0.9984</td>
+<td align="right">0.9918</td>
+<td align="right">0.9920</td>
+<td align="right">0.9922</td>
+<td align="right">0.9925</td>
+<td align="right">0.9927</td>
+<td align="right">0.9929</td>
+<td align="right">0.9931</td>
+<td align="right">0.9932</td>
+<td align="right">0.9934</td>
+<td align="right">0.9936</td>
 </tr>
 <tr class="even">
 <td align="left">2.5</td>
-<td align="right">0.5987</td>
-<td align="right">0.7088</td>
-<td align="right">0.8023</td>
-<td align="right">0.8749</td>
-<td align="right">0.9265</td>
-<td align="right">0.9599</td>
-<td align="right">0.9798</td>
-<td align="right">0.9906</td>
-<td align="right">0.9960</td>
-<td align="right">0.9984</td>
+<td align="right">0.9938</td>
+<td align="right">0.9940</td>
+<td align="right">0.9941</td>
+<td align="right">0.9943</td>
+<td align="right">0.9945</td>
+<td align="right">0.9946</td>
+<td align="right">0.9948</td>
+<td align="right">0.9949</td>
+<td align="right">0.9951</td>
+<td align="right">0.9952</td>
 </tr>
 <tr class="odd">
 <td align="left">2.6</td>
-<td align="right">0.6026</td>
-<td align="right">0.7123</td>
-<td align="right">0.8051</td>
-<td align="right">0.8770</td>
-<td align="right">0.9279</td>
-<td align="right">0.9608</td>
-<td align="right">0.9803</td>
-<td align="right">0.9909</td>
+<td align="right">0.9953</td>
+<td align="right">0.9955</td>
+<td align="right">0.9956</td>
+<td align="right">0.9957</td>
+<td align="right">0.9959</td>
+<td align="right">0.9960</td>
 <td align="right">0.9961</td>
-<td align="right">0.9985</td>
+<td align="right">0.9962</td>
+<td align="right">0.9963</td>
+<td align="right">0.9964</td>
 </tr>
 <tr class="even">
 <td align="left">2.7</td>
-<td align="right">0.6064</td>
-<td align="right">0.7157</td>
-<td align="right">0.8078</td>
-<td align="right">0.8790</td>
-<td align="right">0.9292</td>
-<td align="right">0.9616</td>
-<td align="right">0.9808</td>
-<td align="right">0.9911</td>
-<td align="right">0.9962</td>
-<td align="right">0.9985</td>
+<td align="right">0.9965</td>
+<td align="right">0.9966</td>
+<td align="right">0.9967</td>
+<td align="right">0.9968</td>
+<td align="right">0.9969</td>
+<td align="right">0.9970</td>
+<td align="right">0.9971</td>
+<td align="right">0.9972</td>
+<td align="right">0.9973</td>
+<td align="right">0.9974</td>
 </tr>
 <tr class="odd">
 <td align="left">2.8</td>
-<td align="right">0.6103</td>
-<td align="right">0.7190</td>
-<td align="right">0.8106</td>
-<td align="right">0.8810</td>
-<td align="right">0.9306</td>
-<td align="right">0.9625</td>
-<td align="right">0.9812</td>
-<td align="right">0.9913</td>
-<td align="right">0.9963</td>
-<td align="right">0.9986</td>
+<td align="right">0.9974</td>
+<td align="right">0.9975</td>
+<td align="right">0.9976</td>
+<td align="right">0.9977</td>
+<td align="right">0.9977</td>
+<td align="right">0.9978</td>
+<td align="right">0.9979</td>
+<td align="right">0.9979</td>
+<td align="right">0.9980</td>
+<td align="right">0.9981</td>
 </tr>
 <tr class="even">
 <td align="left">2.9</td>
-<td align="right">0.6141</td>
-<td align="right">0.7224</td>
-<td align="right">0.8133</td>
-<td align="right">0.8830</td>
-<td align="right">0.9319</td>
-<td align="right">0.9633</td>
-<td align="right">0.9817</td>
-<td align="right">0.9916</td>
-<td align="right">0.9964</td>
+<td align="right">0.9981</td>
+<td align="right">0.9982</td>
+<td align="right">0.9982</td>
+<td align="right">0.9983</td>
+<td align="right">0.9984</td>
+<td align="right">0.9984</td>
+<td align="right">0.9985</td>
+<td align="right">0.9985</td>
+<td align="right">0.9986</td>
 <td align="right">0.9986</td>
 </tr>
 </tbody>

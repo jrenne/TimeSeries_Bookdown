@@ -103,7 +103,7 @@ In particular, we have $B = \Psi_0$. Matrix $B$ indeed captures the contemporane
 
 Consider the following VARMA(1,1) model:
 \begin{eqnarray}
-\quad y_t &=&
+y_t &=&
 \underbrace{\left[\begin{array}{cc}
 0.5 & 0.3 \\
 -0.4 & 0.7

@@ -78,3 +78,8 @@ PS1–PS4 and the fourteen true/false questions from the 2024 and 2025 exams are
 Set `params: show_solutions: true` in `index.Rmd` and use `scripts/build.R` to create the private instructor edition. The script stages and renders that edition outside the public repository so solutions cannot accidentally be published.
 
 The original LaTeX and PDF problem sets remain in `Macroeconometrics/Exercises`; the 2024 and 2025 exam sources remain in `Macroeconometrics/Exams/2024` and `Macroeconometrics/Exams/2025`. They are retained as an archive. Corrections made during migration are summarized in `exercises/README.md`.
+
+The public PDF build also checks the complete final TeX log. A LaTeX warning or any
+`Overfull`/`Underfull` box makes the build fail. The check can be repeated with
+`Rscript --vanilla scripts/check-pdf-layout.R` after building the PDF. GitHub
+retains that log as the `course-latex-log` artifact.
