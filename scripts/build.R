@@ -1,6 +1,10 @@
 # Run from the book root: Rscript --vanilla scripts/build.R [all|html|pdf]
 root <- normalizePath(getwd())
 if (!file.exists("index.Rmd") || !file.exists("_bookdown.yml")) stop("Run from the book root")
+source("R/companion-packages.R")
+use_companion_packages()
+check_course_environment()
+
 source("R/instructor-build.R")
 show_solutions <- edition_setting()
 
@@ -18,9 +22,6 @@ formats <- c(html = "bookdown::gitbook", pdf = "bookdown::pdf_book")
 if (length(mode) != 1L || !mode %in% c("all", names(formats))) stop("Choose all, html, or pdf")
 if (mode != "all") formats <- formats[mode]
 
-source("R/companion-packages.R")
-use_companion_packages()
-check_course_environment()
 render_format <- render_course_format
 
 if (show_solutions) {
