@@ -13,7 +13,7 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-pandoc@v2
       - name: Install PDF tools
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-science fonts-texgyre fonts-liberation libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libjpeg-dev libtiff-dev libnlopt-dev
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-xetex lmodern texlive-latex-extra texlive-fonts-recommended texlive-science fonts-texgyre fonts-liberation libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libjpeg-dev libtiff-dev libnlopt-dev
       - name: Restore recorded packages
         run: Rscript --vanilla scripts/setup.R
       - name: Verify companion package and integrity guard
