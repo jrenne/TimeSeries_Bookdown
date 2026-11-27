@@ -5,19 +5,19 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 2 Univariate processes | Introduction to Time Series</title>
-  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, and volatility." />
+  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
   <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 2 Univariate processes | Introduction to Time Series" />
   <meta property="og:type" content="book" />
   
-  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, and volatility." />
+  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
   <meta name="github-repo" content="jrenne/TimeSeries_Bookdown" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 2 Univariate processes | Introduction to Time Series" />
   
-  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, and volatility." />
+  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
   
 
 <meta name="author" content="Jean-Paul Renne" />
@@ -267,26 +267,54 @@ div.csl-indent {
 <li class="chapter" data-level="7.3" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#GARCH"><i class="fa fa-check"></i><b>7.3</b> The GARCH model</a></li>
 <li class="chapter" data-level="7.4" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#arch-in-mean"><i class="fa fa-check"></i><b>7.4</b> ARCH-in-mean</a></li>
 </ul></li>
-<li class="chapter" data-level="8" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>8</b> Appendix</a>
+<li class="chapter" data-level="8" data-path="regime-switching.html"><a href="regime-switching.html"><i class="fa fa-check"></i><b>8</b> Regime-switching models</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>8.1</b> Principal component analysis (PCA)</a></li>
-<li class="chapter" data-level="8.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>8.2</b> Linear algebra: definitions and results</a></li>
-<li class="chapter" data-level="8.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>8.3</b> Statistical analysis: definitions and results</a>
+<li class="chapter" data-level="8.1" data-path="regime-switching.html"><a href="regime-switching.html#rs-markov"><i class="fa fa-check"></i><b>8.1</b> Markov chains and regime duration</a></li>
+<li class="chapter" data-level="8.2" data-path="regime-switching.html"><a href="regime-switching.html#rs-model"><i class="fa fa-check"></i><b>8.2</b> A Gaussian switching autoregression</a>
 <ul>
-<li class="chapter" data-level="8.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>8.3.1</b> Moments and statistics</a></li>
-<li class="chapter" data-level="8.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>8.3.2</b> Standard distributions</a></li>
-<li class="chapter" data-level="8.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>8.3.3</b> Stochastic convergences</a></li>
-<li class="chapter" data-level="8.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>8.3.4</b> Multivariate Gaussian distribution</a></li>
-<li class="chapter" data-level="8.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>8.3.5</b> Central limit theorem</a></li>
+<li class="chapter" data-level="8.2.1" data-path="regime-switching.html"><a href="regime-switching.html#stationarity-and-moments"><i class="fa fa-check"></i><b>8.2.1</b> Stationarity and moments</a></li>
+<li class="chapter" data-level="8.2.2" data-path="regime-switching.html"><a href="regime-switching.html#same-marginal-distribution-different-dynamics"><i class="fa fa-check"></i><b>8.2.2</b> Same marginal distribution, different dynamics</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>8.4</b> Proofs</a></li>
-<li class="chapter" data-level="8.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>8.5</b> Inference</a>
+<li class="chapter" data-level="8.3" data-path="regime-switching.html"><a href="regime-switching.html#rs-filter"><i class="fa fa-check"></i><b>8.3</b> Prediction and the Hamilton filter</a>
 <ul>
-<li class="chapter" data-level="8.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>8.5.1</b> Monte Carlo method</a></li>
-<li class="chapter" data-level="8.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>8.5.2</b> Delta method</a></li>
-<li class="chapter" data-level="8.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>8.5.3</b> Bootstrap</a></li>
+<li class="chapter" data-level="8.3.1" data-path="regime-switching.html"><a href="regime-switching.html#a-simulated-economy-infer-regimes-that-we-know"><i class="fa fa-check"></i><b>8.3.1</b> A simulated economy: infer regimes that we know</a></li>
 </ul></li>
-<li class="chapter" data-level="8.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>8.6</b> Statistical Tables</a></li>
+<li class="chapter" data-level="8.4" data-path="regime-switching.html"><a href="regime-switching.html#rs-smoothing"><i class="fa fa-check"></i><b>8.4</b> Smoothing: learning about past regimes</a></li>
+<li class="chapter" data-level="8.5" data-path="regime-switching.html"><a href="regime-switching.html#rs-estimation"><i class="fa fa-check"></i><b>8.5</b> Likelihood and estimation</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="regime-switching.html"><a href="regime-switching.html#why-smoothing-also-helps-estimation"><i class="fa fa-check"></i><b>8.5.1</b> Why smoothing also helps estimation</a></li>
+<li class="chapter" data-level="8.5.2" data-path="regime-switching.html"><a href="regime-switching.html#identification-initialization-and-inference"><i class="fa fa-check"></i><b>8.5.2</b> Identification, initialization, and inference</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="regime-switching.html"><a href="regime-switching.html#rs-growth-application"><i class="fa fa-check"></i><b>8.6</b> Application: growth regimes in U.S. real GNP</a></li>
+<li class="chapter" data-level="8.7" data-path="regime-switching.html"><a href="regime-switching.html#rs-forecasting"><i class="fa fa-check"></i><b>8.7</b> Forecasting when regimes are uncertain</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="regime-switching.html"><a href="regime-switching.html#exact-multi-step-moments"><i class="fa fa-check"></i><b>8.7.1</b> Exact multi-step moments</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="regime-switching.html"><a href="regime-switching.html#rs-volatility"><i class="fa fa-check"></i><b>8.8</b> Application: calm and turbulent currency markets</a></li>
+<li class="chapter" data-level="8.9" data-path="regime-switching.html"><a href="regime-switching.html#rs-extensions"><i class="fa fa-check"></i><b>8.9</b> Extensions and boundaries of the framework</a></li>
+<li class="chapter" data-level="8.10" data-path="regime-switching.html"><a href="regime-switching.html#chapter-summary-1"><i class="fa fa-check"></i><b>8.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="8.11" data-path="regime-switching.html"><a href="regime-switching.html#rs-exercises"><i class="fa fa-check"></i><b>8.11</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>9</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>9.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="9.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>9.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="9.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>9.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>9.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="9.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>9.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="9.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>9.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="9.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>9.3.4</b> Multivariate Gaussian distribution</a></li>
+<li class="chapter" data-level="9.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>9.3.5</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>9.4</b> Proofs</a></li>
+<li class="chapter" data-level="9.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>9.5</b> Inference</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>9.5.1</b> Monte Carlo method</a></li>
+<li class="chapter" data-level="9.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>9.5.2</b> Delta method</a></li>
+<li class="chapter" data-level="9.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>9.5.3</b> Bootstrap</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>9.6</b> Statistical Tables</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="copyright-and-licence.html"><a href="copyright-and-licence.html"><i class="fa fa-check"></i>Copyright and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
@@ -402,7 +430,7 @@ Figure 2.1: Simulated moving-average processes with unit innovation variance and
 <div class="definition">
 <p><span id="def:summability" class="definition"><strong>Definition 2.3  (Absolute and square summability) </strong></span>The sequence <span class="math inline">\(\{\theta_{i}\}_{i\in\mathbb{N}}\)</span> is absolutely summable if <span class="math inline">\(\sum_{i=0}^{\infty}|\theta_i| &lt; + \infty\)</span>, and it is square summable if <span class="math inline">\(\sum_{i=0}^{\infty} \theta_i^2 &lt; + \infty\)</span>.</p>
 </div>
-<p>According to Prop. <a href="append.html#prp:absMs">8.8</a> (in the appendix), absolute summability implies square summability.</p>
+<p>According to Prop. <a href="append.html#prp:absMs">9.8</a> (in the appendix), absolute summability implies square summability.</p>
 <div class="theorem">
 <p><span id="thm:infMA" class="theorem"><strong>Theorem 2.1  (Existence condition for an infinite MA process) </strong></span>If <span class="math inline">\(\{\theta_{i}\}_{i\in\mathbb{N}}\)</span> is square summable and <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise, then the infinite sum
 <span class="math display">\[
@@ -415,7 +443,7 @@ converges in mean square and defines a covariance-stationary MA(<span class="mat
 <span class="math display">\[
 \mathbb{E}\left[\left(\sum_{i=N}^{M}\theta_{i} \varepsilon_{t-i}\right)^2\right] = \sum_{i=N}^{M}|\theta_{i}|^2 \sigma^2,
 \]</span>
-and square summability to establish the mean-square Cauchy criterion; see Theorems <a href="append.html#thm:cauchycritstatic">8.2</a> and <a href="append.html#thm:cauchycritstochastic">8.3</a>.</p>
+and square summability to establish the mean-square Cauchy criterion; see Theorems <a href="append.html#thm:cauchycritstatic">9.2</a> and <a href="append.html#thm:cauchycritstochastic">9.3</a>.</p>
 </div>
 <div class="proposition">
 <p><span id="prp:momentsMAinf" class="proposition"><strong>Proposition 2.2  (First two moments of an infinite MA process) </strong></span>If <span class="math inline">\(\{\theta_{i}\}_{i\in\mathbb{N}}\)</span> is absolutely summable, i.e., if <span class="math inline">\(\sum_{i=0}^{\infty}|\theta_i| &lt; + \infty\)</span>, then</p>
@@ -731,7 +759,7 @@ where
 <!-- b. the residuals of the linear regression of $Y$ on $Z$. -->
 <!-- ::: -->
 <div class="definition">
-<p><span id="def:partialAC" class="definition"><strong>Definition 2.7  (Partial autocorrelation) </strong></span>The partial autocorrelation <span class="math inline">\(\phi_{h,h}\)</span> is the correlation between <span class="math inline">\(y_{t+h}\)</span> and <span class="math inline">\(y_t\)</span> after removing their linear dependence on the intermediate observations <span class="math inline">\(y_{t+1},\dots,y_{t+h-1}\)</span>; see Definition <a href="append.html#def:partialcorrel">8.5</a>.</p>
+<p><span id="def:partialAC" class="definition"><strong>Definition 2.7  (Partial autocorrelation) </strong></span>The partial autocorrelation <span class="math inline">\(\phi_{h,h}\)</span> is the correlation between <span class="math inline">\(y_{t+h}\)</span> and <span class="math inline">\(y_t\)</span> after removing their linear dependence on the intermediate observations <span class="math inline">\(y_{t+1},\dots,y_{t+h-1}\)</span>; see Definition <a href="append.html#def:partialcorrel">9.5</a>.</p>
 </div>
 <p>If <span class="math inline">\(h&gt;p\)</span>, the regression of <span class="math inline">\(y_{t+h}\)</span> on <span class="math inline">\(y_{t+h-1},\dots,y_{t+1}\)</span> is:
 <span class="math display">\[
@@ -1216,7 +1244,7 @@ Figure 2.9: U.S. industrial production and monetary-policy shocks. The solid bla
 <span id="cb20-19"><a href="Univariate.html#cb20-19" tabindex="-1"></a>IRF<span class="fl">.0</span> <span class="ot">&lt;-</span> <span class="fu">irf.function</span>(<span class="fu">coef</span>(fit.arx))</span></code></pre></div>
 </details>
 <p>The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.</p>
-<p>Figure <a href="Univariate.html#fig:Ramey3">2.10</a> displays the resulting dynamic multiplier, with nominal 95% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix <a href="append.html#Delta">8.5.2</a>).<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a></p>
+<p>Figure <a href="Univariate.html#fig:Ramey3">2.10</a> displays the resulting dynamic multiplier, with nominal 95% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix <a href="append.html#Delta">9.5.2</a>).<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a></p>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:Ramey3"></span>
 <img src="TimeSeries_files/figure-html/Ramey3-1.png" alt="Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are nominal 95 percent pointwise bands using a HAC covariance and the delta method, for a one-sample-standard-deviation BRW shock." width="95%" />
 <p class="caption">
@@ -1483,7 +1511,7 @@ with
 <span class="math display">\[
 \Omega_{ij}=\gamma_{|i-j|},\qquad 1\le i,j\le T,
 \]</span>
-where the <span class="math inline">\(\gamma_j\)</span>’s are given by Eq. <a href="Univariate.html#eq:autocovMA">(2.2)</a>. The p.d.f. of <span class="math inline">\(\mathbf{y}\)</span> is then given by (see Prop. <a href="append.html#prp:pdfMultivarGaussian">8.10</a>):
+where the <span class="math inline">\(\gamma_j\)</span>’s are given by Eq. <a href="Univariate.html#eq:autocovMA">(2.2)</a>. The p.d.f. of <span class="math inline">\(\mathbf{y}\)</span> is then given by (see Prop. <a href="append.html#prp:pdfMultivarGaussian">9.10</a>):
 <span class="math display">\[
 (2\pi)^{-T/2}|\boldsymbol\Omega|^{-1/2}\exp\left( -\frac{1}{2} (\mathbf{y}-\boldsymbol\mu)&#39; \boldsymbol\Omega^{-1} (\mathbf{y}-\boldsymbol\mu)\right).
 \]</span>

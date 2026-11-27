@@ -1,0 +1,53 @@
+Regime-switching chapter — 27 November 2026
+
+Scope
+Chapter 8 adds Markov-switching models between GARCH and the Appendix.
+It adapts Jean-Paul Renne's 18-slide ENSTA support to the course notation,
+with row-stochastic transitions, column probability vectors and AR intercepts.
+The old support is not redistributed with the repository.
+
+Scientific content
+Markov chains, stationary probabilities, durations and reducibility;
+sufficient stationarity conditions and exact stationary joint moments;
+Hamilton filtering and conditional likelihood; backward smoothing with proof;
+pairwise smoothed probabilities and constrained multi-start EM/ECM;
+label switching, initialization, variance collapse and nonregular inference;
+one-step predictive mixtures and exact multi-step joint-moment recursions;
+time-varying transitions, threshold models and augmented-state mean switching.
+Smoothing is an explicit section, distinct from filtering and forecasting.
+It improves indicator mean-square error in expectation with fixed parameters;
+it does not guarantee correct classification at every date or real-time access.
+
+Examples and data
+Simulations compare persistent and independent regimes sharing a marginal
+mixture, known-state filtering versus smoothing, parameter estimation, and
+non-Gaussian predictive fans. Real-data examples use existing IdSS BQ adjusted
+real-GNP growth and weekly returns from eurusd. These are existing documented
+redistributable U.S. government reconstructions/series; no new dataset or R
+package is introduced. The package archive and dependency lock stay unchanged.
+NBER historical recession dates are an attributed external plotting reference.
+Growth probabilities use full-sample transformed data and fitted parameters;
+they are explicitly not a real-time dating exercise or an exact reproduction
+of Hamilton's original switching-mean AR(4). Currency regimes are statistical
+variance regimes, not observed financial-crisis indicators or trading signals.
+
+Exercises and confidentiality
+PS5 adds four public statements: chains/durations, filter versus smoother,
+mixture forecast uncertainty, and empirical interpretation. The public book
+contains 33 statements. Hints and solutions remain outside the repository;
+the private edition includes the four new worked answers with the existing 29.
+
+Validation
+scripts/check-regime-switching.R independently enumerates every state path
+for a short sample to check likelihood, filtering, smoothing and joint state
+counts. It also checks label invariance, the effect of future observations,
+logarithmic stability, a static-mixture limit, multi-step path-mixture forecast
+moments, long-run stationary moments and monotone admissible EM estimation.
+Existing scripts/check-science.R passes as well. Both checks run in CI.
+The complete public HTML/PDF and private PDF were rebuilt. The public PDF
+contains 157 pages, including 16 pages for the new chapter (117–132).
+The LaTeX logs contain no Warning, Overfull or Underfull diagnostics; TeX Gyre
+Heros portability was checked in addition to the local Arial rendering.
+All 16 chapter pages were visually reviewed; chart margins and opaque legends
+were adjusted for readable axis labels and probability comparisons.
+Primary methodological references are recorded in the chapter bibliography.

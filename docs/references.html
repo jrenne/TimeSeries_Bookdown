@@ -5,19 +5,19 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>References | Introduction to Time Series</title>
-  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, and volatility." />
+  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
   <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
 
   <meta property="og:title" content="References | Introduction to Time Series" />
   <meta property="og:type" content="book" />
   
-  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, and volatility." />
+  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
   <meta name="github-repo" content="jrenne/TimeSeries_Bookdown" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="References | Introduction to Time Series" />
   
-  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, and volatility." />
+  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
   
 
 <meta name="author" content="Jean-Paul Renne" />
@@ -267,26 +267,54 @@ div.csl-indent {
 <li class="chapter" data-level="7.3" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#GARCH"><i class="fa fa-check"></i><b>7.3</b> The GARCH model</a></li>
 <li class="chapter" data-level="7.4" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#arch-in-mean"><i class="fa fa-check"></i><b>7.4</b> ARCH-in-mean</a></li>
 </ul></li>
-<li class="chapter" data-level="8" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>8</b> Appendix</a>
+<li class="chapter" data-level="8" data-path="regime-switching.html"><a href="regime-switching.html"><i class="fa fa-check"></i><b>8</b> Regime-switching models</a>
 <ul>
-<li class="chapter" data-level="8.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>8.1</b> Principal component analysis (PCA)</a></li>
-<li class="chapter" data-level="8.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>8.2</b> Linear algebra: definitions and results</a></li>
-<li class="chapter" data-level="8.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>8.3</b> Statistical analysis: definitions and results</a>
+<li class="chapter" data-level="8.1" data-path="regime-switching.html"><a href="regime-switching.html#rs-markov"><i class="fa fa-check"></i><b>8.1</b> Markov chains and regime duration</a></li>
+<li class="chapter" data-level="8.2" data-path="regime-switching.html"><a href="regime-switching.html#rs-model"><i class="fa fa-check"></i><b>8.2</b> A Gaussian switching autoregression</a>
 <ul>
-<li class="chapter" data-level="8.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>8.3.1</b> Moments and statistics</a></li>
-<li class="chapter" data-level="8.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>8.3.2</b> Standard distributions</a></li>
-<li class="chapter" data-level="8.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>8.3.3</b> Stochastic convergences</a></li>
-<li class="chapter" data-level="8.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>8.3.4</b> Multivariate Gaussian distribution</a></li>
-<li class="chapter" data-level="8.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>8.3.5</b> Central limit theorem</a></li>
+<li class="chapter" data-level="8.2.1" data-path="regime-switching.html"><a href="regime-switching.html#stationarity-and-moments"><i class="fa fa-check"></i><b>8.2.1</b> Stationarity and moments</a></li>
+<li class="chapter" data-level="8.2.2" data-path="regime-switching.html"><a href="regime-switching.html#same-marginal-distribution-different-dynamics"><i class="fa fa-check"></i><b>8.2.2</b> Same marginal distribution, different dynamics</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>8.4</b> Proofs</a></li>
-<li class="chapter" data-level="8.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>8.5</b> Inference</a>
+<li class="chapter" data-level="8.3" data-path="regime-switching.html"><a href="regime-switching.html#rs-filter"><i class="fa fa-check"></i><b>8.3</b> Prediction and the Hamilton filter</a>
 <ul>
-<li class="chapter" data-level="8.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>8.5.1</b> Monte Carlo method</a></li>
-<li class="chapter" data-level="8.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>8.5.2</b> Delta method</a></li>
-<li class="chapter" data-level="8.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>8.5.3</b> Bootstrap</a></li>
+<li class="chapter" data-level="8.3.1" data-path="regime-switching.html"><a href="regime-switching.html#a-simulated-economy-infer-regimes-that-we-know"><i class="fa fa-check"></i><b>8.3.1</b> A simulated economy: infer regimes that we know</a></li>
 </ul></li>
-<li class="chapter" data-level="8.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>8.6</b> Statistical Tables</a></li>
+<li class="chapter" data-level="8.4" data-path="regime-switching.html"><a href="regime-switching.html#rs-smoothing"><i class="fa fa-check"></i><b>8.4</b> Smoothing: learning about past regimes</a></li>
+<li class="chapter" data-level="8.5" data-path="regime-switching.html"><a href="regime-switching.html#rs-estimation"><i class="fa fa-check"></i><b>8.5</b> Likelihood and estimation</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="regime-switching.html"><a href="regime-switching.html#why-smoothing-also-helps-estimation"><i class="fa fa-check"></i><b>8.5.1</b> Why smoothing also helps estimation</a></li>
+<li class="chapter" data-level="8.5.2" data-path="regime-switching.html"><a href="regime-switching.html#identification-initialization-and-inference"><i class="fa fa-check"></i><b>8.5.2</b> Identification, initialization, and inference</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="regime-switching.html"><a href="regime-switching.html#rs-growth-application"><i class="fa fa-check"></i><b>8.6</b> Application: growth regimes in U.S. real GNP</a></li>
+<li class="chapter" data-level="8.7" data-path="regime-switching.html"><a href="regime-switching.html#rs-forecasting"><i class="fa fa-check"></i><b>8.7</b> Forecasting when regimes are uncertain</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="regime-switching.html"><a href="regime-switching.html#exact-multi-step-moments"><i class="fa fa-check"></i><b>8.7.1</b> Exact multi-step moments</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="regime-switching.html"><a href="regime-switching.html#rs-volatility"><i class="fa fa-check"></i><b>8.8</b> Application: calm and turbulent currency markets</a></li>
+<li class="chapter" data-level="8.9" data-path="regime-switching.html"><a href="regime-switching.html#rs-extensions"><i class="fa fa-check"></i><b>8.9</b> Extensions and boundaries of the framework</a></li>
+<li class="chapter" data-level="8.10" data-path="regime-switching.html"><a href="regime-switching.html#chapter-summary-1"><i class="fa fa-check"></i><b>8.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="8.11" data-path="regime-switching.html"><a href="regime-switching.html#rs-exercises"><i class="fa fa-check"></i><b>8.11</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>9</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>9.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="9.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>9.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="9.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>9.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>9.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="9.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>9.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="9.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>9.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="9.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>9.3.4</b> Multivariate Gaussian distribution</a></li>
+<li class="chapter" data-level="9.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>9.3.5</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>9.4</b> Proofs</a></li>
+<li class="chapter" data-level="9.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>9.5</b> Inference</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>9.5.1</b> Monte Carlo method</a></li>
+<li class="chapter" data-level="9.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>9.5.2</b> Delta method</a></li>
+<li class="chapter" data-level="9.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>9.5.3</b> Bootstrap</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>9.6</b> Statistical Tables</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="copyright-and-licence.html"><a href="copyright-and-licence.html"><i class="fa fa-check"></i>Copyright and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
@@ -320,6 +348,9 @@ Abadir, Karim M. 1993. <span>“OLS Bias in a Nonstationary Autoregression.”</
 </div>
 <div class="csl-entry">
 Anderson, T. W. 1971. <em>The Statistical Analysis of Time Series</em>. Wiley. <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9781118186428">https://onlinelibrary.wiley.com/doi/book/10.1002/9781118186428</a>.
+</div>
+<div class="csl-entry">
+Ang, Andrew, and Allan Timmermann. 2012. <span>“Regime Changes and Financial Markets.”</span> <em>Annual Review of Financial Economics</em> 4: 313–37. <a href="https://doi.org/10.1146/annurev-financial-110311-101808">https://doi.org/10.1146/annurev-financial-110311-101808</a>.
 </div>
 <div class="csl-entry">
 Bernanke, Ben S. 1986. <span>“Alternative Explanations of the Money-Income Correlation.”</span> <em>Carnegie-Rochester Conference Series on Public Policy</em> 25: 49–99. https://doi.org/<a href="https://doi.org/10.1016/0167-2231(86)90037-0">https://doi.org/10.1016/0167-2231(86)90037-0</a>.
@@ -364,6 +395,9 @@ Erceg, Christopher J., Luca Guerrieri, and Christopher Gust. 2005. <span>“<spa
 Faust, Jon, and Eric M. Leeper. 1997. <span>“When Do Long-Run Identifying Restrictions Give Reliable Results?”</span> <em>Journal of Business &amp; Economic Statistics</em> 15 (3): 345–53. <a href="https://www.tandfonline.com/doi/abs/10.1080/07350015.1997.10524712">https://www.tandfonline.com/doi/abs/10.1080/07350015.1997.10524712</a>.
 </div>
 <div class="csl-entry">
+Filardo, Andrew J. 1994. <span>“Business-Cycle Phases and Their Transitional Dynamics.”</span> <em>Journal of Business and Economic Statistics</em> 12 (3): 299–308. <a href="https://doi.org/10.1080/07350015.1994.10524545">https://doi.org/10.1080/07350015.1994.10524545</a>.
+</div>
+<div class="csl-entry">
 Fischer, Stanley. 1977. <span>“Long-Term Contracts, Rational Expectations, and the Optimal Money Supply Rule.”</span> <em>Journal of Political Economy</em> 85 (1): 191–205. <a href="https://EconPapers.repec.org/RePEc:ucp:jpolec:v:85:y:1977:i:1:p:191-205">https://EconPapers.repec.org/RePEc:ucp:jpolec:v:85:y:1977:i:1:p:191-205</a>.
 </div>
 <div class="csl-entry">
@@ -385,6 +419,9 @@ Gouriéroux, Christian, Alain Monfort, and Jean-Paul Renne. 2017. <span>“Stati
 Granger, C. W. J. 1969. <span>“Investigating Causal Relations by Econometric Models and Cross-Spectral Methods.”</span> <em>Econometrica</em> 37 (3): 424–38. <a href="http://www.jstor.org/stable/1912791">http://www.jstor.org/stable/1912791</a>.
 </div>
 <div class="csl-entry">
+Hamilton, James D. 1989. <span>“A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle.”</span> <em>Econometrica</em> 57 (2): 357–84. <a href="https://doi.org/10.2307/1912559">https://doi.org/10.2307/1912559</a>.
+</div>
+<div class="csl-entry">
 Hamilton, James Douglas. 1994. <em>Time Series Analysis</em>. Princeton University Press. <a href="https://www.worldcat.org/title/time-series-analysis/oclc/1194970663&amp;referer=brief_results">https://www.worldcat.org/title/time-series-analysis/oclc/1194970663&amp;referer=brief_results</a>.
 </div>
 <div class="csl-entry">
@@ -395,6 +432,9 @@ Jordà, Òscar. 2005. <span>“<span class="nocase">Estimation and Inference of 
 </div>
 <div class="csl-entry">
 Jordà, Òscar, Moritz Schularick, and Alan M. Taylor. 2017. <span>“<span class="nocase">Macrofinancial History and the New Business Cycle Facts</span>.”</span> <em>NBER Macroeconomics Annual</em> 31 (1): 213–63. <a href="https://ideas.repec.org/a/ucp/macann/doi10.1086-690241.html">https://ideas.repec.org/a/ucp/macann/doi10.1086-690241.html</a>.
+</div>
+<div class="csl-entry">
+Kim, Chang-Jin. 1994. <span>“Dynamic Linear Models with Markov-Switching.”</span> <em>Journal of Econometrics</em> 60 (1–2): 1–22. <a href="https://doi.org/10.1016/0304-4076(94)90036-1">https://doi.org/10.1016/0304-4076(94)90036-1</a>.
 </div>
 <div class="csl-entry">
 Kwiatkowski, Denis, Peter C. B. Phillips, Peter Schmidt, and Yongcheol Shin. 1992. <span>“Testing the Null Hypothesis of Stationarity Against the Alternative of a Unit Root: How Sure Are We That Economic Time Series Have a Unit Root?”</span> <em>Journal of Econometrics</em> 54 (1): 159–78. <a href="https://www.sciencedirect.com/science/article/pii/030440769290104Y">https://www.sciencedirect.com/science/article/pii/030440769290104Y</a>.
@@ -440,6 +480,9 @@ Stock, J. H., and M. W. Watson. 2016. <span>“<span class="nocase">Dynamic Fact
 </div>
 <div class="csl-entry">
 Stock, James, and Mark W. Watson. 2003. <em>Introduction to Econometrics</em>. New York: Prentice Hall; Prentice Hall.
+</div>
+<div class="csl-entry">
+Tsay, Ruey S. 1989. <span>“Testing and Modeling Threshold Autoregressive Processes.”</span> <em>Journal of the American Statistical Association</em> 84 (405): 231–40. <a href="https://doi.org/10.2307/2289868">https://doi.org/10.2307/2289868</a>.
 </div>
 </div>
 </div>

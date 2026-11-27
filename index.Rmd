@@ -15,7 +15,7 @@ bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
 github-repo: jrenne/TimeSeries_Bookdown
-description: "An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, and volatility."
+description: "An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching."
 css: "my-style.css"
 ---
 
@@ -47,6 +47,8 @@ source("R/companion-packages.R")
 use_companion_packages()
 library(IdSS)
 ```
+
+The chapter on [regime-switching models](#regime-switching) adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its teaching routines use base R and the datasets already supplied by IdSS.
 
 **Useful (R) links:**
 

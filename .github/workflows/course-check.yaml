@@ -20,6 +20,8 @@ jobs:
         run: Rscript --vanilla scripts/check-companion.R
       - name: Check scientific numerical identities
         run: Rscript --vanilla scripts/check-science.R
+      - name: Verify regime filtering, smoothing and forecasts
+        run: Rscript --vanilla scripts/check-regime-switching.R
       - name: Rebuild HTML and PDF
         run: Rscript --vanilla scripts/build.R all
       - uses: actions/upload-artifact@v4

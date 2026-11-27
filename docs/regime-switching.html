@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 8 Regime-switching models | Introduction to Time Series</title>
+  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
+  <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 8 Regime-switching models | Introduction to Time Series" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
+  <meta name="github-repo" content="jrenne/TimeSeries_Bookdown" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 8 Regime-switching models | Introduction to Time Series" />
+  
+  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
+  
+
+<meta name="author" content="Jean-Paul Renne" />
+
+
+<meta name="date" content="2026-11-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="ARCHGARCH.html"/>
+<link rel="next" href="append.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/codefolding-lua-1.1/codefolding-lua.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="ecostat-style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Time Series</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="Intro.html"><a href="Intro.html"><i class="fa fa-check"></i><b>1</b> Basics</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="Intro.html"><a href="Intro.html#shocks-and-lag-operator"><i class="fa fa-check"></i><b>1.1</b> Shocks and lag operator</a></li>
+<li class="chapter" data-level="1.2" data-path="Intro.html"><a href="Intro.html#conditional-and-unconditional-moments"><i class="fa fa-check"></i><b>1.2</b> Moments and stationarity</a></li>
+<li class="chapter" data-level="1.3" data-path="Intro.html"><a href="Intro.html#central-limit-theorem-clt-under-serial-dependence"><i class="fa fa-check"></i><b>1.3</b> Central Limit Theorem (CLT) under serial dependence</a></li>
+<li class="chapter" data-level="1.4" data-path="Intro.html"><a href="Intro.html#introduction-exercises"><i class="fa fa-check"></i><b>1.4</b> Exercises from past exams</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="Univariate.html"><a href="Univariate.html"><i class="fa fa-check"></i><b>2</b> Univariate processes</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="Univariate.html"><a href="Univariate.html#moving-average-ma-processes"><i class="fa fa-check"></i><b>2.1</b> Moving Average (MA) processes</a></li>
+<li class="chapter" data-level="2.2" data-path="Univariate.html"><a href="Univariate.html#ARsection"><i class="fa fa-check"></i><b>2.2</b> Auto-Regressive (AR) processes</a></li>
+<li class="chapter" data-level="2.3" data-path="Univariate.html"><a href="Univariate.html#ar-ma-processes"><i class="fa fa-check"></i><b>2.3</b> AR-MA processes</a></li>
+<li class="chapter" data-level="2.4" data-path="Univariate.html"><a href="Univariate.html#PACFapproach"><i class="fa fa-check"></i><b>2.4</b> PACF approach to identify AR/MA processes</a></li>
+<li class="chapter" data-level="2.5" data-path="Univariate.html"><a href="Univariate.html#WoldSection"><i class="fa fa-check"></i><b>2.5</b> Wold decomposition</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="Univariate.html"><a href="Univariate.html#what-the-wold-representation-provides"><i class="fa fa-check"></i><b>2.5.1</b> What the Wold representation provides</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="Univariate.html"><a href="Univariate.html#IRFARMA"><i class="fa fa-check"></i><b>2.6</b> Impulse Response Functions (IRFs) in ARMA models</a></li>
+<li class="chapter" data-level="2.7" data-path="Univariate.html"><a href="Univariate.html#ARMAIRF"><i class="fa fa-check"></i><b>2.7</b> ARMA processes with exogenous variables (ARMA-X)</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="Univariate.html"><a href="Univariate.html#ARMAXDef"><i class="fa fa-check"></i><b>2.7.1</b> Definitions (ARMA-X)</a></li>
+<li class="chapter" data-level="2.7.2" data-path="Univariate.html"><a href="Univariate.html#ARMAXDynamic"><i class="fa fa-check"></i><b>2.7.2</b> Dynamic multipliers in ARMA-X models</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="Univariate.html"><a href="Univariate.html#estimARMA"><i class="fa fa-check"></i><b>2.8</b> Maximum Likelihood Estimation (MLE) of ARMA processes</a>
+<ul>
+<li class="chapter" data-level="2.8.1" data-path="Univariate.html"><a href="Univariate.html#Generalities"><i class="fa fa-check"></i><b>2.8.1</b> Generalities</a></li>
+<li class="chapter" data-level="2.8.2" data-path="Univariate.html"><a href="Univariate.html#estimAR"><i class="fa fa-check"></i><b>2.8.2</b> Maximum Likelihood Estimation of AR processes</a></li>
+<li class="chapter" data-level="2.8.3" data-path="Univariate.html"><a href="Univariate.html#estimMA"><i class="fa fa-check"></i><b>2.8.3</b> Maximum Likelihood Estimation of MA processes</a></li>
+<li class="chapter" data-level="2.8.4" data-path="Univariate.html"><a href="Univariate.html#estimARMApq"><i class="fa fa-check"></i><b>2.8.4</b> Maximum Likelihood Estimation of an ARMA(p,q) process</a></li>
+</ul></li>
+<li class="chapter" data-level="2.9" data-path="Univariate.html"><a href="Univariate.html#specification-choice"><i class="fa fa-check"></i><b>2.9</b> Specification choice</a></li>
+<li class="chapter" data-level="2.10" data-path="Univariate.html"><a href="Univariate.html#chapter-summary"><i class="fa fa-check"></i><b>2.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="2.11" data-path="Univariate.html"><a href="Univariate.html#univariate-exercises"><i class="fa fa-check"></i><b>2.11</b> Exercises</a>
+<ul>
+<li class="chapter" data-level="2.11.1" data-path="Univariate.html"><a href="Univariate.html#exercises-from-the-2024-exam"><i class="fa fa-check"></i><b>2.11.1</b> Exercises from the 2024 exam</a></li>
+<li class="chapter" data-level="2.11.2" data-path="Univariate.html"><a href="Univariate.html#exercises-from-the-2025-exam"><i class="fa fa-check"></i><b>2.11.2</b> Exercises from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="VAR.html"><a href="VAR.html"><i class="fa fa-check"></i><b>3</b> Multivariate models</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="VAR.html"><a href="VAR.html#definition-of-vars-and-svarma-models"><i class="fa fa-check"></i><b>3.1</b> Definition of VARs (and SVARMA) models</a></li>
+<li class="chapter" data-level="3.2" data-path="VAR.html"><a href="VAR.html#IRFSVARMA"><i class="fa fa-check"></i><b>3.2</b> IRFs in SVARMA</a></li>
+<li class="chapter" data-level="3.3" data-path="VAR.html"><a href="VAR.html#covariance-stationary-varma-models"><i class="fa fa-check"></i><b>3.3</b> Covariance-stationary VARMA models</a></li>
+<li class="chapter" data-level="3.4" data-path="VAR.html"><a href="VAR.html#estimVAR"><i class="fa fa-check"></i><b>3.4</b> VAR estimation</a></li>
+<li class="chapter" data-level="3.5" data-path="VAR.html"><a href="VAR.html#BlockGranger"><i class="fa fa-check"></i><b>3.5</b> Block exogeneity and Granger causality</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="VAR.html"><a href="VAR.html#block-exogeneity"><i class="fa fa-check"></i><b>3.5.1</b> Block exogeneity</a></li>
+<li class="chapter" data-level="3.5.2" data-path="VAR.html"><a href="VAR.html#granger-causality"><i class="fa fa-check"></i><b>3.5.2</b> Granger Causality</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="VAR.html"><a href="VAR.html#identifStruct"><i class="fa fa-check"></i><b>3.6</b> Standard identification techniques</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="VAR.html"><a href="VAR.html#IdentifPbm"><i class="fa fa-check"></i><b>3.6.1</b> The identification problem</a></li>
+<li class="chapter" data-level="3.6.2" data-path="VAR.html"><a href="VAR.html#a-stylized-example-motivating-short-run-restrictions"><i class="fa fa-check"></i><b>3.6.2</b> A stylized example motivating short-run restrictions</a></li>
+<li class="chapter" data-level="3.6.3" data-path="VAR.html"><a href="VAR.html#cholesky-a-specific-short-run-restriction-situation"><i class="fa fa-check"></i><b>3.6.3</b> Cholesky: a specific short-run-restriction situation</a></li>
+<li class="chapter" data-level="3.6.4" data-path="VAR.html"><a href="VAR.html#long-run-restrictions"><i class="fa fa-check"></i><b>3.6.4</b> Long-run restrictions</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="VAR.html"><a href="VAR.html#var-exercises"><i class="fa fa-check"></i><b>3.7</b> Exercise</a>
+<ul>
+<li class="chapter" data-level="3.7.1" data-path="VAR.html"><a href="VAR.html#exercise-from-the-2024-exam"><i class="fa fa-check"></i><b>3.7.1</b> Exercise from the 2024 exam</a></li>
+<li class="chapter" data-level="3.7.2" data-path="VAR.html"><a href="VAR.html#exercises-from-the-2025-exam-1"><i class="fa fa-check"></i><b>3.7.2</b> Exercises from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="forecasting.html"><a href="forecasting.html"><i class="fa fa-check"></i><b>4</b> Forecasting</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="forecasting.html"><a href="forecasting.html#forecasting-exercises"><i class="fa fa-check"></i><b>4.1</b> Exercise</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="forecasting.html"><a href="forecasting.html#exercise-from-the-2024-exam-1"><i class="fa fa-check"></i><b>4.1.1</b> Exercise from the 2024 exam</a></li>
+<li class="chapter" data-level="4.1.2" data-path="forecasting.html"><a href="forecasting.html#exercise-from-the-2025-exam"><i class="fa fa-check"></i><b>4.1.2</b> Exercise from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="NonStat.html"><a href="NonStat.html"><i class="fa fa-check"></i><b>5</b> Non-stationary processes</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="NonStat.html"><a href="NonStat.html#issues-when-working-with-nonstationary-time-series"><i class="fa fa-check"></i><b>5.1</b> Issues when working with nonstationary time series</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="NonStat.html"><a href="NonStat.html#the-bias-of-autoregressive-coefficient-towards-zero"><i class="fa fa-check"></i><b>5.1.1</b> The bias of autoregressive coefficient towards zero</a></li>
+<li class="chapter" data-level="5.1.2" data-path="NonStat.html"><a href="NonStat.html#spurious-regressions"><i class="fa fa-check"></i><b>5.1.2</b> Spurious regressions</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-tests"><i class="fa fa-check"></i><b>5.2</b> Nonstationarity tests</a></li>
+<li class="chapter" data-level="5.3" data-path="NonStat.html"><a href="NonStat.html#stationarity-test-kpss"><i class="fa fa-check"></i><b>5.3</b> Stationarity test: KPSS</a></li>
+<li class="chapter" data-level="5.4" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-exercises"><i class="fa fa-check"></i><b>5.4</b> Exercises</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="NonStat.html"><a href="NonStat.html#exercise-from-the-2025-exam-1"><i class="fa fa-check"></i><b>5.4.1</b> Exercise from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="cointeg.html"><a href="cointeg.html"><i class="fa fa-check"></i><b>6</b> Introduction to cointegration</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="cointeg.html"><a href="cointeg.html#intuition"><i class="fa fa-check"></i><b>6.1</b> Intuition</a></li>
+<li class="chapter" data-level="6.2" data-path="cointeg.html"><a href="cointeg.html#the-bivariate-case"><i class="fa fa-check"></i><b>6.2</b> The bivariate case</a></li>
+<li class="chapter" data-level="6.3" data-path="cointeg.html"><a href="cointeg.html#multivariate-case-and-vecm"><i class="fa fa-check"></i><b>6.3</b> Multivariate case and VECM</a></li>
+<li class="chapter" data-level="6.4" data-path="cointeg.html"><a href="cointeg.html#cointegration-in-practice"><i class="fa fa-check"></i><b>6.4</b> Cointegration in practice</a></li>
+<li class="chapter" data-level="6.5" data-path="cointeg.html"><a href="cointeg.html#cointegration-exercises"><i class="fa fa-check"></i><b>6.5</b> Exercise</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html"><i class="fa fa-check"></i><b>7</b> ARCH and GARCH models</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#conditional-heteroskedasticity"><i class="fa fa-check"></i><b>7.1</b> Conditional heteroskedasticity</a></li>
+<li class="chapter" data-level="7.2" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#ARCH"><i class="fa fa-check"></i><b>7.2</b> The ARCH model</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#the-two-arch-specifications"><i class="fa fa-check"></i><b>7.2.1</b> The two ARCH specifications</a></li>
+<li class="chapter" data-level="7.2.2" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#maximum-likelihood-estimation-of-an-arch-process"><i class="fa fa-check"></i><b>7.2.2</b> Maximum Likelihood Estimation of an ARCH process</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#GARCH"><i class="fa fa-check"></i><b>7.3</b> The GARCH model</a></li>
+<li class="chapter" data-level="7.4" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#arch-in-mean"><i class="fa fa-check"></i><b>7.4</b> ARCH-in-mean</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="regime-switching.html"><a href="regime-switching.html"><i class="fa fa-check"></i><b>8</b> Regime-switching models</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="regime-switching.html"><a href="regime-switching.html#rs-markov"><i class="fa fa-check"></i><b>8.1</b> Markov chains and regime duration</a></li>
+<li class="chapter" data-level="8.2" data-path="regime-switching.html"><a href="regime-switching.html#rs-model"><i class="fa fa-check"></i><b>8.2</b> A Gaussian switching autoregression</a>
+<ul>
+<li class="chapter" data-level="8.2.1" data-path="regime-switching.html"><a href="regime-switching.html#stationarity-and-moments"><i class="fa fa-check"></i><b>8.2.1</b> Stationarity and moments</a></li>
+<li class="chapter" data-level="8.2.2" data-path="regime-switching.html"><a href="regime-switching.html#same-marginal-distribution-different-dynamics"><i class="fa fa-check"></i><b>8.2.2</b> Same marginal distribution, different dynamics</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="regime-switching.html"><a href="regime-switching.html#rs-filter"><i class="fa fa-check"></i><b>8.3</b> Prediction and the Hamilton filter</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="regime-switching.html"><a href="regime-switching.html#a-simulated-economy-infer-regimes-that-we-know"><i class="fa fa-check"></i><b>8.3.1</b> A simulated economy: infer regimes that we know</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="regime-switching.html"><a href="regime-switching.html#rs-smoothing"><i class="fa fa-check"></i><b>8.4</b> Smoothing: learning about past regimes</a></li>
+<li class="chapter" data-level="8.5" data-path="regime-switching.html"><a href="regime-switching.html#rs-estimation"><i class="fa fa-check"></i><b>8.5</b> Likelihood and estimation</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="regime-switching.html"><a href="regime-switching.html#why-smoothing-also-helps-estimation"><i class="fa fa-check"></i><b>8.5.1</b> Why smoothing also helps estimation</a></li>
+<li class="chapter" data-level="8.5.2" data-path="regime-switching.html"><a href="regime-switching.html#identification-initialization-and-inference"><i class="fa fa-check"></i><b>8.5.2</b> Identification, initialization, and inference</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="regime-switching.html"><a href="regime-switching.html#rs-growth-application"><i class="fa fa-check"></i><b>8.6</b> Application: growth regimes in U.S. real GNP</a></li>
+<li class="chapter" data-level="8.7" data-path="regime-switching.html"><a href="regime-switching.html#rs-forecasting"><i class="fa fa-check"></i><b>8.7</b> Forecasting when regimes are uncertain</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="regime-switching.html"><a href="regime-switching.html#exact-multi-step-moments"><i class="fa fa-check"></i><b>8.7.1</b> Exact multi-step moments</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="regime-switching.html"><a href="regime-switching.html#rs-volatility"><i class="fa fa-check"></i><b>8.8</b> Application: calm and turbulent currency markets</a></li>
+<li class="chapter" data-level="8.9" data-path="regime-switching.html"><a href="regime-switching.html#rs-extensions"><i class="fa fa-check"></i><b>8.9</b> Extensions and boundaries of the framework</a></li>
+<li class="chapter" data-level="8.10" data-path="regime-switching.html"><a href="regime-switching.html#chapter-summary-1"><i class="fa fa-check"></i><b>8.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="8.11" data-path="regime-switching.html"><a href="regime-switching.html#rs-exercises"><i class="fa fa-check"></i><b>8.11</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>9</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>9.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="9.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>9.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="9.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>9.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>9.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="9.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>9.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="9.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>9.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="9.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>9.3.4</b> Multivariate Gaussian distribution</a></li>
+<li class="chapter" data-level="9.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>9.3.5</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>9.4</b> Proofs</a></li>
+<li class="chapter" data-level="9.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>9.5</b> Inference</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>9.5.1</b> Monte Carlo method</a></li>
+<li class="chapter" data-level="9.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>9.5.2</b> Delta method</a></li>
+<li class="chapter" data-level="9.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>9.5.3</b> Bootstrap</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>9.6</b> Statistical Tables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="copyright-and-licence.html"><a href="copyright-and-licence.html"><i class="fa fa-check"></i>Copyright and licence</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li class="book-license">© 2026 Jean-Paul Renne and Alain Monfort — <a href="https://creativecommons.org/licenses/by/4.0/" target="blank">CC BY 4.0</a></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Introduction to Time Series</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="regime-switching" class="section level1 hasAnchor" number="8">
+<h1><span class="header-section-number">Chapter 8</span> Regime-switching models<a href="regime-switching.html#regime-switching" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>A linear AR model uses the same intercept, persistence, and innovation variance at every date. Yet an economy may alternate between sustained growth and downturns, while financial returns may alternate between relatively calm and turbulent periods. A <strong>regime-switching model</strong> lets some parameters depend on a discrete state <span class="math inline">\(s_t\)</span>. When the state is unobserved, inference about it becomes part of the econometric problem.</p>
+<p>The framework connects several earlier chapters. Conditional on a regime, the observation equation is an AR model (Chapter <a href="Univariate.html#Univariate">2</a>); integrating out the regime produces a nonlinear predictor and a mixture forecast distribution (Chapter <a href="forecasting.html#forecasting">4</a>). Switching variances provide an alternative description of volatility clustering to ARCH/GARCH (Chapter <a href="ARCHGARCH.html#ARCHGARCH">7</a>). The models were popularized in macroeconomics by <span class="citation">James D. Hamilton (<a href="#ref-Hamilton_1989">1989</a>)</span>; financial applications are surveyed by <span class="citation">Ang and Timmermann (<a href="#ref-Ang_Timmermann_2012">2012</a>)</span>.</p>
+<p>We will distinguish three questions: <em>Which regime is likely now? What do later observations tell us about an earlier regime? How does uncertainty about future regimes affect forecasts?</em> The answers use filtering, smoothing, and prediction, respectively.</p>
+<div id="rs-markov" class="section level2 hasAnchor" number="8.1">
+<h2><span class="header-section-number">8.1</span> Markov chains and regime duration<a href="regime-switching.html#rs-markov" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Let <span class="math inline">\(s_t\in\{1,\ldots,K\}\)</span> be a first-order, time-homogeneous Markov chain. We use the <strong>row-stochastic convention</strong>
+<span class="math display" id="eq:rs-transition">\[\begin{equation}
+p_{ij}=\mathbb P(s_{t+1}=j\mid s_t=i),\qquad
+P=(p_{ij}),\qquad P\mathbf{1}=\mathbf{1}.\tag{8.1}
+\end{equation}\]</span>
+Rows describe the current regime and columns the next regime. Thus <span class="math inline">\(p_{ij}\ge0\)</span> and each row sums to one. Probability vectors will be <strong>columns</strong>, so their prediction uses <span class="math inline">\(P&#39;\)</span>, not <span class="math inline">\(P\)</span>.</p>
+<p>For example,
+<span class="math display">\[
+P=\begin{pmatrix}0.90&amp;0.10\\0.05&amp;0.95\end{pmatrix}
+\]</span>
+implies a 10% probability of leaving regime 1 next period and a 5% probability of leaving regime 2. For a spell starting with entry into regime <span class="math inline">\(i\)</span>, its length <span class="math inline">\(D_i\)</span> has distribution
+<span class="math display" id="eq:rs-duration">\[\begin{equation}
+\mathbb P(D_i=d)=p_{ii}^{d-1}(1-p_{ii}),\quad d\ge1,
+\qquad \mathbb E(D_i)=\frac1{1-p_{ii}}.\tag{8.2}
+\end{equation}\]</span>
+The expected durations are therefore 10 and 20 <strong>observation periods</strong>. They are not necessarily calendar months: a weekly model gives durations in weeks. If <span class="math inline">\(p_{ii}=1\)</span>, the regime is absorbing and the expected spell length is infinite.</p>
+<p>A finite chain is <strong>irreducible</strong> if every state can eventually be reached from every other state. If it is also <strong>aperiodic</strong>, it has a unique stationary probability vector <span class="math inline">\(q\)</span>, with
+<span class="math display" id="eq:rs-stationary">\[\begin{equation}
+P&#39;q=q,\qquad \mathbf{1}&#39;q=1,\qquad
+P^h\longrightarrow\mathbf{1}q&#39;.\tag{8.3}
+\end{equation}\]</span>
+Irreducibility alone guarantees a unique stationary distribution, but aperiodicity is additionally needed for the displayed convergence from arbitrary initial probabilities. For two states with <span class="math inline">\(p_{12},p_{21}&gt;0\)</span>,
+<span class="math display">\[
+q=\frac1{p_{12}+p_{21}}\begin{pmatrix}p_{21}\\p_{12}\end{pmatrix}.
+\]</span>
+The preceding numerical example gives <span class="math inline">\(q=(1/3,2/3)&#39;\)</span>. These are long-run fractions of time, rather than posterior probabilities about a particular date. Strictly positive entries of <span class="math inline">\(P\)</span> ensure irreducibility and aperiodicity.</p>
+<p>A reducible chain can be put in block-triangular form by <strong>simultaneously</strong> reordering its rows and columns: <span class="math inline">\(GPG&#39;\)</span> for a permutation matrix <span class="math inline">\(G\)</span>. Reducibility need not imply a unique absorbing state: there can be several closed classes. Recurring regimes should also be distinguished from a one-time structural break. An absorbing-state specification can describe a permanent switch, but does not represent recurrent expansions and contractions.</p>
+</div>
+<div id="rs-model" class="section level2 hasAnchor" number="8.2">
+<h2><span class="header-section-number">8.2</span> A Gaussian switching autoregression<a href="regime-switching.html#rs-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:rsAR" class="definition"><strong>Definition 8.1  (Markov-switching AR(1)) </strong></span>Consider
+<span class="math display" id="eq:rs-ar">\[\begin{equation}
+y_t=c_{s_t}+\phi_{s_t}y_{t-1}+\sigma_{s_t}z_t,
+\qquad z_t\overset{i.i.d.}{\sim}\mathcal N(0,1),\quad\sigma_j&gt;0.\tag{8.4}
+\end{equation}\]</span>
+The Markov chain is independent of the standardized innovation sequence. Its transitions are autonomous:
+<span class="math display">\[
+\mathbb P(s_t=j\mid s_{t-1}=i,s_{t-2},\ldots,y_{t-1},y_{t-2},\ldots)=p_{ij}.
+\]</span>
+Thus lagged observations do not change the transition probabilities once the previous state is known. This is a statement about the full conditional distribution, not merely the conditional mean of the numerical state label.</p>
+</div>
+<p>Here <span class="math inline">\(c_j\)</span> is an <strong>intercept</strong>, consistent with our AR notation. It is not the unconditional mean in regime <span class="math inline">\(j\)</span>. The expression <span class="math inline">\(c_j/(1-\phi_j)\)</span> is the equilibrium mean of an AR that would remain in regime <span class="math inline">\(j\)</span> forever; it generally differs from <span class="math inline">\(\mathbb E(y_t\mid s_t=j)\)</span> because the process can have arrived from another regime.</p>
+<p>Write <span class="math inline">\(\mathcal I_t=\sigma(y_0,y_1,\ldots,y_t)\)</span> for observed information. Conditional on the current state,
+<span class="math display">\[
+y_t\mid(s_t=j,\mathcal I_{t-1})
+\sim\mathcal N(c_j+\phi_jy_{t-1},\sigma_j^2).
+\]</span>
+Unconditionally on that state, the observation density is a mixture of these Gaussian densities. The observed <span class="math inline">\(y_t\)</span> process is generally not itself first-order Markov: its whole observed past can matter through posterior state probabilities.</p>
+<p>For inference, first treat parameters as known and condition on an observed <span class="math inline">\(y_0\)</span>. Specify an initial vector <span class="math inline">\(a_1=\mathbb P(s_1\mid y_0)\)</span>. Choosing <span class="math inline">\(a_1=q\)</span> is a convenient initialization, but does <strong>not</strong> make a fixed <span class="math inline">\(y_0\)</span> a draw from the joint stationary distribution. The estimation examples below instead keep <span class="math inline">\(a_1=(1/2,1/2)&#39;\)</span> fixed throughout optimization. Both are conditional initialization choices, not exact stationary initial densities.</p>
+<div id="stationarity-and-moments" class="section level3 hasAnchor" number="8.2.1">
+<h3><span class="header-section-number">8.2.1</span> Stationarity and moments<a href="regime-switching.html#stationarity-and-moments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A convenient sufficient condition for a causal finite-variance stationary solution is
+<span class="math display">\[
+\max_j|\phi_j|&lt;1,
+\]</span>
+together with a stationary ergodic finite-state chain and finite <span class="math inline">\(c_j,\sigma_j\)</span>. Iterating the recursion makes products of AR coefficients decay uniformly at a geometric rate; the resulting causal series converges in mean square. The solution is an ergodic function of the stationary regime/innovation history. A simulation initialized at a fixed value approaches this law; a burn-in approximates, rather than exactly reproduces, stationary initialization.</p>
+<p>This uniform contraction condition is sufficient, not necessary. A switching process can occasionally visit an individually explosive regime while remaining stable overall; strict stationarity and existence of a second moment must then be examined separately.</p>
+<p>For the finite-variance stationary solution, define the <em>joint</em> moments
+<span class="math display">\[
+m_j=\mathbb E[y_t\mathbf1_{\{s_t=j\}}],\qquad
+r_j=\mathbb E[y_t^2\mathbf1_{\{s_t=j\}}].
+\]</span>
+Conditioning on the preceding regime gives
+<span class="math display" id="eq:rs-moments">\[\begin{equation}
+\begin{aligned}
+m&amp;=q\odot c+\operatorname{diag}(\phi)P&#39;m,\\
+r&amp;=q\odot(c\odot c+\sigma\odot\sigma)
+   +2c\odot\phi\odot(P&#39;m)
+   +\operatorname{diag}(\phi\odot\phi)P&#39;r.
+\end{aligned}\tag{8.5}
+\end{equation}\]</span>
+Here <span class="math inline">\(\odot\)</span> means elementwise multiplication, and <span class="math inline">\(c,\phi,\sigma\)</span> collect the regime parameters. Under uniform contraction these linear systems have unique solutions. Finally, <span class="math inline">\(\mathbb E(y_t)=\mathbf{1}&#39;m\)</span> and <span class="math inline">\(\mathbb Var(y_t)=\mathbf{1}&#39;r-(\mathbf{1}&#39;m)^2\)</span>; for <span class="math inline">\(q_j&gt;0\)</span>, the regime-conditional mean is <span class="math inline">\(m_j/q_j\)</span>.</p>
+</div>
+<div id="same-marginal-distribution-different-dynamics" class="section level3 hasAnchor" number="8.2.2">
+<h3><span class="header-section-number">8.2.2</span> Same marginal distribution, different dynamics<a href="regime-switching.html#same-marginal-distribution-different-dynamics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Two processes can have the same one-date distribution and very different regime persistence. Set <span class="math inline">\(\phi_1=\phi_2=0\)</span>, <span class="math inline">\(c=(-0.6,0.8)&#39;\)</span>, and <span class="math inline">\(\sigma_1=\sigma_2=0.5\)</span>. Compare a persistent chain with a memoryless state sequence:
+<span class="math display">\[
+P_{\mathrm{persistent}}=
+\begin{pmatrix}.88&amp;.12\\.04&amp;.96\end{pmatrix},\qquad
+P_{\mathrm{mixture}}=\begin{pmatrix}.25&amp;.75\\.25&amp;.75\end{pmatrix}.
+\]</span>
+Both have stationary weights <span class="math inline">\(q=(.25,.75)&#39;\)</span>, and therefore the same stationary Gaussian-mixture density. The second model redraws a regime independently each period; the first generates long spells.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="regime-switching.html#cb73-1" tabindex="-1"></a>P.persistent <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">88</span>,.<span class="dv">12</span>,.<span class="dv">04</span>,.<span class="dv">96</span>),<span class="dv">2</span>,<span class="at">byrow=</span><span class="cn">TRUE</span>)</span>
+<span id="cb73-2"><a href="regime-switching.html#cb73-2" tabindex="-1"></a>q.rs <span class="ot">&lt;-</span> <span class="fu">ms_stationary</span>(P.persistent)</span>
+<span id="cb73-3"><a href="regime-switching.html#cb73-3" tabindex="-1"></a>P.mixture <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rep</span>(q.rs,<span class="at">each=</span><span class="dv">2</span>),<span class="dv">2</span>)</span>
+<span id="cb73-4"><a href="regime-switching.html#cb73-4" tabindex="-1"></a>rs.c <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">6</span>,.<span class="dv">8</span>); rs.sd <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">5</span>,.<span class="dv">5</span>)</span>
+<span id="cb73-5"><a href="regime-switching.html#cb73-5" tabindex="-1"></a>persistent <span class="ot">&lt;-</span> <span class="fu">ms_simulate</span>(<span class="dv">350</span>,rs.c,<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),rs.sd,P.persistent)</span>
+<span id="cb73-6"><a href="regime-switching.html#cb73-6" tabindex="-1"></a>mixture <span class="ot">&lt;-</span> <span class="fu">ms_simulate</span>(<span class="dv">350</span>,rs.c,<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),rs.sd,P.mixture)</span>
+<span id="cb73-7"><a href="regime-switching.html#cb73-7" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">1</span>),<span class="at">mar=</span><span class="fu">c</span>(<span class="fl">4.2</span>,<span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">1</span>))</span>
+<span id="cb73-8"><a href="regime-switching.html#cb73-8" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
+<span id="cb73-9"><a href="regime-switching.html#cb73-9" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="cf">if</span>(j<span class="sc">==</span><span class="dv">1</span>) persistent <span class="cf">else</span> mixture</span>
+<span id="cb73-10"><a href="regime-switching.html#cb73-10" tabindex="-1"></a>  <span class="fu">plot</span>(x<span class="sc">$</span>y,<span class="at">type=</span><span class="st">&quot;n&quot;</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>,<span class="fl">2.5</span>),<span class="at">xlab=</span><span class="st">&quot;Time&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Growth&quot;</span>,</span>
+<span id="cb73-11"><a href="regime-switching.html#cb73-11" tabindex="-1"></a>       <span class="at">main=</span><span class="cf">if</span>(j<span class="sc">==</span><span class="dv">1</span>) <span class="st">&quot;(a) Persistent regimes&quot;</span> <span class="cf">else</span> <span class="st">&quot;(b) Independent regimes&quot;</span>)</span>
+<span id="cb73-12"><a href="regime-switching.html#cb73-12" tabindex="-1"></a>  <span class="fu">ms_shade</span>(<span class="fu">seq_along</span>(x<span class="sc">$</span>y),x<span class="sc">$</span>state<span class="sc">==</span><span class="dv">1</span>)</span>
+<span id="cb73-13"><a href="regime-switching.html#cb73-13" tabindex="-1"></a>  <span class="fu">lines</span>(x<span class="sc">$</span>y);<span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey60&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
+<span id="cb73-14"><a href="regime-switching.html#cb73-14" tabindex="-1"></a>}</span>
+<span id="cb73-15"><a href="regime-switching.html#cb73-15" tabindex="-1"></a>grid.rs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">2.5</span>,<span class="dv">3</span>,<span class="at">length.out=</span><span class="dv">500</span>)</span>
+<span id="cb73-16"><a href="regime-switching.html#cb73-16" tabindex="-1"></a>density.rs <span class="ot">&lt;-</span> q.rs[<span class="dv">1</span>]<span class="sc">*</span><span class="fu">dnorm</span>(grid.rs,rs.c[<span class="dv">1</span>],rs.sd[<span class="dv">1</span>])<span class="sc">+</span></span>
+<span id="cb73-17"><a href="regime-switching.html#cb73-17" tabindex="-1"></a>  q.rs[<span class="dv">2</span>]<span class="sc">*</span><span class="fu">dnorm</span>(grid.rs,rs.c[<span class="dv">2</span>],rs.sd[<span class="dv">2</span>])</span>
+<span id="cb73-18"><a href="regime-switching.html#cb73-18" tabindex="-1"></a>mean.rs <span class="ot">&lt;-</span> <span class="fu">sum</span>(q.rs<span class="sc">*</span>rs.c)</span>
+<span id="cb73-19"><a href="regime-switching.html#cb73-19" tabindex="-1"></a>variance.rs <span class="ot">&lt;-</span> <span class="fu">sum</span>(q.rs<span class="sc">*</span>(rs.sd<span class="sc">^</span><span class="dv">2</span><span class="sc">+</span>rs.c<span class="sc">^</span><span class="dv">2</span>))<span class="sc">-</span>mean.rs<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb73-20"><a href="regime-switching.html#cb73-20" tabindex="-1"></a><span class="fu">plot</span>(grid.rs,density.rs,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;Growth&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Density&quot;</span>,</span>
+<span id="cb73-21"><a href="regime-switching.html#cb73-21" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(c) Mixture versus matched Gaussian&quot;</span>)</span>
+<span id="cb73-22"><a href="regime-switching.html#cb73-22" tabindex="-1"></a><span class="fu">lines</span>(grid.rs,<span class="fu">dnorm</span>(grid.rs,mean.rs,<span class="fu">sqrt</span>(variance.rs)),<span class="at">lty=</span><span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb73-23"><a href="regime-switching.html#cb73-23" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>,<span class="fu">c</span>(<span class="st">&quot;Mixture&quot;</span>,<span class="st">&quot;Matched Gaussian&quot;</span>),<span class="at">lty=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),<span class="at">bty=</span><span class="st">&quot;o&quot;</span>,<span class="at">bg=</span><span class="st">&quot;white&quot;</span>,<span class="at">box.col=</span><span class="st">&quot;white&quot;</span>)</span></code></pre></div>
+</details>
+<div class="figure"><span style="display:block;" id="fig:rs-mixture"></span>
+<img src="TimeSeries_files/figure-html/rs-mixture-1.png" alt="Same stationary marginal density, different persistence. The two upper panels show simulated observations; grey shading marks the low-mean regime. Both models have stationary regime probabilities (0.25,0.75). The lower panel compares their common theoretical mixture density with a Gaussian having the same mean and variance. Units are illustrative growth percentage points." width="95%" />
+<p class="caption">
+Figure 8.1: Same stationary marginal density, different persistence. The two upper panels show simulated observations; grey shading marks the low-mean regime. Both models have stationary regime probabilities (0.25,0.75). The lower panel compares their common theoretical mixture density with a Gaussian having the same mean and variance. Units are illustrative growth percentage points.
+</p>
+</div>
+</div>
+</div>
+<div id="rs-filter" class="section level2 hasAnchor" number="8.3">
+<h2><span class="header-section-number">8.3</span> Prediction and the Hamilton filter<a href="regime-switching.html#rs-filter" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Three probability vectors answer different questions:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Probabilities</th>
+<th align="left">Definition</th>
+<th align="left">Observations used, parameters fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Predicted</td>
+<td align="left"><span class="math inline">\(\xi_{t\mid t-1,j}=\mathbb P(s_t=j\mid\mathcal I_{t-1})\)</span></td>
+<td align="left">Through <span class="math inline">\(t-1\)</span></td>
+</tr>
+<tr class="even">
+<td align="left">Filtered</td>
+<td align="left"><span class="math inline">\(\xi_{t\mid t,j}=\mathbb P(s_t=j\mid\mathcal I_t)\)</span></td>
+<td align="left">Through <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left">Smoothed</td>
+<td align="left"><span class="math inline">\(\xi_{t\mid T,j}=\mathbb P(s_t=j\mid\mathcal I_T)\)</span></td>
+<td align="left">Through <span class="math inline">\(T\ge t\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The new observation first updates a <em>predicted</em> probability into a <em>filtered</em> probability. Future observations will later update the historical assessment through smoothing.</p>
+<p>For <span class="math inline">\(t\ge2\)</span>, total probability and the transition convention give
+<span class="math display" id="eq:rs-predict">\[\begin{equation}
+\xi_{t\mid t-1}=P&#39;\xi_{t-1\mid t-1};\qquad
+\xi_{1\mid0}=a_1.\tag{8.6}
+\end{equation}\]</span>
+For each regime, evaluate the <strong>density</strong>, not the point probability, of the new observation:
+<span class="math display">\[
+g_{j,t}=\frac1{\sigma_j}\varphi\!\left(
+\frac{y_t-c_j-\phi_jy_{t-1}}{\sigma_j}\right),
+\]</span>
+where <span class="math inline">\(\varphi\)</span> is the standard normal density. The predictive observation density and the Bayes update are
+<span class="math display" id="eq:rs-filter-update">\[\begin{equation}
+\begin{aligned}
+f_t&amp;:=f(y_t\mid\mathcal I_{t-1};\theta)
+      =\mathbf{1}&#39;(\xi_{t\mid t-1}\odot g_t),\\
+\xi_{t\mid t}&amp;=\frac{\xi_{t\mid t-1}\odot g_t}{f_t}.
+\end{aligned}\tag{8.7}
+\end{equation}\]</span></p>
+<div class="proof">
+<p><span id="unlabeled-div-22" class="proof"><em>Proof</em>. </span>For state <span class="math inline">\(j\)</span>, the joint conditional density of <span class="math inline">\((y_t,s_t=j)\)</span> is <span class="math inline">\(g_{j,t}\xi_{t\mid t-1,j}\)</span>. Summing over <span class="math inline">\(j\)</span> gives <span class="math inline">\(f_t\)</span>, and dividing that joint density by <span class="math inline">\(f_t\)</span> gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all <span class="math inline">\(K^T\)</span> regime paths.</p>
+</div>
+<p>In R, the core update is simply:</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="regime-switching.html#cb74-1" tabindex="-1"></a>predicted <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">t</span>(P) <span class="sc">%*%</span> filtered.previous)</span>
+<span id="cb74-2"><a href="regime-switching.html#cb74-2" tabindex="-1"></a>weight <span class="ot">&lt;-</span> predicted <span class="sc">*</span> <span class="fu">dnorm</span>(y.t,<span class="at">mean=</span>c<span class="sc">+</span>phi<span class="sc">*</span>y.previous,<span class="at">sd=</span>sigma)</span>
+<span id="cb74-3"><a href="regime-switching.html#cb74-3" tabindex="-1"></a>predictive.density <span class="ot">&lt;-</span> <span class="fu">sum</span>(weight)</span>
+<span id="cb74-4"><a href="regime-switching.html#cb74-4" tabindex="-1"></a>filtered <span class="ot">&lt;-</span> weight <span class="sc">/</span> predictive.density</span></code></pre></div>
+</details>
+<p>The teaching implementation in <code>R/regime-switching.R</code> performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. All functions use base R; no extra package is needed.</p>
+<div id="a-simulated-economy-infer-regimes-that-we-know" class="section level3 hasAnchor" number="8.3.1">
+<h3><span class="header-section-number">8.3.1</span> A simulated economy: infer regimes that we know<a href="regime-switching.html#a-simulated-economy-infer-regimes-that-we-know" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Generate a two-regime AR(1), with a common AR coefficient and innovation variance. Grey shading in the next figure marks the <em>true simulated regime</em>, which would not be observed in an application.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="regime-switching.html#cb75-1" tabindex="-1"></a>P.true <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">90</span>,.<span class="dv">10</span>,.<span class="dv">04</span>,.<span class="dv">96</span>),<span class="dv">2</span>,<span class="at">byrow=</span><span class="cn">TRUE</span>)</span>
+<span id="cb75-2"><a href="regime-switching.html#cb75-2" tabindex="-1"></a>c.true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">7</span>,.<span class="dv">9</span>)</span>
+<span id="cb75-3"><a href="regime-switching.html#cb75-3" tabindex="-1"></a>phi.true <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">35</span>,.<span class="dv">35</span>)</span>
+<span id="cb75-4"><a href="regime-switching.html#cb75-4" tabindex="-1"></a>sigma.true <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">6</span>,.<span class="dv">6</span>)</span>
+<span id="cb75-5"><a href="regime-switching.html#cb75-5" tabindex="-1"></a>rs.sim <span class="ot">&lt;-</span> <span class="fu">ms_simulate</span>(<span class="dv">500</span>,c.true,phi.true,sigma.true,P.true)</span>
+<span id="cb75-6"><a href="regime-switching.html#cb75-6" tabindex="-1"></a>rs.known <span class="ot">&lt;-</span> <span class="fu">ms_filter</span>(rs.sim<span class="sc">$</span>y,c.true,phi.true,sigma.true,P.true,</span>
+<span id="cb75-7"><a href="regime-switching.html#cb75-7" tabindex="-1"></a>                       <span class="at">y0=</span>rs.sim<span class="sc">$</span>y0,<span class="at">prior=</span><span class="fu">ms_stationary</span>(P.true))</span>
+<span id="cb75-8"><a href="regime-switching.html#cb75-8" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(rs.known<span class="sc">$</span>filtered)<span class="sc">-</span><span class="dv">1</span>))<span class="sc">&lt;</span><span class="fl">1e-10</span>)</span></code></pre></div>
+</details>
+<p>The initial probability choice is the conditional initialization described above. Away from the beginning of this simulated sample, the observations typically dominate that choice. The next section adds the information contained in later observations.</p>
+</div>
+</div>
+<div id="rs-smoothing" class="section level2 hasAnchor" number="8.4">
+<h2><span class="header-section-number">8.4</span> Smoothing: learning about past regimes<a href="regime-switching.html#rs-smoothing" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Filtering answers “What does information through date <span class="math inline">\(t\)</span> imply about <span class="math inline">\(s_t\)</span>?” Smoothing asks the same question using observations through a later date <span class="math inline">\(T\)</span>. A prolonged downturn observed after <span class="math inline">\(t\)</span> can change the assessment of whether a low observation at <span class="math inline">\(t\)</span> was a temporary innovation or the beginning of a low-growth spell.</p>
+<p>The smoothed probabilities do not describe the regime “with certainty.” They remain posterior probabilities under the model. Nor are they available at date <span class="math inline">\(t\)</span> for an operational forecast or trading decision.</p>
+<div class="proposition">
+<p><span id="prp:rsSmoother" class="proposition"><strong>Proposition 8.1  (Backward smoothing recursion) </strong></span>Initialize at the last observation with <span class="math inline">\(\xi_{T\mid T}\)</span>. For <span class="math inline">\(t=T-1,\ldots,1\)</span>,
+<span class="math display" id="eq:rs-smoother">\[\begin{equation}
+\xi_{t\mid T}
+=\xi_{t\mid t}\odot
+\left[P\left\{\xi_{t+1\mid T}\oslash\xi_{t+1\mid t}\right\}\right],
+\qquad \xi_{t+1\mid t}=P&#39;\xi_{t\mid t}.\tag{8.8}
+\end{equation}\]</span>
+The operator <span class="math inline">\(\oslash\)</span> denotes elementwise division. With positive transition probabilities and Gaussian densities, the denominators are positive. A state with zero predictive probability has zero posterior mass and must be handled separately in numerical implementations.</p>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-23" class="proof"><em>Proof</em>. </span>Conditional on <span class="math inline">\(s_{t+1}\)</span> and the observed history through <span class="math inline">\(t\)</span>, future observations contain no additional information about <span class="math inline">\(s_t\)</span> in this specification. Bayes’ rule therefore gives
+<span class="math display">\[
+\mathbb P(s_t=i\mid s_{t+1}=j,\mathcal I_T)
+=\frac{p_{ij}\xi_{t\mid t,i}}{\xi_{t+1\mid t,j}}.
+\]</span>
+Multiply by <span class="math inline">\(\mathbb P(s_{t+1}=j\mid\mathcal I_T)\)</span> and sum over <span class="math inline">\(j\)</span>. This produces the displayed recursion. It is the finite-state backward smoother associated with <span class="citation">Kim (<a href="#ref-Kim_1994">1994</a>)</span>.</p>
+</div>
+<p>A forward pass stores the filtered and predicted probabilities; a single backward pass then produces all the smoothed probabilities. For this observation equation the recursion is exact. General switching state-space models may additionally require approximations to mixtures of continuous latent states.</p>
+<div class="figure"><span style="display:block;" id="fig:rs-filter-smoother"></span>
+<img src="TimeSeries_files/figure-html/rs-filter-smoother-1.png" alt="Inferring a simulated low-growth regime with parameters treated as known. Top: observations, with grey shading when the true simulated state is 1. Bottom: the probability of state 1 using filtered information (solid black) and full-sample smoothed information (dashed grey). The horizontal line is 0.5. A smoothed probability can move in either direction after later observations arrive." width="95%" />
+<p class="caption">
+Figure 8.2: Inferring a simulated low-growth regime with parameters treated as known. Top: observations, with grey shading when the true simulated state is 1. Bottom: the probability of state 1 using filtered information (solid black) and full-sample smoothed information (dashed grey). The horizontal line is 0.5. A smoothed probability can move in either direction after later observations arrive.
+</p>
+</div>
+<p>Smoothing improves the mean-square estimate of a regime indicator <strong>on average</strong>, with parameters fixed, because <span class="math inline">\(\mathcal I_t\subseteq\mathcal I_T\)</span>:
+<span class="math display">\[
+\mathbb E\!\left[(\mathbf1_{\{s_t=j\}}-\xi_{t\mid T,j})^2\right]
+\le
+\mathbb E\!\left[(\mathbf1_{\{s_t=j\}}-\xi_{t\mid t,j})^2\right].
+\]</span>
+This is the conditional-expectation projection result of Chapter <a href="forecasting.html#forecasting">4</a>. It does not guarantee a correct classification at every date, or that the probability becomes more extreme after each new observation. Selecting the most probable state separately at each date also differs from finding the single most probable <em>joint path</em> of regimes.</p>
+</div>
+<div id="rs-estimation" class="section level2 hasAnchor" number="8.5">
+<h2><span class="header-section-number">8.5</span> Likelihood and estimation<a href="regime-switching.html#rs-estimation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The forward filter simultaneously provides the conditional log-likelihood:
+<span class="math display" id="eq:rs-loglik">\[\begin{equation}
+\ell_T(\theta)=\sum_{t=1}^T\log f_t,
+\qquad
+\theta=\{c_j,\phi_j,\sigma_j,p_{ij}\}.\tag{8.9}
+\end{equation}\]</span>
+It conditions on <span class="math inline">\(y_0\)</span> and the specified initial regime probabilities. A general <span class="math inline">\(K\)</span>-regime model has <span class="math inline">\(K(K-1)\)</span> free transition probabilities. With two regime intercepts, a common AR coefficient, a common variance, and two transition probabilities, there are six free parameters; allowing the two variances to differ adds one.</p>
+<div id="why-smoothing-also-helps-estimation" class="section level3 hasAnchor" number="8.5.1">
+<h3><span class="header-section-number">8.5.1</span> Why smoothing also helps estimation<a href="regime-switching.html#why-smoothing-also-helps-estimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For any trial parameter vector, smoothing yields
+<span class="math display">\[
+\gamma_{j,t}=\mathbb P(s_t=j\mid\mathcal I_T),\qquad
+\zeta_{ij,t}=\mathbb P(s_{t-1}=i,s_t=j\mid\mathcal I_T),
+\]</span>
+with, for <span class="math inline">\(t\ge2\)</span>,
+<span class="math display" id="eq:rs-pair-smooth">\[\begin{equation}
+\zeta_{ij,t}
+=\xi_{t-1\mid t-1,i}\,p_{ij}
+\frac{\xi_{t\mid T,j}}{\xi_{t\mid t-1,j}}.\tag{8.10}
+\end{equation}\]</span>
+The EM algorithm alternates an <strong>E-step</strong>, computing these posterior weights, with an <strong>M-step</strong>, improving the expected complete-data log-likelihood. For fixed initial probabilities, the latter criterion contains
+<span class="math display">\[
+\sum_{t=1}^T\sum_j\gamma_{j,t}\log g_{j,t}
++\sum_{t=2}^T\sum_{i,j}\zeta_{ij,t}\log p_{ij}.
+\]</span>
+Without parameter bounds, the transition update is
+<span class="math display">\[
+\hat p_{ij}=
+\frac{\sum_{t=2}^T\zeta_{ij,t}}
+     {\sum_{t=2}^T\gamma_{i,t-1}}.
+\]</span>
+The observation-equation update is weighted least squares, followed by a weighted residual-variance update. With switching variances and a common AR coefficient, conditional maximization steps can improve these blocks in turn; this is an ECM implementation. The observed log-likelihood should not decrease.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="regime-switching.html#cb76-1" tabindex="-1"></a>rs.fit <span class="ot">&lt;-</span> <span class="fu">fit_msar</span>(rs.sim<span class="sc">$</span>y,<span class="at">ar=</span><span class="cn">TRUE</span>,<span class="at">switching_variance=</span><span class="cn">FALSE</span>,<span class="at">starts=</span><span class="dv">6</span>)</span>
+<span id="cb76-2"><a href="regime-switching.html#cb76-2" tabindex="-1"></a><span class="fu">stopifnot</span>(rs.fit<span class="sc">$</span>converged,<span class="sc">!</span>rs.fit<span class="sc">$</span>boundary,</span>
+<span id="cb76-3"><a href="regime-switching.html#cb76-3" tabindex="-1"></a>          <span class="fu">min</span>(<span class="fu">diff</span>(rs.fit<span class="sc">$</span>history)) <span class="sc">&gt;</span> <span class="sc">-</span><span class="fl">1e-6</span>)</span>
+<span id="cb76-4"><a href="regime-switching.html#cb76-4" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb76-5"><a href="regime-switching.html#cb76-5" tabindex="-1"></a>  <span class="at">Parameter=</span><span class="fu">c</span>(<span class="st">&quot;$c_1$&quot;</span>,<span class="st">&quot;$c_2$&quot;</span>,<span class="st">&quot;$</span><span class="sc">\\</span><span class="st">phi$ (common)&quot;</span>,<span class="st">&quot;$</span><span class="sc">\\</span><span class="st">sigma$ (common)&quot;</span>),</span>
+<span id="cb76-6"><a href="regime-switching.html#cb76-6" tabindex="-1"></a>  <span class="at">True=</span><span class="fu">c</span>(c.true,phi.true[<span class="dv">1</span>],sigma.true[<span class="dv">1</span>]),</span>
+<span id="cb76-7"><a href="regime-switching.html#cb76-7" tabindex="-1"></a>  <span class="at">Estimated=</span><span class="fu">c</span>(rs.fit<span class="sc">$</span>c,rs.fit<span class="sc">$</span>phi[<span class="dv">1</span>],rs.fit<span class="sc">$</span>sigma[<span class="dv">1</span>])),<span class="at">escape=</span><span class="cn">FALSE</span>,</span>
+<span id="cb76-8"><a href="regime-switching.html#cb76-8" tabindex="-1"></a>  <span class="at">caption=</span><span class="st">&quot;Simulation: known parameters and conditional ML/EM estimates.&quot;</span>,<span class="at">digits=</span><span class="dv">3</span>)</span></code></pre></div>
+</details>
+<table>
+<caption><span id="tab:rs-estimate-simulation">Table 8.1: </span>Simulation: known parameters and conditional ML/EM estimates.</caption>
+<thead>
+<tr class="header">
+<th align="left">Parameter</th>
+<th align="right">True</th>
+<th align="right">Estimated</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><span class="math inline">\(c_1\)</span></td>
+<td align="right">-0.70</td>
+<td align="right">-0.873</td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(c_2\)</span></td>
+<td align="right">0.90</td>
+<td align="right">0.877</td>
+</tr>
+<tr class="odd">
+<td align="left"><span class="math inline">\(\phi\)</span> (common)</td>
+<td align="right">0.35</td>
+<td align="right">0.352</td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(\sigma\)</span> (common)</td>
+<td align="right">0.60</td>
+<td align="right">0.579</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="identification-initialization-and-inference" class="section level3 hasAnchor" number="8.5.2">
+<h3><span class="header-section-number">8.5.2</span> Identification, initialization, and inference<a href="regime-switching.html#identification-initialization-and-inference" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Several precautions matter in practice:</p>
+<ul>
+<li><strong>Label switching.</strong> Permuting regime names and the corresponding rows and columns of <span class="math inline">\(P\)</span> leaves the likelihood unchanged. Order intercepts for a growth model, or variances for a zero-mean volatility model, and keep that convention in tables and plots.</li>
+<li><strong>Local optima.</strong> EM increases the criterion but need not find its global maximum. Use several distinct starting values and compare converged solutions. The examples retain the largest likelihood among converged starts.</li>
+<li><strong>Degenerate solutions.</strong> A freely estimated Gaussian component can concentrate around very few observations as its variance approaches zero. The teaching routine imposes an explicit standard-deviation floor, transition probabilities between 0.005 and 0.995, and <span class="math inline">\(|\phi|\le0.98\)</span>. These are modeling constraints; if a fitted constraint binds, reconsider the specification or report it, rather than treating the result as an unconstrained regular ML estimate.</li>
+<li><strong>Initial probabilities.</strong> Holding <span class="math inline">\((1/2,1/2)&#39;\)</span> fixed makes the stated EM updates valid for that conditional likelihood. Recomputing a parameter-dependent stationary prior after every M-step would require accounting for its contribution to the maximized criterion.</li>
+<li><strong>Testing the number of regimes.</strong> Under a one-regime null, additional regime parameters and transitions are unidentified. The usual regular likelihood-ratio chi-square reference is therefore not automatic. AIC/BIC can be descriptive comparisons on the same sample, but the finite-family regularity argument in Section <a href="Univariate.html#estimARMA">2.8</a> cannot simply be transferred to this testing problem.</li>
+</ul>
+<p>Uncertainty about estimated parameters is separate from posterior uncertainty about <span class="math inline">\(s_t\)</span>. Inverse-Hessian standard errors require an identified interior model and the corresponding regularity conditions; simulation or bootstrap procedures also need to re-estimate and relabel each replication. The probabilities plotted below are plug-in probabilities, not confidence intervals for a model-free business-cycle state.</p>
+</div>
+</div>
+<div id="rs-growth-application" class="section level2 hasAnchor" number="8.6">
+<h2><span class="header-section-number">8.6</span> Application: growth regimes in U.S. real GNP<a href="regime-switching.html#rs-growth-application" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>We reuse <code>BQ</code> from Chapter <a href="VAR.html#VAR">3</a>, rather than introducing a new dataset. Its <code>Dgdp</code> column contains <strong>quarterly real-GNP log growth in percent, demeaned on either side of the historical sample break</strong>. Despite the column name, it is GNP rather than GDP. The transformation uses full-sample information. Consequently the model below identifies relative growth regimes in a transformed historical series; its probabilities are not a real-time recession-dating exercise or a literal replication of Hamilton’s original data and specification.</p>
+<p>The open reconstruction uses public U.S. government series (BEA real GNP and BLS unemployment via FRED). No new data download is required.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="regime-switching.html#cb77-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb77-2"><a href="regime-switching.html#cb77-2" tabindex="-1"></a><span class="fu">data</span>(BQ)</span>
+<span id="cb77-3"><a href="regime-switching.html#cb77-3" tabindex="-1"></a>gnp.fit <span class="ot">&lt;-</span> <span class="fu">fit_msar</span>(BQ<span class="sc">$</span>Dgdp,<span class="at">ar=</span><span class="cn">TRUE</span>,<span class="at">switching_variance=</span><span class="cn">FALSE</span>,<span class="at">starts=</span><span class="dv">8</span>)</span>
+<span id="cb77-4"><a href="regime-switching.html#cb77-4" tabindex="-1"></a>gnp.dates <span class="ot">&lt;-</span> BQ<span class="sc">$</span>Date[gnp.fit<span class="sc">$</span>index]</span>
+<span id="cb77-5"><a href="regime-switching.html#cb77-5" tabindex="-1"></a><span class="fu">stopifnot</span>(gnp.fit<span class="sc">$</span>converged,<span class="sc">!</span>gnp.fit<span class="sc">$</span>boundary)</span>
+<span id="cb77-6"><a href="regime-switching.html#cb77-6" tabindex="-1"></a>q.gnp <span class="ot">&lt;-</span> <span class="fu">ms_stationary</span>(gnp.fit<span class="sc">$</span>P)</span>
+<span id="cb77-7"><a href="regime-switching.html#cb77-7" tabindex="-1"></a>table.gnp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Regime=</span><span class="fu">c</span>(<span class="st">&quot;Lower growth&quot;</span>,<span class="st">&quot;Higher growth&quot;</span>),</span>
+<span id="cb77-8"><a href="regime-switching.html#cb77-8" tabindex="-1"></a>  <span class="at">c=</span>gnp.fit<span class="sc">$</span>c,<span class="at">phi=</span>gnp.fit<span class="sc">$</span>phi,<span class="at">sigma=</span>gnp.fit<span class="sc">$</span>sigma,</span>
+<span id="cb77-9"><a href="regime-switching.html#cb77-9" tabindex="-1"></a>  <span class="at">stay=</span><span class="fu">diag</span>(gnp.fit<span class="sc">$</span>P),<span class="at">duration=</span><span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span><span class="sc">-</span><span class="fu">diag</span>(gnp.fit<span class="sc">$</span>P)),<span class="at">q=</span>q.gnp)</span>
+<span id="cb77-10"><a href="regime-switching.html#cb77-10" tabindex="-1"></a><span class="fu">colnames</span>(table.gnp) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Regime&quot;</span>,<span class="st">&quot;$c_j$&quot;</span>,<span class="st">&quot;$</span><span class="sc">\\</span><span class="st">phi$&quot;</span>,<span class="st">&quot;$</span><span class="sc">\\</span><span class="st">sigma$&quot;</span>,</span>
+<span id="cb77-11"><a href="regime-switching.html#cb77-11" tabindex="-1"></a>                         <span class="st">&quot;$p_{jj}$&quot;</span>,<span class="st">&quot;Duration&quot;</span>,<span class="st">&quot;$q_j$&quot;</span>)</span>
+<span id="cb77-12"><a href="regime-switching.html#cb77-12" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(table.gnp,<span class="at">escape=</span><span class="cn">FALSE</span>,</span>
+<span id="cb77-13"><a href="regime-switching.html#cb77-13" tabindex="-1"></a>  <span class="at">caption=</span><span class="st">&quot;Conditional Gaussian AR(1) fitted to adjusted real-GNP growth. Duration is in quarters; the AR coefficient and innovation standard deviation are common to both regimes.&quot;</span>,<span class="at">digits=</span><span class="dv">3</span>)</span></code></pre></div>
+</details>
+<table>
+<caption><span id="tab:rs-gnp-fit">Table 8.2: </span>Conditional Gaussian AR(1) fitted to adjusted real-GNP growth. Duration is in quarters; the AR coefficient and innovation standard deviation are common to both regimes.</caption>
+<thead>
+<tr class="header">
+<th align="left">Regime</th>
+<th align="right"><span class="math inline">\(c_j\)</span></th>
+<th align="right"><span class="math inline">\(\phi\)</span></th>
+<th align="right"><span class="math inline">\(\sigma\)</span></th>
+<th align="right"><span class="math inline">\(p_{jj}\)</span></th>
+<th align="right">Duration</th>
+<th align="right"><span class="math inline">\(q_j\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Lower growth</td>
+<td align="right">-0.937</td>
+<td align="right">0.179</td>
+<td align="right">0.91</td>
+<td align="right">0.706</td>
+<td align="right">3.396</td>
+<td align="right">0.253</td>
+</tr>
+<tr class="even">
+<td align="left">Higher growth</td>
+<td align="right">0.333</td>
+<td align="right">0.179</td>
+<td align="right">0.91</td>
+<td align="right">0.900</td>
+<td align="right">10.023</td>
+<td align="right">0.747</td>
+</tr>
+</tbody>
+</table>
+<p>The lower-growth regime has the smaller fitted intercept, and its estimated expected duration is 3.4 quarters. The higher-growth duration is 10 quarters. Durations refer to fitted Markov spells, not to dates obtained by thresholding a posterior probability at 0.5. Neither intercept is itself a regime-conditional unconditional mean.</p>
+<p>For historical context, shade the <a href="https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions">NBER recession chronology</a>. Recessions begin in the month <strong>after</strong> a peak and end in the trough month. The bands are an external reference, not observations used to fit the latent states or a guarantee that low-growth probabilities will coincide with official dates.</p>
+<div class="figure"><span style="display:block;" id="fig:rs-gnp-probabilities"></span>
+<img src="TimeSeries_files/figure-html/rs-gnp-probabilities-1.png" alt="Historical real-GNP growth and model-based lower-growth probabilities. The series is the adjusted BQ reconstruction, 1948--1987; estimation conditions on its first observation. Solid black: filtered probability; dashed grey: smoothed probability. Shading shows NBER recession intervals for comparison, from the month after each peak through the trough month. Both probability series use parameters estimated on the full transformed sample; neither is a real-time published recession probability." width="95%" />
+<p class="caption">
+Figure 8.3: Historical real-GNP growth and model-based lower-growth probabilities. The series is the adjusted BQ reconstruction, 1948–1987; estimation conditions on its first observation. Solid black: filtered probability; dashed grey: smoothed probability. Shading shows NBER recession intervals for comparison, from the month after each peak through the trough month. Both probability series use parameters estimated on the full transformed sample; neither is a real-time published recession probability.
+</p>
+</div>
+<p>The smoother revises the historical assessment after later growth observations arrive. Even a filtered series computed with full-sample parameter estimates uses future data <strong>indirectly through those estimates</strong>. A genuine real-time exercise must estimate parameters and transformations from information available at each forecast origin and, when relevant, use historical data vintages.</p>
+</div>
+<div id="rs-forecasting" class="section level2 hasAnchor" number="8.7">
+<h2><span class="header-section-number">8.7</span> Forecasting when regimes are uncertain<a href="regime-switching.html#rs-forecasting" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For known parameters and <span class="math inline">\(h\ge1\)</span>, the regime forecast is
+<span class="math display">\[
+\xi_{t+h\mid t}=(P&#39;)^h\xi_{t\mid t}.
+\]</span>
+This is a prediction of the future state, not the future filtered probability after its observation has arrived. For one step, let <span class="math inline">\(a=P&#39;\xi_{t\mid t}\)</span> and <span class="math inline">\(\mu_j(y_t)=c_j+\phi_j y_t\)</span>. The predictive distribution is
+<span class="math display">\[
+f(y_{t+1}\mid\mathcal I_t)=\sum_j a_j\,
+f_{\mathcal N(\mu_j(y_t),\sigma_j^2)}(y_{t+1}).
+\]</span>
+Its mean and variance satisfy
+<span class="math display" id="eq:rs-forecast-variance">\[\begin{equation}
+\begin{aligned}
+\hat y_{t+1\mid t}&amp;=\sum_j a_j\mu_j(y_t),\\
+\mathbb Var_t(y_{t+1})&amp;=
+\underbrace{\sum_j a_j\sigma_j^2}_{\text{within-regime uncertainty}}
++\underbrace{\sum_j a_j\{\mu_j(y_t)-\hat y_{t+1\mid t}\}^2}_{\text{between-regime uncertainty}}.
+\end{aligned}\tag{8.11}
+\end{equation}\]</span>
+Discarding the second term understates forecast uncertainty whenever the possible conditional means differ. A mixture need not be Gaussian, so a mean plus or minus 1.96 standard deviations is not generally its 95% prediction interval.</p>
+<div id="exact-multi-step-moments" class="section level3 hasAnchor" number="8.7.1">
+<h3><span class="header-section-number">8.7.1</span> Exact multi-step moments<a href="regime-switching.html#exact-multi-step-moments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>At horizons beyond one period, <span class="math inline">\(y_{t+h-1}\)</span> and <span class="math inline">\(s_{t+h}\)</span> are dependent even conditional on <span class="math inline">\(\mathcal I_t\)</span>. Replacing their product by a product of marginal expectations is generally incorrect. Instead, retain the state-specific joint moments
+<span class="math display">\[
+a_{j,h}=\mathbb P(s_{t+h}=j\mid\mathcal I_t),\quad
+b_{j,h}=\mathbb E_t[y_{t+h}\mathbf1_{\{s_{t+h}=j\}}],\quad
+d_{j,h}=\mathbb E_t[y_{t+h}^2\mathbf1_{\{s_{t+h}=j\}}].
+\]</span>
+Initialize <span class="math inline">\(a_0=\xi_{t\mid t}\)</span>, <span class="math inline">\(b_0=y_t a_0\)</span>, and <span class="math inline">\(d_0=y_t^2 a_0\)</span>. Conditional independence of the new standardized innovation gives the exact recursions
+<span class="math display" id="eq:rs-forecast-moments">\[\begin{equation}
+\begin{aligned}
+a_h&amp;=P&#39;a_{h-1},\\
+b_h&amp;=c\odot a_h+\phi\odot(P&#39;b_{h-1}),\\
+d_h&amp;=(c\odot c+\sigma\odot\sigma)\odot a_h\\
+&amp;\quad+2c\odot\phi\odot(P&#39;b_{h-1})
+       +(\phi\odot\phi)\odot(P&#39;d_{h-1}).
+\end{aligned}\tag{8.12}
+\end{equation}\]</span>
+Then <span class="math inline">\(\hat y_{t+h\mid t}=\mathbf{1}&#39;b_h\)</span> and <span class="math inline">\(\mathbb Var_t(y_{t+h})=\mathbf{1}&#39;d_h-(\mathbf{1}&#39;b_h)^2\)</span>.</p>
+<p>We can also simulate the full predictive distribution: draw the current state from its <strong>filtered</strong> distribution, draw future states using <span class="math inline">\(P\)</span>, and draw new <span class="math inline">\(z_t\)</span>’s. Use simulated quantiles for non-Gaussian prediction bands.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="regime-switching.html#cb78-1" tabindex="-1"></a><span class="co"># First crossing of a predeclared uncertainty band: a rule using only past data.</span></span>
+<span id="cb78-2"><a href="regime-switching.html#cb78-2" tabindex="-1"></a><span class="co"># If no crossing has occurred by date 450, forecast at date 450.</span></span>
+<span id="cb78-3"><a href="regime-switching.html#cb78-3" tabindex="-1"></a>origin <span class="ot">&lt;-</span> <span class="dv">450</span><span class="dt">L</span></span>
+<span id="cb78-4"><a href="regime-switching.html#cb78-4" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">200</span><span class="sc">:</span><span class="dv">450</span>){</span>
+<span id="cb78-5"><a href="regime-switching.html#cb78-5" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">abs</span>(rs.known<span class="sc">$</span>filtered[t,<span class="dv">1</span>]<span class="sc">-</span>.<span class="dv">5</span>)<span class="sc">&lt;</span>.<span class="dv">15</span>){origin <span class="ot">&lt;-</span> t;<span class="cf">break</span>}</span>
+<span id="cb78-6"><a href="regime-switching.html#cb78-6" tabindex="-1"></a>}</span>
+<span id="cb78-7"><a href="regime-switching.html#cb78-7" tabindex="-1"></a>a.origin <span class="ot">&lt;-</span> rs.known<span class="sc">$</span>filtered[origin,]</span>
+<span id="cb78-8"><a href="regime-switching.html#cb78-8" tabindex="-1"></a>horizon <span class="ot">&lt;-</span> <span class="dv">18</span></span>
+<span id="cb78-9"><a href="regime-switching.html#cb78-9" tabindex="-1"></a>forecast.rs <span class="ot">&lt;-</span> <span class="fu">ms_forecast_moments</span>(rs.sim<span class="sc">$</span>y[origin],a.origin,</span>
+<span id="cb78-10"><a href="regime-switching.html#cb78-10" tabindex="-1"></a>  c.true,phi.true,sigma.true,P.true,horizon)</span>
+<span id="cb78-11"><a href="regime-switching.html#cb78-11" tabindex="-1"></a>draws.rs <span class="ot">&lt;-</span> <span class="fu">ms_forecast_draws</span>(rs.sim<span class="sc">$</span>y[origin],a.origin,</span>
+<span id="cb78-12"><a href="regime-switching.html#cb78-12" tabindex="-1"></a>  c.true,phi.true,sigma.true,P.true,horizon,<span class="at">draws=</span><span class="dv">30000</span>)</span>
+<span id="cb78-13"><a href="regime-switching.html#cb78-13" tabindex="-1"></a>quantiles.rs <span class="ot">&lt;-</span> <span class="fu">apply</span>(draws.rs,<span class="dv">2</span>,quantile,<span class="at">probs=</span><span class="fu">c</span>(.<span class="dv">05</span>,.<span class="dv">25</span>,.<span class="dv">75</span>,.<span class="dv">95</span>))</span></code></pre></div>
+</details>
+<div class="figure"><span style="display:block;" id="fig:rs-forecast-fan"></span>
+<img src="TimeSeries_files/figure-html/rs-forecast-fan-1.png" alt="Predictive fan for the simulated economy, with known parameters. The origin is selected using its filtered regime probability. Light grey: pointwise 90 percent prediction bands; darker grey: pointwise 50 percent bands. Solid black: exact conditional mean; dashed grey: one subsequent simulated realization. The bands integrate future regime switches and new innovations, but contain no parameter-estimation uncertainty and are not a simultaneous band for the whole path." width="95%" />
+<p class="caption">
+Figure 8.4: Predictive fan for the simulated economy, with known parameters. The origin is selected using its filtered regime probability. Light grey: pointwise 90 percent prediction bands; darker grey: pointwise 50 percent bands. Solid black: exact conditional mean; dashed grey: one subsequent simulated realization. The bands integrate future regime switches and new innovations, but contain no parameter-estimation uncertainty and are not a simultaneous band for the whole path.
+</p>
+</div>
+<p>The future realization is displayed only for comparison and is not used to construct the fan. In an empirical forecast, parameter estimation would add uncertainty that is omitted by this fixed-parameter simulation.</p>
+</div>
+</div>
+<div id="rs-volatility" class="section level2 hasAnchor" number="8.8">
+<h2><span class="header-section-number">8.8</span> Application: calm and turbulent currency markets<a href="regime-switching.html#rs-volatility" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A second application lets only the variance switch:
+<span class="math display">\[
+r_t=\sigma_{s_t}z_t,\qquad \sigma_1&lt;\sigma_2.
+\]</span>
+We maintain zero conditional mean as a simple return specification. Here a state labelled “turbulent” means a high fitted return variance; it is not an observed financial-crisis indicator. See <span class="citation">Ang and Timmermann (<a href="#ref-Ang_Timmermann_2012">2012</a>)</span> for broader financial applications.</p>
+<p>Use the existing <code>eurusd</code> observations to form <strong>weekly</strong> log returns. The final available quote of each ISO calendar week represents that week; using ISO week-year <code>%G</code> avoids misclassifying weeks that straddle New Year. Holidays and the sample endpoints can shorten some intervals. We retain those observed intervals without filling missing exchange-rate quotes.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="regime-switching.html#cb79-1" tabindex="-1"></a><span class="fu">data</span>(eurusd)</span>
+<span id="cb79-2"><a href="regime-switching.html#cb79-2" tabindex="-1"></a>week.key <span class="ot">&lt;-</span> <span class="fu">format</span>(eurusd<span class="sc">$</span>Date,<span class="st">&quot;%G-%V&quot;</span>)</span>
+<span id="cb79-3"><a href="regime-switching.html#cb79-3" tabindex="-1"></a>weekly.fx <span class="ot">&lt;-</span> eurusd[<span class="sc">!</span><span class="fu">duplicated</span>(week.key,<span class="at">fromLast=</span><span class="cn">TRUE</span>),]</span>
+<span id="cb79-4"><a href="regime-switching.html#cb79-4" tabindex="-1"></a>weekly.return <span class="ot">&lt;-</span> <span class="dv">100</span><span class="sc">*</span><span class="fu">diff</span>(<span class="fu">log</span>(weekly.fx<span class="sc">$</span>USD_per_EUR))</span>
+<span id="cb79-5"><a href="regime-switching.html#cb79-5" tabindex="-1"></a>weekly.dates <span class="ot">&lt;-</span> weekly.fx<span class="sc">$</span>Date[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb79-6"><a href="regime-switching.html#cb79-6" tabindex="-1"></a>fx.ms <span class="ot">&lt;-</span> <span class="fu">fit_msar</span>(weekly.return,<span class="at">ar=</span><span class="cn">FALSE</span>,<span class="at">zero_mean=</span><span class="cn">TRUE</span>,</span>
+<span id="cb79-7"><a href="regime-switching.html#cb79-7" tabindex="-1"></a>                   <span class="at">switching_variance=</span><span class="cn">TRUE</span>,<span class="at">starts=</span><span class="dv">6</span>)</span>
+<span id="cb79-8"><a href="regime-switching.html#cb79-8" tabindex="-1"></a><span class="fu">stopifnot</span>(fx.ms<span class="sc">$</span>converged,<span class="sc">!</span>fx.ms<span class="sc">$</span>boundary,fx.ms<span class="sc">$</span>sigma[<span class="dv">1</span>]<span class="sc">&lt;</span>fx.ms<span class="sc">$</span>sigma[<span class="dv">2</span>])</span>
+<span id="cb79-9"><a href="regime-switching.html#cb79-9" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">Regime=</span><span class="fu">c</span>(<span class="st">&quot;Calm&quot;</span>,<span class="st">&quot;Turbulent&quot;</span>),</span>
+<span id="cb79-10"><a href="regime-switching.html#cb79-10" tabindex="-1"></a>  <span class="at">Weekly.sd=</span>fx.ms<span class="sc">$</span>sigma,<span class="at">Stay.probability=</span><span class="fu">diag</span>(fx.ms<span class="sc">$</span>P),</span>
+<span id="cb79-11"><a href="regime-switching.html#cb79-11" tabindex="-1"></a>  <span class="at">Expected.weeks=</span><span class="dv">1</span><span class="sc">/</span>(<span class="dv">1</span><span class="sc">-</span><span class="fu">diag</span>(fx.ms<span class="sc">$</span>P))),</span>
+<span id="cb79-12"><a href="regime-switching.html#cb79-12" tabindex="-1"></a>  <span class="at">caption=</span><span class="st">&quot;Two-state variance-switching model for observed weekly EUR/USD log returns (percent).&quot;</span>,</span>
+<span id="cb79-13"><a href="regime-switching.html#cb79-13" tabindex="-1"></a>  <span class="at">digits=</span><span class="dv">3</span>)</span></code></pre></div>
+</details>
+<table>
+<caption><span id="tab:rs-fx-fit">Table 8.3: </span>Two-state variance-switching model for observed weekly EUR/USD log returns (percent).</caption>
+<thead>
+<tr class="header">
+<th align="left">Regime</th>
+<th align="right">Weekly.sd</th>
+<th align="right">Stay.probability</th>
+<th align="right">Expected.weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Calm</td>
+<td align="right">0.840</td>
+<td align="right">0.986</td>
+<td align="right">70.743</td>
+</tr>
+<tr class="even">
+<td align="left">Turbulent</td>
+<td align="right">1.485</td>
+<td align="right">0.989</td>
+<td align="right">94.519</td>
+</tr>
+</tbody>
+</table>
+<div class="figure"><span style="display:block;" id="fig:rs-fx-probabilities"></span>
+<img src="TimeSeries_files/figure-html/rs-fx-probabilities-1.png" alt="Weekly EUR/USD returns and inferred turbulent-state probabilities. Top: observed weekly log returns, in percent; shading marks dates whose smoothed turbulent-state probability exceeds 0.5. Bottom: filtered probability (solid black) and smoothed probability (dashed grey). State labels are ordered by fitted variance. The estimates use the full historical sample; the shaded classification is retrospective. Source: Board of Governors H.10 series DEXUSEU via FRED, as distributed in IdSS." width="95%" />
+<p class="caption">
+Figure 8.5: Weekly EUR/USD returns and inferred turbulent-state probabilities. Top: observed weekly log returns, in percent; shading marks dates whose smoothed turbulent-state probability exceeds 0.5. Bottom: filtered probability (solid black) and smoothed probability (dashed grey). State labels are ordered by fitted variance. The estimates use the full historical sample; the shaded classification is retrospective. Source: Board of Governors H.10 series DEXUSEU via FRED, as distributed in IdSS.
+</p>
+</div>
+<p>The model implies <span class="math inline">\(\mathbb E(r_t\mid\mathcal I_{t-1})=0\)</span>, but
+<span class="math display">\[
+\mathbb Var(r_t\mid\mathcal I_{t-1})
+=\sum_j\xi_{t\mid t-1,j}\sigma_j^2
+\]</span>
+changes as the predicted regime probabilities change. With stationary initialization, returns are a white noise and an MDS, but are generally not i.i.d. Their marginal kurtosis is
+<span class="math display">\[
+\frac{\mathbb E(r_t^4)}{\{\mathbb E(r_t^2)\}^2}
+=3\,\frac{\sum_jq_j\sigma_j^4}{(\sum_jq_j\sigma_j^2)^2}\ge3,
+\]</span>
+strictly above three when distinct variances have positive weights. This Gaussian mixture has finite moments; excess kurtosis does not mean infinite variance. Unlike GARCH, persistence here comes from an unobserved discrete state rather than a variance recursion in squared returns.</p>
+</div>
+<div id="rs-extensions" class="section level2 hasAnchor" number="8.9">
+<h2><span class="header-section-number">8.9</span> Extensions and boundaries of the framework<a href="regime-switching.html#rs-extensions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Multivariate observations.</strong> Replace the scalar Gaussian density by an <span class="math inline">\(n\)</span>-dimensional density conditional on the regime and observed lags. The finite-state prediction/update and smoothing formulas are unchanged when the observation density depends only on the current regime and observed information. Switching continuous latent states generally requires further filtering machinery.</p>
+<p><strong>Time-varying transition probabilities.</strong> Replace <span class="math inline">\(P\)</span> by a matrix <span class="math inline">\(P_t\)</span> known from information at <span class="math inline">\(t-1\)</span>, for example
+<span class="math display">\[
+\mathbb P(s_t=2\mid s_{t-1}=i,\mathcal I_{t-1})
+=\frac{\exp(\alpha_i+\beta_i x_{t-1})}
+       {1+\exp(\alpha_i+\beta_i x_{t-1})}.
+\]</span>
+Then prediction uses <span class="math inline">\(P_t&#39;\)</span>, and the backward step from <span class="math inline">\(t+1\)</span> to <span class="math inline">\(t\)</span> uses <span class="math inline">\(P_{t+1}\)</span>. Such models need not have a single time-invariant stationary distribution or geometric unconditional spell lengths. See <span class="citation">Filardo (<a href="#ref-Filardo_1994">1994</a>)</span>.</p>
+<p><strong>Threshold models.</strong> A two-regime threshold AR may instead define
+<span class="math display">\[
+s_t=1\ \text{if }y_{t-d}\le a,
+\qquad s_t=2\ \text{if }y_{t-d}&gt;a,\quad d\ge1.
+\]</span>
+Given the threshold parameters and the observed past, the regime is then known. This is an observation-driven switching rule, not an autonomous hidden Markov chain with fixed transition probabilities. Both regimes’ probabilities must sum to one; they cannot both be set to the same threshold indicator. See <span class="citation">Tsay (<a href="#ref-Tsay_1989">1989</a>)</span>.</p>
+<p><strong>Switching intercept versus switching mean.</strong> The original Hamilton business-cycle specification can be written
+<span class="math display">\[
+y_t-\mu_{s_t}=\sum_{\ell=1}^p\phi_\ell
+(y_{t-\ell}-\mu_{s_{t-\ell}})+\varepsilon_t.
+\]</span>
+Its observation density depends on the current and lagged regimes. One can augment the hidden state to <span class="math inline">\((s_t,\ldots,s_{t-p})\)</span>, with up to <span class="math inline">\(K^{p+1}\)</span> states. Applying the simple <span class="math inline">\(K\)</span>-state filter above without this augmentation would not evaluate that likelihood. The applications in this chapter deliberately use the switching-<strong>intercept</strong> model in Eq. <a href="regime-switching.html#eq:rs-ar">(8.4)</a>, rather than claiming to reproduce the original switching-mean AR(4).</p>
+<p><strong>Structural interpretation.</strong> A latent statistical regime is not automatically an exogenous policy intervention or a structural shock. Economic labels and counterfactual impulse responses require additional identifying assumptions, just as in Chapter <a href="VAR.html#VAR">3</a>.</p>
+</div>
+<div id="chapter-summary-1" class="section level2 hasAnchor" number="8.10">
+<h2><span class="header-section-number">8.10</span> Chapter summary<a href="regime-switching.html#chapter-summary-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The Markov chain describes regime persistence. The forward filter combines its transition probabilities with each observation’s conditional density and computes the likelihood. The backward smoother revises historical regime probabilities using subsequent observations. Forecasting integrates both innovation uncertainty and uncertainty about future regimes. Estimation must distinguish these state probabilities from parameter uncertainty and must confront labeling, initialization, local optima, and nonregular comparisons between different numbers of regimes.</p>
+</div>
+<div id="rs-exercises" class="section level2 hasAnchor" number="8.11">
+<h2><span class="header-section-number">8.11</span> Exercises<a href="regime-switching.html#rs-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="regime-switching.html#cb80-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps5&quot;</span>)</span></code></pre></div>
+</details>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-rs-markov-duration" class="exercise"><strong>Exercise 8.1  (Transition probabilities and duration) </strong></span><strong>PS5 | Core | Analytical</strong><br />
+Review Section <a href="regime-switching.html#rs-markov">8.1</a>.</p>
+<p>Let
+<span class="math display">\[P=\begin{pmatrix}.9&amp;.1\\.05&amp;.95\end{pmatrix}\]</span>
+use the row-stochastic convention. A filtered probability vector is <span class="math inline">\(\xi_{t\mid t}=(.8,.2)&#39;\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>Compute the stationary distribution and expected spell durations.</li>
+<li>Compute the next-period predicted probabilities.</li>
+<li>Explain why the stationary probability and the filtered probability need not agree.</li>
+<li>What changes if regime 2 becomes absorbing?</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-rs-filter-smoother" class="exercise"><strong>Exercise 8.2  (Filtering versus smoothing) </strong></span><strong>PS5 | Core | Bayesian inference</strong><br />
+Review Section <a href="regime-switching.html#rs-smoothing">8.4</a>.</p>
+<p>Consider <span class="math inline">\(y_t=c_{s_t}+z_t\)</span>, where <span class="math inline">\(c=(-1,1)&#39;\)</span>, <span class="math inline">\(z_t\overset{i.i.d.}{\sim}\mathcal N(0,1)\)</span>, and
+<span class="math display">\[P=\begin{pmatrix}.9&amp;.1\\.2&amp;.8\end{pmatrix}.\]</span>
+At the first date the predicted probabilities are <span class="math inline">\((.5,.5)&#39;\)</span>, and the observed values are <span class="math inline">\(y_1=1\)</span> and <span class="math inline">\(y_2=-1\)</span>. Treat parameters as known.</p>
+<ol style="list-style-type: decimal">
+<li>Compute <span class="math inline">\(\xi_{1\mid1}\)</span>, <span class="math inline">\(\xi_{2\mid1}\)</span> and <span class="math inline">\(\xi_{2\mid2}\)</span>.</li>
+<li>Apply the backward recursion to compute <span class="math inline">\(\xi_{1\mid2}\)</span>.</li>
+<li>Explain the direction of the revision to the probability of regime 2 at date 1.</li>
+<li>Does smoothing guarantee a correct state classification at each date? Does it use information available at date 1?</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-rs-mixture-forecast" class="exercise"><strong>Exercise 8.3  (Forecast uncertainty from latent regimes) </strong></span><strong>PS5 | Advanced | Analytical</strong><br />
+Review Section <a href="regime-switching.html#rs-forecasting">8.7</a>.</p>
+<p>Let <span class="math inline">\(y_t=c_{s_t}+0.5z_t\)</span>, where <span class="math inline">\(c=(-1,1)&#39;\)</span> and <span class="math inline">\(z_t\overset{i.i.d.}{\sim}\mathcal N(0,1)\)</span>. The transition matrix is
+<span class="math display">\[P=\begin{pmatrix}.9&amp;.1\\.05&amp;.95\end{pmatrix}.\]</span>
+At forecast origin <span class="math inline">\(t\)</span>, the predicted probabilities for date <span class="math inline">\(t+1\)</span> are <span class="math inline">\((.25,.75)&#39;\)</span>. Treat parameters as known.</p>
+<ol style="list-style-type: decimal">
+<li>Write the one-step predictive density and compute its mean and variance.</li>
+<li>What part of the variance would be omitted by averaging only the within-regime variances?</li>
+<li>Compute the regime probabilities, mean and variance for date <span class="math inline">\(t+2\)</span>.</li>
+<li>Explain how to obtain a 90% prediction interval without assuming that the predictive distribution is Gaussian.</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-rs-empirical-regimes" class="exercise"><strong>Exercise 8.4  (Historical regime inference and real-time information) </strong></span><strong>PS5 | Advanced | Empirical interpretation</strong><br />
+Review Section <a href="regime-switching.html#rs-growth-application">8.6</a>.</p>
+<p>Use the real-GNP and EUR/USD examples in this chapter.</p>
+<ol style="list-style-type: decimal">
+<li>Plot the difference between each filtered and smoothed state probability. Identify dates where later observations lead to a large historical revision.</li>
+<li>Why are the full-sample fitted filtered probabilities not a genuine real-time assessment? Discuss parameter estimates, transformations, and data vintages.</li>
+<li>Explain why a lower-growth regime need not reproduce NBER recession dates, and why posterior-threshold spells need not have the fitted expected Markov duration.</li>
+<li>In the zero-mean currency model, explain how returns can be serially uncorrelated while squared returns remain dependent. Derive the stationary marginal kurtosis.</li>
+</ol>
+</div>
+</div>
+
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Ang_Timmermann_2012" class="csl-entry">
+Ang, Andrew, and Allan Timmermann. 2012. <span>“Regime Changes and Financial Markets.”</span> <em>Annual Review of Financial Economics</em> 4: 313–37. <a href="https://doi.org/10.1146/annurev-financial-110311-101808">https://doi.org/10.1146/annurev-financial-110311-101808</a>.
+</div>
+<div id="ref-Filardo_1994" class="csl-entry">
+Filardo, Andrew J. 1994. <span>“Business-Cycle Phases and Their Transitional Dynamics.”</span> <em>Journal of Business and Economic Statistics</em> 12 (3): 299–308. <a href="https://doi.org/10.1080/07350015.1994.10524545">https://doi.org/10.1080/07350015.1994.10524545</a>.
+</div>
+<div id="ref-Hamilton_1989" class="csl-entry">
+Hamilton, James D. 1989. <span>“A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle.”</span> <em>Econometrica</em> 57 (2): 357–84. <a href="https://doi.org/10.2307/1912559">https://doi.org/10.2307/1912559</a>.
+</div>
+<div id="ref-Kim_1994" class="csl-entry">
+Kim, Chang-Jin. 1994. <span>“Dynamic Linear Models with Markov-Switching.”</span> <em>Journal of Econometrics</em> 60 (1–2): 1–22. <a href="https://doi.org/10.1016/0304-4076(94)90036-1">https://doi.org/10.1016/0304-4076(94)90036-1</a>.
+</div>
+<div id="ref-Tsay_1989" class="csl-entry">
+Tsay, Ruey S. 1989. <span>“Testing and Modeling Threshold Autoregressive Processes.”</span> <em>Journal of the American Statistical Association</em> 84 (405): 231–40. <a href="https://doi.org/10.2307/2289868">https://doi.org/10.2307/2289868</a>.
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="ARCHGARCH.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="append.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/jrenne/TimeSeries_Bookdown/edit/main/08-RegimeSwitching.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["TimeSeries.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

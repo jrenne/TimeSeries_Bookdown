@@ -202,6 +202,8 @@ course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R
 restore the recorded environment. The following R commands then select the
 course's private package installation. See the repository README for details.
 
+The chapter on \hyperref[regime-switching]{regime-switching models} adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its teaching routines use base R and the datasets already supplied by IdSS.
+
 \textbf{Useful (R) links:}
 
 \begin{itemize}
@@ -2761,7 +2763,7 @@ i_{t} & = & \rho i_{t-1} + \left[ \gamma_\pi \mathbb{E}_{t}\pi_{t+1}  + \gamma_g
 \end{equation}
 where:
 \begin{equation}
-\eta_t = 
+\eta_t =
 \left[
 \begin{array}{c}
 \eta_{\pi,t}\\
@@ -4521,6 +4523,566 @@ u_t &=& \sqrt{h_t} v_t \\
 h_t &=& \zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2,
 \end{eqnarray*}
 where \(v_t\) is a zero-mean unit-variance i.i.d. sequence independent of past information. The additional conditional-mean term requires separate stability and moment conditions; stability of the AR polynomial alone does not establish covariance stationarity of this nonlinear mean model.
+
+\chapter{Regime-switching models}\label{regime-switching}
+
+A linear AR model uses the same intercept, persistence, and innovation variance at every date. Yet an economy may alternate between sustained growth and downturns, while financial returns may alternate between relatively calm and turbulent periods. A \textbf{regime-switching model} lets some parameters depend on a discrete state \(s_t\). When the state is unobserved, inference about it becomes part of the econometric problem.
+
+The framework connects several earlier chapters. Conditional on a regime, the observation equation is an AR model (Chapter \ref{Univariate}); integrating out the regime produces a nonlinear predictor and a mixture forecast distribution (Chapter \ref{forecasting}). Switching variances provide an alternative description of volatility clustering to ARCH/GARCH (Chapter \ref{ARCHGARCH}). The models were popularized in macroeconomics by \citet{Hamilton_1989}; financial applications are surveyed by \citet{Ang_Timmermann_2012}.
+
+We will distinguish three questions: \emph{Which regime is likely now? What do later observations tell us about an earlier regime? How does uncertainty about future regimes affect forecasts?} The answers use filtering, smoothing, and prediction, respectively.
+
+\section{Markov chains and regime duration}\label{rs-markov}
+
+Let \(s_t\in\{1,\ldots,K\}\) be a first-order, time-homogeneous Markov chain. We use the \textbf{row-stochastic convention}
+\begin{equation}
+p_{ij}=\mathbb P(s_{t+1}=j\mid s_t=i),\qquad
+P=(p_{ij}),\qquad P\mathbf{1}=\mathbf{1}.\label{eq:rs-transition}
+\end{equation}
+Rows describe the current regime and columns the next regime. Thus \(p_{ij}\ge0\) and each row sums to one. Probability vectors will be \textbf{columns}, so their prediction uses \(P'\), not \(P\).
+
+For example,
+\[
+P=\begin{pmatrix}0.90&0.10\\0.05&0.95\end{pmatrix}
+\]
+implies a 10\% probability of leaving regime 1 next period and a 5\% probability of leaving regime 2. For a spell starting with entry into regime \(i\), its length \(D_i\) has distribution
+\begin{equation}
+\mathbb P(D_i=d)=p_{ii}^{d-1}(1-p_{ii}),\quad d\ge1,
+\qquad \mathbb E(D_i)=\frac1{1-p_{ii}}.\label{eq:rs-duration}
+\end{equation}
+The expected durations are therefore 10 and 20 \textbf{observation periods}. They are not necessarily calendar months: a weekly model gives durations in weeks. If \(p_{ii}=1\), the regime is absorbing and the expected spell length is infinite.
+
+A finite chain is \textbf{irreducible} if every state can eventually be reached from every other state. If it is also \textbf{aperiodic}, it has a unique stationary probability vector \(q\), with
+\begin{equation}
+P'q=q,\qquad \mathbf{1}'q=1,\qquad
+P^h\longrightarrow\mathbf{1}q'.\label{eq:rs-stationary}
+\end{equation}
+Irreducibility alone guarantees a unique stationary distribution, but aperiodicity is additionally needed for the displayed convergence from arbitrary initial probabilities. For two states with \(p_{12},p_{21}>0\),
+\[
+q=\frac1{p_{12}+p_{21}}\begin{pmatrix}p_{21}\\p_{12}\end{pmatrix}.
+\]
+The preceding numerical example gives \(q=(1/3,2/3)'\). These are long-run fractions of time, rather than posterior probabilities about a particular date. Strictly positive entries of \(P\) ensure irreducibility and aperiodicity.
+
+A reducible chain can be put in block-triangular form by \textbf{simultaneously} reordering its rows and columns: \(GPG'\) for a permutation matrix \(G\). Reducibility need not imply a unique absorbing state: there can be several closed classes. Recurring regimes should also be distinguished from a one-time structural break. An absorbing-state specification can describe a permanent switch, but does not represent recurrent expansions and contractions.
+
+\section{A Gaussian switching autoregression}\label{rs-model}
+
+\begin{definition}[Markov-switching AR(1)]
+\protect\hypertarget{def:rsAR}{}\label{def:rsAR}Consider
+\begin{equation}
+y_t=c_{s_t}+\phi_{s_t}y_{t-1}+\sigma_{s_t}z_t,
+\qquad z_t\overset{i.i.d.}{\sim}\mathcal N(0,1),\quad\sigma_j>0.\label{eq:rs-ar}
+\end{equation}
+The Markov chain is independent of the standardized innovation sequence. Its transitions are autonomous:
+\[
+\mathbb P(s_t=j\mid s_{t-1}=i,s_{t-2},\ldots,y_{t-1},y_{t-2},\ldots)=p_{ij}.
+\]
+Thus lagged observations do not change the transition probabilities once the previous state is known. This is a statement about the full conditional distribution, not merely the conditional mean of the numerical state label.
+\end{definition}
+
+Here \(c_j\) is an \textbf{intercept}, consistent with our AR notation. It is not the unconditional mean in regime \(j\). The expression \(c_j/(1-\phi_j)\) is the equilibrium mean of an AR that would remain in regime \(j\) forever; it generally differs from \(\mathbb E(y_t\mid s_t=j)\) because the process can have arrived from another regime.
+
+Write \(\mathcal I_t=\sigma(y_0,y_1,\ldots,y_t)\) for observed information. Conditional on the current state,
+\[
+y_t\mid(s_t=j,\mathcal I_{t-1})
+\sim\mathcal N(c_j+\phi_jy_{t-1},\sigma_j^2).
+\]
+Unconditionally on that state, the observation density is a mixture of these Gaussian densities. The observed \(y_t\) process is generally not itself first-order Markov: its whole observed past can matter through posterior state probabilities.
+
+For inference, first treat parameters as known and condition on an observed \(y_0\). Specify an initial vector \(a_1=\mathbb P(s_1\mid y_0)\). Choosing \(a_1=q\) is a convenient initialization, but does \textbf{not} make a fixed \(y_0\) a draw from the joint stationary distribution. The estimation examples below instead keep \(a_1=(1/2,1/2)'\) fixed throughout optimization. Both are conditional initialization choices, not exact stationary initial densities.
+
+\subsection{Stationarity and moments}\label{stationarity-and-moments}
+
+A convenient sufficient condition for a causal finite-variance stationary solution is
+\[
+\max_j|\phi_j|<1,
+\]
+together with a stationary ergodic finite-state chain and finite \(c_j,\sigma_j\). Iterating the recursion makes products of AR coefficients decay uniformly at a geometric rate; the resulting causal series converges in mean square. The solution is an ergodic function of the stationary regime/innovation history. A simulation initialized at a fixed value approaches this law; a burn-in approximates, rather than exactly reproduces, stationary initialization.
+
+This uniform contraction condition is sufficient, not necessary. A switching process can occasionally visit an individually explosive regime while remaining stable overall; strict stationarity and existence of a second moment must then be examined separately.
+
+For the finite-variance stationary solution, define the \emph{joint} moments
+\[
+m_j=\mathbb E[y_t\mathbf1_{\{s_t=j\}}],\qquad
+r_j=\mathbb E[y_t^2\mathbf1_{\{s_t=j\}}].
+\]
+Conditioning on the preceding regime gives
+\begin{equation}
+\begin{aligned}
+m&=q\odot c+\operatorname{diag}(\phi)P'm,\\
+r&=q\odot(c\odot c+\sigma\odot\sigma)
+   +2c\odot\phi\odot(P'm)
+   +\operatorname{diag}(\phi\odot\phi)P'r.
+\end{aligned}\label{eq:rs-moments}
+\end{equation}
+Here \(\odot\) means elementwise multiplication, and \(c,\phi,\sigma\) collect the regime parameters. Under uniform contraction these linear systems have unique solutions. Finally, \(\mathbb E(y_t)=\mathbf{1}'m\) and \(\mathbb Var(y_t)=\mathbf{1}'r-(\mathbf{1}'m)^2\); for \(q_j>0\), the regime-conditional mean is \(m_j/q_j\).
+
+\subsection{Same marginal distribution, different dynamics}\label{same-marginal-distribution-different-dynamics}
+
+Two processes can have the same one-date distribution and very different regime persistence. Set \(\phi_1=\phi_2=0\), \(c=(-0.6,0.8)'\), and \(\sigma_1=\sigma_2=0.5\). Compare a persistent chain with a memoryless state sequence:
+\[
+P_{\mathrm{persistent}}=
+\begin{pmatrix}.88&.12\\.04&.96\end{pmatrix},\qquad
+P_{\mathrm{mixture}}=\begin{pmatrix}.25&.75\\.25&.75\end{pmatrix}.
+\]
+Both have stationary weights \(q=(.25,.75)'\), and therefore the same stationary Gaussian-mixture density. The second model redraws a regime independently each period; the first generates long spells.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/rs-mixture-1} \caption{Same stationary marginal density, different persistence. The two upper panels show simulated observations; grey shading marks the low-mean regime. Both models have stationary regime probabilities (0.25,0.75). The lower panel compares their common theoretical mixture density with a Gaussian having the same mean and variance. Units are illustrative growth percentage points.}\label{fig:rs-mixture}
+\end{figure}
+
+\section{Prediction and the Hamilton filter}\label{rs-filter}
+
+Three probability vectors answer different questions:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Probabilities
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observations used, parameters fixed
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Predicted & \(\xi_{t\mid t-1,j}=\mathbb P(s_t=j\mid\mathcal I_{t-1})\) & Through \(t-1\) \\
+Filtered & \(\xi_{t\mid t,j}=\mathbb P(s_t=j\mid\mathcal I_t)\) & Through \(t\) \\
+Smoothed & \(\xi_{t\mid T,j}=\mathbb P(s_t=j\mid\mathcal I_T)\) & Through \(T\ge t\) \\
+\end{longtable}
+
+The new observation first updates a \emph{predicted} probability into a \emph{filtered} probability. Future observations will later update the historical assessment through smoothing.
+
+For \(t\ge2\), total probability and the transition convention give
+\begin{equation}
+\xi_{t\mid t-1}=P'\xi_{t-1\mid t-1};\qquad
+\xi_{1\mid0}=a_1.\label{eq:rs-predict}
+\end{equation}
+For each regime, evaluate the \textbf{density}, not the point probability, of the new observation:
+\[
+g_{j,t}=\frac1{\sigma_j}\varphi\!\left(
+\frac{y_t-c_j-\phi_jy_{t-1}}{\sigma_j}\right),
+\]
+where \(\varphi\) is the standard normal density. The predictive observation density and the Bayes update are
+\begin{equation}
+\begin{aligned}
+f_t&:=f(y_t\mid\mathcal I_{t-1};\theta)
+      =\mathbf{1}'(\xi_{t\mid t-1}\odot g_t),\\
+\xi_{t\mid t}&=\frac{\xi_{t\mid t-1}\odot g_t}{f_t}.
+\end{aligned}\label{eq:rs-filter-update}
+\end{equation}
+
+\begin{proof}
+For state \(j\), the joint conditional density of \((y_t,s_t=j)\) is \(g_{j,t}\xi_{t\mid t-1,j}\). Summing over \(j\) gives \(f_t\), and dividing that joint density by \(f_t\) gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all \(K^T\) regime paths.
+\end{proof}
+
+In R, the core update is simply:
+
+The teaching implementation in \texttt{R/regime-switching.R} performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. All functions use base R; no extra package is needed.
+
+\subsection{A simulated economy: infer regimes that we know}\label{a-simulated-economy-infer-regimes-that-we-know}
+
+Generate a two-regime AR(1), with a common AR coefficient and innovation variance. Grey shading in the next figure marks the \emph{true simulated regime}, which would not be observed in an application.
+
+The initial probability choice is the conditional initialization described above. Away from the beginning of this simulated sample, the observations typically dominate that choice. The next section adds the information contained in later observations.
+
+\section{Smoothing: learning about past regimes}\label{rs-smoothing}
+
+Filtering answers ``What does information through date \(t\) imply about \(s_t\)?'' Smoothing asks the same question using observations through a later date \(T\). A prolonged downturn observed after \(t\) can change the assessment of whether a low observation at \(t\) was a temporary innovation or the beginning of a low-growth spell.
+
+The smoothed probabilities do not describe the regime ``with certainty.'' They remain posterior probabilities under the model. Nor are they available at date \(t\) for an operational forecast or trading decision.
+
+\begin{proposition}[Backward smoothing recursion]
+\protect\hypertarget{prp:rsSmoother}{}\label{prp:rsSmoother}Initialize at the last observation with \(\xi_{T\mid T}\). For \(t=T-1,\ldots,1\),
+\begin{equation}
+\xi_{t\mid T}
+=\xi_{t\mid t}\odot
+ \left[P\left\{\xi_{t+1\mid T}\oslash\xi_{t+1\mid t}\right\}\right],
+\qquad \xi_{t+1\mid t}=P'\xi_{t\mid t}.\label{eq:rs-smoother}
+\end{equation}
+The operator \(\oslash\) denotes elementwise division. With positive transition probabilities and Gaussian densities, the denominators are positive. A state with zero predictive probability has zero posterior mass and must be handled separately in numerical implementations.
+\end{proposition}
+
+\begin{proof}
+Conditional on \(s_{t+1}\) and the observed history through \(t\), future observations contain no additional information about \(s_t\) in this specification. Bayes' rule therefore gives
+\[
+\mathbb P(s_t=i\mid s_{t+1}=j,\mathcal I_T)
+=\frac{p_{ij}\xi_{t\mid t,i}}{\xi_{t+1\mid t,j}}.
+\]
+Multiply by \(\mathbb P(s_{t+1}=j\mid\mathcal I_T)\) and sum over \(j\). This produces the displayed recursion. It is the finite-state backward smoother associated with \citet{Kim_1994}.
+\end{proof}
+
+A forward pass stores the filtered and predicted probabilities; a single backward pass then produces all the smoothed probabilities. For this observation equation the recursion is exact. General switching state-space models may additionally require approximations to mixtures of continuous latent states.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/rs-filter-smoother-1} \caption{Inferring a simulated low-growth regime with parameters treated as known. Top: observations, with grey shading when the true simulated state is 1. Bottom: the probability of state 1 using filtered information (solid black) and full-sample smoothed information (dashed grey). The horizontal line is 0.5. A smoothed probability can move in either direction after later observations arrive.}\label{fig:rs-filter-smoother}
+\end{figure}
+
+Smoothing improves the mean-square estimate of a regime indicator \textbf{on average}, with parameters fixed, because \(\mathcal I_t\subseteq\mathcal I_T\):
+\[
+\mathbb E\!\left[(\mathbf1_{\{s_t=j\}}-\xi_{t\mid T,j})^2\right]
+\le
+\mathbb E\!\left[(\mathbf1_{\{s_t=j\}}-\xi_{t\mid t,j})^2\right].
+\]
+This is the conditional-expectation projection result of Chapter \ref{forecasting}. It does not guarantee a correct classification at every date, or that the probability becomes more extreme after each new observation. Selecting the most probable state separately at each date also differs from finding the single most probable \emph{joint path} of regimes.
+
+\section{Likelihood and estimation}\label{rs-estimation}
+
+The forward filter simultaneously provides the conditional log-likelihood:
+\begin{equation}
+\ell_T(\theta)=\sum_{t=1}^T\log f_t,
+\qquad
+\theta=\{c_j,\phi_j,\sigma_j,p_{ij}\}.\label{eq:rs-loglik}
+\end{equation}
+It conditions on \(y_0\) and the specified initial regime probabilities. A general \(K\)-regime model has \(K(K-1)\) free transition probabilities. With two regime intercepts, a common AR coefficient, a common variance, and two transition probabilities, there are six free parameters; allowing the two variances to differ adds one.
+
+\subsection{Why smoothing also helps estimation}\label{why-smoothing-also-helps-estimation}
+
+For any trial parameter vector, smoothing yields
+\[
+\gamma_{j,t}=\mathbb P(s_t=j\mid\mathcal I_T),\qquad
+\zeta_{ij,t}=\mathbb P(s_{t-1}=i,s_t=j\mid\mathcal I_T),
+\]
+with, for \(t\ge2\),
+\begin{equation}
+\zeta_{ij,t}
+=\xi_{t-1\mid t-1,i}\,p_{ij}
+\frac{\xi_{t\mid T,j}}{\xi_{t\mid t-1,j}}.\label{eq:rs-pair-smooth}
+\end{equation}
+The EM algorithm alternates an \textbf{E-step}, computing these posterior weights, with an \textbf{M-step}, improving the expected complete-data log-likelihood. For fixed initial probabilities, the latter criterion contains
+\[
+\sum_{t=1}^T\sum_j\gamma_{j,t}\log g_{j,t}
++\sum_{t=2}^T\sum_{i,j}\zeta_{ij,t}\log p_{ij}.
+\]
+Without parameter bounds, the transition update is
+\[
+\hat p_{ij}=
+\frac{\sum_{t=2}^T\zeta_{ij,t}}
+     {\sum_{t=2}^T\gamma_{i,t-1}}.
+\]
+The observation-equation update is weighted least squares, followed by a weighted residual-variance update. With switching variances and a common AR coefficient, conditional maximization steps can improve these blocks in turn; this is an ECM implementation. The observed log-likelihood should not decrease.
+
+\begin{table}
+
+\caption{\label{tab:rs-estimate-simulation}Simulation: known parameters and conditional ML/EM estimates.}
+\centering
+\begin{tabular}[t]{l|r|r}
+\hline
+Parameter & True & Estimated\\
+\hline
+$c_1$ & -0.70 & -0.873\\
+\hline
+$c_2$ & 0.90 & 0.877\\
+\hline
+$\phi$ (common) & 0.35 & 0.352\\
+\hline
+$\sigma$ (common) & 0.60 & 0.579\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Identification, initialization, and inference}\label{identification-initialization-and-inference}
+
+Several precautions matter in practice:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Label switching.} Permuting regime names and the corresponding rows and columns of \(P\) leaves the likelihood unchanged. Order intercepts for a growth model, or variances for a zero-mean volatility model, and keep that convention in tables and plots.
+\item
+  \textbf{Local optima.} EM increases the criterion but need not find its global maximum. Use several distinct starting values and compare converged solutions. The examples retain the largest likelihood among converged starts.
+\item
+  \textbf{Degenerate solutions.} A freely estimated Gaussian component can concentrate around very few observations as its variance approaches zero. The teaching routine imposes an explicit standard-deviation floor, transition probabilities between 0.005 and 0.995, and \(|\phi|\le0.98\). These are modeling constraints; if a fitted constraint binds, reconsider the specification or report it, rather than treating the result as an unconstrained regular ML estimate.
+\item
+  \textbf{Initial probabilities.} Holding \((1/2,1/2)'\) fixed makes the stated EM updates valid for that conditional likelihood. Recomputing a parameter-dependent stationary prior after every M-step would require accounting for its contribution to the maximized criterion.
+\item
+  \textbf{Testing the number of regimes.} Under a one-regime null, additional regime parameters and transitions are unidentified. The usual regular likelihood-ratio chi-square reference is therefore not automatic. AIC/BIC can be descriptive comparisons on the same sample, but the finite-family regularity argument in Section \ref{estimARMA} cannot simply be transferred to this testing problem.
+\end{itemize}
+
+Uncertainty about estimated parameters is separate from posterior uncertainty about \(s_t\). Inverse-Hessian standard errors require an identified interior model and the corresponding regularity conditions; simulation or bootstrap procedures also need to re-estimate and relabel each replication. The probabilities plotted below are plug-in probabilities, not confidence intervals for a model-free business-cycle state.
+
+\section{Application: growth regimes in U.S. real GNP}\label{rs-growth-application}
+
+We reuse \texttt{BQ} from Chapter \ref{VAR}, rather than introducing a new dataset. Its \texttt{Dgdp} column contains \textbf{quarterly real-GNP log growth in percent, demeaned on either side of the historical sample break}. Despite the column name, it is GNP rather than GDP. The transformation uses full-sample information. Consequently the model below identifies relative growth regimes in a transformed historical series; its probabilities are not a real-time recession-dating exercise or a literal replication of Hamilton's original data and specification.
+
+The open reconstruction uses public U.S. government series (BEA real GNP and BLS unemployment via FRED). No new data download is required.
+
+\begin{table}
+
+\caption{\label{tab:rs-gnp-fit}Conditional Gaussian AR(1) fitted to adjusted real-GNP growth. Duration is in quarters; the AR coefficient and innovation standard deviation are common to both regimes.}
+\centering
+\begin{tabular}[t]{l|r|r|r|r|r|r}
+\hline
+Regime & $c_j$ & $\phi$ & $\sigma$ & $p_{jj}$ & Duration & $q_j$\\
+\hline
+Lower growth & -0.937 & 0.179 & 0.91 & 0.706 & 3.396 & 0.253\\
+\hline
+Higher growth & 0.333 & 0.179 & 0.91 & 0.900 & 10.023 & 0.747\\
+\hline
+\end{tabular}
+\end{table}
+
+The lower-growth regime has the smaller fitted intercept, and its estimated expected duration is 3.4 quarters. The higher-growth duration is 10 quarters. Durations refer to fitted Markov spells, not to dates obtained by thresholding a posterior probability at 0.5. Neither intercept is itself a regime-conditional unconditional mean.
+
+For historical context, shade the \href{https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions}{NBER recession chronology}. Recessions begin in the month \textbf{after} a peak and end in the trough month. The bands are an external reference, not observations used to fit the latent states or a guarantee that low-growth probabilities will coincide with official dates.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/rs-gnp-probabilities-1} \caption{Historical real-GNP growth and model-based lower-growth probabilities. The series is the adjusted BQ reconstruction, 1948--1987; estimation conditions on its first observation. Solid black: filtered probability; dashed grey: smoothed probability. Shading shows NBER recession intervals for comparison, from the month after each peak through the trough month. Both probability series use parameters estimated on the full transformed sample; neither is a real-time published recession probability.}\label{fig:rs-gnp-probabilities}
+\end{figure}
+
+The smoother revises the historical assessment after later growth observations arrive. Even a filtered series computed with full-sample parameter estimates uses future data \textbf{indirectly through those estimates}. A genuine real-time exercise must estimate parameters and transformations from information available at each forecast origin and, when relevant, use historical data vintages.
+
+\section{Forecasting when regimes are uncertain}\label{rs-forecasting}
+
+For known parameters and \(h\ge1\), the regime forecast is
+\[
+\xi_{t+h\mid t}=(P')^h\xi_{t\mid t}.
+\]
+This is a prediction of the future state, not the future filtered probability after its observation has arrived. For one step, let \(a=P'\xi_{t\mid t}\) and \(\mu_j(y_t)=c_j+\phi_j y_t\). The predictive distribution is
+\[
+f(y_{t+1}\mid\mathcal I_t)=\sum_j a_j\,
+ f_{\mathcal N(\mu_j(y_t),\sigma_j^2)}(y_{t+1}).
+\]
+Its mean and variance satisfy
+\begin{equation}
+\begin{aligned}
+\hat y_{t+1\mid t}&=\sum_j a_j\mu_j(y_t),\\
+\mathbb Var_t(y_{t+1})&=
+ \underbrace{\sum_j a_j\sigma_j^2}_{\text{within-regime uncertainty}}
+ +\underbrace{\sum_j a_j\{\mu_j(y_t)-\hat y_{t+1\mid t}\}^2}_{\text{between-regime uncertainty}}.
+\end{aligned}\label{eq:rs-forecast-variance}
+\end{equation}
+Discarding the second term understates forecast uncertainty whenever the possible conditional means differ. A mixture need not be Gaussian, so a mean plus or minus 1.96 standard deviations is not generally its 95\% prediction interval.
+
+\subsection{Exact multi-step moments}\label{exact-multi-step-moments}
+
+At horizons beyond one period, \(y_{t+h-1}\) and \(s_{t+h}\) are dependent even conditional on \(\mathcal I_t\). Replacing their product by a product of marginal expectations is generally incorrect. Instead, retain the state-specific joint moments
+\[
+a_{j,h}=\mathbb P(s_{t+h}=j\mid\mathcal I_t),\quad
+b_{j,h}=\mathbb E_t[y_{t+h}\mathbf1_{\{s_{t+h}=j\}}],\quad
+d_{j,h}=\mathbb E_t[y_{t+h}^2\mathbf1_{\{s_{t+h}=j\}}].
+\]
+Initialize \(a_0=\xi_{t\mid t}\), \(b_0=y_t a_0\), and \(d_0=y_t^2 a_0\). Conditional independence of the new standardized innovation gives the exact recursions
+\begin{equation}
+\begin{aligned}
+a_h&=P'a_{h-1},\\
+b_h&=c\odot a_h+\phi\odot(P'b_{h-1}),\\
+d_h&=(c\odot c+\sigma\odot\sigma)\odot a_h\\
+ &\quad+2c\odot\phi\odot(P'b_{h-1})
+       +(\phi\odot\phi)\odot(P'd_{h-1}).
+\end{aligned}\label{eq:rs-forecast-moments}
+\end{equation}
+Then \(\hat y_{t+h\mid t}=\mathbf{1}'b_h\) and \(\mathbb Var_t(y_{t+h})=\mathbf{1}'d_h-(\mathbf{1}'b_h)^2\).
+
+We can also simulate the full predictive distribution: draw the current state from its \textbf{filtered} distribution, draw future states using \(P\), and draw new \(z_t\)'s. Use simulated quantiles for non-Gaussian prediction bands.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/rs-forecast-fan-1} \caption{Predictive fan for the simulated economy, with known parameters. The origin is selected using its filtered regime probability. Light grey: pointwise 90 percent prediction bands; darker grey: pointwise 50 percent bands. Solid black: exact conditional mean; dashed grey: one subsequent simulated realization. The bands integrate future regime switches and new innovations, but contain no parameter-estimation uncertainty and are not a simultaneous band for the whole path.}\label{fig:rs-forecast-fan}
+\end{figure}
+
+The future realization is displayed only for comparison and is not used to construct the fan. In an empirical forecast, parameter estimation would add uncertainty that is omitted by this fixed-parameter simulation.
+
+\section{Application: calm and turbulent currency markets}\label{rs-volatility}
+
+A second application lets only the variance switch:
+\[
+r_t=\sigma_{s_t}z_t,\qquad \sigma_1<\sigma_2.
+\]
+We maintain zero conditional mean as a simple return specification. Here a state labelled ``turbulent'' means a high fitted return variance; it is not an observed financial-crisis indicator. See \citet{Ang_Timmermann_2012} for broader financial applications.
+
+Use the existing \texttt{eurusd} observations to form \textbf{weekly} log returns. The final available quote of each ISO calendar week represents that week; using ISO week-year \texttt{\%G} avoids misclassifying weeks that straddle New Year. Holidays and the sample endpoints can shorten some intervals. We retain those observed intervals without filling missing exchange-rate quotes.
+
+\begin{table}
+
+\caption{\label{tab:rs-fx-fit}Two-state variance-switching model for observed weekly EUR/USD log returns (percent).}
+\centering
+\begin{tabular}[t]{l|r|r|r}
+\hline
+Regime & Weekly.sd & Stay.probability & Expected.weeks\\
+\hline
+Calm & 0.840 & 0.986 & 70.743\\
+\hline
+Turbulent & 1.485 & 0.989 & 94.519\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/rs-fx-probabilities-1} \caption{Weekly EUR/USD returns and inferred turbulent-state probabilities. Top: observed weekly log returns, in percent; shading marks dates whose smoothed turbulent-state probability exceeds 0.5. Bottom: filtered probability (solid black) and smoothed probability (dashed grey). State labels are ordered by fitted variance. The estimates use the full historical sample; the shaded classification is retrospective. Source: Board of Governors H.10 series DEXUSEU via FRED, as distributed in IdSS.}\label{fig:rs-fx-probabilities}
+\end{figure}
+
+The model implies \(\mathbb E(r_t\mid\mathcal I_{t-1})=0\), but
+\[
+\mathbb Var(r_t\mid\mathcal I_{t-1})
+=\sum_j\xi_{t\mid t-1,j}\sigma_j^2
+\]
+changes as the predicted regime probabilities change. With stationary initialization, returns are a white noise and an MDS, but are generally not i.i.d. Their marginal kurtosis is
+\[
+\frac{\mathbb E(r_t^4)}{\{\mathbb E(r_t^2)\}^2}
+=3\,\frac{\sum_jq_j\sigma_j^4}{(\sum_jq_j\sigma_j^2)^2}\ge3,
+\]
+strictly above three when distinct variances have positive weights. This Gaussian mixture has finite moments; excess kurtosis does not mean infinite variance. Unlike GARCH, persistence here comes from an unobserved discrete state rather than a variance recursion in squared returns.
+
+\section{Extensions and boundaries of the framework}\label{rs-extensions}
+
+\textbf{Multivariate observations.} Replace the scalar Gaussian density by an \(n\)-dimensional density conditional on the regime and observed lags. The finite-state prediction/update and smoothing formulas are unchanged when the observation density depends only on the current regime and observed information. Switching continuous latent states generally requires further filtering machinery.
+
+\textbf{Time-varying transition probabilities.} Replace \(P\) by a matrix \(P_t\) known from information at \(t-1\), for example
+\[
+\mathbb P(s_t=2\mid s_{t-1}=i,\mathcal I_{t-1})
+=\frac{\exp(\alpha_i+\beta_i x_{t-1})}
+       {1+\exp(\alpha_i+\beta_i x_{t-1})}.
+\]
+Then prediction uses \(P_t'\), and the backward step from \(t+1\) to \(t\) uses \(P_{t+1}\). Such models need not have a single time-invariant stationary distribution or geometric unconditional spell lengths. See \citet{Filardo_1994}.
+
+\textbf{Threshold models.} A two-regime threshold AR may instead define
+\[
+s_t=1\ \text{if }y_{t-d}\le a,
+\qquad s_t=2\ \text{if }y_{t-d}>a,\quad d\ge1.
+\]
+Given the threshold parameters and the observed past, the regime is then known. This is an observation-driven switching rule, not an autonomous hidden Markov chain with fixed transition probabilities. Both regimes' probabilities must sum to one; they cannot both be set to the same threshold indicator. See \citet{Tsay_1989}.
+
+\textbf{Switching intercept versus switching mean.} The original Hamilton business-cycle specification can be written
+\[
+y_t-\mu_{s_t}=\sum_{\ell=1}^p\phi_\ell
+ (y_{t-\ell}-\mu_{s_{t-\ell}})+\varepsilon_t.
+\]
+Its observation density depends on the current and lagged regimes. One can augment the hidden state to \((s_t,\ldots,s_{t-p})\), with up to \(K^{p+1}\) states. Applying the simple \(K\)-state filter above without this augmentation would not evaluate that likelihood. The applications in this chapter deliberately use the switching-\textbf{intercept} model in Eq. \eqref{eq:rs-ar}, rather than claiming to reproduce the original switching-mean AR(4).
+
+\textbf{Structural interpretation.} A latent statistical regime is not automatically an exogenous policy intervention or a structural shock. Economic labels and counterfactual impulse responses require additional identifying assumptions, just as in Chapter \ref{VAR}.
+
+\section{Chapter summary}\label{chapter-summary-1}
+
+The Markov chain describes regime persistence. The forward filter combines its transition probabilities with each observation's conditional density and computes the likelihood. The backward smoother revises historical regime probabilities using subsequent observations. Forecasting integrates both innovation uncertainty and uncertainty about future regimes. Estimation must distinguish these state probabilities from parameter uncertainty and must confront labeling, initialization, local optima, and nonregular comparisons between different numbers of regimes.
+
+\section{Exercises}\label{rs-exercises}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[Transition probabilities and duration]
+\protect\hypertarget{exr:ex-rs-markov-duration}{}\label{exr:ex-rs-markov-duration}
+
+\textbf{PS5 \textbar{} Core \textbar{} Analytical}\\
+Review Section \ref{rs-markov}.
+
+Let
+\[P=\begin{pmatrix}.9&.1\\.05&.95\end{pmatrix}\]
+use the row-stochastic convention. A filtered probability vector is \(\xi_{t\mid t}=(.8,.2)'\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute the stationary distribution and expected spell durations.
+\item
+  Compute the next-period predicted probabilities.
+\item
+  Explain why the stationary probability and the filtered probability need not agree.
+\item
+  What changes if regime 2 becomes absorbing?
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[Filtering versus smoothing]
+\protect\hypertarget{exr:ex-rs-filter-smoother}{}\label{exr:ex-rs-filter-smoother}
+
+\textbf{PS5 \textbar{} Core \textbar{} Bayesian inference}\\
+Review Section \ref{rs-smoothing}.
+
+Consider \(y_t=c_{s_t}+z_t\), where \(c=(-1,1)'\), \(z_t\overset{i.i.d.}{\sim}\mathcal N(0,1)\), and
+\[P=\begin{pmatrix}.9&.1\\.2&.8\end{pmatrix}.\]
+At the first date the predicted probabilities are \((.5,.5)'\), and the observed values are \(y_1=1\) and \(y_2=-1\). Treat parameters as known.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute \(\xi_{1\mid1}\), \(\xi_{2\mid1}\) and \(\xi_{2\mid2}\).
+\item
+  Apply the backward recursion to compute \(\xi_{1\mid2}\).
+\item
+  Explain the direction of the revision to the probability of regime 2 at date 1.
+\item
+  Does smoothing guarantee a correct state classification at each date? Does it use information available at date 1?
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[Forecast uncertainty from latent regimes]
+\protect\hypertarget{exr:ex-rs-mixture-forecast}{}\label{exr:ex-rs-mixture-forecast}
+
+\textbf{PS5 \textbar{} Advanced \textbar{} Analytical}\\
+Review Section \ref{rs-forecasting}.
+
+Let \(y_t=c_{s_t}+0.5z_t\), where \(c=(-1,1)'\) and \(z_t\overset{i.i.d.}{\sim}\mathcal N(0,1)\). The transition matrix is
+\[P=\begin{pmatrix}.9&.1\\.05&.95\end{pmatrix}.\]
+At forecast origin \(t\), the predicted probabilities for date \(t+1\) are \((.25,.75)'\). Treat parameters as known.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Write the one-step predictive density and compute its mean and variance.
+\item
+  What part of the variance would be omitted by averaging only the within-regime variances?
+\item
+  Compute the regime probabilities, mean and variance for date \(t+2\).
+\item
+  Explain how to obtain a 90\% prediction interval without assuming that the predictive distribution is Gaussian.
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[Historical regime inference and real-time information]
+\protect\hypertarget{exr:ex-rs-empirical-regimes}{}\label{exr:ex-rs-empirical-regimes}
+
+\textbf{PS5 \textbar{} Advanced \textbar{} Empirical interpretation}\\
+Review Section \ref{rs-growth-application}.
+
+Use the real-GNP and EUR/USD examples in this chapter.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Plot the difference between each filtered and smoothed state probability. Identify dates where later observations lead to a large historical revision.
+\item
+  Why are the full-sample fitted filtered probabilities not a genuine real-time assessment? Discuss parameter estimates, transformations, and data vintages.
+\item
+  Explain why a lower-growth regime need not reproduce NBER recession dates, and why posterior-threshold spells need not have the fitted expected Markov duration.
+\item
+  In the zero-mean currency model, explain how returns can be serially uncorrelated while squared returns remain dependent. Derive the stationary marginal kurtosis.
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
 
 \chapter{Appendix}\label{append}
 
