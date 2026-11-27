@@ -64,3 +64,47 @@ projection <- cumsum(residuals(lm(errors~r)))/sqrt(n)
 near(bridge,projection,tol=3e-4)
 stopifnot(mean(bridge^2)>0)
 cat("Scientific regression checks passed: VAR/VARMA signs, covariance orientation, cumulative effects, FEVD, volatility recursion, KPSS bridge.\n")
+
+# Yule--Walker coefficients defined by indices work at small and higher orders.
+# Cross-check against the independent state-covariance (Lyapunov) calculation.
+for(phi in list(.65,c(.45,-.2),c(.4,-.15,.08))){
+  p <- length(phi); sigma2 <- 1.7
+  extend <- function(j) if(j>=1 && j<=p) phi[j] else 0
+  H <- matrix(0,p+1,p+1)
+  for(j in 0:p){
+    H[j+1,1] <- extend(j)
+    for(k in 1:p) H[j+1,k+1] <- extend(j-k)+extend(j+k)
+  }
+  gamma <- solve(diag(p+1)-H,c(sigma2,rep(0,p)))
+  A <- rbind(phi,if(p>1)cbind(diag(p-1),0))
+  if(p==1) A <- matrix(phi,1,1)
+  noise <- matrix(0,p,p);noise[1,1] <- sigma2
+  V <- matrix(solve(diag(p*p)-kronecker(A,A),as.vector(noise)),p,p)
+  Ak <- diag(p)
+  for(j in 0:p){near(gamma[j+1],(Ak%*%V)[1,1]);Ak <- Ak%*%A}
+  near(gamma/gamma[1],as.numeric(stats::ARMAacf(ar=phi,lag.max=p)))
+}
+# Beveridge--Nelson identity, including the date-zero transitory component.
+H0 <- matrix(c(1,.2,0,.8),2)
+H1 <- matrix(c(.3,.1,-.2,.4),2)
+H2 <- matrix(c(.1,-.1,.05,.2),2)
+G0 <- -H1-H2;G1 <- -H2;long <- H0+H1+H2
+set.seed(20261128)
+eps <- matrix(rnorm(2*24),2,24) # dates -1,0,...,22
+u <- function(t) G0%*%eps[,t+2]+G1%*%eps[,t+1]
+y0 <- c(4,-2);mu <- c(.1,-.05);y <- y0;total <- c(0,0)
+for(t in 1:20){
+  y <- y+mu+H0%*%eps[,t+2]+H1%*%eps[,t+1]+H2%*%eps[,t]
+  total <- total+eps[,t+2]
+  near(y,y0+t*mu+long%*%total+u(t)-u(0))
+}
+stopifnot(sum(u(0)^2)>.01)
+# JST's aggregate real GDP must combine real per-capita GDP and population.
+env <- new.env(parent=baseenv());utils::data("JST",package="IdSS",envir=env)
+d <- subset(env$JST,iso=="CHE")
+stopifnot(all(diff(d$year)==1),all(is.finite(d$rgdpmad*d$pop)),
+          all(d$rgdpmad>0),all(d$pop>0))
+growth <- diff(log(d$rgdpmad*d$pop))
+near(growth,diff(log(d$rgdpmad))+diff(log(d$pop)))
+stopifnot(max(abs(growth-diff(log(d$gdp))))>.01)
+cat("Additional checks passed: indexed Yule--Walker system, initial-condition decomposition, real-GDP construction.\n")

@@ -2,7 +2,7 @@
 
 ## Conditional heteroskedasticity
 
-Many financial and macroeconomic variables are hit by shocks whose variance is not constant through time, i.e. by *heteroskedatic* shocks. Often, the conditional variance of shocks features a persistent behavior  (volatility clustering). The observation that large shocks (in absolute value) tend to be followed by other important shocks has notably been established by @Mandelbrot_1963. Such a situation is illustrated by Figure \@ref(fig:GARCHsmireturns).
+Many financial and macroeconomic variables are hit by shocks whose variance is not constant through time, i.e. by *heteroskedastic* shocks. Often, the conditional variance of shocks features a persistent behavior  (volatility clustering). The observation that large shocks (in absolute value) tend to be followed by other important shocks has notably been established by @Mandelbrot_1963. Such a situation is illustrated by Figure \@ref(fig:GARCHsmireturns).
 
 Autoregressive Conditional Heteroskedasticity (ARCH) and its generalized version (GARCH) constitute useful tools to model such time series.
 
@@ -21,11 +21,11 @@ plot(fx$Date,fx$rms30,type="l",ylab="30-day RMS (percent)",xlab="",las=1,
      main="(b) Rolling volatility proxy")
 ```
 
-In order to test whether a times series of shocks $\{u_1,\dots,u_T\}$ features persistent conditional heteroskedasticity, a simple test has been designed by @Engle_1982. This test consists in regressing $u_t^2$ on it last $m$ lags (i.e., on $u_{t-1}^2,\dots,u_{t-m}^2$) by OLS with an intercept. Under an i.i.d. null with finite fourth moment, nondegenerate squared innovations and a correctly specified conditional-mean model, the ARCH LM statistic satisfies:
+In order to test whether a time series of shocks $\{u_1,\dots,u_T\}$ features persistent conditional heteroskedasticity, a simple test has been designed by @Engle_1982. This test consists in regressing $u_t^2$ on its last $m$ lags (i.e., on $u_{t-1}^2,\dots,u_{t-m}^2$) by OLS with an intercept. Under an i.i.d. null with finite fourth moment, nondegenerate squared innovations and a correctly specified conditional-mean model, the ARCH LM statistic satisfies:
 $$
-T \times R^2 \overset{d}{\rightarrow} \chi^2(m),
+N \times R^2 \overset{d}{\rightarrow} \chi^2(m),
 $$
-where $R^2$ is the centered $R^2$ of the OLS regression.
+where $N=T-m$ is the number of usable auxiliary-regression observations and $R^2$ is the centered $R^2$ of the OLS regression.
 
 Let us employ this test on the return series plotted in panel (a) of Figure \@ref(fig:GARCHsmireturns):
 
@@ -114,8 +114,8 @@ Let us fit an ARCH(2) model on the EUR/USD return data (panel (a) of Figure \@re
 
 * vector `theta` contains the model parameterization: first, $\zeta$, then the $\alpha_i$'s, then for GARCH models (see Subsection \@ref(GARCH) below), the $\delta_i$'s.
 * vector `x` contains the observations of the process.
-* `m` is the number of lags in the ARCH specification.
-* `r` is the number of lags in the GARCH specification (see Subsection \@ref(GARCH) below).
+* `m0` is the number of lags in the ARCH specification.
+* `r0` is the number of lags in the GARCH specification (see Subsection \@ref(GARCH) below).
 
 Function `compute.garch` returns the **negative** Gaussian log-likelihood in `logf`, together with the fitted variance path `h`. Consequently an optimizer must minimize `logf`. We maintain zero conditional mean for this return illustration. A mean equation should be fitted first or jointly if that assumption is inappropriate.
 
@@ -193,7 +193,7 @@ A finite variance of returns alone does not imply a finite variance of squared r
 
 GARCH models can also be estimated by the ML approach.Table \@ref(tab:estimGARCH2X) reports the estimated parameters when fitting a GARCH(1,1) model on the EUR/USD return dataset.
 
-Figure \@ref(fig:estimGARCH3X) compare the condiitonal standard deviations ($\sqrt{h_t}$) resulting from the ARCH(2) and the GARCH(1,1) specifications.
+Figure \@ref(fig:estimGARCH3X) compares the conditional standard deviations ($\sqrt{h_t}$) resulting from the ARCH(2) and the GARCH(1,1) specifications.
 
 ```{r estimGARCH2X,message=FALSE,echo=FALSE}
 m <- 1; r <- 1

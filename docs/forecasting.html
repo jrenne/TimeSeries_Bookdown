@@ -380,7 +380,7 @@ div.csl-indent {
 <li><a href="http://ec.europa.eu/economy_finance/eu/forecasts/index_en.htm">European Commission Economic Forecasts</a>.</li>
 </ul>
 <p>How to formalize the forecasting problem? Assume the current date is <span class="math inline">\(t\)</span>. We want to forecast the value that variable <span class="math inline">\(y_t\)</span> will take on date <span class="math inline">\(t+1\)</span> (i.e., <span class="math inline">\(y_{t+1}\)</span>) based on the observation of a set of variables gathered in vector <span class="math inline">\(x_t\)</span> (<span class="math inline">\(x_t\)</span> may contain lagged values of <span class="math inline">\(y_t\)</span>).</p>
-<p>The forecaster aims at minimizing (a function of) the forecast error. It is usal to consider the following (quadratic) loss function:
+<p>The forecaster aims at minimizing (a function of) the forecast error. It is usual to consider the following (quadratic) loss function:
 <span class="math display">\[
 \underbrace{\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)}_{\mbox{Mean square error (MSE)}}
 \]</span>
@@ -418,7 +418,7 @@ We have <span class="math inline">\(\partial f(\boldsymbol\alpha)/\partial \bold
 <span class="math display">\[
 \mathbf{b} = \left[ \underbrace{ \frac{1}{T} \sum_{t=1}^T \mathbf{x}_t\mathbf{x}_t&#39;}_{\mathbf{m}_1} \right]^{-1}\left[  \underbrace{ \frac{1}{T} \sum_{t=1}^T \mathbf{x}_t y_{t+1}}_{\mathbf{m}_2} \right].
 \]</span>
-If <span class="math inline">\(\{x_t,y_t\}\)</span> is covariance-stationary and ergodic for the second moments then the sample moments (<span class="math inline">\(\mathbf{m}_1\)</span> and <span class="math inline">\(\mathbf{m}_2\)</span>) converges in probability to the associated population moments and <span class="math inline">\(\mathbf{b} \overset{p}{\rightarrow} \boldsymbol\alpha\)</span> (where <span class="math inline">\(\boldsymbol\alpha\)</span> is defined in Eq. <a href="forecasting.html#eq:linproj">(4.2)</a>).</p>
+If <span class="math inline">\(\{x_t,y_t\}\)</span> is covariance-stationary and ergodic for the second moments then the sample moments (<span class="math inline">\(\mathbf{m}_1\)</span> and <span class="math inline">\(\mathbf{m}_2\)</span>) converge in probability to the associated population moments and <span class="math inline">\(\mathbf{b} \overset{p}{\rightarrow} \boldsymbol\alpha\)</span> (where <span class="math inline">\(\boldsymbol\alpha\)</span> is defined in Eq. <a href="forecasting.html#eq:linproj">(4.2)</a>).</p>
 <div class="example">
 <p><span id="exm:fcstMAq" class="example"><strong>Example 4.1  (Forecasting an MA(q) process) </strong></span>Consider the MA(q) process:
 <span class="math display">\[
@@ -584,11 +584,11 @@ Two methods to determine relevant specifications:</p>
 <!-- $$ -->
 <!-- Besides, for $i,j>p$, $\hat\phi_{i,i}$ and $\hat\phi_{j,j}$ are asymptotically independent. -->
 <p><strong>Assessing the performances of a forecasting model</strong></p>
-<p>Once one has fitted a model on a given dataset (of length <span class="math inline">\(T\)</span>, say), one compute MSE (mean square errors) to evaluate the performance of the model. But this MSE is the <strong>in-sample</strong> one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary <span class="math inline">\(R^2\)</span> cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.</p>
+<p>Once one has fitted a model on a given dataset (of length <span class="math inline">\(T\)</span>, say), one computes MSE (mean square errors) to evaluate the performance of the model. But this MSE is the <strong>in-sample</strong> one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary <span class="math inline">\(R^2\)</span> cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.</p>
 <p>Therefore, it is important to analyse <strong>out-of-sample</strong> performances of the forecasting model:</p>
 <ol style="list-style-type: lower-alpha">
 <li>Estimate a model on a sample of reduced size (<span class="math inline">\(1,\dots,T^*\)</span>, with <span class="math inline">\(T^*&lt;T\)</span>)</li>
-<li>Use the remaining available periods (<span class="math inline">\(T^*+1,\dots,T\)</span>) to compute <strong>out-of-sample</strong> forecasting errors (and compute their MSE). In an out-of-sample exercise, it is important to make sure that the data used to produce a forecasts (as of date <span class="math inline">\(T^*\)</span>) where indeed available on date <span class="math inline">\(T^*\)</span>.</li>
+<li>Use the remaining available periods (<span class="math inline">\(T^*+1,\dots,T\)</span>) to compute <strong>out-of-sample</strong> forecasting errors (and compute their MSE). In an out-of-sample exercise, it is important to make sure that the data used to produce a forecast (as of date <span class="math inline">\(T^*\)</span>) were indeed available on date <span class="math inline">\(T^*\)</span>.</li>
 </ol>
 <p><strong>Diebold-Mariano test</strong></p>
 <p>This test compares forecast losses under an appropriate sampling scheme. When estimated models are nested, the loss differential can have a degenerate limit under the null, and conventional DM critical values need not be valid. See <a href="https://doi.org/10.1080/07350015.2014.983236">Diebold (2015)</a>.</p>
@@ -599,16 +599,16 @@ Two methods to determine relevant specifications:</p>
 <li>If you dislike large positive errors, you may set <span class="math inline">\(L(e)=\exp(ae)-ae-1\)</span> with <span class="math inline">\(a&gt;0\)</span> (LINEX loss, provided the required moments exist).</li>
 <li>If you are concerned about both positive and negative errors (indifferently), you may set <span class="math inline">\(L(e)=e^2\)</span> (standard approach).</li>
 </ul>
-<p>Let us define the sequence <span class="math inline">\(\{d_t\}_{t=1,\dots,T} \equiv \{L(e^{A}_t)-L(e^{B}_t)\}_{t=1,\dots,T}\)</span> and assume that this sequence is covariance stationary. We consider the following null hypothesis: <span class="math inline">\(H_0:\)</span> <span class="math inline">\(\bar{d}=0\)</span>, where <span class="math inline">\(\bar{d}\)</span> denotes the population mean of the <span class="math inline">\(d_t\)</span>s. Assume a CLT for the loss differential, for example the mixing and moment conditions of Theorem <a href="Intro.html#thm:CLTcovstat">1.1</a>, and a finite positive long-run variance. Covariance stationarity alone is insufficient. Under <span class="math inline">\(H_0\)</span>, we have (Theorem <a href="Intro.html#thm:CLTcovstat">1.1</a>):
+<p>Let us define the sequence <span class="math inline">\(\{d_t\}_{t=1,\dots,T} \equiv \{L(e^{A}_t)-L(e^{B}_t)\}_{t=1,\dots,T}\)</span> and assume that this sequence is covariance stationary. We consider the following null hypothesis: <span class="math inline">\(H_0:\)</span> <span class="math inline">\(\mu_d=0\)</span>, where <span class="math inline">\(\mu_d=\mathbb E(d_t)\)</span> is the population mean and <span class="math inline">\(\bar d_T=T^{-1}\sum_t d_t\)</span> is its sample counterpart. Assume a CLT for the loss differential, for example the mixing and moment conditions of Theorem <a href="Intro.html#thm:CLTcovstat">1.1</a>, and a finite positive long-run variance. Covariance stationarity alone is insufficient. Under <span class="math inline">\(H_0\)</span>, we have (Theorem <a href="Intro.html#thm:CLTcovstat">1.1</a>):
 <span class="math display">\[
 \sqrt{T} \bar{d}_T \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right),
 \]</span><br />
 where the <span class="math inline">\(\gamma_j\)</span>s are the autocovariances of <span class="math inline">\(d_t\)</span>.</p>
-<p>Hence, assuming that <span class="math inline">\(\hat{\sigma}^2\)</span> is a consistent estimate of <span class="math inline">\(\sum_{j=-\infty}^{+\infty} \gamma_j\)</span> (for instance the one given by the Newey-West formula, see Def. <a href="Intro.html#eq:NWest">(1.6)</a>), we have, under <span class="math inline">\(H_0\)</span>:
+<p>Hence, assuming that <span class="math inline">\(\hat{\sigma}^2\)</span> is a consistent estimate of <span class="math inline">\(\sum_{j=-\infty}^{+\infty} \gamma_j\)</span> (for instance the one given by the Newey-West formula, see Eq. <a href="Intro.html#eq:NWest">(1.6)</a>), we have, under <span class="math inline">\(H_0\)</span>:
 <span class="math display">\[
 DM_T := \sqrt{T}\frac{\bar{d}_T}{\sqrt{\hat{\sigma}^2}} \overset{d}{\rightarrow}  \mathcal{N}(0,1).
 \]</span>
-<span class="math inline">\(DM_T\)</span> is the test statistics. For a test of size <span class="math inline">\(\alpha\)</span>, the critical region is:<a href="#fn9" class="footnote-ref" id="fnref9"><sup>9</sup></a>
+<span class="math inline">\(DM_T\)</span> is the test statistic. For a test of size <span class="math inline">\(\alpha\)</span>, the critical region is:<a href="#fn9" class="footnote-ref" id="fnref9"><sup>9</sup></a>
 <span class="math display">\[
 ]-\infty,-\Phi^{-1}(1-\alpha/2)] \cup [\Phi^{-1}(1-\alpha/2),+\infty[,
 \]</span>
@@ -625,28 +625,29 @@ where <span class="math inline">\(\Phi\)</span> is the c.d.f. of the standard no
 ##   as.zoo.data.frame zoo</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="forecasting.html#cb53-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">subset</span>(JST,iso<span class="sc">==</span><span class="st">&quot;CHE&quot;</span>)</span>
-<span id="cb53-2"><a href="forecasting.html#cb53-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
-<span id="cb53-3"><a href="forecasting.html#cb53-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="fu">log</span>(data<span class="sc">$</span>gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)]))</span>
-<span id="cb53-4"><a href="forecasting.html#cb53-4" tabindex="-1"></a>first.date <span class="ot">&lt;-</span> T<span class="dv">-50</span></span>
-<span id="cb53-5"><a href="forecasting.html#cb53-5" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> <span class="cn">NULL</span>; e2 <span class="ot">&lt;-</span> <span class="cn">NULL</span>;h<span class="ot">&lt;-</span><span class="dv">2</span></span>
-<span id="cb53-6"><a href="forecasting.html#cb53-6" tabindex="-1"></a><span class="cf">for</span>(T.star <span class="cf">in</span> first.date<span class="sc">:</span>(T<span class="sc">-</span>h)){</span>
-<span id="cb53-7"><a href="forecasting.html#cb53-7" tabindex="-1"></a>  estim.model<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">arima</span>(y[<span class="dv">1</span><span class="sc">:</span>T.star],<span class="at">order=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),<span class="at">method=</span><span class="st">&quot;ML&quot;</span>,<span class="at">optim.control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">2000</span>))</span>
-<span id="cb53-8"><a href="forecasting.html#cb53-8" tabindex="-1"></a>  estim.model<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">arima</span>(y[<span class="dv">1</span><span class="sc">:</span>T.star],<span class="at">order=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">2</span>),<span class="at">method=</span><span class="st">&quot;ML&quot;</span>,<span class="at">optim.control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">2000</span>))</span>
-<span id="cb53-9"><a href="forecasting.html#cb53-9" tabindex="-1"></a>  <span class="fu">stopifnot</span>(estim.model<span class="fl">.1</span><span class="sc">$</span>code <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span>, estim.model<span class="fl">.2</span><span class="sc">$</span>code <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span>)</span>
-<span id="cb53-10"><a href="forecasting.html#cb53-10" tabindex="-1"></a>  e1 <span class="ot">&lt;-</span> <span class="fu">c</span>(e1,y[T.star<span class="sc">+</span>h] <span class="sc">-</span> <span class="fu">predict</span>(estim.model<span class="fl">.1</span>,<span class="at">n.ahead=</span>h)<span class="sc">$</span>pred[h])</span>
-<span id="cb53-11"><a href="forecasting.html#cb53-11" tabindex="-1"></a>  e2 <span class="ot">&lt;-</span> <span class="fu">c</span>(e2,y[T.star<span class="sc">+</span>h] <span class="sc">-</span> <span class="fu">predict</span>(estim.model<span class="fl">.2</span>,<span class="at">n.ahead=</span>h)<span class="sc">$</span>pred[h])</span>
-<span id="cb53-12"><a href="forecasting.html#cb53-12" tabindex="-1"></a>}</span>
-<span id="cb53-13"><a href="forecasting.html#cb53-13" tabindex="-1"></a>res.DM <span class="ot">&lt;-</span> <span class="fu">dm.test</span>(e1,e2,<span class="at">h =</span> h,<span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span>
-<span id="cb53-14"><a href="forecasting.html#cb53-14" tabindex="-1"></a>res.DM</span></code></pre></div>
+<span id="cb53-2"><a href="forecasting.html#cb53-2" tabindex="-1"></a>data<span class="sc">$</span>real.gdp <span class="ot">&lt;-</span> data<span class="sc">$</span>rgdpmad <span class="sc">*</span> data<span class="sc">$</span>pop</span>
+<span id="cb53-3"><a href="forecasting.html#cb53-3" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
+<span id="cb53-4"><a href="forecasting.html#cb53-4" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="fu">log</span>(data<span class="sc">$</span>real.gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>real.gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)]))</span>
+<span id="cb53-5"><a href="forecasting.html#cb53-5" tabindex="-1"></a>first.date <span class="ot">&lt;-</span> T<span class="dv">-50</span></span>
+<span id="cb53-6"><a href="forecasting.html#cb53-6" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> <span class="cn">NULL</span>; e2 <span class="ot">&lt;-</span> <span class="cn">NULL</span>;h<span class="ot">&lt;-</span><span class="dv">2</span></span>
+<span id="cb53-7"><a href="forecasting.html#cb53-7" tabindex="-1"></a><span class="cf">for</span>(T.star <span class="cf">in</span> first.date<span class="sc">:</span>(T<span class="sc">-</span>h)){</span>
+<span id="cb53-8"><a href="forecasting.html#cb53-8" tabindex="-1"></a>  estim.model<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">arima</span>(y[<span class="dv">1</span><span class="sc">:</span>T.star],<span class="at">order=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),<span class="at">method=</span><span class="st">&quot;ML&quot;</span>,<span class="at">optim.control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">2000</span>))</span>
+<span id="cb53-9"><a href="forecasting.html#cb53-9" tabindex="-1"></a>  estim.model<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">arima</span>(y[<span class="dv">1</span><span class="sc">:</span>T.star],<span class="at">order=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">2</span>),<span class="at">method=</span><span class="st">&quot;ML&quot;</span>,<span class="at">optim.control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">2000</span>))</span>
+<span id="cb53-10"><a href="forecasting.html#cb53-10" tabindex="-1"></a>  <span class="fu">stopifnot</span>(estim.model<span class="fl">.1</span><span class="sc">$</span>code <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span>, estim.model<span class="fl">.2</span><span class="sc">$</span>code <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span>)</span>
+<span id="cb53-11"><a href="forecasting.html#cb53-11" tabindex="-1"></a>  e1 <span class="ot">&lt;-</span> <span class="fu">c</span>(e1,y[T.star<span class="sc">+</span>h] <span class="sc">-</span> <span class="fu">predict</span>(estim.model<span class="fl">.1</span>,<span class="at">n.ahead=</span>h)<span class="sc">$</span>pred[h])</span>
+<span id="cb53-12"><a href="forecasting.html#cb53-12" tabindex="-1"></a>  e2 <span class="ot">&lt;-</span> <span class="fu">c</span>(e2,y[T.star<span class="sc">+</span>h] <span class="sc">-</span> <span class="fu">predict</span>(estim.model<span class="fl">.2</span>,<span class="at">n.ahead=</span>h)<span class="sc">$</span>pred[h])</span>
+<span id="cb53-13"><a href="forecasting.html#cb53-13" tabindex="-1"></a>}</span>
+<span id="cb53-14"><a href="forecasting.html#cb53-14" tabindex="-1"></a>res.DM <span class="ot">&lt;-</span> <span class="fu">dm.test</span>(e1,e2,<span class="at">h =</span> h,<span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span>
+<span id="cb53-15"><a href="forecasting.html#cb53-15" tabindex="-1"></a>res.DM</span></code></pre></div>
 </details>
 <pre><code>## 
 ##  Diebold-Mariano Test
 ## 
 ## data:  e1e2
-## DM = -0.82989, Forecast horizon = 2, Loss function power = 2, p-value =
-## 0.7946
+## DM = -1.2703, Forecast horizon = 2, Loss function power = 2, p-value =
+## 0.8949
 ## alternative hypothesis: greater</code></pre>
-<p>With <code>alternative = "greater"</code> The alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is 0.795. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.</p>
+<p>With <code>alternative = "greater"</code> The alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is 0.895. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.</p>
 <p>Assume now that we want to compare the AR(1) process to a VAR model (see Def. <a href="VAR.html#def:SVAR">3.1</a>). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation rate.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="forecasting.html#cb55-1" tabindex="-1"></a><span class="fu">library</span>(vars)</span>
@@ -664,10 +665,10 @@ where <span class="math inline">\(\Phi\)</span> is the c.d.f. of the standard no
 ##  Diebold-Mariano Test
 ## 
 ## data:  e1e3
-## DM = -0.11555, Forecast horizon = 2, Loss function power = 2, p-value =
-## 0.5458
+## DM = 1.1481, Forecast horizon = 2, Loss function power = 2, p-value =
+## 0.1283
 ## alternative hypothesis: greater</code></pre>
-<p>The VAR comparison also involves nested forecasting restrictions, so the conventional DM p-value has the same qualification. The sample MSEs are 8.532^{-4} (AR), 8.676^{-4} (ARMA), and 8.574^{-4} (VAR); these are realized scores on this evaluation sample, not proofs of population dominance.</p>
+<p>The VAR comparison also involves nested forecasting restrictions, so the conventional DM p-value has the same qualification. The sample MSEs are 5.194^{-4} (AR), 5.645^{-4} (ARMA), and 4.419^{-4} (VAR); these are realized scores on this evaluation sample, not proofs of population dominance.</p>
 </div>
 <div id="forecasting-exercises" class="section level2 hasAnchor" number="4.1">
 <h2><span class="header-section-number">4.1</span> Exercise<a href="forecasting.html#forecasting-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -812,7 +813,7 @@ Jordà, Òscar, Moritz Schularick, and Alan M. Taylor. 2017. <span>“<span clas
 <ol start="7">
 <li id="fn7"><p>In its inflation report, the Bank of England displays charts showing the conditional distribution of future inflation, called fan charts. This fan charts show the uncertainty associated with future inflation. See <a href="https://www.bankofengland.co.uk/quarterly-bulletin/1998/q1/the-inflation-report-projections-understanding-the-fan-chart">this page</a>.<a href="forecasting.html#fnref7" class="footnote-back">↩︎</a></p></li>
 <li id="fn8"><p>The present reasoning relies on the assumption that the <span class="math inline">\(\varepsilon_t\)</span>’s are observed. But this is generally not the case in practice, where the <span class="math inline">\(\varepsilon_t\)</span>’s generally have to be estimated.<a href="forecasting.html#fnref8" class="footnote-back">↩︎</a></p></li>
-<li id="fn9"><p>This <a href="https://jrenne.shinyapps.io/tests/">ShinyApp application</a> illustrates the notion of statistical test (illustrating the p-value and the cirtical region, in particular).<a href="forecasting.html#fnref9" class="footnote-back">↩︎</a></p></li>
+<li id="fn9"><p>This <a href="https://jrenne.shinyapps.io/tests/">ShinyApp application</a> illustrates the notion of statistical test (illustrating the p-value and the critical region, in particular).<a href="forecasting.html#fnref9" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

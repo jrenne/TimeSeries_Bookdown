@@ -372,7 +372,7 @@ div.csl-indent {
 <h1><span class="header-section-number">Chapter 7</span> ARCH and GARCH models<a href="ARCHGARCH.html#ARCHGARCH" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="conditional-heteroskedasticity" class="section level2 hasAnchor" number="7.1">
 <h2><span class="header-section-number">7.1</span> Conditional heteroskedasticity<a href="ARCHGARCH.html#conditional-heteroskedasticity" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Many financial and macroeconomic variables are hit by shocks whose variance is not constant through time, i.e. by <em>heteroskedatic</em> shocks. Often, the conditional variance of shocks features a persistent behavior (volatility clustering). The observation that large shocks (in absolute value) tend to be followed by other important shocks has notably been established by <span class="citation">Mandelbrot (<a href="#ref-Mandelbrot_1963">1963</a>)</span>. Such a situation is illustrated by Figure <a href="ARCHGARCH.html#fig:GARCHsmireturns">7.1</a>.</p>
+<p>Many financial and macroeconomic variables are hit by shocks whose variance is not constant through time, i.e. by <em>heteroskedastic</em> shocks. Often, the conditional variance of shocks features a persistent behavior (volatility clustering). The observation that large shocks (in absolute value) tend to be followed by other important shocks has notably been established by <span class="citation">Mandelbrot (<a href="#ref-Mandelbrot_1963">1963</a>)</span>. Such a situation is illustrated by Figure <a href="ARCHGARCH.html#fig:GARCHsmireturns">7.1</a>.</p>
 <p>Autoregressive Conditional Heteroskedasticity (ARCH) and its generalized version (GARCH) constitute useful tools to model such time series.</p>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:GARCHsmireturns"></span>
 <img src="TimeSeries_files/figure-html/GARCHsmireturns-1.png" alt="EUR/USD returns and volatility clustering: (a) daily log returns, $100\Delta\log(S_t)$, in percent; (b) 30-day rolling root mean square of daily returns, used as a descriptive volatility measure. Periods of large absolute returns coincide with sustained increases in the rolling measure. Source: Board of Governors of the Federal Reserve System, H.10 series DEXUSEU, retrieved from FRED; 5 January 1999–31 December 2025." width="100%" />
@@ -380,20 +380,20 @@ div.csl-indent {
 Figure 7.1: EUR/USD returns and volatility clustering: (a) daily log returns, <span class="math inline">\(100\Delta\log(S_t)\)</span>, in percent; (b) 30-day rolling root mean square of daily returns, used as a descriptive volatility measure. Periods of large absolute returns coincide with sustained increases in the rolling measure. Source: Board of Governors of the Federal Reserve System, H.10 series DEXUSEU, retrieved from FRED; 5 January 1999–31 December 2025.
 </p>
 </div>
-<p>In order to test whether a times series of shocks <span class="math inline">\(\{u_1,\dots,u_T\}\)</span> features persistent conditional heteroskedasticity, a simple test has been designed by <span class="citation">Engle (<a href="#ref-Engle_1982">1982</a>)</span>. This test consists in regressing <span class="math inline">\(u_t^2\)</span> on it last <span class="math inline">\(m\)</span> lags (i.e., on <span class="math inline">\(u_{t-1}^2,\dots,u_{t-m}^2\)</span>) by OLS with an intercept. Under an i.i.d. null with finite fourth moment, nondegenerate squared innovations and a correctly specified conditional-mean model, the ARCH LM statistic satisfies:
+<p>In order to test whether a time series of shocks <span class="math inline">\(\{u_1,\dots,u_T\}\)</span> features persistent conditional heteroskedasticity, a simple test has been designed by <span class="citation">Engle (<a href="#ref-Engle_1982">1982</a>)</span>. This test consists in regressing <span class="math inline">\(u_t^2\)</span> on its last <span class="math inline">\(m\)</span> lags (i.e., on <span class="math inline">\(u_{t-1}^2,\dots,u_{t-m}^2\)</span>) by OLS with an intercept. Under an i.i.d. null with finite fourth moment, nondegenerate squared innovations and a correctly specified conditional-mean model, the ARCH LM statistic satisfies:
 <span class="math display">\[
-T \times R^2 \overset{d}{\rightarrow} \chi^2(m),
+N \times R^2 \overset{d}{\rightarrow} \chi^2(m),
 \]</span>
-where <span class="math inline">\(R^2\)</span> is the centered <span class="math inline">\(R^2\)</span> of the OLS regression.</p>
+where <span class="math inline">\(N=T-m\)</span> is the number of usable auxiliary-regression observations and <span class="math inline">\(R^2\)</span> is the centered <span class="math inline">\(R^2\)</span> of the OLS regression.</p>
 <p>Let us employ this test on the return series plotted in panel (a) of Figure <a href="ARCHGARCH.html#fig:GARCHsmireturns">7.1</a>:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="ARCHGARCH.html#cb70-1" tabindex="-1"></a>u <span class="ot">&lt;-</span> fx<span class="sc">$</span>r<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb70-2"><a href="ARCHGARCH.html#cb70-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">length</span>(u)</span>
-<span id="cb70-3"><a href="ARCHGARCH.html#cb70-3" tabindex="-1"></a>u_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,u[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb70-4"><a href="ARCHGARCH.html#cb70-4" tabindex="-1"></a>u_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,u[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
-<span id="cb70-5"><a href="ARCHGARCH.html#cb70-5" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(u <span class="sc">~</span> u_1 <span class="sc">+</span> u_2)</span>
-<span id="cb70-6"><a href="ARCHGARCH.html#cb70-6" tabindex="-1"></a>test.stat <span class="ot">&lt;-</span> <span class="fu">nobs</span>(eq)<span class="sc">*</span><span class="fu">summary</span>(eq)<span class="sc">$</span>r.squared</span>
-<span id="cb70-7"><a href="ARCHGARCH.html#cb70-7" tabindex="-1"></a>pvalue <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pchisq</span>(<span class="at">q =</span> test.stat,<span class="at">df=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="ARCHGARCH.html#cb67-1" tabindex="-1"></a>u <span class="ot">&lt;-</span> fx<span class="sc">$</span>r<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb67-2"><a href="ARCHGARCH.html#cb67-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">length</span>(u)</span>
+<span id="cb67-3"><a href="ARCHGARCH.html#cb67-3" tabindex="-1"></a>u_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,u[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb67-4"><a href="ARCHGARCH.html#cb67-4" tabindex="-1"></a>u_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,u[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
+<span id="cb67-5"><a href="ARCHGARCH.html#cb67-5" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(u <span class="sc">~</span> u_1 <span class="sc">+</span> u_2)</span>
+<span id="cb67-6"><a href="ARCHGARCH.html#cb67-6" tabindex="-1"></a>test.stat <span class="ot">&lt;-</span> <span class="fu">nobs</span>(eq)<span class="sc">*</span><span class="fu">summary</span>(eq)<span class="sc">$</span>r.squared</span>
+<span id="cb67-7"><a href="ARCHGARCH.html#cb67-7" tabindex="-1"></a>pvalue <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pchisq</span>(<span class="at">q =</span> test.stat,<span class="at">df=</span><span class="dv">2</span>)</span></code></pre></div>
 </details>
 <p>The p-value is extremely close to zero. This rejects the no-ARCH restriction in this auxiliary regression. It is evidence of dependence in squared returns, not a test of every feature of an i.i.d. distribution.</p>
 </div>
@@ -461,28 +461,28 @@ where <span class="math inline">\(\theta\)</span>, the vector of unknown paramet
 <ul>
 <li>vector <code>theta</code> contains the model parameterization: first, <span class="math inline">\(\zeta\)</span>, then the <span class="math inline">\(\alpha_i\)</span>’s, then for GARCH models (see Subsection <a href="ARCHGARCH.html#GARCH">7.3</a> below), the <span class="math inline">\(\delta_i\)</span>’s.</li>
 <li>vector <code>x</code> contains the observations of the process.</li>
-<li><code>m</code> is the number of lags in the ARCH specification.</li>
-<li><code>r</code> is the number of lags in the GARCH specification (see Subsection <a href="ARCHGARCH.html#GARCH">7.3</a> below).</li>
+<li><code>m0</code> is the number of lags in the ARCH specification.</li>
+<li><code>r0</code> is the number of lags in the GARCH specification (see Subsection <a href="ARCHGARCH.html#GARCH">7.3</a> below).</li>
 </ul>
 <p>Function <code>compute.garch</code> returns the <strong>negative</strong> Gaussian log-likelihood in <code>logf</code>, together with the fitted variance path <code>h</code>. Consequently an optimizer must minimize <code>logf</code>. We maintain zero conditional mean for this return illustration. A mean equation should be fitted first or jointly if that assumption is inappropriate.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="ARCHGARCH.html#cb71-1" tabindex="-1"></a>loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(theta,x,m,r){</span>
-<span id="cb71-2"><a href="ARCHGARCH.html#cb71-2" tabindex="-1"></a>  <span class="co"># first parameter of theta: zeta</span></span>
-<span id="cb71-3"><a href="ARCHGARCH.html#cb71-3" tabindex="-1"></a>  <span class="co"># next: alpha&#39;s (ARCH)</span></span>
-<span id="cb71-4"><a href="ARCHGARCH.html#cb71-4" tabindex="-1"></a>  <span class="co"># next: delta&#39;s (GARCH)</span></span>
-<span id="cb71-5"><a href="ARCHGARCH.html#cb71-5" tabindex="-1"></a>  Garch <span class="ot">&lt;-</span> <span class="fu">compute.garch</span>(theta,x,m,r)</span>
-<span id="cb71-6"><a href="ARCHGARCH.html#cb71-6" tabindex="-1"></a>  <span class="fu">return</span>(Garch<span class="sc">$</span>logf) <span class="co"># negative log likelihood</span></span>
-<span id="cb71-7"><a href="ARCHGARCH.html#cb71-7" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="ARCHGARCH.html#cb68-1" tabindex="-1"></a>loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(theta,x,m,r){</span>
+<span id="cb68-2"><a href="ARCHGARCH.html#cb68-2" tabindex="-1"></a>  <span class="co"># first parameter of theta: zeta</span></span>
+<span id="cb68-3"><a href="ARCHGARCH.html#cb68-3" tabindex="-1"></a>  <span class="co"># next: alpha&#39;s (ARCH)</span></span>
+<span id="cb68-4"><a href="ARCHGARCH.html#cb68-4" tabindex="-1"></a>  <span class="co"># next: delta&#39;s (GARCH)</span></span>
+<span id="cb68-5"><a href="ARCHGARCH.html#cb68-5" tabindex="-1"></a>  Garch <span class="ot">&lt;-</span> <span class="fu">compute.garch</span>(theta,x,m,r)</span>
+<span id="cb68-6"><a href="ARCHGARCH.html#cb68-6" tabindex="-1"></a>  <span class="fu">return</span>(Garch<span class="sc">$</span>logf) <span class="co"># negative log likelihood</span></span>
+<span id="cb68-7"><a href="ARCHGARCH.html#cb68-7" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <p>The course helper below optimizes unconstrained transformed parameters: a logarithm ensures <span class="math inline">\(\zeta&gt;0\)</span> and a softmax ensures nonnegative lag coefficients whose sum is strictly below one. It stops on nonconvergence or invalid information matrices and transforms the sandwich covariance back to the reported parameterization.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="ARCHGARCH.html#cb72-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/volatility-fit.R&quot;</span>)</span>
-<span id="cb72-2"><a href="ARCHGARCH.html#cb72-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="dv">2</span>; r <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb72-3"><a href="ARCHGARCH.html#cb72-3" tabindex="-1"></a>fit.arch <span class="ot">&lt;-</span> <span class="fu">fit_course_volatility</span>(fx<span class="sc">$</span>r,m,r)</span>
-<span id="cb72-4"><a href="ARCHGARCH.html#cb72-4" tabindex="-1"></a>estim.param <span class="ot">&lt;-</span> fit.arch<span class="sc">$</span>par</span>
-<span id="cb72-5"><a href="ARCHGARCH.html#cb72-5" tabindex="-1"></a>std.dev <span class="ot">&lt;-</span> fit.arch<span class="sc">$</span>se</span>
-<span id="cb72-6"><a href="ARCHGARCH.html#cb72-6" tabindex="-1"></a>t.stat <span class="ot">&lt;-</span> estim.param<span class="sc">/</span>std.dev</span>
-<span id="cb72-7"><a href="ARCHGARCH.html#cb72-7" tabindex="-1"></a><span class="fu">stopifnot</span>(fit.arch<span class="sc">$</span>convergence<span class="sc">==</span><span class="dv">0</span><span class="dt">L</span>,fit.arch<span class="sc">$</span>persistence<span class="sc">&lt;</span><span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="ARCHGARCH.html#cb69-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/volatility-fit.R&quot;</span>)</span>
+<span id="cb69-2"><a href="ARCHGARCH.html#cb69-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="dv">2</span>; r <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb69-3"><a href="ARCHGARCH.html#cb69-3" tabindex="-1"></a>fit.arch <span class="ot">&lt;-</span> <span class="fu">fit_course_volatility</span>(fx<span class="sc">$</span>r,m,r)</span>
+<span id="cb69-4"><a href="ARCHGARCH.html#cb69-4" tabindex="-1"></a>estim.param <span class="ot">&lt;-</span> fit.arch<span class="sc">$</span>par</span>
+<span id="cb69-5"><a href="ARCHGARCH.html#cb69-5" tabindex="-1"></a>std.dev <span class="ot">&lt;-</span> fit.arch<span class="sc">$</span>se</span>
+<span id="cb69-6"><a href="ARCHGARCH.html#cb69-6" tabindex="-1"></a>t.stat <span class="ot">&lt;-</span> estim.param<span class="sc">/</span>std.dev</span>
+<span id="cb69-7"><a href="ARCHGARCH.html#cb69-7" tabindex="-1"></a><span class="fu">stopifnot</span>(fit.arch<span class="sc">$</span>convergence<span class="sc">==</span><span class="dv">0</span><span class="dt">L</span>,fit.arch<span class="sc">$</span>persistence<span class="sc">&lt;</span><span class="dv">1</span>)</span></code></pre></div>
 </details>
 <p>Table <a href="ARCHGARCH.html#tab:estimGARCH2">7.1</a> reports Gaussian quasi-likelihood estimates with sandwich standard errors. They allow non-Gaussian innovation kurtosis under correct conditional-variance specification and the usual moment/interior regularity assumptions. Symmetric Wald inference for zero ARCH coefficients is nonstandard at the positivity boundary. Figure <a href="ARCHGARCH.html#fig:estimGARCH3">7.2</a> shows <span class="math inline">\(\pm1.96\sqrt{\hat h_t}\)</span>: nominal Gaussian conditional return prediction bands, not confidence intervals for volatility. They omit parameter uncertainty and need not have 95% coverage for heavy-tailed returns.</p>
 <table>
@@ -552,7 +552,7 @@ with missing coefficients set to zero. This is a weak ARMA representation of squ
 \]</span>
 A finite variance of returns alone does not imply a finite variance of squared returns.</p>
 <p>GARCH models can also be estimated by the ML approach.Table <a href="ARCHGARCH.html#tab:estimGARCH2X">7.2</a> reports the estimated parameters when fitting a GARCH(1,1) model on the EUR/USD return dataset.</p>
-<p>Figure <a href="ARCHGARCH.html#fig:estimGARCH3X">7.3</a> compare the condiitonal standard deviations (<span class="math inline">\(\sqrt{h_t}\)</span>) resulting from the ARCH(2) and the GARCH(1,1) specifications.</p>
+<p>Figure <a href="ARCHGARCH.html#fig:estimGARCH3X">7.3</a> compares the conditional standard deviations (<span class="math inline">\(\sqrt{h_t}\)</span>) resulting from the ARCH(2) and the GARCH(1,1) specifications.</p>
 <table>
 <caption><span id="tab:estimGARCH2X">Table 7.2: </span>GARCH(1,1) Gaussian quasi-likelihood estimates with sandwich standard errors. Daily EUR/USD log returns, in percent.</caption>
 <thead>

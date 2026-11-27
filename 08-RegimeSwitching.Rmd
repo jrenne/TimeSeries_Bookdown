@@ -59,7 +59,7 @@ $$
 Thus lagged observations do not change the transition probabilities once the previous state is known. This is a statement about the full conditional distribution, not merely the conditional mean of the numerical state label.
 :::
 
-Here $c_j$ is an **intercept**, consistent with our AR notation. It is not the unconditional mean in regime $j$. The expression $c_j/(1-\phi_j)$ is the equilibrium mean of an AR that would remain in regime $j$ forever; it generally differs from $\mathbb E(y_t\mid s_t=j)$ because the process can have arrived from another regime.
+Here $c_j$ is an **intercept**, consistent with our AR notation. It is not the unconditional mean in regime $j$. When $|\phi_j|<1$, the expression $c_j/(1-\phi_j)$ is the stationary mean of an AR held in regime $j$ forever; it generally differs from $\mathbb E(y_t\mid s_t=j)$ because the process can have arrived from another regime.
 
 Write $\mathcal I_t=\sigma(y_0,y_1,\ldots,y_t)$ for observed information. Conditional on the current state,
 $$

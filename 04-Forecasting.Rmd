@@ -14,7 +14,7 @@ Forecasts produced by professional forecasters are available on these web pages:
 
 How to formalize the forecasting problem? Assume the current date is $t$. We want to forecast the value that variable $y_t$ will take on date $t+1$ (i.e., $y_{t+1}$) based on the observation of a set of variables gathered in vector $x_t$ ($x_t$ may contain lagged values of $y_t$).
 
-The forecaster aims at minimizing (a function of) the forecast error. It is usal to consider the following (quadratic) loss function:
+The forecaster aims at minimizing (a function of) the forecast error. It is usual to consider the following (quadratic) loss function:
 $$
 \underbrace{\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)}_{\mbox{Mean square error (MSE)}}
 $$
@@ -58,7 +58,7 @@ Consider the regression $y_{t+1} = \boldsymbol\beta'\bv{x}_t + \varepsilon_{t+1}
 $$
 \bv{b} = \left[ \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t\bv{x}_t'}_{\bv{m}_1} \right]^{-1}\left[  \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t y_{t+1}}_{\bv{m}_2} \right].
 $$
-If $\{x_t,y_t\}$ is covariance-stationary and ergodic for the second moments then the sample moments ($\bv{m}_1$ and $\bv{m}_2$) converges in probability to the associated population moments and $\bv{b} \overset{p}{\rightarrow} \boldsymbol\alpha$ (where $\boldsymbol\alpha$ is defined in Eq. \@ref(eq:linproj)).
+If $\{x_t,y_t\}$ is covariance-stationary and ergodic for the second moments then the sample moments ($\bv{m}_1$ and $\bv{m}_2$) converge in probability to the associated population moments and $\bv{b} \overset{p}{\rightarrow} \boldsymbol\alpha$ (where $\boldsymbol\alpha$ is defined in Eq. \@ref(eq:linproj)).
 
 :::{.example #fcstMAq name="Forecasting an MA(q) process"}
 
@@ -247,12 +247,12 @@ b. Box-Jenkins approach.
 
 **Assessing the performances of a forecasting model**
 
-Once one has fitted a model on a given dataset (of length $T$, say), one compute MSE (mean square errors) to evaluate the performance of the model. But this MSE is the **in-sample** one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary $R^2$ cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.
+Once one has fitted a model on a given dataset (of length $T$, say), one computes MSE (mean square errors) to evaluate the performance of the model. But this MSE is the **in-sample** one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary $R^2$ cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.
 
 Therefore, it is important to analyse **out-of-sample** performances of the forecasting model:
 
 a. Estimate a model on a sample of reduced size ($1,\dots,T^*$, with $T^*<T$)
-b. Use the remaining available periods ($T^*+1,\dots,T$) to compute **out-of-sample** forecasting errors (and compute their MSE). In an out-of-sample exercise, it is important to make sure that the data used to produce a forecasts (as of date $T^*$) where indeed available on date $T^*$.
+b. Use the remaining available periods ($T^*+1,\dots,T$) to compute **out-of-sample** forecasting errors (and compute their MSE). In an out-of-sample exercise, it is important to make sure that the data used to produce a forecast (as of date $T^*$) were indeed available on date $T^*$.
 
 **Diebold-Mariano test**
 
@@ -267,23 +267,23 @@ It may be the case that your forecasts serve a specific purpose and that, for in
 * If you dislike large positive errors, you may set $L(e)=\exp(ae)-ae-1$ with $a>0$ (LINEX loss, provided the required moments exist).
 * If you are concerned about both positive and negative errors (indifferently), you may set $L(e)=e^2$ (standard approach).
 
-Let us define the sequence $\{d_t\}_{t=1,\dots,T} \equiv \{L(e^{A}_t)-L(e^{B}_t)\}_{t=1,\dots,T}$ and assume that this sequence is covariance stationary. We consider the following null hypothesis: $H_0:$ $\bar{d}=0$, where $\bar{d}$ denotes the population mean of the $d_t$s. Assume a CLT for the loss differential, for example the mixing and moment conditions of Theorem \@ref(thm:CLTcovstat), and a finite positive long-run variance. Covariance stationarity alone is insufficient. Under $H_0$, we have (Theorem \@ref(thm:CLTcovstat)):
+Let us define the sequence $\{d_t\}_{t=1,\dots,T} \equiv \{L(e^{A}_t)-L(e^{B}_t)\}_{t=1,\dots,T}$ and assume that this sequence is covariance stationary. We consider the following null hypothesis: $H_0:$ $\mu_d=0$, where $\mu_d=\mathbb E(d_t)$ is the population mean and $\bar d_T=T^{-1}\sum_t d_t$ is its sample counterpart. Assume a CLT for the loss differential, for example the mixing and moment conditions of Theorem \@ref(thm:CLTcovstat), and a finite positive long-run variance. Covariance stationarity alone is insufficient. Under $H_0$, we have (Theorem \@ref(thm:CLTcovstat)):
 $$
 \sqrt{T} \bar{d}_T \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right),
 $$	
 where the $\gamma_j$s are the autocovariances of $d_t$.
 
-Hence, assuming that $\hat{\sigma}^2$ is a consistent estimate of $\sum_{j=-\infty}^{+\infty} \gamma_j$ (for instance the one given by the Newey-West formula, see Def. \@ref(eq:NWest)), we have, under $H_0$:
+Hence, assuming that $\hat{\sigma}^2$ is a consistent estimate of $\sum_{j=-\infty}^{+\infty} \gamma_j$ (for instance the one given by the Newey-West formula, see Eq. \@ref(eq:NWest)), we have, under $H_0$:
 $$
 DM_T := \sqrt{T}\frac{\bar{d}_T}{\sqrt{\hat{\sigma}^2}} \overset{d}{\rightarrow}  \mathcal{N}(0,1).
 $$
-$DM_T$ is the test statistics. For a test of size $\alpha$, the critical region is:[^FootnoteShinyApptest]
+$DM_T$ is the test statistic. For a test of size $\alpha$, the critical region is:[^FootnoteShinyApptest]
 $$
 ]-\infty,-\Phi^{-1}(1-\alpha/2)] \cup [\Phi^{-1}(1-\alpha/2),+\infty[,
 $$
 where $\Phi$ is the c.d.f. of the standard normal distribution.
 
-[^FootnoteShinyApptest]: This [ShinyApp application](https://jrenne.shinyapps.io/tests/) illustrates the notion of statistical test (illustrating the p-value and the cirtical region, in particular).
+[^FootnoteShinyApptest]: This [ShinyApp application](https://jrenne.shinyapps.io/tests/) illustrates the notion of statistical test (illustrating the p-value and the critical region, in particular).
 
 
 
@@ -297,8 +297,9 @@ We want to forecast this GDP growth. We envision two specifications : an AR(1) s
 library(IdSS)
 library(forecast)
 data <- subset(JST,iso=="CHE")
+data$real.gdp <- data$rgdpmad * data$pop
 T <- dim(data)[1]
-y <- c(NaN,log(data$gdp[2:T]/data$gdp[1:(T-1)]))
+y <- c(NaN,log(data$real.gdp[2:T]/data$real.gdp[1:(T-1)]))
 first.date <- T-50
 e1 <- NULL; e2 <- NULL;h<-2
 for(T.star in first.date:(T-h)){

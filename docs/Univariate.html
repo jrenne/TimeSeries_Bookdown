@@ -707,37 +707,16 @@ Multiplying both sides by <span class="math inline">\(y_{t-j}-\mu\)</span> and t
 \right.\tag{2.9}
 \end{equation}\]</span>
 where <span class="math inline">\(\sigma^2\)</span> is the variance of <span class="math inline">\(\varepsilon_t\)</span>.</p>
-<p>Using <span class="math inline">\(\gamma_j = \gamma_{-j}\)</span> (Prop. <a href="Intro.html#prp:gammaMinus">1.1</a>), one can express <span class="math inline">\((\gamma_0,\gamma_1,\dots,\gamma_{p})\)</span> as functions of <span class="math inline">\((\sigma^2,\phi_1,\dots,\phi_p)\)</span>. Indeed, we have:
+<p>Using <span class="math inline">\(\gamma_j=\gamma_{-j}\)</span> (Prop. <a href="Intro.html#prp:gammaMinus">1.1</a>), define
+<span class="math inline">\(\Gamma=(\gamma_0,\ldots,\gamma_p)&#39;\)</span> and <span class="math inline">\(e_0=(1,0,\ldots,0)&#39;\)</span>.
+Extend the coefficients by <span class="math inline">\(\phi_\ell=0\)</span> whenever <span class="math inline">\(\ell\notin\{1,\ldots,p\}\)</span>.
+The Yule–Walker system is
 <span class="math display">\[
-\left[\begin{array}{c}
-\gamma_0 \\
-\gamma_1 \\
-\gamma_2 \\
-\vdots\\
-\gamma_p
-\end{array}\right] =
-\underbrace{\left[\begin{array}{cccccccc}
-0 &amp; \phi_1 &amp; \phi_2 &amp; \dots &amp;&amp;&amp; \phi_p \\
-\phi_1 &amp; \phi_2 &amp; \dots &amp;&amp;&amp; \phi_p &amp; 0 \\
-\phi_2 &amp; (\phi_1 + \phi_3) &amp; \phi_4 &amp; \dots &amp; \phi_p&amp; 0&amp; 0 \\
-\vdots\\
-\phi_p &amp; \phi_{p-1} &amp; \dots &amp;&amp;\phi_2&amp; \phi_1 &amp; 0
-\end{array}\right]}_{=H}\left[\begin{array}{c}
-\gamma_0 \\
-\gamma_1 \\
-\gamma_2 \\
-\vdots\\
-\gamma_p
-\end{array}\right] +
-\left[\begin{array}{c}
-\sigma^2 \\
-0 \\
-0 \\
-\vdots\\
-0
-\end{array}\right],
-\]</span></p>
-<p>which is easily solved by inverting matrix <span class="math inline">\(Id - H\)</span>.</p>
+\Gamma=H\Gamma+\sigma^2e_0,\qquad
+H_{j0}=\phi_j,\quad H_{jk}=\phi_{j-k}+\phi_{j+k},
+\]</span>
+where rows are indexed by <span class="math inline">\(j=0,\ldots,p\)</span> and the second formula applies to columns <span class="math inline">\(k=1,\ldots,p\)</span>.
+Thus <span class="math inline">\(\Gamma=\sigma^2(I-H)^{-1}e_0\)</span>. This definition also applies without missing coefficients when <span class="math inline">\(p=1\)</span> or <span class="math inline">\(p=2\)</span>.</p>
 </div>
 <div id="ar-ma-processes" class="section level2 hasAnchor" number="2.3">
 <h2><span class="header-section-number">2.3</span> AR-MA processes<a href="Univariate.html#ar-ma-processes" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -968,15 +947,16 @@ Figure 2.4: IRFs associated with the three processes. Process 1 (MA(2)): <span c
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="Univariate.html#cb12-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
 <span id="cb12-2"><a href="Univariate.html#cb12-2" tabindex="-1"></a><span class="fu">data</span>(JST);data <span class="ot">&lt;-</span> <span class="fu">subset</span>(JST,iso<span class="sc">==</span><span class="st">&quot;CHE&quot;</span>)</span>
-<span id="cb12-3"><a href="Univariate.html#cb12-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
-<span id="cb12-4"><a href="Univariate.html#cb12-4" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
-<span id="cb12-5"><a href="Univariate.html#cb12-5" tabindex="-1"></a>growth <span class="ot">&lt;-</span> <span class="fu">log</span>(data<span class="sc">$</span>gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb12-6"><a href="Univariate.html#cb12-6" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">1</span>));<span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">95</span>))</span>
-<span id="cb12-7"><a href="Univariate.html#cb12-7" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>year[<span class="dv">2</span><span class="sc">:</span>T],growth,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
-<span id="cb12-8"><a href="Univariate.html#cb12-8" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(a) Annual real-GDP growth&quot;</span>)</span>
-<span id="cb12-9"><a href="Univariate.html#cb12-9" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">lty=</span><span class="dv">2</span>)</span>
-<span id="cb12-10"><a href="Univariate.html#cb12-10" tabindex="-1"></a><span class="fu">acf</span>(growth,<span class="at">main=</span><span class="st">&quot;(b) Autocorrelation function&quot;</span>,<span class="at">ci.col=</span><span class="st">&quot;grey45&quot;</span>)</span>
-<span id="cb12-11"><a href="Univariate.html#cb12-11" tabindex="-1"></a><span class="fu">pacf</span>(growth,<span class="at">main=</span><span class="st">&quot;(c) Partial autocorrelation function&quot;</span>,<span class="at">ci.col=</span><span class="st">&quot;grey45&quot;</span>)</span></code></pre></div>
+<span id="cb12-3"><a href="Univariate.html#cb12-3" tabindex="-1"></a>data<span class="sc">$</span>real.gdp <span class="ot">&lt;-</span> data<span class="sc">$</span>rgdpmad <span class="sc">*</span> data<span class="sc">$</span>pop</span>
+<span id="cb12-4"><a href="Univariate.html#cb12-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb12-5"><a href="Univariate.html#cb12-5" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
+<span id="cb12-6"><a href="Univariate.html#cb12-6" tabindex="-1"></a>growth <span class="ot">&lt;-</span> <span class="fu">log</span>(data<span class="sc">$</span>real.gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>real.gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb12-7"><a href="Univariate.html#cb12-7" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">1</span>));<span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">95</span>))</span>
+<span id="cb12-8"><a href="Univariate.html#cb12-8" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>year[<span class="dv">2</span><span class="sc">:</span>T],growth,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
+<span id="cb12-9"><a href="Univariate.html#cb12-9" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(a) Annual real-GDP growth&quot;</span>)</span>
+<span id="cb12-10"><a href="Univariate.html#cb12-10" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">lty=</span><span class="dv">2</span>)</span>
+<span id="cb12-11"><a href="Univariate.html#cb12-11" tabindex="-1"></a><span class="fu">acf</span>(growth,<span class="at">main=</span><span class="st">&quot;(b) Autocorrelation function&quot;</span>,<span class="at">ci.col=</span><span class="st">&quot;grey45&quot;</span>)</span>
+<span id="cb12-12"><a href="Univariate.html#cb12-12" tabindex="-1"></a><span class="fu">pacf</span>(growth,<span class="at">main=</span><span class="st">&quot;(c) Partial autocorrelation function&quot;</span>,<span class="at">ci.col=</span><span class="st">&quot;grey45&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:IRFgdp1"></span>
 <img src="TimeSeries_files/figure-html/IRFgdp1-1.png" alt="Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth series; (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6." width="100%" />
@@ -984,7 +964,7 @@ Figure 2.4: IRFs associated with the three processes. Process 1 (MA(2)): <span c
 Figure 2.5: Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth series; (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.
 </p>
 </div>
-<p>The two bottom plots of Figure <a href="Univariate.html#fig:IRFgdp1">2.5</a> suggest an MA(2) or an AR(1) as candidate models for GDP growth. Sample ACF/PACF reference bands are approximate diagnostic guides; these plots alone neither select the true order nor establish the model assumptions. Compare fitted residuals, information criteria and out-of-sample performance. Figure <a href="Univariate.html#fig:IRFgdp2">2.6</a> shows the IRFs from these two specifications.</p>
+<p>The two bottom plots of Figure <a href="Univariate.html#fig:IRFgdp1">2.5</a> describe the sample serial dependence. We use an MA(2) and an AR(1) as two illustrative low-order candidates for real-GDP growth. Sample ACF/PACF reference bands are approximate diagnostic guides; these plots alone neither select the true order nor establish the model assumptions. Compare fitted residuals, information criteria and out-of-sample performance. Figure <a href="Univariate.html#fig:IRFgdp2">2.6</a> shows the IRFs from these two specifications.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="Univariate.html#cb13-1" tabindex="-1"></a><span class="co"># Fit an AR process:</span></span>
 <span id="cb13-2"><a href="Univariate.html#cb13-2" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">arima</span>(growth,<span class="at">order=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>))</span>
@@ -1332,7 +1312,7 @@ and
 <span class="math display">\[
 f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(y_t - c - \phi_1 y_{t-1})^2}{2\sigma^2}\right).
 \]</span></p>
-<p>These expressions can be plugged into Eq. <a href="Univariate.html#eq:recursMLE">(2.19)</a> that ultimately takes the follwing form with <span class="math inline">\(p=1\)</span>
+<p>These expressions can be plugged into Eq. <a href="Univariate.html#eq:recursMLE">(2.19)</a> that ultimately takes the following form with <span class="math inline">\(p=1\)</span>
 <span class="math display">\[
 f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\theta) \times \prod_{t=2}^{T} f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta)
 \]</span>
@@ -1375,8 +1355,10 @@ Eq. <a href="Univariate.html#eq:Lstar">(2.20)</a> then rewrites:
 &amp;&amp; - \frac{1}{2\sigma^2} \underbrace{(Y-X[c,\phi_1]&#39;)&#39;(Y-X[c,\phi_1]&#39;)}_{=\displaystyle \sum_{t=2}^T (y_t-c-\phi_1 y_{t-1})^2},
 \end{eqnarray}\]</span>
 which is maximised for<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>:
-<span class="math display" id="eq:AROLSsigma" id="eq:AROLSmean">\[\begin{eqnarray}
-[\hat{c},\hat\phi_1]&#39; &amp;=&amp; (X&#39;X)^{-1}X&#39;Y \tag{2.21} \\
+<span class="math display" id="eq:AROLSmean">\[\begin{equation}
+[\hat{c},\hat\phi_1]&#39; = (X&#39;X)^{-1}X&#39;Y \tag{2.21}
+\end{equation}\]</span></p>
+<p><span class="math display" id="eq:AROLSsigma">\[\begin{eqnarray}
 \hat{\sigma^2} &amp;=&amp; \frac{1}{T-1} \sum_{t=2}^T (y_t - \hat{c} - \hat{\phi_1}y_{t-1})^2 \nonumber \\
 &amp;=&amp; \frac{1}{T-1} Y&#39;(I - X(X&#39;X)^{-1}X&#39;)Y. \tag{2.22}
 \end{eqnarray}\]</span></p>
@@ -1411,7 +1393,7 @@ X = \left[\begin{array}{cccc}
 1&amp;y_{T-1}&amp;\dots&amp;y_{T-p}
 \end{array}\right].
 \]</span></p>
-<p>Again, for stationary processes, conditional and exact MLE have the same asymptotic (large-sample) distribution. In small samples, the OLS formula is however biased. Indeed, consider the regression (where <span class="math inline">\(y_t\)</span> follows an AR(p) process):
+<p>Again, for stationary processes, conditional and exact MLE have the same asymptotic (large-sample) distribution. In small samples, the OLS estimator can however be biased. Indeed, consider the regression (where <span class="math inline">\(y_t\)</span> follows an AR(p) process):
 <span class="math display" id="eq:OLSregARp">\[\begin{equation}
 y_t = \mathbf{x}_t&#39; \boldsymbol\beta+ \varepsilon_t,\tag{2.23}
 \end{equation}\]</span>
@@ -1431,7 +1413,7 @@ where <span class="math inline">\(\{\varepsilon_t\}\)</span> is i.i.d. with mean
 \sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  \underbrace{\left[\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\mathbf{x}_t&#39; \right]^{-1}}_{\overset{p}{\rightarrow} \mathbf{Q}^{-1}}
 \underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\varepsilon_t \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2\mathbf{Q})},
 \]</span>
-where <span class="math inline">\(\mathbf{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\mathbf{x}_t&#39;= \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\mathbf{x}_t&#39;\)</span> is given by:
+where <span class="math inline">\(\mathbf{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\mathbf{x}_t&#39;\)</span> is given by:
 <span class="math display" id="eq:Qols">\[\begin{equation}
 \mathbf{Q} = \left[
 \begin{array}{ccccc}
@@ -1449,15 +1431,13 @@ where <span class="math inline">\(\mathbf{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p+
 <span class="math display">\[
 \sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  (X&#39;X/T)^{-1}\sqrt{T}(X&#39;\boldsymbol\varepsilon/T).
 \]</span>
-Let us consider the autocovariances of <span class="math inline">\(\mathbf{v}_t = \mathbf{x}_t \varepsilon_t\)</span>, denoted by <span class="math inline">\(\gamma^v_j\)</span>. Since <span class="math inline">\(\mathbf{x}_t\)</span> is a linear combination of past innovations,
+Let <span class="math inline">\(\mathcal I_{t-1}\)</span> contain the past innovations. The regressor <span class="math inline">\(\mathbf{x}_t\)</span>, including its constant, is <span class="math inline">\(\mathcal I_{t-1}\)</span>-measurable. Independence and the zero innovation mean give
 <span class="math display">\[
-\begin{aligned}
-\mathbb{E}(\varepsilon_t\mathbf{x}_t)
-&amp;= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\mathbf{x}_t)\bigr]\\
-&amp;= \mathbb{E}\bigl[\mathbb{E}_{t-1}(\varepsilon_t\mid\mathbf{x}_t)\mathbf{x}_t\bigr]=0.
-\end{aligned}
+\mathbb E(\mathbf{x}_t\varepsilon_t\mid\mathcal I_{t-1})
+=\mathbf{x}_t\mathbb E(\varepsilon_t\mid\mathcal I_{t-1})=0.
 \]</span>
-Therefore
+Write <span class="math inline">\(\gamma^v_j\)</span> for the autocovariances of the score <span class="math inline">\(\mathbf{v}_t=\mathbf{x}_t\varepsilon_t\)</span>.</p>
+<p>Therefore
 <span class="math display">\[
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}\mathbf{x}_t\mathbf{x}_{t-j}&#39;).
 \]</span>
@@ -1642,27 +1622,28 @@ Thus one minimizes <span class="math inline">\(\log(SSR/T)+k\phi(T)/T\)</span> o
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="Univariate.html#cb23-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">data</span>(JST)</span>
 <span id="cb23-2"><a href="Univariate.html#cb23-2" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">subset</span>(JST,iso<span class="sc">==</span><span class="st">&quot;CHE&quot;</span>)</span>
-<span id="cb23-3"><a href="Univariate.html#cb23-3" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
-<span id="cb23-4"><a href="Univariate.html#cb23-4" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="fu">log</span>(data<span class="sc">$</span>gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)]))</span>
-<span id="cb23-5"><a href="Univariate.html#cb23-5" tabindex="-1"></a><span class="co"># Use AIC criteria to look for appropriate specif:</span></span>
-<span id="cb23-6"><a href="Univariate.html#cb23-6" tabindex="-1"></a>max.p <span class="ot">&lt;-</span> <span class="dv">3</span>;max.q <span class="ot">&lt;-</span> <span class="dv">3</span>;</span>
-<span id="cb23-7"><a href="Univariate.html#cb23-7" tabindex="-1"></a>all.AIC <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>,max.p<span class="sc">+</span><span class="dv">1</span>,max.q<span class="sc">+</span><span class="dv">1</span>)</span>
-<span id="cb23-8"><a href="Univariate.html#cb23-8" tabindex="-1"></a><span class="cf">for</span>(p <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span>max.p){</span>
-<span id="cb23-9"><a href="Univariate.html#cb23-9" tabindex="-1"></a>  <span class="cf">for</span>(q <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span>max.q){</span>
-<span id="cb23-10"><a href="Univariate.html#cb23-10" tabindex="-1"></a>    res <span class="ot">&lt;-</span> <span class="fu">arima</span>(y[<span class="sc">-</span><span class="dv">1</span>],<span class="at">order=</span><span class="fu">c</span>(p,<span class="dv">0</span>,q),<span class="at">method=</span><span class="st">&quot;ML&quot;</span>,</span>
-<span id="cb23-11"><a href="Univariate.html#cb23-11" tabindex="-1"></a>                 <span class="at">optim.control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">2000</span>))</span>
-<span id="cb23-12"><a href="Univariate.html#cb23-12" tabindex="-1"></a>    <span class="fu">stopifnot</span>(res<span class="sc">$</span>code <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span>)</span>
-<span id="cb23-13"><a href="Univariate.html#cb23-13" tabindex="-1"></a>    all.AIC[p<span class="sc">+</span><span class="dv">1</span>,q<span class="sc">+</span><span class="dv">1</span>] <span class="ot">&lt;-</span> res<span class="sc">$</span>aic</span>
-<span id="cb23-14"><a href="Univariate.html#cb23-14" tabindex="-1"></a>  }</span>
-<span id="cb23-15"><a href="Univariate.html#cb23-15" tabindex="-1"></a>}</span>
-<span id="cb23-16"><a href="Univariate.html#cb23-16" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">which</span>(all.AIC<span class="sc">==</span><span class="fu">min</span>(all.AIC),<span class="at">arr.ind=</span><span class="cn">TRUE</span>)[<span class="dv">1</span>,]<span class="sc">-</span><span class="dv">1</span><span class="dt">L</span></span>
-<span id="cb23-17"><a href="Univariate.html#cb23-17" tabindex="-1"></a>best.p <span class="ot">&lt;-</span> best[<span class="dv">1</span>]; best.q <span class="ot">&lt;-</span> best[<span class="dv">2</span>]</span>
-<span id="cb23-18"><a href="Univariate.html#cb23-18" tabindex="-1"></a></span>
-<span id="cb23-19"><a href="Univariate.html#cb23-19" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">c</span>(best.p,best.q))</span></code></pre></div>
+<span id="cb23-3"><a href="Univariate.html#cb23-3" tabindex="-1"></a>data<span class="sc">$</span>real.gdp <span class="ot">&lt;-</span> data<span class="sc">$</span>rgdpmad <span class="sc">*</span> data<span class="sc">$</span>pop</span>
+<span id="cb23-4"><a href="Univariate.html#cb23-4" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
+<span id="cb23-5"><a href="Univariate.html#cb23-5" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="fu">log</span>(data<span class="sc">$</span>real.gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>real.gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)]))</span>
+<span id="cb23-6"><a href="Univariate.html#cb23-6" tabindex="-1"></a><span class="co"># Use AIC criteria to look for appropriate specif:</span></span>
+<span id="cb23-7"><a href="Univariate.html#cb23-7" tabindex="-1"></a>max.p <span class="ot">&lt;-</span> <span class="dv">3</span>;max.q <span class="ot">&lt;-</span> <span class="dv">3</span>;</span>
+<span id="cb23-8"><a href="Univariate.html#cb23-8" tabindex="-1"></a>all.AIC <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>,max.p<span class="sc">+</span><span class="dv">1</span>,max.q<span class="sc">+</span><span class="dv">1</span>)</span>
+<span id="cb23-9"><a href="Univariate.html#cb23-9" tabindex="-1"></a><span class="cf">for</span>(p <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span>max.p){</span>
+<span id="cb23-10"><a href="Univariate.html#cb23-10" tabindex="-1"></a>  <span class="cf">for</span>(q <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span>max.q){</span>
+<span id="cb23-11"><a href="Univariate.html#cb23-11" tabindex="-1"></a>    res <span class="ot">&lt;-</span> <span class="fu">arima</span>(y[<span class="sc">-</span><span class="dv">1</span>],<span class="at">order=</span><span class="fu">c</span>(p,<span class="dv">0</span>,q),<span class="at">method=</span><span class="st">&quot;ML&quot;</span>,</span>
+<span id="cb23-12"><a href="Univariate.html#cb23-12" tabindex="-1"></a>                 <span class="at">optim.control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">2000</span>))</span>
+<span id="cb23-13"><a href="Univariate.html#cb23-13" tabindex="-1"></a>    <span class="fu">stopifnot</span>(res<span class="sc">$</span>code <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span>)</span>
+<span id="cb23-14"><a href="Univariate.html#cb23-14" tabindex="-1"></a>    all.AIC[p<span class="sc">+</span><span class="dv">1</span>,q<span class="sc">+</span><span class="dv">1</span>] <span class="ot">&lt;-</span> res<span class="sc">$</span>aic</span>
+<span id="cb23-15"><a href="Univariate.html#cb23-15" tabindex="-1"></a>  }</span>
+<span id="cb23-16"><a href="Univariate.html#cb23-16" tabindex="-1"></a>}</span>
+<span id="cb23-17"><a href="Univariate.html#cb23-17" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">which</span>(all.AIC<span class="sc">==</span><span class="fu">min</span>(all.AIC),<span class="at">arr.ind=</span><span class="cn">TRUE</span>)[<span class="dv">1</span>,]<span class="sc">-</span><span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb23-18"><a href="Univariate.html#cb23-18" tabindex="-1"></a>best.p <span class="ot">&lt;-</span> best[<span class="dv">1</span>]; best.q <span class="ot">&lt;-</span> best[<span class="dv">2</span>]</span>
+<span id="cb23-19"><a href="Univariate.html#cb23-19" tabindex="-1"></a></span>
+<span id="cb23-20"><a href="Univariate.html#cb23-20" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">c</span>(best.p,best.q))</span></code></pre></div>
 </details>
 <pre><code>## row col 
-##   1   0</code></pre>
-<p>The selected specification is ARMA(1,0) in this candidate grid. Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.</p>
+##   0   0</code></pre>
+<p>The selected specification is ARMA(0,0) in this candidate grid. Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.</p>
 </div>
 </div>
 <div id="chapter-summary" class="section level2 hasAnchor" number="2.10">

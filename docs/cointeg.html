@@ -385,10 +385,11 @@ Figure 6.1: Simulated illustration of frequency-dependent comovement: (a) <span 
 </div>
 <p>For instance:</p>
 <ul>
-<li>If <span class="math inline">\(y_t\)</span> is not stationary but <span class="math inline">\(\Delta y_t = y_t - y_{t-1}\)</span> is, then <span class="math inline">\(y_t\)</span> is <span class="math inline">\(I(1)\)</span>.</li>
-<li>If <span class="math inline">\(\Delta y_t\)</span> is not stationary but <span class="math inline">\(\Delta^2 y_t=\Delta(\Delta y_t)\)</span> is, then <span class="math inline">\(y_t\)</span> is <span class="math inline">\(I(2)\)</span>.</li>
-<li>If <span class="math inline">\(y_t\)</span> is stationary then <span class="math inline">\(y_t\)</span> is <span class="math inline">\(I(0)\)</span>.</li>
+<li>If <span class="math inline">\(y_t\)</span> is nonstationary and <span class="math inline">\(\Delta y_t\)</span> is short-memory stationary with finite positive long-run variance, then <span class="math inline">\(y_t\)</span> is <span class="math inline">\(I(1)\)</span>.</li>
+<li>If <span class="math inline">\(\Delta y_t\)</span> is nonstationary and <span class="math inline">\(\Delta^2y_t\)</span> has those same short-memory and positive-variance properties, then <span class="math inline">\(y_t\)</span> is <span class="math inline">\(I(2)\)</span>.</li>
+<li>A short-memory stationary <span class="math inline">\(y_t\)</span> with finite positive long-run variance is <span class="math inline">\(I(0)\)</span>.</li>
 </ul>
+<p>These statements treat deterministic trends separately, as in the definition above.</p>
 </div>
 <div id="the-bivariate-case" class="section level2 hasAnchor" number="6.2">
 <h2><span class="header-section-number">6.2</span> The bivariate case<a href="cointeg.html#the-bivariate-case" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -398,7 +399,7 @@ Figure 6.1: Simulated illustration of frequency-dependent comovement: (a) <span 
 y_t = \beta x_t + \varepsilon_t,\tag{6.1}
 \end{equation}\]</span>
 with <span class="math inline">\(\varepsilon_t \sim I(0)\)</span>. That is, there is a linear combination of the two <span class="math inline">\(I(1)\)</span> variables that is <span class="math inline">\(I(0)\)</span>.</p>
-<p>In that case, the convergence of <span class="math inline">\(b\)</span>, the OLS estimate of <span class="math inline">\(\beta\)</span>, is fast. Indeed, the convergence rate is in <span class="math inline">\(1/T\)</span> (versus <span class="math inline">\(1/\sqrt{T}\)</span> in the purely stationary case). This stems from the properties of non-statinary processes that are stated in Prop. <a href="cointeg.html#prp:I1process">6.1</a>. We have:
+<p>In that case, the convergence of <span class="math inline">\(b\)</span>, the OLS estimate of <span class="math inline">\(\beta\)</span>, is fast. Indeed, the convergence rate is in <span class="math inline">\(1/T\)</span> (versus <span class="math inline">\(1/\sqrt{T}\)</span> in the purely stationary case). This stems from the properties of nonstationary processes that are stated in Prop. <a href="cointeg.html#prp:I1process">6.1</a>. We have:
 <span class="math display">\[
 b_T = \frac{\sum_t x_t y_t}{\sum_t x_t^2} = \frac{\sum_t x_t (\beta x_t + \varepsilon_t)}{\sum_t x_t^2}
 = \beta + \frac{\sum_t x_t \varepsilon_t}{\sum_t x_t^2}.
@@ -444,15 +445,23 @@ where the increment process is short-memory and covariance stationary, at least 
 <p><span id="def:cointegration" class="definition"><strong>Definition 6.3  (Cointegration) </strong></span>If <span class="math inline">\(y_t\)</span> is integrated of order <span class="math inline">\(d\)</span>, then its components are said to be cointegrated if there exists a nonzero linear combination of the components of <span class="math inline">\(y_t\)</span> that is integrated of an order equal to, or lower than, <span class="math inline">\(d-1\)</span>.</p>
 </div>
 <p>For instance, Eq. <a href="cointeg.html#eq:yxI1">(6.1)</a> implies that <span class="math inline">\([1,-\beta]&#39;\)</span> is a <strong>cointegrating vector</strong> and that <span class="math inline">\([y_t,x_t]&#39;\)</span> is cointegrated.</p>
-<p>Consider an <span class="math inline">\(I(1)\)</span> process <span class="math inline">\(y_t\)</span> with i.i.d. nondegenerate innovations and a causal filter satisfying <span class="math inline">\(\sum_{j\ge0}(1+j)\|H_j\|&lt;\infty\)</span>. Choose initial conditions compatible with its stationary transitory component. Suppose that the Wold representation of <span class="math inline">\(\Delta y_t\)</span> is Eq. <a href="cointeg.html#eq:I1">(6.3)</a>. We have:
+<p>Consider an <span class="math inline">\(I(1)\)</span> process with <span class="math inline">\(\Delta y_t=\mu+H(L)\varepsilon_t\)</span>, i.i.d. mean-zero innovations of positive-definite covariance, and <span class="math inline">\(\sum_{j\ge0}(1+j)\|H_j\|&lt;\infty\)</span>. Define
 <span class="math display">\[
-y_t = \mu + H(L)\varepsilon_t + y_{t-1} = t \mu + H(L)(\varepsilon_t + \varepsilon_{t-1} + \dots + \varepsilon_1) + y_0.
-\]</span></p>
-<p>It can be shown that:
-<span class="math display">\[
-y_t = t \mu + H(1)(\varepsilon_t + \varepsilon_{t-1} + \dots + \varepsilon_1) + \xi_t,
+G_j=-\sum_{k=j+1}^{\infty}H_k,\qquad u_t=G(L)\varepsilon_t.
 \]</span>
-where <span class="math inline">\(\xi_t\)</span> is a stationary process.</p>
+The weighted summability condition makes <span class="math inline">\(u_t\)</span> stationary, and
+<span class="math display">\[
+H(L)=H(1)+(1-L)G(L).
+\]</span>
+Summing the increments from date 1 to <span class="math inline">\(t\)</span> gives the exact decomposition
+<span class="math display">\[
+y_t=y_0+t\mu+H(1)\sum_{s=1}^t\varepsilon_s+u_t-u_0.
+\]</span>
+The initial transitory term <span class="math inline">\(u_0\)</span> cannot simply be dropped. Under the compatible initialization <span class="math inline">\(y_0=C+u_0\)</span>, with a fixed vector <span class="math inline">\(C\)</span>, this becomes
+<span class="math display">\[
+y_t=t\mu+H(1)\sum_{s=1}^t\varepsilon_s+\xi_t,\qquad \xi_t=C+u_t,
+\]</span>
+where <span class="math inline">\(\xi_t\)</span> is stationary. With another initialization, retain <span class="math inline">\(y_0-u_0\)</span> explicitly; the resulting remainder need not be exactly stationary from the first date.</p>
 <p>Assume that <span class="math inline">\(y_t\)</span> possesses a cointegrating vector <span class="math inline">\(\pi\)</span> such that <span class="math inline">\(\pi&#39; y_t\)</span> is a (univariate) stationary process.</p>
 <p>Necessarily, we must have <span class="math inline">\(\pi&#39; \mu = 0\)</span> and <span class="math inline">\(\pi&#39; H(1)=0\)</span>. Reciprocally, if <span class="math inline">\(\pi&#39; \mu = 0\)</span> and <span class="math inline">\(\pi&#39; H(1)=0\)</span>, then <span class="math inline">\(\pi\)</span> is a cointegrating vector of <span class="math inline">\(y_t\)</span>. This proves the following proposition:</p>
 <div class="proposition">
@@ -577,7 +586,7 @@ Figure 6.2: Simulated cointegrated series <span class="math inline">\(y_{1,t}\)<
 <li>The theory provides us with relevant cointegration relationships, for instance:
 <ul>
 <li>The Purchasing Power Parity (PPP) suggests the existence of a long-run relationship between domestic prices, foreign prices, and the exchange rate.</li>
-<li>If real rates are stationary, the Fisher equation (<span class="math inline">\(r=i-\pi\)</span>) implies a cointegration relatinsip between the nominal interest rate (<span class="math inline">\(i\)</span>) and inflation <span class="math inline">\(\pi\)</span>.</li>
+<li>If real rates are stationary, the Fisher equation (<span class="math inline">\(r=i-\pi\)</span>) implies a cointegration relationship between the nominal interest rate (<span class="math inline">\(i\)</span>) and inflation <span class="math inline">\(\pi\)</span>.</li>
 </ul></li>
 <li>We have no a priori regarding the cointegration relationship. We have to estimate (and test) the potential cointegration relationship.</li>
 </ol>
@@ -593,15 +602,16 @@ where <span class="math inline">\(z_t \sim I(0)\)</span>.</p>
 <p>The first step consists in estimating the previous equation by OLS (regression of <span class="math inline">\(y_{1,t}\)</span> on <span class="math inline">\(y_{2,t},\dots,y_{n,t}\)</span>). The second step consists in estimating Eq. <a href="cointeg.html#eq:VECM3">(6.7)</a> also by OLS, after having replaced <span class="math inline">\(z_{t-1}\)</span> by the (lagged) residuals of the first step OLS regression (<span class="math inline">\(\hat{z}_{t-1}\)</span>). Because of high speed convergence of the first-step regression (the convergence is in <span class="math inline">\(1/T\)</span>, see Eq. <a href="cointeg.html#eq:bTsuperconv">(6.2)</a>), the estimated stationary error-correction regressor can be used in the second stage without changing its first-order limit under the regular Engle–Granger conditions. Standard inference on stationary short-run and adjustment coefficients still requires correct dynamics and suitable innovation and covariance assumptions. Superconsistency alone does not validate every second-step test.</p>
 <p>It remains to explain how to test for the existence of a cointegration relationship. This amounts to testing whether <span class="math inline">\(z_t\)</span> is stationary. Note however that we do not observe the “true” <span class="math inline">\(z_t\)</span>, but only OLS-based estimates <span class="math inline">\(\hat{z}_t\)</span>. Therefore, the critical values of the usual unit-root tests are not the same. The appropriate critical values are given by <span class="citation">P. C. B. Phillips and Ouliaris (<a href="#ref-Phillips_Ouliaris_1990">1990</a>)</span>.</p>
 <div class="example">
-<p><span id="exm:VECMUS" class="example"><strong>Example 6.3  (VECM for US inflation and nominal interest rate) </strong></span>The data are as in Example <a href="NonStat.html#exm:NonStatExample">5.1</a>. In the first step, we compute <span class="math inline">\(z_t\)</span> and use <span class="citation">P. C. B. Phillips and Ouliaris (<a href="#ref-Phillips_Ouliaris_1990">1990</a>)</span>’s test to see whether the two variables are cointegrated:</p>
+<p><span id="exm:VECMUS" class="example"><strong>Example 6.3  (VECM for US inflation and nominal interest rate) </strong></span>The data are the annualized GDP-deflator inflation rate and federal funds rate from Example <a href="NonStat.html#exm:NonStatExample">5.1</a>. Its unit-root evidence for inflation is mixed. The following is therefore an illustration <strong>conditional on treating both variables as <span class="math inline">\(I(1)\)</span></strong>, not a conclusion that this assumption has been established. In the first step, we estimate <span class="math inline">\(z_t\)</span> and apply <span class="citation">P. C. B. Phillips and Ouliaris (<a href="#ref-Phillips_Ouliaris_1990">1990</a>)</span>’s test of no cointegration:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="cointeg.html#cb66-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(tseries)</span>
-<span id="cb66-2"><a href="cointeg.html#cb66-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(US3var)[<span class="dv">1</span>]</span>
-<span id="cb66-3"><a href="cointeg.html#cb66-3" tabindex="-1"></a>infl <span class="ot">&lt;-</span> US3var<span class="sc">$</span>infl</span>
-<span id="cb66-4"><a href="cointeg.html#cb66-4" tabindex="-1"></a>i    <span class="ot">&lt;-</span> US3var<span class="sc">$</span>r</span>
-<span id="cb66-5"><a href="cointeg.html#cb66-5" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(i<span class="sc">~</span>infl)</span>
-<span id="cb66-6"><a href="cointeg.html#cb66-6" tabindex="-1"></a>z <span class="ot">&lt;-</span> eq<span class="sc">$</span>residuals</span>
-<span id="cb66-7"><a href="cointeg.html#cb66-7" tabindex="-1"></a><span class="fu">po.test</span>(<span class="fu">cbind</span>(i,infl))</span></code></pre></div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="cointeg.html#cb63-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(tseries)</span>
+<span id="cb63-2"><a href="cointeg.html#cb63-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(US3var)[<span class="dv">1</span>]</span>
+<span id="cb63-3"><a href="cointeg.html#cb63-3" tabindex="-1"></a>infl <span class="ot">&lt;-</span> US3var<span class="sc">$</span>infl</span>
+<span id="cb63-4"><a href="cointeg.html#cb63-4" tabindex="-1"></a>i    <span class="ot">&lt;-</span> US3var<span class="sc">$</span>r</span>
+<span id="cb63-5"><a href="cointeg.html#cb63-5" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(i<span class="sc">~</span>infl)</span>
+<span id="cb63-6"><a href="cointeg.html#cb63-6" tabindex="-1"></a>z <span class="ot">&lt;-</span> eq<span class="sc">$</span>residuals</span>
+<span id="cb63-7"><a href="cointeg.html#cb63-7" tabindex="-1"></a>test.po <span class="ot">&lt;-</span> <span class="fu">po.test</span>(<span class="fu">cbind</span>(i,infl))</span>
+<span id="cb63-8"><a href="cointeg.html#cb63-8" tabindex="-1"></a>test.po</span></code></pre></div>
 </details>
 <pre><code>## 
 ##  Phillips-Ouliaris Cointegration Test
@@ -609,27 +619,27 @@ where <span class="math inline">\(z_t \sim I(0)\)</span>.</p>
 ## data:  cbind(i, infl)
 ## Phillips-Ouliaris demeaned = -29.484, Truncation lag parameter = 2,
 ## p-value = 0.01</code></pre>
-<p>We reject the null hypothesis of unit root in the residuals. That is, the results are in favor of cointegration. Let us then esitmate the VECM model; this amounts to running two OLS regressions:</p>
+<p>The test rejects its null of <strong>no cointegration</strong> at 5% under the maintained <span class="math inline">\(I(1)\)</span> specification. The printed p-value of 0.01 is a lower tabulation bound. This conditional evidence does not establish the integration orders or a structural Fisher relationship. We now estimate an illustrative VECM using two OLS regressions:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="cointeg.html#cb68-1" tabindex="-1"></a>infl_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb68-2"><a href="cointeg.html#cb68-2" tabindex="-1"></a>infl_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
-<span id="cb68-3"><a href="cointeg.html#cb68-3" tabindex="-1"></a>infl_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
-<span id="cb68-4"><a href="cointeg.html#cb68-4" tabindex="-1"></a>i_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb68-5"><a href="cointeg.html#cb68-5" tabindex="-1"></a>i_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
-<span id="cb68-6"><a href="cointeg.html#cb68-6" tabindex="-1"></a>i_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
-<span id="cb68-7"><a href="cointeg.html#cb68-7" tabindex="-1"></a>z_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,z[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb68-8"><a href="cointeg.html#cb68-8" tabindex="-1"></a>dinfl   <span class="ot">&lt;-</span> infl   <span class="sc">-</span> infl_1</span>
-<span id="cb68-9"><a href="cointeg.html#cb68-9" tabindex="-1"></a>dinfl_1 <span class="ot">&lt;-</span> infl_1 <span class="sc">-</span> infl_2</span>
-<span id="cb68-10"><a href="cointeg.html#cb68-10" tabindex="-1"></a>dinfl_2 <span class="ot">&lt;-</span> infl_2 <span class="sc">-</span> infl_3</span>
-<span id="cb68-11"><a href="cointeg.html#cb68-11" tabindex="-1"></a>di   <span class="ot">&lt;-</span> i   <span class="sc">-</span> i_1</span>
-<span id="cb68-12"><a href="cointeg.html#cb68-12" tabindex="-1"></a>di_1 <span class="ot">&lt;-</span> i_1 <span class="sc">-</span> i_2</span>
-<span id="cb68-13"><a href="cointeg.html#cb68-13" tabindex="-1"></a>di_2 <span class="ot">&lt;-</span> i_2 <span class="sc">-</span> i_3</span>
-<span id="cb68-14"><a href="cointeg.html#cb68-14" tabindex="-1"></a>eq1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(di    <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span>
-<span id="cb68-15"><a href="cointeg.html#cb68-15" tabindex="-1"></a>eq2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(dinfl <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span></code></pre></div>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="cointeg.html#cb65-1" tabindex="-1"></a>infl_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb65-2"><a href="cointeg.html#cb65-2" tabindex="-1"></a>infl_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
+<span id="cb65-3"><a href="cointeg.html#cb65-3" tabindex="-1"></a>infl_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
+<span id="cb65-4"><a href="cointeg.html#cb65-4" tabindex="-1"></a>i_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb65-5"><a href="cointeg.html#cb65-5" tabindex="-1"></a>i_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
+<span id="cb65-6"><a href="cointeg.html#cb65-6" tabindex="-1"></a>i_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
+<span id="cb65-7"><a href="cointeg.html#cb65-7" tabindex="-1"></a>z_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,z[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb65-8"><a href="cointeg.html#cb65-8" tabindex="-1"></a>dinfl   <span class="ot">&lt;-</span> infl   <span class="sc">-</span> infl_1</span>
+<span id="cb65-9"><a href="cointeg.html#cb65-9" tabindex="-1"></a>dinfl_1 <span class="ot">&lt;-</span> infl_1 <span class="sc">-</span> infl_2</span>
+<span id="cb65-10"><a href="cointeg.html#cb65-10" tabindex="-1"></a>dinfl_2 <span class="ot">&lt;-</span> infl_2 <span class="sc">-</span> infl_3</span>
+<span id="cb65-11"><a href="cointeg.html#cb65-11" tabindex="-1"></a>di   <span class="ot">&lt;-</span> i   <span class="sc">-</span> i_1</span>
+<span id="cb65-12"><a href="cointeg.html#cb65-12" tabindex="-1"></a>di_1 <span class="ot">&lt;-</span> i_1 <span class="sc">-</span> i_2</span>
+<span id="cb65-13"><a href="cointeg.html#cb65-13" tabindex="-1"></a>di_2 <span class="ot">&lt;-</span> i_2 <span class="sc">-</span> i_3</span>
+<span id="cb65-14"><a href="cointeg.html#cb65-14" tabindex="-1"></a>eq1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(di    <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span>
+<span id="cb65-15"><a href="cointeg.html#cb65-15" tabindex="-1"></a>eq2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(dinfl <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span></code></pre></div>
 </details>
 <p>Table <a href="cointeg.html#tab:EngleGrangerUS3">6.1</a> reports the estimated coefficients in <code>eq1</code> and <code>eq2</code>, together with their p-values:</p>
 <table>
-<caption><span id="tab:EngleGrangerUS3">Table 6.1: </span>Results of the second-stage OLS regressions (Engle-Granger approach). The first variable is the short-term nominal interest rate; the second variable is inflation.</caption>
+<caption><span id="tab:EngleGrangerUS3">Table 6.1: </span>Results of the second-stage OLS regressions (Engle-Granger approach). The first variable is the federal funds rate; the second is annualized quarterly GDP-deflator inflation.</caption>
 <thead>
 <tr class="header">
 <th align="left"></th>
@@ -684,13 +694,13 @@ where <span class="math inline">\(z_t \sim I(0)\)</span>.</p>
 </tr>
 </tbody>
 </table>
-<p>Imporantly, one of the parameters associated with <span class="math inline">\(z_{t-1}\)</span> (parameters that are called speeds of adjustement) is significant and with the expected signs: if the short term nominal interest rate <span class="math inline">\(i_t\)</span> is high then <span class="math inline">\(z_t\)</span> becomes positive (since, up to an intercept, <span class="math inline">\(z_t = i_t - \beta \pi_t\)</span>, where <span class="math inline">\(\beta\)</span> comes from the first-step regression), but since the estimated coefficient <span class="math inline">\(-B_{1,1}\)</span> is negative (it is equal to -0.104), a positive <span class="math inline">\(z_t\)</span> will generate a negative correction (i.e., <span class="math inline">\(-B_{1,1}z_t\)</span>) for <span class="math inline">\(i_{t+1}\)</span> on date <span class="math inline">\(t+1\)</span>, thereby “correcting” the high level of <span class="math inline">\(i_t\)</span>.</p>
+<p>The estimated adjustment coefficient on <span class="math inline">\(z_{t-1}\)</span> in the interest-rate equation is -0.104 (its conventional second-stage p-value is 0.00139). With <span class="math inline">\(z_t=i_t-\hat a-\hat\beta\pi_t\)</span>, a positive disequilibrium contributes negatively to the next interest-rate change, holding the lagged changes fixed. This is conditional statistical adjustment in the fitted system; a negative coefficient alone neither proves system stability nor identifies an economic causal effect.</p>
 </div>
 </div>
 <div id="cointegration-exercises" class="section level2 hasAnchor" number="6.5">
 <h2><span class="header-section-number">6.5</span> Exercise<a href="cointeg.html#cointegration-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="cointeg.html#cb69-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="st">&quot;ex-cointegration&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="cointeg.html#cb66-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="st">&quot;ex-cointegration&quot;</span>)</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">

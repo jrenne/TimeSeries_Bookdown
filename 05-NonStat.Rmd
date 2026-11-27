@@ -76,9 +76,9 @@ for(T in vec.T){
 
 Consider two independent non-stationary (unit roots) variables. If we regress one on the other, and if we use the standard OLS formulas to compute the standard deviation of the regression parameter, it can be shown that we will tend to underestimate this standard deviation.  As a result, if we use standard $t$-statistics to test for the existence of a relationship between the two variables, we will often have false positive, i.e., we will often reject the null hypothesis of no relationship ($H_0$: regression coefficient = 0). This phenomenon is called *spurious regressions* (see, e.g., these [examples](https://www.tylervigen.com/spurious-correlations)).
 
-This situation is illustrated by Figure \@ref(fig:nonStat2). We simulate two independent random walks, $x_t$ and $y_t$, and we regress $y_t$ on $x_t$ by OLS. (We consider two different sample sizes, $T=50$ and $T=200$.) The solid lines represent the densities of the estimated $\beta$'s, that are the slope coefficients of the regressions. The dashed densities represent the asymptotic distribution of $\beta$ based on the standard OLS formula (normal distribution of mean zero and of variance $\hat\sigma^2/\sum_t(x_t-\bar x)^2$). The fact that the latter distribution features a smaller variance than the former implies that using standard OLS inference is misleading, as this distribution overestimates the accuracy of the estimator.
+This situation is illustrated by Figure \@ref(fig:nonStat2). We simulate two independent random walks, $x_t$ and $y_t$, and we regress $y_t$ on $x_t$ by OLS. (We consider two different sample sizes, $T=50$ and $T=200$.) The solid lines represent the densities of the estimated $\beta$'s, that are the slope coefficients of the regressions. The dashed curves are invalid stationary-OLS reference approximations, not the true asymptotic distribution of the slope in this integrated setting. Each is a zero-mean normal density whose standard deviation is the mean conventional OLS standard error across the replications. Their excessive concentration illustrates how conventional OLS inference overstates precision in a spurious regression.
 
-```{r nonStat2, echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Distribution of the OLS slope in regressions between two independent random walks, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. Solid black lines are kernel-density estimates of the simulated slopes; dashed grey lines are the normal approximations implied by conventional OLS standard errors."}
+```{r nonStat2, echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Distribution of the OLS slope in regressions between two independent random walks, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. Solid black lines are kernel-density estimates of the simulated slopes; dashed grey lines are zero-mean normal reference densities using the mean conventional OLS standard error across replications. These reference densities are invalid under this integrated data-generating process."}
 vec.T <- c(50,200)
 
 y.sim <- sim.arma(c,phi,theta,sigma,max(vec.T),y.0,nb.sim)
@@ -128,7 +128,7 @@ $$
 $$
 This stationary asymptotic approximation is invalid at $\phi=1$; substituting the boundary value does not give the unit-root limit.
 
-Even if standard OLS results are not valid any more in the non-stationary case, many (non)stationary tests make use of statistics that were used in the standard OLS analysis. Even if the $t$-statistic does not admit the Student-$t$ distribution any more, one can still compute this statistic. The idea behind severeal unit-root tests is simply to determine the distribution of these OLS-based statistics under the null hypothesis of non-stationarity. Let us define $H_0$ as follows:
+Even if standard OLS results are not valid any more in the non-stationary case, many (non)stationary tests make use of statistics that were used in the standard OLS analysis. Even if the $t$-statistic does not admit the Student-$t$ distribution any more, one can still compute this statistic. The idea behind several unit-root tests is simply to determine the distribution of these OLS-based statistics under the null hypothesis of non-stationarity. Let us define $H_0$ as follows:
 $$
 H_0:\quad \phi = 1 \quad and \quad H_1: \quad |\phi| < 1.
 $$
@@ -155,11 +155,14 @@ where $W(r)$ denotes a standard Brownian motion (Wiener process) defined on the 
 See @Phillips_1987 or @Hamilton_1994 (Subsection 17.4).
 :::
 
-Theorem \@ref(thm:cvgceunitroot) notably implies that, if $\phi=1$, then:
-\begin{eqnarray}
-T(\phi^{OLS}-1) &\overset{d}{\rightarrow}& \frac{\int_{0}^{1}W(r)dW(r)}{\int_{0}^{1}W(r)^2dr} = \frac{\frac{1}{2}(W(1)^2-1)}{\int_{0}^{1}W(r)^2dr}(\#eq:biasstat)\\
-t_{\phi=1} &\overset{d}{\rightarrow}& \frac{\int_{0}^{1}W(r)dW(r)}{\left(\int_{0}^{1}W(r)^2dr\right)^{1/2}}= \frac{\frac{1}{2}(W(1)^2-1)}{\left(\int_{0}^{1}W(r)^2dr\right)^{1/2}}(\#eq:tstat)
-\end{eqnarray}
+For the OLS regression **without an intercept or a deterministic trend**, Theorem \@ref(thm:cvgceunitroot) implies that, if $\phi=1$, then:
+\begin{equation}
+T(\phi^{OLS}-1) \overset{d}{\rightarrow} \frac{\int_{0}^{1}W(r)dW(r)}{\int_{0}^{1}W(r)^2dr} = \frac{\frac{1}{2}(W(1)^2-1)}{\int_{0}^{1}W(r)^2dr}(\#eq:biasstat)
+\end{equation}
+
+\begin{equation}
+t_{\phi=1} \overset{d}{\rightarrow} \frac{\int_{0}^{1}W(r)dW(r)}{\left(\int_{0}^{1}W(r)^2dr\right)^{1/2}}= \frac{\frac{1}{2}(W(1)^2-1)}{\left(\int_{0}^{1}W(r)^2dr\right)^{1/2}}(\#eq:tstat)
+\end{equation}
 
 The previous theorem notably implies that the convergence rate of $\phi^{OLS}$ (in $T$) is faster than if $y_t$ was stationary (in which case it is in $\sqrt{T}$). It also implies that, asymptotically, (a) $\phi^{OLS}$ is not normally distributed and (b) $t_{\phi=1}$ is not standard normal.
 
@@ -261,7 +264,7 @@ As the ADF test, this test is **one-sided left-tailed** (reject the null if the 
 ## Stationarity test: KPSS
 
 
-The test proposed by @KWIATKOWSKI1992159 is a stationarity test, i.e., under the null hypothesis, the process is stationary. The underlying specificaiton is the following:
+The test proposed by @KWIATKOWSKI1992159 is a stationarity test, i.e., under the null hypothesis, the process is stationary. The underlying specification is the following:
 $$
 y_t = \boldsymbol\beta' D_t + \mu_t + \varepsilon_t,
 $$
@@ -289,9 +292,9 @@ This test is a **one-sided right-tailed** test: one rejects the null if $\xi^{KP
 
 :::{.example #NonStatExample name="Stationarity of inflation and interest rates"}
 
-Let us use quarterly US data and test the stationarity of inflation and the 3-month short-term rate. Let us first plot the data:
+Let us use quarterly US data and test the stationarity of annualized quarterly GDP-deflator inflation and the nominal federal funds rate, both in percent. Let us first plot the data:
 
-```{r figInflr,echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Quarterly U.S. inflation and short-term interest rates, in percent. The solid black line is CPI inflation; the dashed grey line is the three-month nominal interest rate. Source: U.S. government series retrieved through FRED and assembled in the IdSS US3var dataset."}
+```{r figInflr,echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Quarterly U.S. inflation and short-term interest rates, in percent. The solid black line is annualized quarterly GDP-deflator inflation; the dashed grey line is the nominal federal funds rate. Source: U.S. government series retrieved through FRED and assembled in the IdSS US3var dataset."}
 par(plt=c(.15,.95,.1,.95))
 plot(US3var$Date,US3var$infl,ylim=c(0,20),type="l",lwd=2,
      xlab="",ylab="rates, in percent",las=1)
@@ -299,7 +302,7 @@ grid()
 lines(US3var$Date,US3var$r,col="grey45",lty=2,lwd=2)
 ```
 
-Let us now run the tests. Note that the default alternative hypothesis of function `adf.test` of package `tseries` is that the process is trend-stationary. Note that when `kpss.test`  returns a p-value of `0.01`, it means that the tabulated approximation is bounded below at that value; the reported number is not an exact p-value. The warnings suppressed below concern these tabulation bounds.
+The [ADF](https://search.r-project.org/CRAN/refmans/tseries/html/adf.test.html) and [PP](https://search.r-project.org/CRAN/refmans/tseries/html/pp.test.html) routines in `tseries` both include a constant and a linear trend: their null is a unit root and their maintained alternative is trend stationarity. We report [KPSS](https://search.r-project.org/CRAN/refmans/tseries/html/kpss.test.html) tests with both a level-stationary and a trend-stationary null. Different nulls and deterministic specifications must be distinguished. A printed KPSS p-value of `0.01` is a lower tabulation bound, not an exact p-value; the suppressed warnings below concern those bounds.
 
 ```{r figInflr2,warning=FALSE,message=FALSE}
 library(tseries)
@@ -309,9 +312,18 @@ test.pp.infl <- pp.test(US3var$infl)
 test.pp.r    <- pp.test(US3var$r)
 test.kpss.infl <- kpss.test(US3var$infl)
 test.kpss.r    <- kpss.test(US3var$r)
-c(test.adf.infl$p.value,test.pp.infl$p.value,test.kpss.infl$p.value)
-c(test.adf.r$p.value,test.pp.r$p.value,test.kpss.r$p.value)
+test.kpss.trend.infl <- kpss.test(US3var$infl,null="Trend")
+test.kpss.trend.r <- kpss.test(US3var$r,null="Trend")
+p.values <- rbind(
+  Inflation=c(test.adf.infl$p.value,test.pp.infl$p.value,
+              test.kpss.infl$p.value,test.kpss.trend.infl$p.value),
+  `Federal funds rate`=c(test.adf.r$p.value,test.pp.r$p.value,
+                        test.kpss.r$p.value,test.kpss.trend.r$p.value))
+colnames(p.values) <- c("ADF, trend","PP, trend","KPSS, level","KPSS, trend")
+knitr::kable(p.values,digits=4,caption="Unit-root and stationarity tests: approximate p-values, subject to tabulation bounds.")
 ```
+
+At 5%, ADF fails to reject a unit root for both series, whereas PP rejects for inflation only, narrowly. Both KPSS specifications reject stationarity. Thus the evidence about inflation is mixed. These tests do not prove that either series is $I(1)$: differenced data, deterministic terms, lag sensitivity and possible breaks also require examination. The VECM example in the next chapter is conditional on a maintained $I(1)$ specification.
 
 :::
 ## Exercises {#nonstationarity-exercises}

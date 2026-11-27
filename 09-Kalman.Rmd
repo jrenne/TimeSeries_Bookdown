@@ -67,7 +67,7 @@ $$
 a_{0\mid0}=(I_m-F)^{-1}c,\qquad
 \Sigma_{0\mid0}=F\Sigma_{0\mid0}F'+Q.
 $$
-The latter is a discrete Lyapunov equation. It has a unique solution when the spectral radius of $F$ is below one. A local level or a random-walk coefficient has a unit root and no finite stationary covariance.
+The latter is a discrete Lyapunov equation. It has a unique solution when the spectral radius of $F$ is below one. A local level or a random-walk coefficient with positive state-innovation variance has a unit root and no finite stationary covariance.
 
 ## Prediction and updating {#kf-filter}
 
@@ -419,7 +419,7 @@ y_t=\beta_t x_t+\varepsilon_t,\qquad
 $$
 where $x_t$ is treated as strictly exogenous for this illustration. Thus $Z_t=x_t$ and $F=1$. A constant loading is the special case $q=\mathbb Var(\eta_t)=0$; a small positive $q$ permits gradual changes. This is a statistical exposure model, rather than a derivation or a test of equilibrium asset pricing.
 
-Let $V_t=\Sigma_{t\mid t-1}$. With measurement variance $r>0$,
+Let $V_t=\Sigma_{t\mid t-1}>0$. With measurement variance $r>0$,
 $$
 K_t=\frac{V_tx_t}{x_t^2V_t+r},\qquad
 \Sigma_{t\mid t}=\left(V_t^{-1}+x_t^2/r\right)^{-1}.

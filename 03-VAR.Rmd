@@ -1,6 +1,6 @@
 # Multivariate models {#VAR}
 
-This section presents Vector Auto-Regressive Moving-Average (SVARMA) models. These models are widely used in macroeconomic analysis. While simple and easy to estimate, they make it possible to conveniently capture the dynamics of complex multivariate systems. VAR popularity is notably due to @Sims_1980's influential work. A comprehensive survey is proposed by @Stock_Watson_2016.
+This section presents vector autoregressive (VAR) models and their moving-average extensions (VARMA). Their structural versions are denoted SVAR and SVARMA. VAR models are widely used in macroeconomic analysis: their reduced forms are simple to estimate and conveniently capture the dynamics of multivariate systems. General VARMA estimation requires additional care. VAR popularity is notably due to @Sims_1980's influential work. A comprehensive survey is proposed by @Stock_Watson_2016.
 
 In economics, VAR models are often employed in order to identify *structural* shocks, that are independent primitive exogenous forces that drive economic variables (@Ramey_2016_NBER). They are often given a specific economic meaning (e.g., demand and supply shocks). Once structural shocks have been identified, researchers use the resulting Structural VAR model to produce Impulse Response Functions that describe the dynamic reactions of endogenous variables to the shocks.
 
@@ -247,7 +247,7 @@ Let us now turn to the estimation of VAR models. Note that if there is an MA com
 $$
 y_{i,t} = \phi_i y_{t-1} + \varepsilon_{i,t},
 $$
-where $\phi_i$ is the $i^{th}$ row of $\Phi_1$, and where $\varepsilon_{i,t}$ is a linear combination of $\eta_t$ and $\eta_{t-1}$. Since $y_{t-1}$ (the regressor) is correlated to $\eta_{t-1}$, it is also correlated to $\varepsilon_{i,t}$. The OLS regression of $y_{i,t}$ on $y_{t-1}$ yields a biased estimator of $\phi_i$ (see Figure \@ref(fig:simulARMAbiased)). Hence, SVARMA models cannot be consistently estimated by simple OLS regressions (contrary to VAR models, as we will see in the next section); instrumental-variable approaches can be employed to estimate SVARMA models (using past values of $y_t$ as instruments, see, e.g., @Gourieroux_Monfort_Renne_2020).
+where $\phi_i$ is the $i^{th}$ row of $\Phi_1$, and where $\varepsilon_{i,t}$ is a linear combination of $\eta_t$ and $\eta_{t-1}$. The shared $\eta_{t-1}$ generally makes $y_{t-1}$ correlated with the composite error $\varepsilon_{i,t}$, unless its covariance contribution cancels. Direct OLS is then inconsistent for $\phi_i$ (see Figure \@ref(fig:simulARMAbiased)). Instrumental-variable approaches require both valid orthogonality conditions and an instrument-relevance rank condition. For a causal VARMA($p,q$) with i.i.d. shocks, levels dated $t-q-1$ or earlier are orthogonal to the date-$t$ composite MA error, whereas arbitrary lagged levels need not be valid. These older lags are useful only if they also supply sufficient rank; see, e.g., @Gourieroux_Monfort_Renne_2020.
 
 
 ```{r simulARMAbiased, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Monte Carlo distributions of the OLS estimator of the autoregressive coefficient in an ARMA(1,1) model, based on 1,000 samples of length 100: (a) $\\theta=0$ and (b) $\\theta=-0.4$. The true autoregressive coefficient is $\\phi=0.8$, marked by the vertical black line."}
@@ -385,7 +385,7 @@ See @Hamilton_1994, Appendix of Chapter 11.
 
 In applications, replace population quantities by consistent plug-in estimates and scale the displayed asymptotic covariance by $1/T$ for the covariance of the estimator itself.
 
-The simplicity of the VAR framework and the tractability of its MLE open the way to convenient econometric testing. Let's illustrate this with the likelihood ratio test.^[We implement a likelihood ratio test when we want to test whether a restricted version of a wider model is acceptable. For that, we maximize the restricted and unrestricted log-likelihood functions. Assume the respective maximum values are $\log \mathcal{L}_0$ (for the restricted model, called Model 0) and $\log \mathcal{L}_1$ (unrestricted model, Model 1). Under the null hypothesis (the restricted model is the true one), we have $2(\log \mathcal{L}_1 - \log \mathcal{L}_0) \overset{d}{\rightarrow}\chi^2(r)$, where $r$ is the number of restrictions imposed on Model 0. (Note that we necessarily have $\log \mathcal{L}_0 \le \log \mathcal{L}_1$.)] The maximum value achieved by the MLE is
+The simplicity of the VAR framework and the tractability of its MLE open the way to convenient econometric testing. Let's illustrate this with the likelihood ratio test.^[We implement a likelihood ratio test when we want to test whether a restricted version of a wider model is acceptable. For that, we maximize the restricted and unrestricted log-likelihood functions. Assume the respective maximum values are $\log \mathcal{L}_0$ (for the restricted model, called Model 0) and $\log \mathcal{L}_1$ (unrestricted model, Model 1). Under the null hypothesis, for a correctly specified stable Gaussian model with identifiable interior parameters and full-rank restrictions, we have $2(\log \mathcal{L}_1 - \log \mathcal{L}_0) \overset{d}{\rightarrow}\chi^2(r)$, where $r$ is the number of restrictions imposed on Model 0. (Note that we necessarily have $\log \mathcal{L}_0 \le \log \mathcal{L}_1$.)] The maximum value achieved by the MLE is
 $$
 \log\mathcal{L}(Y_{T};\hat{\Pi},\hat{\Omega}) = -\frac{Tn}{2}\log(2\pi)+\frac{T}{2}\log\left|\hat{\Omega}^{-1}\right| -\frac{1}{2}\sum_{t=1}^{T}\left[\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\right].
 $$
@@ -800,7 +800,7 @@ $$
 $$
 where $\Theta_{ij}$ is the element $(i,j)$ of $\Theta$.
 
-@Blanchard_Quah_1989 have implemented such long-run restrictions in a small-scale VAR. Two variables are considered: GDP and unemployment. Consequently, the VAR is affected by two types of shocks. Specifically, authors want to identify **supply shocks** (that can have a permanent effect on output) and **demand shocks** (that cannot have a permanent effect on output).[^Footnote:BQstruct]
+@Blanchard_Quah_1989 have implemented such long-run restrictions in a small-scale VAR. Two variables are considered: real GNP growth and unemployment. Consequently, the VAR is affected by two types of shocks. Specifically, authors want to identify **supply shocks** (that can have a permanent effect on output) and **demand shocks** (that cannot have a permanent effect on output).[^Footnote:BQstruct]
 
 [^Footnote:BQstruct]: The motivation of the authors regarding their long-run restrictions can be obtained from a traditional Keynesian view of fluctuations. The authors propose a variant of a model from @Fischer_1977.
 <!-- \begin{eqnarray} -->
@@ -829,7 +829,7 @@ data(BQ)
 par(mfrow=c(1,2))
 plot(BQ$Date,BQ$Dgdp,type="l",main="(a) Quarterly real-GNP growth",
      xlab="",ylab="",lwd=2)
-plot(BQ$Date,BQ$unemp,type="l",ylim=c(-3,6),main="(b) Unemployment-rate gap",
+plot(BQ$Date,BQ$unemp,type="l",ylim=c(-3,6),main="(b) Detrended unemployment",
      xlab="",ylab="",lwd=2)
 ```
 
@@ -862,20 +862,23 @@ B.hat
 
 The first column is labelled demand under the maintained zero long-run output restriction; the second is labelled supply. These labels require the economic identification assumptions, not only a matrix factorization.
 
-Figure \@ref(fig:BQ4) displays the resulting IRFs. Note that, for GDP, we cumulate the GDP growth IRF, so as to have the response of the GDP in level.
+Figure \@ref(fig:BQ4) displays the resulting IRFs. The input growth series is $100\Delta\log(GNP_t)$. Cumulating its response therefore gives $100$ times the response of the **log level of real GNP**, approximately a percentage response, rather than a change in the raw GNP level. Unemployment responses are in percentage points. Horizon zero is the impact date.
 
-```{r BQ4, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Impulse responses in the Blanchard-Quah model: (a) GDP level to a demand shock; (b) unemployment to a demand shock; (c) GDP level to a supply shock; and (d) unemployment to a supply shock. GDP responses are cumulated from the estimated growth-rate responses."}
+```{r BQ4, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Impulse responses in the Blanchard-Quah model: (a) real-GNP log level to a demand shock; (b) unemployment to a demand shock; (c) real-GNP log level to a supply shock; and (d) unemployment to a supply shock. GNP units are 100 times log changes; unemployment units are percentage points. Horizons are quarters after impact, starting at zero."}
 print(cbind(Omega,B.hat %*% t(B.hat)))
 nb.sim <- 40
-par(mfrow=c(2,2));par(plt=c(.15,.95,.15,.8))
+horizons <- 0:(nb.sim-1)
+par(mfrow=c(2,2))
+par(plt=c(.18,.95,.22,.80),mgp=c(1.3,.35,0),
+    cex.axis=.85,cex.lab=.85)
 Y <- simul.VAR(c=matrix(0,2,1),Phi,B.hat,nb.sim,y0.star=rep(0,2*8),
                indic.IRF = 1,u.shock = c(1,0))
-plot(cumsum(Y[,1]),type="l",lwd=2,xlab="",ylab="",main="(a) Demand shock: GDP")
-plot(Y[,2],type="l",lwd=2,xlab="",ylab="",main="(b) Demand shock: unemployment")
+plot(horizons,cumsum(Y[,1]),type="l",lwd=2,xlab="Quarters",ylab="100 x log response",main="(a) Demand shock: real GNP")
+plot(horizons,Y[,2],type="l",lwd=2,xlab="Quarters",ylab="Percentage points",main="(b) Demand shock: unemployment")
 Y <- simul.VAR(c=matrix(0,2,1),Phi,B.hat,nb.sim,y0.star=rep(0,2*8),
                indic.IRF = 1,u.shock = c(0,1))
-plot(cumsum(Y[,1]),type="l",lwd=2,xlab="",ylab="",main="(c) Supply shock: GDP")
-plot(Y[,2],type="l",lwd=2,xlab="",ylab="",main="(d) Supply shock: unemployment")
+plot(horizons,cumsum(Y[,1]),type="l",lwd=2,xlab="Quarters",ylab="100 x log response",main="(c) Supply shock: real GNP")
+plot(horizons,Y[,2],type="l",lwd=2,xlab="Quarters",ylab="Percentage points",main="(d) Supply shock: unemployment")
 ```
 
 

@@ -83,3 +83,5 @@ The public PDF build also checks the complete final TeX log. A LaTeX warning or 
 `Overfull`/`Underfull` box makes the build fail. The check can be repeated with
 `Rscript --vanilla scripts/check-pdf-layout.R` after building the PDF. GitHub
 retains that log as the `course-latex-log` artifact.
+
+The complete review of all nine chapters, the appendix and 39 exercise/answer pairs is recorded in `FULL_REVIEW_2026_11_27.txt`. It includes corrected real-GDP construction, data definitions, initial-condition algebra, inference qualifications and rerun examples.

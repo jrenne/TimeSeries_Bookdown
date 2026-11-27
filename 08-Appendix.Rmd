@@ -56,7 +56,7 @@ Consider the share of variance that is explained---through the $n$ variables ($X
 \frac{\sum_{i}\hat{X}'_{i,1}\hat{X}_{i,1}}{\sum_{i}X_{i}'X_{i}} & = & \frac{\sum_{i}p_{i1}F'_{1}F_{1}p_{i1}}{tr(X'X)} = \frac{\sum_{i}p_{i1}^{2}\lambda_{1}}{tr(X'X)} = \frac{\lambda_{1}}{\sum_{i}\lambda_{i}}.
 \end{eqnarray*}
 
-Intuitively, if the first eigenvalue is large, it means that the first factor captures a large share of the fluctutaions of the $n$ $X_{i}$'s.
+Intuitively, if the first eigenvalue is large, it means that the first factor captures a large share of the fluctuations of the $n$ $X_{i}$'s.
 
 By the same token, it is easily seen that the fraction of the variance of the $n$ variables that is explained by factor $j$ is given by:
 \begin{eqnarray*}
@@ -76,14 +76,14 @@ PCA.yds <- prcomp(yds,center=TRUE,scale. = TRUE)
 ```
 
 
-Let us know visualize some results. The first plot of Figure \@ref(fig:USydsPCA1) shows the share of total variance explained by the different principal components (PCs). The second plot shows the factor loadings. The two bottom plots show how yields (in black) are fitted by linear combinations of the first two PCs only.
+Let us now visualize some results. The first plot of Figure \@ref(fig:USydsPCA1) shows the share of total variance explained by the different principal components (PCs). The second plot shows the factor loadings. The two bottom plots show how yields (in black) are fitted by linear combinations of the first two PCs only.
 
 ```{r USydsPCA1, warning=FALSE,message=FALSE, fig.cap="Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED.", fig.align = 'left-aligned'}
 par(mfrow=c(2,2))
 par(plt=c(.1,.95,.2,.8))
-barplot(PCA.yds$sdev^2/sum(PCA.yds$sdev^2),
+pc.centres <- barplot(PCA.yds$sdev^2/sum(PCA.yds$sdev^2),
         main="(a) Variance explained by each PC")
-axis(1, at=1:dim(yds)[2], labels=colnames(PCA.yds$x))
+axis(1, at=pc.centres, labels=colnames(PCA.yds$x))
 nb.PC <- 2
 plot(-PCA.yds$rotation[,1],type="l",lwd=2,ylim=c(-1,1),
      main="(b) Loadings of the first three PCs",xaxt="n",xlab="")
@@ -194,7 +194,7 @@ Assume the square diagonal blocks and their Schur complements appearing below ar
 
 
 :::{.definition #FOD name="Matrix derivatives"}
-Consider a fonction $f: \mathbb{R}^K \rightarrow \mathbb{R}$. Its first-order derivative is:
+Consider a function $f: \mathbb{R}^K \rightarrow \mathbb{R}$. Its first-order derivative is:
 $$
 \frac{\partial f}{\partial \bv{b}}(\bv{b}) =
 \left[\begin{array}{c}
@@ -227,7 +227,7 @@ $$
 :::
 
 :::{.proof}
-See Appendix 3.A in Hamilton. Idea: Absolute summability implies that there exist $N$ such that, for $j>N$, $|\theta_j| < 1$ (deduced from Cauchy criterion, Theorem \@ref(thm:cauchycritstatic) and therefore $\theta_j^2 < |\theta_j|$.
+Absolute summability implies $\theta_j\to0$. Choose $N$ such that $|\theta_j|\le1$ for $j>N$. Then $\theta_j^2\le|\theta_j|$ on this tail, so $\sum_{j>N}\theta_j^2\le\sum_{j>N}|\theta_j|<\infty$. Adding the finitely many initial squared terms proves square summability.
 :::
 
 
@@ -249,7 +249,7 @@ See Appendix 3.A in Hamilton. Idea: Absolute summability implies that there exis
 ### Moments and statistics
 
 :::{.definition #partialcorrel name="Partial correlation"}
-The **partial correlation** between $y$ and $z$, controlling for some variables $\bv{X}$ is the sample correlation between $y^*$ and $z^*$, where the latter two variables are the residuals in regressions of $y$ on $\bv{X}$ and of $z$ on $\bv{X}$, respectively.
+The population **partial correlation** between square-integrable variables $y$ and $z$, controlling for $\bv X$, is the correlation between their residuals from population linear projections on a constant and $\bv X$. Assume both residual variances are positive. Its sample counterpart uses the residuals $y^*$ and $z^*$ from the corresponding OLS regressions, including an intercept. This is a linear-projection concept; without additional assumptions it is not a conditional correlation.
 
 This correlation is denoted by $r_{yz}^\bv{X}$. By definition, we have:
 \begin{equation}
@@ -316,20 +316,20 @@ then $F \sim \mathcal{F}(n_1,n_2)$. (See Table \@ref(tab:Fstat) for quantiles.)
 :::
 
 :::{.definition #tStudent name="Student-t distribution"}
-$Z$ follows a Student-t (or $t$) distribution with $\nu$ degrees of freedom (d.f.) if:
+For a positive integer $\nu$, $Z$ follows a Student-t (or $t$) distribution with $\nu$ degrees of freedom (d.f.) if:
 $$
 Z = X_0 \bigg/ \sqrt{\frac{\sum_{i=1}^{\nu}X_i^2}{\nu}}, \quad X_i \sim i.i.d. \mathcal{N}(0,1).
 $$
-The mean exists and equals zero only for $\nu>1$, and $\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}$ if $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
+The distribution extends to any real $\nu>0$ by replacing the sum of squares with an independent $\chi^2_\nu$ variable. The mean exists and equals zero only for $\nu>1$, and $\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}$ if $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
 :::
 
 :::{.definition #chi2 name="Chi-square distribution"}
-$Z$ follows a $\chi^2$ distribution with $\nu$ d.f. if $Z = \sum_{i=1}^{\nu}X_i^2$ where $X_i \sim i.i.d. \mathcal{N}(0,1)$.
+For a positive integer $\nu$, $Z=\sum_{i=1}^{\nu}X_i^2$ with independent standard normal $X_i$ follows $\chi^2_\nu$. For any real $\nu>0$, this is the Gamma distribution with shape $\nu/2$ and scale 2.
 We have $\mathbb{E}(Z)=\nu$. (See Table \@ref(tab:Chi2) for quantiles.)
 :::
 
 :::{.definition #Cauchy name="Cauchy distribution"}
-The probability distribution function of the Cauchy distribution defined by a location parameter $\mu$ and a scale parameter $\gamma$ is:
+The probability density function of the Cauchy distribution with location $\mu$ and scale $\gamma>0$ is:
 $$
 f(x) = \frac{1}{\pi \gamma \left(1 + \left[\frac{x-\mu}{\gamma}\right]^2\right)}.
 $$
@@ -366,7 +366,7 @@ It is denoted as: $\mbox{plim } x_n = c$.
 :::
 
 :::{.definition #convergenceLr name="Convergence in the Lr norm"}
-$x_n$ converges in the $r$-th mean (or in the $L^r$-norm) towards $x$, if $\mathbb{E}(|x_n|^r)$ and $\mathbb{E}(|x|^r)$ exist and if
+For $r\ge1$, $x_n$ converges in the $r$-th mean (or in the $L^r$-norm) towards $x$, if $\mathbb{E}(|x_n|^r)$ and $\mathbb{E}(|x|^r)$ exist and if
 $$
 \lim_{n \rightarrow \infty} \mathbb{E}(|x_n - x|^r) = 0.
 $$
@@ -425,7 +425,7 @@ $$
 For an i.i.d. sequence with $\mathbb E|X_1|<\infty$, the sample mean converges in probability to $\mathbb E(X_1)$. Dependence requires a separate LLN; stationarity alone does not suffice.
 :::
 :::{.proof}
-Let's denote by $\phi_{X_i}$ the characteristic function of a r.v. $X_i$. If the mean of $X_i$ is $\mu$ then the Talyor expansion of the characteristic function is:
+Let's denote by $\phi_{X_i}$ the characteristic function of a r.v. $X_i$. If the mean of $X_i$ is $\mu$ then the Taylor expansion of the characteristic function is:
 $$
 \phi_{X_i}(u) = \mathbb{E}(\exp(iuX)) = 1 + iu\mu + o(u).
 $$
@@ -433,7 +433,7 @@ The properties of characteristic functions imply that:
 $$
 \phi_{\frac{1}{n}(X_1+\dots+X_n)}(u) = \prod_{i=1}^{n} \left(1 + i\frac{u}{n}\mu + o\left(\frac{u}{n}\right) \right) \rightarrow e^{iu\mu}.
 $$
-The facts that (a) $e^{iu\mu}$ is the characteristic function of the constant $\mu$ and (b) that a characteristic function uniquely characterises a distribution imply that the sample mean converges in distribution to the constant $\mu$, which further implies that it converges in probability to $\mu$.
+By Lévy's continuity theorem, convergence of these characteristic functions to that of the constant $\mu$ implies convergence in distribution to $\mu$. Convergence in distribution to a constant also implies convergence in probability to that constant.
 :::
 
 :::{.theorem #LindbergLevyCLT name="Lindeberg–Lévy central limit theorem, CLT"}
@@ -521,7 +521,7 @@ Therefore, Eq. \@ref(eq:1) becomes:
 &&\mathbb{E}([y_{t+1} - y^*_{t+1}]^2) \\
 &=&  \underbrace{\mathbb{E}\left({\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right)}_{\mbox{$\ge 0$ and does not depend on $y^*_{t+1}$}} + \underbrace{\mathbb{E}\left({\color{red}[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)}_{\mbox{$\ge 0$ and depends on $y^*_{t+1}$}}.
 \end{eqnarray*}
-This implies that $\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)$ is always larger than ${\color{blue}\mathbb{E}([y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]^2)}$, and is therefore minimized if the second term is equal to zero, that is if $\mathbb{E}(y_{t+1}|x_t) = y^*_{t+1}$.
+This implies that $\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)$ is always at least as large as ${\color{blue}\mathbb{E}([y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]^2)}$, and is therefore minimized if the second term is equal to zero, that is if $\mathbb{E}(y_{t+1}|x_t) = y^*_{t+1}$.
 :::
 
 **Proof of Proposition \@ref(prp:estimVARGaussian)**

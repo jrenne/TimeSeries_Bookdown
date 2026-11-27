@@ -44,9 +44,11 @@ A univariate process $\{y_t\}$ is $I(d)$, for integer $d\ge0$, when $d$ differen
 
 For instance:
 
-* If $y_t$ is not stationary but $\Delta y_t = y_t - y_{t-1}$ is, then $y_t$ is $I(1)$.
-* If $\Delta y_t$ is not stationary but $\Delta^2 y_t=\Delta(\Delta y_t)$ is, then $y_t$ is $I(2)$.
-* If $y_t$ is stationary then $y_t$ is $I(0)$.
+* If $y_t$ is nonstationary and $\Delta y_t$ is short-memory stationary with finite positive long-run variance, then $y_t$ is $I(1)$.
+* If $\Delta y_t$ is nonstationary and $\Delta^2y_t$ has those same short-memory and positive-variance properties, then $y_t$ is $I(2)$.
+* A short-memory stationary $y_t$ with finite positive long-run variance is $I(0)$.
+
+These statements treat deterministic trends separately, as in the definition above.
 
 
 ## The bivariate case
@@ -59,7 +61,7 @@ y_t = \beta x_t + \varepsilon_t,(\#eq:yxI1)
 \end{equation}
 with $\varepsilon_t \sim I(0)$. That is, there is a linear combination of the two $I(1)$ variables that is $I(0)$.
 
-In that case, the convergence of $b$, the OLS estimate of $\beta$, is fast. Indeed, the convergence rate is in $1/T$ (versus $1/\sqrt{T}$ in the purely stationary case). This stems from the properties of non-statinary processes that are stated in  Prop. \@ref(prp:I1process). We have:
+In that case, the convergence of $b$, the OLS estimate of $\beta$, is fast. Indeed, the convergence rate is in $1/T$ (versus $1/\sqrt{T}$ in the purely stationary case). This stems from the properties of nonstationary processes that are stated in  Prop. \@ref(prp:I1process). We have:
 $$
 b_T = \frac{\sum_t x_t y_t}{\sum_t x_t^2} = \frac{\sum_t x_t (\beta x_t + \varepsilon_t)}{\sum_t x_t^2}
 = \beta + \frac{\sum_t x_t \varepsilon_t}{\sum_t x_t^2}.
@@ -113,16 +115,23 @@ If $y_t$ is integrated of order $d$, then its components are said to be cointegr
 
 For instance, Eq. \@ref(eq:yxI1) implies that $[1,-\beta]'$ is a **cointegrating vector** and that $[y_t,x_t]'$ is cointegrated.
 
-Consider an $I(1)$ process $y_t$ with i.i.d. nondegenerate innovations and a causal filter satisfying $\sum_{j\ge0}(1+j)\|H_j\|<\infty$. Choose initial conditions compatible with its stationary transitory component. Suppose that the Wold representation of $\Delta y_t$ is Eq. \@ref(eq:I1). We have:
+Consider an $I(1)$ process with $\Delta y_t=\mu+H(L)\varepsilon_t$, i.i.d. mean-zero innovations of positive-definite covariance, and $\sum_{j\ge0}(1+j)\|H_j\|<\infty$. Define
 $$
-y_t = \mu + H(L)\varepsilon_t + y_{t-1} = t \mu + H(L)(\varepsilon_t + \varepsilon_{t-1} + \dots + \varepsilon_1) + y_0.
+G_j=-\sum_{k=j+1}^{\infty}H_k,\qquad u_t=G(L)\varepsilon_t.
 $$
-
-It can be shown that:
+The weighted summability condition makes $u_t$ stationary, and
 $$
-y_t = t \mu + H(1)(\varepsilon_t + \varepsilon_{t-1} + \dots + \varepsilon_1) + \xi_t,
+H(L)=H(1)+(1-L)G(L).
 $$
-where $\xi_t$ is a stationary process.
+Summing the increments from date 1 to $t$ gives the exact decomposition
+$$
+y_t=y_0+t\mu+H(1)\sum_{s=1}^t\varepsilon_s+u_t-u_0.
+$$
+The initial transitory term $u_0$ cannot simply be dropped. Under the compatible initialization $y_0=C+u_0$, with a fixed vector $C$, this becomes
+$$
+y_t=t\mu+H(1)\sum_{s=1}^t\varepsilon_s+\xi_t,\qquad \xi_t=C+u_t,
+$$
+where $\xi_t$ is stationary. With another initialization, retain $y_0-u_0$ explicitly; the resulting remainder need not be exactly stationary from the first date.
 
 Assume that $y_t$ possesses a cointegrating vector $\pi$ such that $\pi' y_t$ is a (univariate) stationary process.
 
@@ -279,7 +288,7 @@ If the components of $y_t$ are  $I(1)$, one has to determine the existence of co
 
 1. The theory provides us with relevant cointegration relationships, for instance:
      * The Purchasing Power Parity (PPP) suggests the existence of a long-run relationship between domestic prices, foreign prices, and the exchange rate.
-     * If real rates are stationary, the Fisher equation ($r=i-\pi$) implies a cointegration relatinsip between the nominal interest rate ($i$) and inflation $\pi$.
+     * If real rates are stationary, the Fisher equation ($r=i-\pi$) implies a cointegration relationship between the nominal interest rate ($i$) and inflation $\pi$.
 2. We have no a priori regarding the cointegration relationship. We have to estimate (and test) the potential cointegration relationship.
 
 In the first case, we proceed in two steps:
@@ -300,7 +309,7 @@ It remains to explain how to test for the existence of a cointegration relations
 
 :::{.example #VECMUS name="VECM for US inflation and nominal interest rate"}
 
-The data are as in Example \@ref(exm:NonStatExample). In the first step, we compute $z_t$ and use @Phillips_Ouliaris_1990's test to see whether the two variables are cointegrated:
+The data are the annualized GDP-deflator inflation rate and federal funds rate from Example \@ref(exm:NonStatExample). Its unit-root evidence for inflation is mixed. The following is therefore an illustration **conditional on treating both variables as $I(1)$**, not a conclusion that this assumption has been established. In the first step, we estimate $z_t$ and apply @Phillips_Ouliaris_1990's test of no cointegration:
 
 ```{r EngleGrangerUS1,message=FALSE,warning=FALSE}
 library(IdSS);library(tseries)
@@ -309,9 +318,10 @@ infl <- US3var$infl
 i    <- US3var$r
 eq <- lm(i~infl)
 z <- eq$residuals
-po.test(cbind(i,infl))
+test.po <- po.test(cbind(i,infl))
+test.po
 ```
-We reject the null hypothesis of unit root in the residuals. That is, the results are in favor of cointegration. Let us then esitmate the VECM model; this amounts to running two OLS regressions:
+The test rejects its null of **no cointegration** at 5% under the maintained $I(1)$ specification. The printed p-value of 0.01 is a lower tabulation bound. This conditional evidence does not establish the integration orders or a structural Fisher relationship. We now estimate an illustrative VECM using two OLS regressions:
 
 ```{r EngleGrangerUS2}
 infl_1 <- c(NaN,infl[1:(T-1)])
@@ -337,10 +347,10 @@ Table \@ref(tab:EngleGrangerUS3) reports the estimated coefficients in `eq1` and
 table_N01 <- cbind(summary(eq1)$coef[,c(1,4)],summary(eq2)$coef[,c(1,4)])
 colnames(table_N01) <- c("Coef Y1","p-values Y1","Coef Y2","p-values Y2")
 rownames(table_N01) <- names(eq1$coefficients)
-knitr::kable(table_N01, caption = "Results of the second-stage OLS regressions (Engle-Granger approach). The first variable is the short-term nominal interest rate; the second variable is inflation.", digits=4)
+knitr::kable(table_N01, caption = "Results of the second-stage OLS regressions (Engle-Granger approach). The first variable is the federal funds rate; the second is annualized quarterly GDP-deflator inflation.", digits=4)
 ```
 
-Imporantly, one of the parameters associated with $z_{t-1}$ (parameters that are called speeds of adjustement) is significant and with the expected signs: if the short term nominal interest rate $i_t$ is high then $z_t$ becomes positive (since, up to an intercept, $z_t = i_t - \beta \pi_t$, where $\beta$ comes from the first-step regression), but since the estimated coefficient $-B_{1,1}$ is negative (it is equal to `r round(eq1$coefficients[2],3)`), a positive $z_t$ will generate a negative correction (i.e., $-B_{1,1}z_t$) for $i_{t+1}$ on date $t+1$, thereby "correcting" the high level of $i_t$.
+The estimated adjustment coefficient on $z_{t-1}$ in the interest-rate equation is `r round(coef(eq1)["z_1"],3)` (its conventional second-stage p-value is `r signif(summary(eq1)$coef["z_1",4],3)`). With $z_t=i_t-\hat a-\hat\beta\pi_t$, a positive disequilibrium contributes negatively to the next interest-rate change, holding the lagged changes fixed. This is conditional statistical adjustment in the fitted system; a negative coefficient alone neither proves system stability nor identifies an economic causal effect.
 :::
 ## Exercise {#cointegration-exercises}
 

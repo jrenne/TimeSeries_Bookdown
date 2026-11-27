@@ -191,14 +191,17 @@ $$
 
 The long historical series for Swiss real-GDP growth in Figure \@ref(fig:autocov) provides an empirical illustration. The data are taken from the @JST_2017 dataset.[^FootnoteJST]
 
-[^FootnoteJST]: Version 6 of the dataset, available on [this website](https://www.macrohistory.net).
+[^FootnoteJST]: Release 6 of the [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/). Its `gdp` column is nominal GDP. We construct an aggregate real-GDP index as `rgdpmad * pop` (real GDP per capita times population); its constant scale cancels in log differences. The level sample is 1870--2020, giving annual log growth for 1871--2020. Growth is expressed in decimal log points, not percentage points. See the [release-6 variable documentation](https://sfff5b3ac9317c4be.jimcontent.com/download/version/1676279836/module/9834516169/name/JST_documentationR6.pdf).
 
 ```{r autocov, fig.cap="Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
 library(IdSS)
 data(JST);data <- subset(JST,iso=="CHE")
+data$real.gdp <- data$rgdpmad * data$pop
+stopifnot(all(diff(data$year) == 1),
+          all(is.finite(data$real.gdp)), all(data$real.gdp > 0))
 par(plt=c(.1,.95,.1,.95))
 T <- dim(data)[1]
-data$growth <- c(NaN,log(data$gdp[2:T]/data$gdp[1:(T-1)]))
+data$growth <- c(NaN,log(data$real.gdp[2:T]/data$real.gdp[1:(T-1)]))
 plot(data$year,data$growth,type="l",xlab="",ylab="",lwd=2)
 abline(h=mean(data$growth,na.rm = TRUE),col="grey45",lty=2,xlab="",ylab="")
 ```
@@ -233,11 +236,17 @@ $$
 \sum_{j=-\infty}^{+\infty}|\gamma_j|<\infty,
 $$
 Then the first two conclusions below hold. For the distributional conclusion, assume additionally strict stationarity and a dependence condition implying a CLT. One concrete sufficient condition is: for some $\delta>0$, $\mathbb E|y_t|^{2+\delta}<\infty$ and the strong-mixing coefficients $\alpha(j)$ satisfy $\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}<\infty$; see [Shalizi, Theorem 355](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf). Under these additional conditions,
-\begin{eqnarray}
-\bar{y}_T \overset{m.s.}{\rightarrow} \mu &=& \mathbb{E}(y_t) (\#eq:TCL20)\\
-\mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] &=& \sum_{j=-\infty}^{+\infty} \gamma_j (\#eq:TCL2)\\
-\sqrt{T}(\bar{y}_T - \mu) &\overset{d}{\rightarrow}& \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) (\#eq:TCL4ts).
-\end{eqnarray}
+\begin{equation}
+\bar{y}_T \overset{m.s.}{\rightarrow} \mu = \mathbb{E}(y_t) (\#eq:TCL20)
+\end{equation}
+
+\begin{equation}
+\mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] = \sum_{j=-\infty}^{+\infty} \gamma_j (\#eq:TCL2)
+\end{equation}
+
+\begin{equation}
+\sqrt{T}(\bar{y}_T - \mu) \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) (\#eq:TCL4ts).
+\end{equation}
 
 Here, m.s. and d. denote mean-square and distributional convergence; see Definitions \@ref(def:cvgceDistri) and \@ref(def:convergenceLr).
 :::

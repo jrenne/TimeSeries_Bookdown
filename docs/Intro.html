@@ -556,11 +556,14 @@ Figure 1.2: Simulated nonstationary process <span class="math inline">\(y_t=0.1t
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="Intro.html#cb4-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
 <span id="cb4-2"><a href="Intro.html#cb4-2" tabindex="-1"></a><span class="fu">data</span>(JST);data <span class="ot">&lt;-</span> <span class="fu">subset</span>(JST,iso<span class="sc">==</span><span class="st">&quot;CHE&quot;</span>)</span>
-<span id="cb4-3"><a href="Intro.html#cb4-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
-<span id="cb4-4"><a href="Intro.html#cb4-4" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
-<span id="cb4-5"><a href="Intro.html#cb4-5" tabindex="-1"></a>data<span class="sc">$</span>growth <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="fu">log</span>(data<span class="sc">$</span>gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)]))</span>
-<span id="cb4-6"><a href="Intro.html#cb4-6" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>year,data<span class="sc">$</span>growth,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
-<span id="cb4-7"><a href="Intro.html#cb4-7" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="fu">mean</span>(data<span class="sc">$</span>growth,<span class="at">na.rm =</span> <span class="cn">TRUE</span>),<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<span id="cb4-3"><a href="Intro.html#cb4-3" tabindex="-1"></a>data<span class="sc">$</span>real.gdp <span class="ot">&lt;-</span> data<span class="sc">$</span>rgdpmad <span class="sc">*</span> data<span class="sc">$</span>pop</span>
+<span id="cb4-4"><a href="Intro.html#cb4-4" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">diff</span>(data<span class="sc">$</span>year) <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb4-5"><a href="Intro.html#cb4-5" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">is.finite</span>(data<span class="sc">$</span>real.gdp)), <span class="fu">all</span>(data<span class="sc">$</span>real.gdp <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb4-6"><a href="Intro.html#cb4-6" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb4-7"><a href="Intro.html#cb4-7" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
+<span id="cb4-8"><a href="Intro.html#cb4-8" tabindex="-1"></a>data<span class="sc">$</span>growth <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="fu">log</span>(data<span class="sc">$</span>real.gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>real.gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)]))</span>
+<span id="cb4-9"><a href="Intro.html#cb4-9" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>year,data<span class="sc">$</span>growth,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb4-10"><a href="Intro.html#cb4-10" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="fu">mean</span>(data<span class="sc">$</span>growth,<span class="at">na.rm =</span> <span class="cn">TRUE</span>),<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:autocov"></span>
 <img src="TimeSeries_files/figure-html/autocov-1.png" alt="Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6." width="95%" />
@@ -585,11 +588,15 @@ Figure 1.4: Swiss real-GDP growth plotted against its own lags: (a) first lag an
 \sum_{j=-\infty}^{+\infty}|\gamma_j|&lt;\infty,
 \]</span>
 Then the first two conclusions below hold. For the distributional conclusion, assume additionally strict stationarity and a dependence condition implying a CLT. One concrete sufficient condition is: for some <span class="math inline">\(\delta&gt;0\)</span>, <span class="math inline">\(\mathbb E|y_t|^{2+\delta}&lt;\infty\)</span> and the strong-mixing coefficients <span class="math inline">\(\alpha(j)\)</span> satisfy <span class="math inline">\(\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}&lt;\infty\)</span>; see <a href="https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf">Shalizi, Theorem 355</a>. Under these additional conditions,
-<span class="math display" id="eq:TCL4ts" id="eq:TCL2" id="eq:TCL20">\[\begin{eqnarray}
-\bar{y}_T \overset{m.s.}{\rightarrow} \mu &amp;=&amp; \mathbb{E}(y_t) \tag{1.2}\\
-\mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] &amp;=&amp; \sum_{j=-\infty}^{+\infty} \gamma_j \tag{1.3}\\
-\sqrt{T}(\bar{y}_T - \mu) &amp;\overset{d}{\rightarrow}&amp; \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) \tag{1.4}.
-\end{eqnarray}\]</span></p>
+<span class="math display" id="eq:TCL20">\[\begin{equation}
+\bar{y}_T \overset{m.s.}{\rightarrow} \mu = \mathbb{E}(y_t) \tag{1.2}
+\end{equation}\]</span></p>
+<p><span class="math display" id="eq:TCL2">\[\begin{equation}
+\mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] = \sum_{j=-\infty}^{+\infty} \gamma_j \tag{1.3}
+\end{equation}\]</span></p>
+<p><span class="math display" id="eq:TCL4ts">\[\begin{equation}
+\sqrt{T}(\bar{y}_T - \mu) \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) \tag{1.4}.
+\end{equation}\]</span></p>
 <p>Here, m.s. and d. denote mean-square and distributional convergence; see Definitions <a href="append.html#def:cvgceDistri">10.16</a> and <a href="append.html#def:convergenceLr">10.14</a>.</p>
 </div>
 <div class="proof">
@@ -694,7 +701,7 @@ Newey, Whitney K., and Kenneth D. West. 1987. <span>“A Simple, Positive Semi-D
 <div class="footnotes">
 <hr />
 <ol start="1">
-<li id="fn1"><p>Version 6 of the dataset, available on <a href="https://www.macrohistory.net">this website</a>.<a href="Intro.html#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn1"><p>Release 6 of the <a href="https://www.macrohistory.net/database/">Jordà-Schularick-Taylor Macrohistory Database</a>. Its <code>gdp</code> column is nominal GDP. We construct an aggregate real-GDP index as <code>rgdpmad * pop</code> (real GDP per capita times population); its constant scale cancels in log differences. The level sample is 1870–2020, giving annual log growth for 1871–2020. Growth is expressed in decimal log points, not percentage points. See the <a href="https://sfff5b3ac9317c4be.jimcontent.com/download/version/1676279836/module/9834516169/name/JST_documentationR6.pdf">release-6 variable documentation</a>.<a href="Intro.html#fnref1" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

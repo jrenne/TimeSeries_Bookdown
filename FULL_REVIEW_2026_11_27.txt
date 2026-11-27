@@ -1,0 +1,158 @@
+RELECTURE SCIENTIFIQUE COMPLETE — MACROECONOMETRICS
+27 novembre 2026
+
+Périmètre
+---------
+Relecture des neuf chapitres, de l'annexe mathématique et statistique,
+des 39 énoncés et de leurs 39 corrigés privés. Vérification des définitions,
+hypothèses, démonstrations, notations, interprétations, unités des données,
+figures, code R et références croisées. Les corrigés restent hors du dépôt
+public. Cette seconde relecture inclut les chapitres ajoutés récemment sur
+les changements de régime et Kalman, et prolonge SCIENTIFIC_REVIEW.txt.
+Les modifications concernent uniquement le cours de Macroéconométrie.
+
+Corrections principales
+-----------------------
+1. Données suisses : la variable JST `gdp` est nominale. Les quatre calculs
+   présentés comme de la croissance réelle utilisent désormais `rgdpmad * pop`,
+   soit un indice de PIB réel agrégé construit avec le PIB réel par habitant
+   et la population. Les différences logarithmiques éliminent son échelle.
+   Source et unités explicitées; années consécutives et valeurs vérifiées.
+   Recalcul des autocorrélations, réponses, critères AIC et prévisions.
+
+2. US3var : identification correcte de l'inflation trimestrielle annualisée
+   du déflateur du PIB et du taux des fonds fédéraux. Les anciennes mentions
+   d'inflation CPI et de taux à trois mois étaient incorrectes.
+
+3. Yule–Walker : remplacement d'une matrice schématique ambiguë aux petits
+   ordres par une définition indicielle valable pour tout p positif. Contrôle
+   numérique indépendant par covariance de Lyapunov et ARMAacf.
+
+4. OLS autorégressif : précision sur la possibilité de biais en petit
+   échantillon; suppression d'une égalité dupliquée; argument de différence
+   de martingale écrit avec une information passée et des régresseurs
+   mesurables, y compris la constante.
+
+5. VAR/VARMA : distinction entre estimation simple des VAR et difficultés
+   génériques des VARMA. Une corrélation commune ne suffit pas si des termes
+   se compensent. Instruments : lags suffisamment anciens, orthogonalité et
+   condition de rang nécessaires. Hypothèses de référence du test LR précisées.
+
+6. Blanchard–Quah : les séries empiriques sont le PNB réel et le chômage.
+   La somme des réponses de 100 fois la croissance logarithmique mesure
+   100 fois une réponse du log-niveau du PNB, et non une variation du niveau
+   brut. Horizons comptés à partir de l'impact; chômage en points de
+   pourcentage. Le chômage détrendé n'est pas appelé arbitrairement un gap
+   économique identifié. Figures et commentaires alignés sur ces définitions.
+
+7. Prévisions : distinction entre moyenne de population du différentiel de
+   perte et moyenne d'échantillon. Recalcul complet de l'évaluation suisse
+   avec la série réelle corrigée. Maintien de la réserve explicite sur la
+   référence conventionnelle DM pour modèles estimés emboîtés.
+
+8. Régressions fallacieuses : les normales tracées avec les erreurs-types
+   OLS conventionnelles sont des références invalides, pas les véritables
+   lois asymptotiques. Leur construction est décrite conformément au code.
+   Les limites Dickey–Fuller sans constante ni tendance sont identifiées.
+
+9. Tests empiriques : tableau ADF/PP avec tendance, KPSS de niveau et de
+   tendance, nulles distinguées, bornes de tabulation expliquées. L'évidence
+   sur l'intégration de l'inflation est mixte; un non-rejet ne prouve pas I(1).
+   Le VECM est présenté sous l'hypothèse maintenue de deux variables I(1).
+
+10. Intégration : les exemples respectent la définition de court terme et
+    de variance de long terme positive, avec tendances déterministes
+    traitées séparément. La stationnarité seule ne suffit pas pour I(0)
+    selon la définition utilisée.
+
+11. Décomposition permanente/transitoire : démonstration algébrique avec
+    G_j = -somme_{k>j} H_k et rétablissement du terme initial u_0.
+    La stationnarité exacte du reste est rattachée à une initialisation
+    compatible explicite. Identité vérifiée numériquement sur des matrices
+    non diagonales et un filtre MA fini.
+
+12. Phillips–Ouliaris : la nulle est l'absence de cointégration. Précision sur
+    la p-value bornée et les hypothèses I(1). Interprétation du coefficient
+    d'ajustement conditionnelle aux autres régresseurs; son signe ne prouve
+    ni la stabilité du système ni une relation économique causale.
+
+13. ARCH/GARCH : la statistique LM utilise le nombre d'observations
+    utilisables de la régression auxiliaire. Noms des arguments `m0`, `r0`
+    de compute.garch corrigés; plusieurs erreurs de rédaction supprimées.
+    Récursion de variance et signe de la log-vraisemblance contrôlés.
+
+14. Changements de régime : la moyenne de l'AR maintenu dans un régime est
+    présentée sous sa condition de stabilité. Chaîne, orientation de P,
+    filtre, lissage, vraisemblance, EM et moments prédictifs réexaminés.
+    Indépendance entre innovations et chaîne rendue explicite dans deux
+    exercices. Les limites des probabilités rétrospectives sont maintenues.
+
+15. Kalman : condition V_t>0 pour la formule en précision; absence de
+    covariance stationnaire d'une marche aléatoire qualifiée par une
+    variance d'innovation positive. Hypothèses de bruit et d'initialisation
+    précisées dans les exercices. L'exercice ARMA distingue le cas général
+    du cas theta=0 où modifier la covariance du second état non observé
+    n'affecte pas la vraisemblance des observations. Corrigé privé aligné.
+
+16. Annexe : corrélation partielle de population définie par projection
+    linéaire; analogue OLS avec constante et variances résiduelles positives.
+    Preuve de sommabilité avec inégalité large; théorème de continuité de
+    Lévy nommé dans la preuve de LLN. Domaines des lois Student, chi-deux,
+    Cauchy et de la norme L^r explicités. Inégalité de risque MSE non stricte.
+    Positions des étiquettes de la figure ACP alignées sur les barres.
+    Séparation des équations multiligne portant plusieurs identifiants pour
+    rétablir les renvois HTML du CLT, des limites Dickey–Fuller et de l'OLS conditionnel.
+
+17. Exercices : lecture individuelle des 39 paires énoncé/corrigé, vérification
+    des calculs et hypothèses. Les nouvelles précisions concernent les
+    exercices des chapitres de régimes et Kalman; deux fichiers privés sont
+    corrigés. Aucun corrigé n'est inséré dans les tests ou sources publics.
+
+Contrôles de cohérence par chapitre
+----------------------------------
+1 — Bruit blanc/MDS, moments conditionnels et non conditionnels, stationnarité,
+    ergodicité, CLT/LRV et estimation HAC : hypothèses distinguées.
+2 — MA/AR/ARMA, racines, causalité, inversibilité, Wold, PACF, IRF, multiplicateurs,
+    vraisemblances conditionnelle/exacte, OLS et critères : formules vérifiées.
+3 — Ordre des produits matriciels, signes MA, covariances retardées, FEVD,
+    formes compagnon, estimation, identification récursive et de long terme.
+4 — Projection et espérance conditionnelle, risque de prévision, horizons,
+    incertitude d'estimation, évaluation et tests de comparaison.
+5 — Racines unitaires, régressions fallacieuses, statistiques ADF/PP/KPSS,
+    termes déterministes, limites fonctionnelles et interprétations.
+6 — Ordres d'intégration, superconvergence sous hypothèses annoncées,
+    décomposition, rang de cointégration, signes VECM et ajustements.
+7 — ARCH/GARCH, positivité, moments d'ordre deux/quatre, quasi-vraisemblance,
+    covariance robuste et interprétation des bandes de rendement.
+8 — Transitions, durées, moments, filtre de Hamilton, lissage, EM,
+    mélange prédictif, régimes économiques et limites d'inférence.
+9 — État/espace, initialisation, mise à jour et covariance de Joseph,
+    lissage RTS, données manquantes, vraisemblance et prévisions,
+    tendances, rotations saisonnières, coefficients variables et NAIRU.
+Annexe — ACP, algèbre, projections, moments, convergences, LLN/CLT,
+    preuves d'estimation et de prévision, simulation, delta, bootstrap, tables.
+
+Validation
+----------
+- Environnement et archive IdSS 0.3.0 contrôlés, sans modification du package.
+- Tous les blocs exécutables reconstruits en HTML et PDF, sans erreur R.
+- Tests numériques scientifiques existants et nouveaux réussis.
+- Tests filtre/lissage régimes et Kalman réussis, dont comparaisons
+  indépendantes par énumération d'états et conditionnement gaussien dense.
+- Vérifications numériques privées des exercices réussies.
+- 39 identifiants d'énoncés uniques et 39 corrigés correspondants.
+- PDF étudiant : 173 pages, aucun Hint/Solution.
+- PDF enseignant privé : 183 pages, 39 Hint et 39 Solution.
+- Logs LaTeX publics et privés sans Warning/Overfull/Underfull.
+- Mise en page revue sur les 173 pages et en détail sur les pages modifiées.
+- Vérification de la police portable TeX Gyre Heros en complément d'Arial.
+
+Portée des conclusions
+----------------------
+Les exemples empiriques restent conditionnels à leurs modèles et échantillons.
+Les tests de stationnarité ne certifient pas les ordres d'intégration; les
+restrictions économiques ne sont pas prouvées par le filtre ou une
+factorisation; les bandes à paramètres fixés omettent l'incertitude
+d'estimation. Ces limites sont explicitées dans les chapitres concernés.
+La relecture et les contrôles ne constituent pas une garantie mathématique
+qu'aucune erreur ne puisse subsister.
