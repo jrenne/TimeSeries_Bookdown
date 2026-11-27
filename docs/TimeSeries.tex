@@ -204,6 +204,8 @@ course's private package installation. See the repository README for details.
 
 The chapter on \hyperref[regime-switching]{regime-switching models} adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its teaching routines use base R and the datasets already supplied by IdSS.
 
+The chapter on \hyperref[kalman]{state-space models and the Kalman filter} develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the same dependencies.
+
 \textbf{Useful (R) links:}
 
 \begin{itemize}
@@ -5084,6 +5086,523 @@ Use the real-GNP and EUR/USD examples in this chapter.
 
 \end{exercisebox}
 
+\chapter{State-space models and the Kalman filter}\label{kalman}
+
+Many economically useful variables are not directly observed: a slowly changing trend, a cyclical component, a seasonal effect, or a firm's exposure to market risk. A \textbf{state-space model} specifies both the dynamics of such latent variables and the way they enter observed data. The Kalman filter recursively estimates the latent state and evaluates the likelihood. A backward smoother then uses later observations to revise historical estimates.
+
+This chapter complements the discrete-state framework of Chapter \ref{regime-switching}. Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter \ref{forecasting}. The original filtering contribution is \citet{Kalman_1960}; \citet{Durbin_Koopman_2012} provide a systematic treatment. We use base R routines in \texttt{R/kalman.R}, with the existing IdSS dataset for the macroeconomic application. No additional package or data download is required.
+
+\section{The state-space framework}\label{kf-model}
+
+\subsection{Measurement and transition equations}\label{measurement-and-transition-equations}
+
+Let \(\mathbf{y}_t\) have dimension \(n\), and let the latent state \(\boldsymbol\alpha_t\) have dimension \(m\). We use
+\begin{equation}
+\begin{aligned}
+\mathbf{y}_t&=d_t+Z_t\boldsymbol\alpha_t+\varepsilon_t,
+ &\varepsilon_t&\sim\mathcal N(0,R_t),\\
+\boldsymbol\alpha_t&=c_t+F_t\boldsymbol\alpha_{t-1}+\eta_t,
+ &\eta_t&\sim\mathcal N(0,Q_t).
+\end{aligned}\label{eq:kf-model}
+\end{equation}
+The first line is the \textbf{measurement equation}; the second is the \textbf{transition equation}. Thus \(Z_t\) is \(n\times m\), \(F_t\) is \(m\times m\), \(R_t\) is \(n\times n\), and \(Q_t\) is \(m\times m\). The vectors \(c_t,d_t\) are intercepts, not necessarily unconditional means.
+
+Initially assume deterministic coefficient paths. The two innovation sequences are independent over time and mutually independent, and are independent of
+\[
+\boldsymbol\alpha_0\sim\mathcal N(a_{0\mid0},\Sigma_{0\mid0}).
+\]
+The covariances \(Q_t,R_t\) may be positive semidefinite; zero measurement noise and lower-rank state shocks are useful special cases. The inverses used below require the corresponding prediction covariances to be nonsingular. Contemporaneously correlated state and measurement disturbances require modified formulas; they cannot silently be included in the independent-noise recursions.
+
+We can also condition on strictly exogenous regressors and their coefficient paths, provided the stated Gaussian independence assumptions hold conditional on those paths. The time-varying regression example below uses this interpretation. Merely observing a regressor does not make it exogenous.
+
+Write \(\mathcal I_t=\sigma(\mathbf{y}_1,\ldots,\mathbf{y}_t)\), with any conditioned-on exogenous information understood. Define
+\[
+a_{t\mid r}=\mathbb E(\boldsymbol\alpha_t\mid\mathcal I_r),\qquad
+\Sigma_{t\mid r}=\mathbb Var(\boldsymbol\alpha_t\mid\mathcal I_r).
+\]
+Prediction uses \(r=t-1\), filtering uses \(r=t\), and smoothing uses \(r=T\ge t\). These are estimates of a random state, distinct from estimates of the fixed model parameters \(\theta\).
+
+\subsection{Models already encountered in the course}\label{models-already-encountered-in-the-course}
+
+\textbf{Observed autoregression.} The companion form of an AR(\(p\)) in Chapter \ref{Univariate} is a state transition. A row vector selecting the first coordinate gives its measurement equation, with \(R=0\). Introducing a state does not require every state coordinate to be unobserved.
+
+\textbf{Signal plus noise.} A stationary AR(1) signal measured with error has
+\[
+y_t=\alpha_t+\varepsilon_t,\qquad
+\alpha_t=\phi\alpha_{t-1}+\eta_t,\qquad |\phi|<1.
+\]
+Even though the signal is AR(1), the noisy observed series generally is not an AR(1) with independent disturbances.
+
+\textbf{ARMA(1,1).} In our notation,
+\[
+y_t-\mu=\phi(y_{t-1}-\mu)+u_t+\theta u_{t-1},
+\qquad u_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2).
+\]
+For \(\boldsymbol\alpha_t=(y_t-\mu,u_t)'\), choose
+\begin{equation}
+F=\begin{pmatrix}\phi&\theta\\0&0\end{pmatrix},\quad
+Z=\begin{pmatrix}1&0\end{pmatrix},\quad
+Q=\sigma^2\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad R=0.\label{eq:kf-arma}
+\end{equation}
+The state disturbance is \((u_t,u_t)'\): its coordinates are the \textbf{same} shock, explaining the off-diagonal covariances and the rank-one \(Q\). Setting \(Q=\sigma^2 I_2\) would produce a different observed process. The measurement intercept is \(d=\mu\); the transition intercept is zero. Recall that the recursion intercept of the uncentered ARMA is \(\mu(1-\phi)\).
+
+For a stable constant \(F\), stationary initialization uses
+\[
+a_{0\mid0}=(I_m-F)^{-1}c,\qquad
+\Sigma_{0\mid0}=F\Sigma_{0\mid0}F'+Q.
+\]
+The latter is a discrete Lyapunov equation. It has a unique solution when the spectral radius of \(F\) is below one. A local level or a random-walk coefficient has a unit root and no finite stationary covariance.
+
+\section{Prediction and updating}\label{kf-filter}
+
+\subsection{The scalar intuition}\label{the-scalar-intuition}
+
+Suppose that the predicted signal is \(\alpha_t\mid\mathcal I_{t-1}\sim\mathcal N(a,V)\) and that \(y_t=\alpha_t+\varepsilon_t\), with independent measurement noise of variance \(r>0\). Observing \(y_t\) gives
+\[
+a_{t\mid t}=a+\frac{V}{V+r}(y_t-a),\qquad
+\Sigma_{t\mid t}=\frac{Vr}{V+r}.
+\]
+The \textbf{innovation} is the observation minus its prediction. A noisy measurement has a small weight; an uncertain prior puts more weight on the measurement. In this scalar unit-loading case the gain lies between zero and one. A general matrix gain has no such entrywise restriction, and can have negative entries when loadings are negative.
+
+\subsection{The matrix recursion}\label{the-matrix-recursion}
+
+Given the preceding filtered state, the next observation is incorporated in two steps.
+
+\begin{proposition}[Kalman prediction and update]
+\protect\hypertarget{prp:kalmanFilter}{}\label{prp:kalmanFilter}Starting from \((a_{0\mid0},\Sigma_{0\mid0})\), predict
+\begin{equation}
+\begin{aligned}
+a_{t\mid t-1}&=c_t+F_ta_{t-1\mid t-1},\\
+\Sigma_{t\mid t-1}&=F_t\Sigma_{t-1\mid t-1}F_t'+Q_t,\\
+\hat{\mathbf{y}}_{t\mid t-1}&=d_t+Z_ta_{t\mid t-1},\\
+v_t&=\mathbf{y}_t-\hat{\mathbf{y}}_{t\mid t-1},\qquad
+S_t=Z_t\Sigma_{t\mid t-1}Z_t'+R_t.
+\end{aligned}\label{eq:kf-prediction}
+\end{equation}
+If \(S_t\) is positive definite, the gain and update are
+\begin{equation}
+\begin{aligned}
+K_t&=\Sigma_{t\mid t-1}Z_t'S_t^{-1},\\
+a_{t\mid t}&=a_{t\mid t-1}+K_tv_t,\\
+\Sigma_{t\mid t}&=\Sigma_{t\mid t-1}-K_tS_tK_t'.
+\end{aligned}\label{eq:kf-update}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Induction gives a Gaussian predicted state. Conditional on \(\mathcal I_{t-1}\), the joint vector \((\boldsymbol\alpha_t',\mathbf{y}_t')'\) is Gaussian, with covariance
+\[
+\begin{pmatrix}
+\Sigma_{t\mid t-1}&\Sigma_{t\mid t-1}Z_t'\\
+Z_t\Sigma_{t\mid t-1}&S_t
+\end{pmatrix}.
+\]
+The Gaussian conditioning formula gives the update mean and its Schur-complement covariance. Transitioning the updated state gives the next prediction. This establishes the recursion without inverting the covariance of the entire observation history.
+\end{proof}
+
+The update reduces the covariance in the positive-semidefinite order:
+\[
+\Sigma_{t\mid t-1}-\Sigma_{t\mid t}=K_tS_tK_t'\succeq0.
+\]
+It does not guarantee that every realized state error becomes smaller. There can also be no useful reduction for a direction uncorrelated with the measurement.
+
+Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best \textbf{linear} predictor. They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.
+
+\subsection{Numerical implementation}\label{numerical-implementation}
+
+The algebraic covariance update also equals the \textbf{Joseph form}
+\[
+\Sigma_{t\mid t}=(I_m-K_tZ_t)\Sigma_{t\mid t-1}(I_m-K_tZ_t)'
+                 +K_tR_tK_t'.
+\]
+The teaching routine uses this form, symmetrizes covariance matrices after rounding, and uses Cholesky solves rather than explicitly forming \(S_t^{-1}\). It reports a singular observation covariance instead of adding an arbitrary numerical disturbance that would change the likelihood. Redundant exact measurements must be removed or handled by an appropriate degenerate-Gaussian algorithm.
+
+\begin{table}
+
+\caption{\label{tab:kf-one-update}Two observations: prediction, filtering and full-sample smoothing.}
+\centering
+\begin{tabular}[t]{r|r|r|r}
+\hline
+Date & Predicted & Filtered & Smoothed\\
+\hline
+1 & 0.000 & 1.333 & 1.0\\
+\hline
+2 & 1.333 & 0.500 & 0.5\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Missing observations and information arrivals}\label{kf-missing}
+
+Let \(M_t\) select the components observed at \(t\). Apply the same update to
+\[
+y_t^o=M_t\mathbf{y}_t,\quad d_t^o=M_td_t,\quad
+Z_t^o=M_tZ_t,\quad R_t^o=M_tR_tM_t'.
+\]
+Use the corresponding submatrix of \(R_t\), including its off-diagonal covariances. Do not set a missing value to zero or interpolate it and then treat the interpolation as an independent observation. If \textbf{all} components are missing, skip the update: \(a_{t\mid t}=a_{t\mid t-1}\), \(\Sigma_{t\mid t}=\Sigma_{t\mid t-1}\), and the observed-data log-likelihood contribution is zero.
+
+This treatment conditions on the availability pattern. It is appropriate for a fixed calendar or an ignorable missingness mechanism; if absence itself reveals information about the latent state, a model for that selection is needed.
+
+Different publication dates create a \textbf{ragged edge}. The filter can incorporate the values that are actually available at each origin. Mixed-frequency data require an additional step: a quarterly flow is generally an aggregation of monthly flows, not simply the same monthly state observed once every three months. Include the relevant lags or accumulators in the state and use the correct aggregation equation. A log of a sum is not a sum of logs.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/kf-signal-figure-1} \caption{A latent AR(1) measured by two noisy indicators, with known parameters. Top: true signal and available measurements (the second indicator is divided by its loading). Middle: filtered and smoothed signal estimates; the shaded band is the pointwise 95 percent smoothed conditional interval. Bottom: filtered and smoothed conditional standard deviations. The pale vertical strip marks dates with no observations. The smoother can use observations after the gap; the filter cannot.}\label{fig:kf-signal-figure}
+\end{figure}
+
+During a run without measurements the covariance need not increase without bound: in this stable AR(1) it approaches its unconditional variance. In a random-walk signal it grows with the gap length. This distinction follows from the transition equation, rather than from a universal property of missing data.
+
+\section{Backward smoothing and state uncertainty}\label{kf-smoothing}
+
+\begin{proposition}[Rauch–Tung–Striebel smoother]
+\protect\hypertarget{prp:kalmanSmoother}{}\label{prp:kalmanSmoother}Initialize with the final filtered mean and covariance, \((a_{T\mid T},\Sigma_{T\mid T})\). For \(t=T-1,\ldots,1\), if \(\Sigma_{t+1\mid t}\) is invertible, compute
+\begin{equation}
+\begin{aligned}
+J_t&=\Sigma_{t\mid t}F_{t+1}'\Sigma_{t+1\mid t}^{-1},\\
+a_{t\mid T}&=a_{t\mid t}+J_t(a_{t+1\mid T}-a_{t+1\mid t}),\\
+\Sigma_{t\mid T}&=\Sigma_{t\mid t}
+  +J_t(\Sigma_{t+1\mid T}-\Sigma_{t+1\mid t})J_t'.
+\end{aligned}\label{eq:kf-smoothing}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Conditional on \(\mathcal I_t\), the covariance between \(\boldsymbol\alpha_t\) and \(\boldsymbol\alpha_{t+1}\) is \(\Sigma_{t\mid t}F_{t+1}'\). Gaussian conditioning therefore gives
+\[
+\mathbb E(\boldsymbol\alpha_t\mid\boldsymbol\alpha_{t+1},\mathcal I_t)
+=a_{t\mid t}+J_t(\boldsymbol\alpha_{t+1}-a_{t+1\mid t}),
+\]
+with covariance \(\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t'\). Given \(\boldsymbol\alpha_{t+1}\) and the observed history, later measurements contain no further information about \(\boldsymbol\alpha_t\). Taking the conditional expectation given \(\mathcal I_T\) gives the mean recursion. Applying the conditional variance decomposition adds \(J_t\Sigma_{t+1\mid T}J_t'\) and gives the covariance recursion.
+\end{proof}
+
+This is the fixed-interval smoother of \citet{Rauch_Tung_Striebel_1965}. In the linear Gaussian model with deterministic design and fixed parameters,
+\[
+0\preceq\Sigma_{t\mid T}\preceq\Sigma_{t\mid t}\preceq\Sigma_{t\mid t-1}.
+\]
+It does not imply that the smoothed path is mechanically a moving average, that every realized error decreases, or that future observations were available at date \(t\).
+
+For a state coordinate \(j\), Gaussianity implies the conditional interval
+\[
+a_{t\mid T,j}\ \pm\ 1.96\sqrt{\Sigma_{t\mid T,jj}}
+\]
+has 95\% coverage for \(\alpha_{t,j}\) under the fixed-parameter model, conditional on the observations. This is a \textbf{pointwise state interval}, not a simultaneous band for the whole path or a confidence interval for a fixed parameter. Plugging in estimated parameters omits their estimation uncertainty. Bootstrap or parameter integration must propagate that additional source, as well as any uncertainty about the specification.
+
+With deterministic matrices and a fixed availability pattern, the covariance recursion does not depend on the observed values. The innovation changes the conditional mean, while the design and noise covariances determine the update's precision.
+
+\section{Innovations likelihood and parameter estimation}\label{kf-likelihood}
+
+Let \(n_t\) denote the number of observed coordinates at \(t\). Use the reduced innovation \(v_t^o\) and covariance \(S_t^o\) when observations are missing. The Gaussian log-likelihood is
+\begin{equation}
+\ell_T(\theta)=-\frac12\sum_{t:n_t>0}
+\left[n_t\log(2\pi)+\log\det S_t^o
+ +(v_t^o)'(S_t^o)^{-1}v_t^o\right].\label{eq:kf-loglik}
+\end{equation}
+The normalizing constant has a \textbf{negative} sign. This is a density for the observed data, integrating out the states. At each trial \(\theta\), run the filter; optimize this scalar criterion over the fixed parameters. The smoother is then used to recover the full-sample state path.
+
+For correctly specified Gaussian parameters, standardized innovations are independent standard normal vectors on the observed subspaces. Inspect serial correlation, variance stability and large outliers. When parameters are estimated, these are fitted diagnostics rather than exact independent draws in finite samples.
+
+\textbf{Initialization matters.} For a stable state use its stationary mean and Lyapunov covariance when appropriate. A specified finite Gaussian prior gives a proper likelihood for that prior. A large covariance is an \emph{approximate diffuse} initialization; an arbitrarily large number can create numerical problems and is not exact diffuse likelihood. Exact diffuse methods separate the initially uninformative directions and handle their likelihood contributions explicitly. Compare models using compatible initial treatments and the same observed sample.
+
+\textbf{Identification matters.} Changing state coordinates by an invertible matrix can leave the observation distribution unchanged. Loadings, shock scales and economic restrictions need normalization. Parameterize variances and positive-definite covariances appropriately, inspect multiple starts, and report fitted boundaries. An inverse Hessian is justified only under the corresponding identification and regularity conditions; a zero estimated variance is a boundary problem.
+
+\subsection{An executable maximum-likelihood example}\label{an-executable-maximum-likelihood-example}
+
+The local-level model is \(y_t=\alpha_t+\varepsilon_t\), \(\alpha_t=\alpha_{t-1}+\eta_t\), with variances \(r,q\). Its dynamics need not be stationary for the likelihood with a proper initial prior to exist. In this simulation the same prior is used to generate the initial state and to evaluate every trial likelihood.
+
+\begin{table}
+
+\caption{\label{tab:kf-local-level-ml}Local-level likelihood estimation, with a fixed proper initial prior.}
+\centering
+\begin{tabular}[t]{l|r|r}
+\hline
+Variance & True & Estimated\\
+\hline
+State: q & 0.08 & 0.085\\
+\hline
+Measurement: r & 0.50 & 0.547\\
+\hline
+\end{tabular}
+\end{table}
+
+The routine uses three starting points and optimizes log variances with stated bounds. Its lower variance bound is \ensuremath{10^{-6}}; its upper bound is 118.79. Neither binds here. The estimated states still have nonzero conditional uncertainty even if these variance parameters were known exactly.
+
+The ARMA representation above also computes the exact stationary Gaussian likelihood with a suitable initial covariance. R's \href{https://stat.ethz.ch/R-manual/R-devel/library/stats/html/KalmanLike.html}{\texttt{stats::KalmanLike}} uses a profiled scale convention; its raw criterion should not be compared with Eq. \eqref{eq:kf-loglik} without aligning constants and variance treatment. Our regression checks also compare the ARMA likelihood with \texttt{stats::arima} at the same fitted innovation variance.
+
+\section{Application: a statistical trend in U.S. real GDP}\label{kf-gdp}
+
+Use \texttt{QuarterlyUS\$GDPC1}, the real-GDP level already distributed in IdSS, from BEA via FRED. It is a documented public-domain U.S. government series. The sample is a fixed historical snapshot, not a real-time data-vintage panel. Define \(y_t=100\log(\mathrm{GDP}_t/\mathrm{GDP}_1)\) and consider a \textbf{local linear trend}:
+\[
+y_t=\mu_t+\varepsilon_t,\qquad
+\begin{pmatrix}\mu_t\\b_t\end{pmatrix}
+=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+ \begin{pmatrix}\mu_{t-1}\\b_{t-1}\end{pmatrix}
++\begin{pmatrix}0\\\zeta_t\end{pmatrix}.
+\]
+Thus the level evolves using the \textbf{previous} slope \(b_{t-1}\); the new slope innovation affects subsequent levels. This timing determines \(Q=\operatorname{diag}(0,q_b)\). Using \(b_t\) instead in the level equation would require correlated level/slope disturbances and a different \(Q\).
+
+Set \(r=1\) and compare \(q_b=0.01\) with \(q_b=0.0001\). These are explicit \textbf{sensitivity settings}, not estimated parameters. A small \(q_b/r\) makes slope changes costly and produces a smoother trend. Condition on the first GDP level used as the index base; for its state set \(a_{0\mid0}=(0,0.7)'\), \(\Sigma_{0\mid0}=\operatorname{diag}(4,0.25)\), and filter from the second observation.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/kf-gdp-figure-1} \caption{Statistical trends in the fixed historical BEA real-GDP snapshot supplied by IdSS. Top: log real GDP and two full-sample smoothed local linear trends, with different slope-variance settings. Bottom: observed log GDP minus each trend, in approximate percentage points. The smoothing choices change the decomposition. These residuals are not independently identified measures of the economic output gap.}\label{fig:kf-gdp-figure}
+\end{figure}
+
+A smooth statistical component is not automatically \textbf{potential GDP}, and its residual is not automatically an economically identified output gap. In this model the residual is the measurement disturbance, not an independently specified persistent business-cycle state. A persistent cycle needs its own dynamics and identification restrictions.
+
+Filtering uses observations through \(t\), while smoothing uses the whole sample. Even filtered estimates cease to be real-time estimates if their parameters, transformations or revised data use future information. Here the hyperparameters are fixed, but the supplied GDP vintage is revised; this remains a historical illustration.
+
+\subsection{Forecasts from a genuine sample cutoff}\label{forecasts-from-a-genuine-sample-cutoff}
+
+For known constant matrices and no future observations,
+\[
+a_{T+h\mid T}=c+Fa_{T+h-1\mid T},\qquad
+\Sigma_{T+h\mid T}=F\Sigma_{T+h-1\mid T}F'+Q.
+\]
+The observation forecast has mean \(d+Za_{T+h\mid T}\) and covariance
+\[
+S_{T+h\mid T}=Z\Sigma_{T+h\mid T}Z'+R.
+\]
+State uncertainty, future state disturbances and future measurement noise all matter. The last term would be omitted when forecasting the noise-free signal \(Z\boldsymbol\alpha_{T+h}\) instead of the observation. For time-varying regressors, future paths must be specified or modeled; treating uncertain regressors as known omits uncertainty.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/kf-gdp-fan-1} \caption{A twelve-quarter observation forecast using only the training sample and the predeclared flexible-trend setting. Shading gives pointwise 50 and 90 percent Gaussian prediction intervals. The dashed path is held-out GDP, shown only for comparison. The fixed GDP vintage is revised historical data, so this is a sample-cutoff illustration, not a replication of forecasts published at the time. Bands omit parameter and specification uncertainty.}\label{fig:kf-gdp-fan}
+\end{figure}
+
+\section{Seasonal components as rotating states}\label{kf-seasonal}
+
+A stochastic seasonal component can be constructed from harmonics. For seasonal period \(s\) and frequency \(\lambda_j=2\pi j/s\), a pair evolves as
+\begin{equation}
+\begin{pmatrix}\gamma_{j,t}\\\gamma^*_{j,t}\end{pmatrix}
+=\underbrace{\begin{pmatrix}
+\cos\lambda_j&\sin\lambda_j\\-\sin\lambda_j&\cos\lambda_j
+\end{pmatrix}}_{C_j}
+\begin{pmatrix}\gamma_{j,t-1}\\\gamma^*_{j,t-1}\end{pmatrix}
++\omega_{j,t}.\label{eq:kf-seasonal}
+\end{equation}
+With zero seasonal disturbance, this is a rotation: \(C_j'C_j=I_2\) and amplitude is constant. With innovations, the amplitudes and phases can change. The seasonal contribution to \(y_t\) is the sum of the first coordinates.
+
+For even \(s\), the Nyquist frequency \(\pi\) is represented by a \textbf{single} state with coefficient \(-1\), rather than an unobserved redundant sine coordinate. A full seasonal specification has \(s-1\) seasonal states: paired frequencies \(1,\ldots,\lfloor(s-1)/2\rfloor\), plus the Nyquist coordinate when needed. Innovation-free harmonics are periodic; adding innovations need not preserve an exact zero sum in each realized seasonal block. Seasonal adjustment removes the estimated seasonal component, not every fluctuation with a period shorter than a year.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/kf-seasonal-figure-1} \caption{A simulated monthly series with a stochastic level and one annual harmonic. Top: observations and the series after subtracting the smoothed seasonal component. Bottom: true seasonal component, its smoothed estimate and a pointwise 95 percent conditional state interval. Parameters are known. This one-harmonic illustration is not a full operational seasonal-adjustment procedure.}\label{fig:kf-seasonal-figure}
+\end{figure}
+
+\section{Time-varying regression and financial exposure}\label{kf-tvp}
+
+A regression coefficient can itself be a state. For excess asset and market returns, a simple time-varying-beta specification is
+\[
+y_t=\beta_t x_t+\varepsilon_t,\qquad
+\beta_t=\beta_{t-1}+\eta_t,
+\]
+where \(x_t\) is treated as strictly exogenous for this illustration. Thus \(Z_t=x_t\) and \(F=1\). A constant loading is the special case \(q=\mathbb Var(\eta_t)=0\); a small positive \(q\) permits gradual changes. This is a statistical exposure model, rather than a derivation or a test of equilibrium asset pricing.
+
+Let \(V_t=\Sigma_{t\mid t-1}\). With measurement variance \(r>0\),
+\[
+K_t=\frac{V_tx_t}{x_t^2V_t+r},\qquad
+\Sigma_{t\mid t}=\left(V_t^{-1}+x_t^2/r\right)^{-1}.
+\]
+When \(x_t=0\), the observation contains no information about the slope. A negative \(x_t\) gives a negative gain. The coefficient is not a correlation: its units and interpretation are those of a regression slope. Independence/exogeneity assumptions must be reconsidered for empirical financial data.
+
+\begin{figure}
+\includegraphics[width=0.95\linewidth]{TimeSeries_files/figure-latex/kf-tvp-figure-1} \caption{Recovering a changing financial exposure in simulation, conditional on an independent market-return path and known variance parameters. Top: true beta, filtered beta, smoothed beta and a pointwise 95 percent smoothed state interval; the horizontal line is the constant no-intercept OLS slope. Middle: absolute market return. Bottom: filtered beta uncertainty. Small market movements reveal little about beta. Neither the smoothed estimates nor the full-sample OLS slope were available at each historical date.}\label{fig:kf-tvp-figure}
+\end{figure}
+
+\section{Economic identification and extensions}\label{kf-extensions}
+
+\textbf{Unemployment and the NAIRU.} A statistical unemployment trend alone does not identify the non-accelerating inflation rate of unemployment. One can add economic restrictions through an expectations-augmented Phillips relation. For example, let \(u_t=n_t+g_t\), where \(n_t\) is a slowly moving component and \(g_t\) is a stationary unemployment gap. Specify
+\[
+\begin{aligned}
+n_t&=n_{t-1}+b_{t-1}+\eta^n_t,&
+b_t&=b_{t-1}+\eta^b_t,\\
+g_t&=\phi_1g_{t-1}+\phi_2g_{t-2}+\eta^g_t,&
+\pi_t-\pi_{t-1}&=-\kappa g_t+\varepsilon_t^\pi,\quad\kappa>0.
+\end{aligned}
+\]
+The inflation equation assumes adaptive expectations and omits supply controls for simplicity. Taking \((n_t,b_t,g_t,g_{t-1})'\) as the state gives a linear system for observations \((u_t,\Delta\pi_t)'\). Under these restrictions \(n_t\) can be interpreted as a model-implied NAIRU. That interpretation depends on the expectations assumption, Phillips slope, supply controls and variance restrictions; it is not supplied by the filtering algorithm. See \citet{Renne_2007} for an applied discussion. Exercise \ref{exr:ex-kf-nairu} makes the matrices explicit.
+
+\textbf{Observability.} Different states can be observationally indistinguishable. For constant matrices, the observability matrix stacks \(Z,ZF,\ldots,ZF^{m-1}\). Full column rank is a useful state-reconstruction condition for the deterministic system; a filter does not create information about a state direction that never reaches a measurement. Statistical parameter identification additionally requires restrictions on the observationally equivalent state-space representations.
+
+\textbf{Nonlinear and non-Gaussian models.} Extended and unscented Kalman filters are approximations to nonlinear filtering. Particle methods target more general filtering distributions. Combining a continuous state with a hidden discrete regime generally generates Gaussian mixtures whose number of components grows with possible regime histories. A single Gaussian Kalman recursion cannot exactly replace that mixture merely by averaging the regime matrices.
+
+\section{Chapter summary}\label{chapter-summary-2}
+
+The transition equation predicts a latent continuous state. The measurement innovation updates that prediction, with a gain determined by covariance and measurement quality. Missing coordinates are omitted from the update, while state uncertainty propagates through the transition. Backward smoothing uses later observations and reduces conditional covariance under the Gaussian model. The same innovations produce the observed-data likelihood and forecasts, provided initialization, noise timing and covariance conventions are aligned. Economic interpretations of trends, gaps and changing coefficients require assumptions beyond the algorithm.
+
+\section{Exercises}\label{kf-exercises}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[A filter and a backward smoother]
+\protect\hypertarget{exr:ex-kf-scalar}{}\label{exr:ex-kf-scalar}
+
+\textbf{PS6 \textbar{} Core \textbar{} Gaussian conditioning}\\
+Review Section \ref{kf-smoothing}.
+
+Consider \(y_t=\alpha_t+\varepsilon_t\), \(\alpha_t=\alpha_{t-1}+\eta_t\), with independent unit-variance Gaussian innovations and \(\alpha_0\sim\mathcal N(0,1)\). Observe \(y_1=2\), \(y_2=0\); parameters are known.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute the two predicted and filtered state means and variances.
+\item
+  Compute \(J_1\), \(a_{1\mid2}\) and \(\Sigma_{1\mid2}\).
+\item
+  Explain why a lower conditional variance does not imply a smaller realized error for every possible true state.
+\item
+  Give the pointwise 95\% smoothed interval for \(\alpha_1\) and state what uncertainty it includes.
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[ARMA likelihood through a latent state]
+\protect\hypertarget{exr:ex-kf-arma}{}\label{exr:ex-kf-arma}
+
+\textbf{PS6 \textbar{} Core \textbar{} State representation}\\
+Review Section \ref{kf-model}.
+
+Let \(y_t-\mu=\phi(y_{t-1}-\mu)+u_t+\theta u_{t-1}\), with \(|\phi|<1\) and \(u_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(\boldsymbol\alpha_t=(y_t-\mu,u_t)'\), derive \(F,Z,Q,R,c,d\).
+\item
+  Derive its stationary covariance, including the off-diagonal entry.
+\item
+  Explain why independent state shocks would give the wrong likelihood.
+\item
+  Explain why comparing with R's profiled ARMA likelihood requires matching the innovation variance and constants.
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[A sensor outage and observation forecasts]
+\protect\hypertarget{exr:ex-kf-missing}{}\label{exr:ex-kf-missing}
+
+\textbf{PS6 \textbar{} Core \textbar{} Missing data}\\
+Review Section \ref{kf-missing}.
+
+A scalar signal follows \(\alpha_t=0.8\alpha_{t-1}+\eta_t\), with innovation variance \(q=0.36\). It is observed as \(y_t=\alpha_t+\varepsilon_t\), with measurement variance \(r=0.5\). At date \(t\), \(a_{t\mid t}=1\) and \(\Sigma_{t\mid t}=0.2\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  With no observations for the next three dates, compute their predicted means and variances.
+\item
+  Give the three-step observation forecast variance and compare it with the state forecast variance.
+\item
+  What is the limiting state variance during a long outage? Contrast a random walk.
+\item
+  If only one of two correlated sensors is absent, explain which measurement covariance to use.
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[A seasonal rotation]
+\protect\hypertarget{exr:ex-kf-seasonal}{}\label{exr:ex-kf-seasonal}
+
+\textbf{PS6 \textbar{} Core \textbar{} State dynamics}\\
+Review Section \ref{kf-seasonal}.
+
+For a monthly annual harmonic, let \(\lambda=2\pi/12\) and
+\[C=\begin{pmatrix}\cos\lambda&\sin\lambda\\-\sin\lambda&\cos\lambda\end{pmatrix}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Show that \(C'C=I_2\) and \(C^{12}=I_2\). What happens to amplitude without shocks?
+\item
+  Explain why replacing the top-right sine by a cosine is generally incorrect.
+\item
+  How many states are needed for a full monthly seasonal component? Explain the Nyquist case.
+\item
+  With seasonal innovations, must the seasonal contributions sum to exactly zero in every realized year?
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[Information about a time-varying slope]
+\protect\hypertarget{exr:ex-kf-tvp}{}\label{exr:ex-kf-tvp}
+
+\textbf{PS6 \textbar{} Advanced \textbar{} Gaussian regression}\\
+Review Section \ref{kf-tvp}.
+
+Consider \(y_t=\beta_tx_t+\varepsilon_t\), with \(\beta_t=\beta_{t-1}+\eta_t\). Condition on a strictly exogenous regressor path. Let \(r=\operatorname{Var}(\varepsilon_t)>0\) and \(V_t=\operatorname{Var}(\beta_t\mid\mathcal I_{t-1})>0\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(K_t\) and the filtered variance in precision form.
+\item
+  Interpret \(x_t=0\) and a negative \(x_t\). Must a Kalman gain lie in \([0,1]\)?
+\item
+  Distinguish the regression slope from a correlation.
+\item
+  Explain why smoothing a fitted beta path is not a real-time trading rule.
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
+\Needspace{24\baselineskip}
+
+\begin{exercisebox}
+
+\begin{exercise}[An economic state-space specification]
+\protect\hypertarget{exr:ex-kf-nairu}{}\label{exr:ex-kf-nairu}
+
+\textbf{PS6 \textbar{} Advanced \textbar{} Macroeconomic identification}\\
+Review Section \ref{kf-extensions}.
+
+Use the unemployment/Phillips model in Section \ref{kf-extensions}, with state \(\boldsymbol\alpha_t=(n_t,b_t,g_t,g_{t-1})'\) and observations \((u_t,\Delta\pi_t)'\). Disturbances are mutually independent with variances \(q_n,q_b,q_g,r_\pi\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Write \(F,Z,Q,R\) and both intercepts.
+\item
+  Which state coordinates have unit-root dynamics? Give the stationarity condition for the gap.
+\item
+  Does stationarity of the gap permit stationary initialization of the entire state?
+\item
+  Explain what identifying economic content the inflation equation adds, and why a smooth unemployment trend alone need not be a NAIRU.
+\end{enumerate}
+
+\end{exercise}
+
+\end{exercisebox}
+
 \chapter{Appendix}\label{append}
 
 \section{Principal component analysis (PCA)}\label{PCAapp}
@@ -5454,7 +5973,7 @@ For \(r=2\), this convergence is called \textbf{mean square convergence}.
 \end{definition}
 
 \begin{definition}[Almost sure convergence]
-\protect\hypertarget{def:convergenceAlmost}{}\label{def:convergenceAlmost}The random variable sequence \(x_n\) converges almost surely to \(c\) if \(\mathbb{P}(\lim_{n \rightarrow \infty} x_n = c) = 1\).
+\protect\hypertarget{def:convergenceAlmost}{}\label{def:convergenceAlmost}A sequence \(x_n\) converges almost surely to \(c\) if \(\mathbb{P}(\lim_{n \rightarrow \infty} x_n = c) = 1\).
 
 It is denoted as: \(x_n \overset{a.s.}{\rightarrow} c\).
 \end{definition}

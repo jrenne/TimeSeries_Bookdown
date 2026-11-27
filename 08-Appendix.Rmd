@@ -376,7 +376,7 @@ For $r=2$, this convergence is called **mean square convergence**.
 :::
 
 :::{.definition #convergenceAlmost name="Almost sure convergence"}
-The random variable sequence $x_n$ converges almost surely to $c$ if $\mathbb{P}(\lim_{n \rightarrow \infty} x_n = c) = 1$.
+A sequence $x_n$ converges almost surely to $c$ if $\mathbb{P}(\lim_{n \rightarrow \infty} x_n = c) = 1$.
 
 It is denoted as: $x_n \overset{a.s.}{\rightarrow} c$.
 :::

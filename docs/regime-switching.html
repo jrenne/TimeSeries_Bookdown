@@ -5,19 +5,19 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 8 Regime-switching models | Introduction to Time Series</title>
-  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
+  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
   <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 8 Regime-switching models | Introduction to Time Series" />
   <meta property="og:type" content="book" />
   
-  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
+  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
   <meta name="github-repo" content="jrenne/TimeSeries_Bookdown" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 8 Regime-switching models | Introduction to Time Series" />
   
-  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching." />
+  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
   
 
 <meta name="author" content="Jean-Paul Renne" />
@@ -31,7 +31,7 @@
   
   
 <link rel="prev" href="ARCHGARCH.html"/>
-<link rel="next" href="append.html"/>
+<link rel="next" href="kalman.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -295,26 +295,55 @@ div.csl-indent {
 <li class="chapter" data-level="8.10" data-path="regime-switching.html"><a href="regime-switching.html#chapter-summary-1"><i class="fa fa-check"></i><b>8.10</b> Chapter summary</a></li>
 <li class="chapter" data-level="8.11" data-path="regime-switching.html"><a href="regime-switching.html#rs-exercises"><i class="fa fa-check"></i><b>8.11</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>9</b> Appendix</a>
+<li class="chapter" data-level="9" data-path="kalman.html"><a href="kalman.html"><i class="fa fa-check"></i><b>9</b> State-space models and the Kalman filter</a>
 <ul>
-<li class="chapter" data-level="9.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>9.1</b> Principal component analysis (PCA)</a></li>
-<li class="chapter" data-level="9.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>9.2</b> Linear algebra: definitions and results</a></li>
-<li class="chapter" data-level="9.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>9.3</b> Statistical analysis: definitions and results</a>
+<li class="chapter" data-level="9.1" data-path="kalman.html"><a href="kalman.html#kf-model"><i class="fa fa-check"></i><b>9.1</b> The state-space framework</a>
 <ul>
-<li class="chapter" data-level="9.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>9.3.1</b> Moments and statistics</a></li>
-<li class="chapter" data-level="9.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>9.3.2</b> Standard distributions</a></li>
-<li class="chapter" data-level="9.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>9.3.3</b> Stochastic convergences</a></li>
-<li class="chapter" data-level="9.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>9.3.4</b> Multivariate Gaussian distribution</a></li>
-<li class="chapter" data-level="9.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>9.3.5</b> Central limit theorem</a></li>
+<li class="chapter" data-level="9.1.1" data-path="kalman.html"><a href="kalman.html#measurement-and-transition-equations"><i class="fa fa-check"></i><b>9.1.1</b> Measurement and transition equations</a></li>
+<li class="chapter" data-level="9.1.2" data-path="kalman.html"><a href="kalman.html#models-already-encountered-in-the-course"><i class="fa fa-check"></i><b>9.1.2</b> Models already encountered in the course</a></li>
 </ul></li>
-<li class="chapter" data-level="9.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>9.4</b> Proofs</a></li>
-<li class="chapter" data-level="9.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>9.5</b> Inference</a>
+<li class="chapter" data-level="9.2" data-path="kalman.html"><a href="kalman.html#kf-filter"><i class="fa fa-check"></i><b>9.2</b> Prediction and updating</a>
 <ul>
-<li class="chapter" data-level="9.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>9.5.1</b> Monte Carlo method</a></li>
-<li class="chapter" data-level="9.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>9.5.2</b> Delta method</a></li>
-<li class="chapter" data-level="9.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>9.5.3</b> Bootstrap</a></li>
+<li class="chapter" data-level="9.2.1" data-path="kalman.html"><a href="kalman.html#the-scalar-intuition"><i class="fa fa-check"></i><b>9.2.1</b> The scalar intuition</a></li>
+<li class="chapter" data-level="9.2.2" data-path="kalman.html"><a href="kalman.html#the-matrix-recursion"><i class="fa fa-check"></i><b>9.2.2</b> The matrix recursion</a></li>
+<li class="chapter" data-level="9.2.3" data-path="kalman.html"><a href="kalman.html#numerical-implementation"><i class="fa fa-check"></i><b>9.2.3</b> Numerical implementation</a></li>
 </ul></li>
-<li class="chapter" data-level="9.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>9.6</b> Statistical Tables</a></li>
+<li class="chapter" data-level="9.3" data-path="kalman.html"><a href="kalman.html#kf-missing"><i class="fa fa-check"></i><b>9.3</b> Missing observations and information arrivals</a></li>
+<li class="chapter" data-level="9.4" data-path="kalman.html"><a href="kalman.html#kf-smoothing"><i class="fa fa-check"></i><b>9.4</b> Backward smoothing and state uncertainty</a></li>
+<li class="chapter" data-level="9.5" data-path="kalman.html"><a href="kalman.html#kf-likelihood"><i class="fa fa-check"></i><b>9.5</b> Innovations likelihood and parameter estimation</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="kalman.html"><a href="kalman.html#an-executable-maximum-likelihood-example"><i class="fa fa-check"></i><b>9.5.1</b> An executable maximum-likelihood example</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="kalman.html"><a href="kalman.html#kf-gdp"><i class="fa fa-check"></i><b>9.6</b> Application: a statistical trend in U.S. real GDP</a>
+<ul>
+<li class="chapter" data-level="9.6.1" data-path="kalman.html"><a href="kalman.html#forecasts-from-a-genuine-sample-cutoff"><i class="fa fa-check"></i><b>9.6.1</b> Forecasts from a genuine sample cutoff</a></li>
+</ul></li>
+<li class="chapter" data-level="9.7" data-path="kalman.html"><a href="kalman.html#kf-seasonal"><i class="fa fa-check"></i><b>9.7</b> Seasonal components as rotating states</a></li>
+<li class="chapter" data-level="9.8" data-path="kalman.html"><a href="kalman.html#kf-tvp"><i class="fa fa-check"></i><b>9.8</b> Time-varying regression and financial exposure</a></li>
+<li class="chapter" data-level="9.9" data-path="kalman.html"><a href="kalman.html#kf-extensions"><i class="fa fa-check"></i><b>9.9</b> Economic identification and extensions</a></li>
+<li class="chapter" data-level="9.10" data-path="kalman.html"><a href="kalman.html#chapter-summary-2"><i class="fa fa-check"></i><b>9.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="9.11" data-path="kalman.html"><a href="kalman.html#kf-exercises"><i class="fa fa-check"></i><b>9.11</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>10</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>10.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="10.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>10.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="10.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>10.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>10.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="10.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>10.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="10.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>10.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="10.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>10.3.4</b> Multivariate Gaussian distribution</a></li>
+<li class="chapter" data-level="10.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>10.3.5</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>10.4</b> Proofs</a></li>
+<li class="chapter" data-level="10.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>10.5</b> Inference</a>
+<ul>
+<li class="chapter" data-level="10.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>10.5.1</b> Monte Carlo method</a></li>
+<li class="chapter" data-level="10.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>10.5.2</b> Delta method</a></li>
+<li class="chapter" data-level="10.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>10.5.3</b> Bootstrap</a></li>
+</ul></li>
+<li class="chapter" data-level="10.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>10.6</b> Statistical Tables</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="copyright-and-licence.html"><a href="copyright-and-licence.html"><i class="fa fa-check"></i>Copyright and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
@@ -981,7 +1010,7 @@ Tsay, Ruey S. 1989. <span>“Testing and Modeling Threshold Autoregressive Proce
         </div>
       </div>
 <a href="ARCHGARCH.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="append.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="kalman.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

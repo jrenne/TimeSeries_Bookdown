@@ -1,0 +1,63 @@
+Kalman/state-space chapter — 27 November 2026
+
+Scope and source
+Chapter 9 follows regime switching and precedes the Appendix. It adapts
+Jean-Paul Renne's ENSTA State-Space Models and Applications support
+(present_sspace.pdf, 66 PDF pages including inserted slides, 63 numbered
+slides). The original support is not copied into the public repository.
+Notation follows the course: F is the state transition, Z the measurement
+loading, Q state-shock covariance and R measurement-noise covariance;
+state uncertainty is Sigma. The initial prior is for alpha_0, BEFORE the
+first transition. Observed ARMA intercepts and unconditional means differ.
+
+Scientific content and corrections
+Linear Gaussian measurement/transition model with explicit independence;
+scalar intuition and matrix Kalman recursion with Gaussian-conditioning proof;
+Joseph covariance form, Cholesky solves and singular-observation limits;
+missing-coordinate updates and zero contribution for wholly missing dates;
+RTS backward smoother with proof and conditional covariance recursion;
+proper observed-data innovations likelihood, initialization and identification;
+exact observation forecasts and their difference from noise-free signals;
+stationary ARMA representation with shared rank-one state disturbances;
+local linear trend timing, seasonal rotations/Nyquist state, time-varying beta;
+NAIRU model and distinction between statistical trends and economic identification.
+The old support's incorrect innovation signs, likelihood constant, seasonal
+rotation entry and self-referential slope equation are corrected. We do not
+reproduce the erroneous portfolio/CAPM derivation. A changing beta is a
+regression exposure rather than a correlation or an automatic equilibrium result.
+Missingness must be ignorable or modeled; mixed-frequency flows require a
+measurement aggregation equation, beyond simply inserting NA values.
+State bands are pointwise conditional intervals with fixed parameters,
+not simultaneous path bands or intervals including parameter uncertainty.
+
+Examples and dependencies
+A simulated AR(1) signal with two noisy indicators and an observation outage;
+local-level variance maximum likelihood with three starts and fixed proper prior;
+statistical real-GDP trends and a forecast from a held-out sample cutoff;
+a simulated stochastic annual seasonal harmonic; a simulated time-varying beta.
+The real example uses the existing documented public-domain BEA/FRED GDPC1
+series in IdSS QuarterlyUS. It is a fixed revised historical snapshot, not
+a real-time vintage panel. Trend variances are explicit sensitivity settings,
+not ML estimates or independently identified potential-GDP/output-gap measures.
+No additional R package, data download, package archive or dependency-lock
+change is required. All teaching routines use base R.
+
+Exercises and privacy
+PS6 adds six public statements: scalar filtering/smoothing, ARMA, missing data
+and forecasts, seasonal rotation, changing regression slope, and NAIRU matrices.
+There are now 39 statements. Six worked answers are stored with the existing
+33 outside the public repository and are included only in the private edition.
+
+Validation
+scripts/check-kalman.R constructs the complete joint Gaussian covariance from
+independent shock loadings and checks all filtered/smoothed means and covariance
+matrices against dense conditioning. Checks include changing matrices, missing
+components, correlated measurement errors, likelihood normalization, terminal
+conditions, smaller smoothed covariance, no future leakage into filtering,
+ARMA likelihood against stats::arima at matched profiled scale, multi-step
+forecast covariance, exact measurements and rejection of redundant observations.
+Existing scientific and regime-switching regression checks also pass.
+The complete public HTML/PDF and private PDF are rebuilt and visually reviewed;
+strict LaTeX diagnostics are checked without suppressing warnings. A short
+Appendix sentence is simplified to accommodate its new two-digit numbering.
+Primary references and their DOI metadata are recorded in book.bib.

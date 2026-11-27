@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 9 State-space models and the Kalman filter | Introduction to Time Series</title>
+  <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
+  <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 9 State-space models and the Kalman filter | Introduction to Time Series" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
+  <meta name="github-repo" content="jrenne/TimeSeries_Bookdown" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 9 State-space models and the Kalman filter | Introduction to Time Series" />
+  
+  <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
+  
+
+<meta name="author" content="Jean-Paul Renne" />
+
+
+<meta name="date" content="2026-11-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="regime-switching.html"/>
+<link rel="next" href="append.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/codefolding-lua-1.1/codefolding-lua.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="ecostat-style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Time Series</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="Intro.html"><a href="Intro.html"><i class="fa fa-check"></i><b>1</b> Basics</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="Intro.html"><a href="Intro.html#shocks-and-lag-operator"><i class="fa fa-check"></i><b>1.1</b> Shocks and lag operator</a></li>
+<li class="chapter" data-level="1.2" data-path="Intro.html"><a href="Intro.html#conditional-and-unconditional-moments"><i class="fa fa-check"></i><b>1.2</b> Moments and stationarity</a></li>
+<li class="chapter" data-level="1.3" data-path="Intro.html"><a href="Intro.html#central-limit-theorem-clt-under-serial-dependence"><i class="fa fa-check"></i><b>1.3</b> Central Limit Theorem (CLT) under serial dependence</a></li>
+<li class="chapter" data-level="1.4" data-path="Intro.html"><a href="Intro.html#introduction-exercises"><i class="fa fa-check"></i><b>1.4</b> Exercises from past exams</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="Univariate.html"><a href="Univariate.html"><i class="fa fa-check"></i><b>2</b> Univariate processes</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="Univariate.html"><a href="Univariate.html#moving-average-ma-processes"><i class="fa fa-check"></i><b>2.1</b> Moving Average (MA) processes</a></li>
+<li class="chapter" data-level="2.2" data-path="Univariate.html"><a href="Univariate.html#ARsection"><i class="fa fa-check"></i><b>2.2</b> Auto-Regressive (AR) processes</a></li>
+<li class="chapter" data-level="2.3" data-path="Univariate.html"><a href="Univariate.html#ar-ma-processes"><i class="fa fa-check"></i><b>2.3</b> AR-MA processes</a></li>
+<li class="chapter" data-level="2.4" data-path="Univariate.html"><a href="Univariate.html#PACFapproach"><i class="fa fa-check"></i><b>2.4</b> PACF approach to identify AR/MA processes</a></li>
+<li class="chapter" data-level="2.5" data-path="Univariate.html"><a href="Univariate.html#WoldSection"><i class="fa fa-check"></i><b>2.5</b> Wold decomposition</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="Univariate.html"><a href="Univariate.html#what-the-wold-representation-provides"><i class="fa fa-check"></i><b>2.5.1</b> What the Wold representation provides</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="Univariate.html"><a href="Univariate.html#IRFARMA"><i class="fa fa-check"></i><b>2.6</b> Impulse Response Functions (IRFs) in ARMA models</a></li>
+<li class="chapter" data-level="2.7" data-path="Univariate.html"><a href="Univariate.html#ARMAIRF"><i class="fa fa-check"></i><b>2.7</b> ARMA processes with exogenous variables (ARMA-X)</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="Univariate.html"><a href="Univariate.html#ARMAXDef"><i class="fa fa-check"></i><b>2.7.1</b> Definitions (ARMA-X)</a></li>
+<li class="chapter" data-level="2.7.2" data-path="Univariate.html"><a href="Univariate.html#ARMAXDynamic"><i class="fa fa-check"></i><b>2.7.2</b> Dynamic multipliers in ARMA-X models</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="Univariate.html"><a href="Univariate.html#estimARMA"><i class="fa fa-check"></i><b>2.8</b> Maximum Likelihood Estimation (MLE) of ARMA processes</a>
+<ul>
+<li class="chapter" data-level="2.8.1" data-path="Univariate.html"><a href="Univariate.html#Generalities"><i class="fa fa-check"></i><b>2.8.1</b> Generalities</a></li>
+<li class="chapter" data-level="2.8.2" data-path="Univariate.html"><a href="Univariate.html#estimAR"><i class="fa fa-check"></i><b>2.8.2</b> Maximum Likelihood Estimation of AR processes</a></li>
+<li class="chapter" data-level="2.8.3" data-path="Univariate.html"><a href="Univariate.html#estimMA"><i class="fa fa-check"></i><b>2.8.3</b> Maximum Likelihood Estimation of MA processes</a></li>
+<li class="chapter" data-level="2.8.4" data-path="Univariate.html"><a href="Univariate.html#estimARMApq"><i class="fa fa-check"></i><b>2.8.4</b> Maximum Likelihood Estimation of an ARMA(p,q) process</a></li>
+</ul></li>
+<li class="chapter" data-level="2.9" data-path="Univariate.html"><a href="Univariate.html#specification-choice"><i class="fa fa-check"></i><b>2.9</b> Specification choice</a></li>
+<li class="chapter" data-level="2.10" data-path="Univariate.html"><a href="Univariate.html#chapter-summary"><i class="fa fa-check"></i><b>2.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="2.11" data-path="Univariate.html"><a href="Univariate.html#univariate-exercises"><i class="fa fa-check"></i><b>2.11</b> Exercises</a>
+<ul>
+<li class="chapter" data-level="2.11.1" data-path="Univariate.html"><a href="Univariate.html#exercises-from-the-2024-exam"><i class="fa fa-check"></i><b>2.11.1</b> Exercises from the 2024 exam</a></li>
+<li class="chapter" data-level="2.11.2" data-path="Univariate.html"><a href="Univariate.html#exercises-from-the-2025-exam"><i class="fa fa-check"></i><b>2.11.2</b> Exercises from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="VAR.html"><a href="VAR.html"><i class="fa fa-check"></i><b>3</b> Multivariate models</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="VAR.html"><a href="VAR.html#definition-of-vars-and-svarma-models"><i class="fa fa-check"></i><b>3.1</b> Definition of VARs (and SVARMA) models</a></li>
+<li class="chapter" data-level="3.2" data-path="VAR.html"><a href="VAR.html#IRFSVARMA"><i class="fa fa-check"></i><b>3.2</b> IRFs in SVARMA</a></li>
+<li class="chapter" data-level="3.3" data-path="VAR.html"><a href="VAR.html#covariance-stationary-varma-models"><i class="fa fa-check"></i><b>3.3</b> Covariance-stationary VARMA models</a></li>
+<li class="chapter" data-level="3.4" data-path="VAR.html"><a href="VAR.html#estimVAR"><i class="fa fa-check"></i><b>3.4</b> VAR estimation</a></li>
+<li class="chapter" data-level="3.5" data-path="VAR.html"><a href="VAR.html#BlockGranger"><i class="fa fa-check"></i><b>3.5</b> Block exogeneity and Granger causality</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="VAR.html"><a href="VAR.html#block-exogeneity"><i class="fa fa-check"></i><b>3.5.1</b> Block exogeneity</a></li>
+<li class="chapter" data-level="3.5.2" data-path="VAR.html"><a href="VAR.html#granger-causality"><i class="fa fa-check"></i><b>3.5.2</b> Granger Causality</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="VAR.html"><a href="VAR.html#identifStruct"><i class="fa fa-check"></i><b>3.6</b> Standard identification techniques</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="VAR.html"><a href="VAR.html#IdentifPbm"><i class="fa fa-check"></i><b>3.6.1</b> The identification problem</a></li>
+<li class="chapter" data-level="3.6.2" data-path="VAR.html"><a href="VAR.html#a-stylized-example-motivating-short-run-restrictions"><i class="fa fa-check"></i><b>3.6.2</b> A stylized example motivating short-run restrictions</a></li>
+<li class="chapter" data-level="3.6.3" data-path="VAR.html"><a href="VAR.html#cholesky-a-specific-short-run-restriction-situation"><i class="fa fa-check"></i><b>3.6.3</b> Cholesky: a specific short-run-restriction situation</a></li>
+<li class="chapter" data-level="3.6.4" data-path="VAR.html"><a href="VAR.html#long-run-restrictions"><i class="fa fa-check"></i><b>3.6.4</b> Long-run restrictions</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="VAR.html"><a href="VAR.html#var-exercises"><i class="fa fa-check"></i><b>3.7</b> Exercise</a>
+<ul>
+<li class="chapter" data-level="3.7.1" data-path="VAR.html"><a href="VAR.html#exercise-from-the-2024-exam"><i class="fa fa-check"></i><b>3.7.1</b> Exercise from the 2024 exam</a></li>
+<li class="chapter" data-level="3.7.2" data-path="VAR.html"><a href="VAR.html#exercises-from-the-2025-exam-1"><i class="fa fa-check"></i><b>3.7.2</b> Exercises from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="forecasting.html"><a href="forecasting.html"><i class="fa fa-check"></i><b>4</b> Forecasting</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="forecasting.html"><a href="forecasting.html#forecasting-exercises"><i class="fa fa-check"></i><b>4.1</b> Exercise</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="forecasting.html"><a href="forecasting.html#exercise-from-the-2024-exam-1"><i class="fa fa-check"></i><b>4.1.1</b> Exercise from the 2024 exam</a></li>
+<li class="chapter" data-level="4.1.2" data-path="forecasting.html"><a href="forecasting.html#exercise-from-the-2025-exam"><i class="fa fa-check"></i><b>4.1.2</b> Exercise from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="NonStat.html"><a href="NonStat.html"><i class="fa fa-check"></i><b>5</b> Non-stationary processes</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="NonStat.html"><a href="NonStat.html#issues-when-working-with-nonstationary-time-series"><i class="fa fa-check"></i><b>5.1</b> Issues when working with nonstationary time series</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="NonStat.html"><a href="NonStat.html#the-bias-of-autoregressive-coefficient-towards-zero"><i class="fa fa-check"></i><b>5.1.1</b> The bias of autoregressive coefficient towards zero</a></li>
+<li class="chapter" data-level="5.1.2" data-path="NonStat.html"><a href="NonStat.html#spurious-regressions"><i class="fa fa-check"></i><b>5.1.2</b> Spurious regressions</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-tests"><i class="fa fa-check"></i><b>5.2</b> Nonstationarity tests</a></li>
+<li class="chapter" data-level="5.3" data-path="NonStat.html"><a href="NonStat.html#stationarity-test-kpss"><i class="fa fa-check"></i><b>5.3</b> Stationarity test: KPSS</a></li>
+<li class="chapter" data-level="5.4" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-exercises"><i class="fa fa-check"></i><b>5.4</b> Exercises</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="NonStat.html"><a href="NonStat.html#exercise-from-the-2025-exam-1"><i class="fa fa-check"></i><b>5.4.1</b> Exercise from the 2025 exam</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="cointeg.html"><a href="cointeg.html"><i class="fa fa-check"></i><b>6</b> Introduction to cointegration</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="cointeg.html"><a href="cointeg.html#intuition"><i class="fa fa-check"></i><b>6.1</b> Intuition</a></li>
+<li class="chapter" data-level="6.2" data-path="cointeg.html"><a href="cointeg.html#the-bivariate-case"><i class="fa fa-check"></i><b>6.2</b> The bivariate case</a></li>
+<li class="chapter" data-level="6.3" data-path="cointeg.html"><a href="cointeg.html#multivariate-case-and-vecm"><i class="fa fa-check"></i><b>6.3</b> Multivariate case and VECM</a></li>
+<li class="chapter" data-level="6.4" data-path="cointeg.html"><a href="cointeg.html#cointegration-in-practice"><i class="fa fa-check"></i><b>6.4</b> Cointegration in practice</a></li>
+<li class="chapter" data-level="6.5" data-path="cointeg.html"><a href="cointeg.html#cointegration-exercises"><i class="fa fa-check"></i><b>6.5</b> Exercise</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html"><i class="fa fa-check"></i><b>7</b> ARCH and GARCH models</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#conditional-heteroskedasticity"><i class="fa fa-check"></i><b>7.1</b> Conditional heteroskedasticity</a></li>
+<li class="chapter" data-level="7.2" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#ARCH"><i class="fa fa-check"></i><b>7.2</b> The ARCH model</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#the-two-arch-specifications"><i class="fa fa-check"></i><b>7.2.1</b> The two ARCH specifications</a></li>
+<li class="chapter" data-level="7.2.2" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#maximum-likelihood-estimation-of-an-arch-process"><i class="fa fa-check"></i><b>7.2.2</b> Maximum Likelihood Estimation of an ARCH process</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#GARCH"><i class="fa fa-check"></i><b>7.3</b> The GARCH model</a></li>
+<li class="chapter" data-level="7.4" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#arch-in-mean"><i class="fa fa-check"></i><b>7.4</b> ARCH-in-mean</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="regime-switching.html"><a href="regime-switching.html"><i class="fa fa-check"></i><b>8</b> Regime-switching models</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="regime-switching.html"><a href="regime-switching.html#rs-markov"><i class="fa fa-check"></i><b>8.1</b> Markov chains and regime duration</a></li>
+<li class="chapter" data-level="8.2" data-path="regime-switching.html"><a href="regime-switching.html#rs-model"><i class="fa fa-check"></i><b>8.2</b> A Gaussian switching autoregression</a>
+<ul>
+<li class="chapter" data-level="8.2.1" data-path="regime-switching.html"><a href="regime-switching.html#stationarity-and-moments"><i class="fa fa-check"></i><b>8.2.1</b> Stationarity and moments</a></li>
+<li class="chapter" data-level="8.2.2" data-path="regime-switching.html"><a href="regime-switching.html#same-marginal-distribution-different-dynamics"><i class="fa fa-check"></i><b>8.2.2</b> Same marginal distribution, different dynamics</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="regime-switching.html"><a href="regime-switching.html#rs-filter"><i class="fa fa-check"></i><b>8.3</b> Prediction and the Hamilton filter</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="regime-switching.html"><a href="regime-switching.html#a-simulated-economy-infer-regimes-that-we-know"><i class="fa fa-check"></i><b>8.3.1</b> A simulated economy: infer regimes that we know</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="regime-switching.html"><a href="regime-switching.html#rs-smoothing"><i class="fa fa-check"></i><b>8.4</b> Smoothing: learning about past regimes</a></li>
+<li class="chapter" data-level="8.5" data-path="regime-switching.html"><a href="regime-switching.html#rs-estimation"><i class="fa fa-check"></i><b>8.5</b> Likelihood and estimation</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="regime-switching.html"><a href="regime-switching.html#why-smoothing-also-helps-estimation"><i class="fa fa-check"></i><b>8.5.1</b> Why smoothing also helps estimation</a></li>
+<li class="chapter" data-level="8.5.2" data-path="regime-switching.html"><a href="regime-switching.html#identification-initialization-and-inference"><i class="fa fa-check"></i><b>8.5.2</b> Identification, initialization, and inference</a></li>
+</ul></li>
+<li class="chapter" data-level="8.6" data-path="regime-switching.html"><a href="regime-switching.html#rs-growth-application"><i class="fa fa-check"></i><b>8.6</b> Application: growth regimes in U.S. real GNP</a></li>
+<li class="chapter" data-level="8.7" data-path="regime-switching.html"><a href="regime-switching.html#rs-forecasting"><i class="fa fa-check"></i><b>8.7</b> Forecasting when regimes are uncertain</a>
+<ul>
+<li class="chapter" data-level="8.7.1" data-path="regime-switching.html"><a href="regime-switching.html#exact-multi-step-moments"><i class="fa fa-check"></i><b>8.7.1</b> Exact multi-step moments</a></li>
+</ul></li>
+<li class="chapter" data-level="8.8" data-path="regime-switching.html"><a href="regime-switching.html#rs-volatility"><i class="fa fa-check"></i><b>8.8</b> Application: calm and turbulent currency markets</a></li>
+<li class="chapter" data-level="8.9" data-path="regime-switching.html"><a href="regime-switching.html#rs-extensions"><i class="fa fa-check"></i><b>8.9</b> Extensions and boundaries of the framework</a></li>
+<li class="chapter" data-level="8.10" data-path="regime-switching.html"><a href="regime-switching.html#chapter-summary-1"><i class="fa fa-check"></i><b>8.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="8.11" data-path="regime-switching.html"><a href="regime-switching.html#rs-exercises"><i class="fa fa-check"></i><b>8.11</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="kalman.html"><a href="kalman.html"><i class="fa fa-check"></i><b>9</b> State-space models and the Kalman filter</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="kalman.html"><a href="kalman.html#kf-model"><i class="fa fa-check"></i><b>9.1</b> The state-space framework</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="kalman.html"><a href="kalman.html#measurement-and-transition-equations"><i class="fa fa-check"></i><b>9.1.1</b> Measurement and transition equations</a></li>
+<li class="chapter" data-level="9.1.2" data-path="kalman.html"><a href="kalman.html#models-already-encountered-in-the-course"><i class="fa fa-check"></i><b>9.1.2</b> Models already encountered in the course</a></li>
+</ul></li>
+<li class="chapter" data-level="9.2" data-path="kalman.html"><a href="kalman.html#kf-filter"><i class="fa fa-check"></i><b>9.2</b> Prediction and updating</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="kalman.html"><a href="kalman.html#the-scalar-intuition"><i class="fa fa-check"></i><b>9.2.1</b> The scalar intuition</a></li>
+<li class="chapter" data-level="9.2.2" data-path="kalman.html"><a href="kalman.html#the-matrix-recursion"><i class="fa fa-check"></i><b>9.2.2</b> The matrix recursion</a></li>
+<li class="chapter" data-level="9.2.3" data-path="kalman.html"><a href="kalman.html#numerical-implementation"><i class="fa fa-check"></i><b>9.2.3</b> Numerical implementation</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="kalman.html"><a href="kalman.html#kf-missing"><i class="fa fa-check"></i><b>9.3</b> Missing observations and information arrivals</a></li>
+<li class="chapter" data-level="9.4" data-path="kalman.html"><a href="kalman.html#kf-smoothing"><i class="fa fa-check"></i><b>9.4</b> Backward smoothing and state uncertainty</a></li>
+<li class="chapter" data-level="9.5" data-path="kalman.html"><a href="kalman.html#kf-likelihood"><i class="fa fa-check"></i><b>9.5</b> Innovations likelihood and parameter estimation</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="kalman.html"><a href="kalman.html#an-executable-maximum-likelihood-example"><i class="fa fa-check"></i><b>9.5.1</b> An executable maximum-likelihood example</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="kalman.html"><a href="kalman.html#kf-gdp"><i class="fa fa-check"></i><b>9.6</b> Application: a statistical trend in U.S. real GDP</a>
+<ul>
+<li class="chapter" data-level="9.6.1" data-path="kalman.html"><a href="kalman.html#forecasts-from-a-genuine-sample-cutoff"><i class="fa fa-check"></i><b>9.6.1</b> Forecasts from a genuine sample cutoff</a></li>
+</ul></li>
+<li class="chapter" data-level="9.7" data-path="kalman.html"><a href="kalman.html#kf-seasonal"><i class="fa fa-check"></i><b>9.7</b> Seasonal components as rotating states</a></li>
+<li class="chapter" data-level="9.8" data-path="kalman.html"><a href="kalman.html#kf-tvp"><i class="fa fa-check"></i><b>9.8</b> Time-varying regression and financial exposure</a></li>
+<li class="chapter" data-level="9.9" data-path="kalman.html"><a href="kalman.html#kf-extensions"><i class="fa fa-check"></i><b>9.9</b> Economic identification and extensions</a></li>
+<li class="chapter" data-level="9.10" data-path="kalman.html"><a href="kalman.html#chapter-summary-2"><i class="fa fa-check"></i><b>9.10</b> Chapter summary</a></li>
+<li class="chapter" data-level="9.11" data-path="kalman.html"><a href="kalman.html#kf-exercises"><i class="fa fa-check"></i><b>9.11</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="append.html"><a href="append.html"><i class="fa fa-check"></i><b>10</b> Appendix</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="append.html"><a href="append.html#PCAapp"><i class="fa fa-check"></i><b>10.1</b> Principal component analysis (PCA)</a></li>
+<li class="chapter" data-level="10.2" data-path="append.html"><a href="append.html#LinAlgebra"><i class="fa fa-check"></i><b>10.2</b> Linear algebra: definitions and results</a></li>
+<li class="chapter" data-level="10.3" data-path="append.html"><a href="append.html#variousResults"><i class="fa fa-check"></i><b>10.3</b> Statistical analysis: definitions and results</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>10.3.1</b> Moments and statistics</a></li>
+<li class="chapter" data-level="10.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>10.3.2</b> Standard distributions</a></li>
+<li class="chapter" data-level="10.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>10.3.3</b> Stochastic convergences</a></li>
+<li class="chapter" data-level="10.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>10.3.4</b> Multivariate Gaussian distribution</a></li>
+<li class="chapter" data-level="10.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>10.3.5</b> Central limit theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>10.4</b> Proofs</a></li>
+<li class="chapter" data-level="10.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>10.5</b> Inference</a>
+<ul>
+<li class="chapter" data-level="10.5.1" data-path="append.html"><a href="append.html#MonteCarlo"><i class="fa fa-check"></i><b>10.5.1</b> Monte Carlo method</a></li>
+<li class="chapter" data-level="10.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>10.5.2</b> Delta method</a></li>
+<li class="chapter" data-level="10.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>10.5.3</b> Bootstrap</a></li>
+</ul></li>
+<li class="chapter" data-level="10.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>10.6</b> Statistical Tables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="copyright-and-licence.html"><a href="copyright-and-licence.html"><i class="fa fa-check"></i>Copyright and licence</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li class="book-license">© 2026 Jean-Paul Renne and Alain Monfort — <a href="https://creativecommons.org/licenses/by/4.0/" target="blank">CC BY 4.0</a></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Introduction to Time Series</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="kalman" class="section level1 hasAnchor" number="9">
+<h1><span class="header-section-number">Chapter 9</span> State-space models and the Kalman filter<a href="kalman.html#kalman" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Many economically useful variables are not directly observed: a slowly changing trend, a cyclical component, a seasonal effect, or a firm’s exposure to market risk. A <strong>state-space model</strong> specifies both the dynamics of such latent variables and the way they enter observed data. The Kalman filter recursively estimates the latent state and evaluates the likelihood. A backward smoother then uses later observations to revise historical estimates.</p>
+<p>This chapter complements the discrete-state framework of Chapter <a href="regime-switching.html#regime-switching">8</a>. Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter <a href="forecasting.html#forecasting">4</a>. The original filtering contribution is <span class="citation">Kalman (<a href="#ref-Kalman_1960">1960</a>)</span>; <span class="citation">Durbin and Koopman (<a href="#ref-Durbin_Koopman_2012">2012</a>)</span> provide a systematic treatment. We use base R routines in <code>R/kalman.R</code>, with the existing IdSS dataset for the macroeconomic application. No additional package or data download is required.</p>
+<div id="kf-model" class="section level2 hasAnchor" number="9.1">
+<h2><span class="header-section-number">9.1</span> The state-space framework<a href="kalman.html#kf-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="measurement-and-transition-equations" class="section level3 hasAnchor" number="9.1.1">
+<h3><span class="header-section-number">9.1.1</span> Measurement and transition equations<a href="kalman.html#measurement-and-transition-equations" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Let <span class="math inline">\(\mathbf{y}_t\)</span> have dimension <span class="math inline">\(n\)</span>, and let the latent state <span class="math inline">\(\boldsymbol\alpha_t\)</span> have dimension <span class="math inline">\(m\)</span>. We use
+<span class="math display" id="eq:kf-model">\[\begin{equation}
+\begin{aligned}
+\mathbf{y}_t&amp;=d_t+Z_t\boldsymbol\alpha_t+\varepsilon_t,
+&amp;\varepsilon_t&amp;\sim\mathcal N(0,R_t),\\
+\boldsymbol\alpha_t&amp;=c_t+F_t\boldsymbol\alpha_{t-1}+\eta_t,
+&amp;\eta_t&amp;\sim\mathcal N(0,Q_t).
+\end{aligned}\tag{9.1}
+\end{equation}\]</span>
+The first line is the <strong>measurement equation</strong>; the second is the <strong>transition equation</strong>. Thus <span class="math inline">\(Z_t\)</span> is <span class="math inline">\(n\times m\)</span>, <span class="math inline">\(F_t\)</span> is <span class="math inline">\(m\times m\)</span>, <span class="math inline">\(R_t\)</span> is <span class="math inline">\(n\times n\)</span>, and <span class="math inline">\(Q_t\)</span> is <span class="math inline">\(m\times m\)</span>. The vectors <span class="math inline">\(c_t,d_t\)</span> are intercepts, not necessarily unconditional means.</p>
+<p>Initially assume deterministic coefficient paths. The two innovation sequences are independent over time and mutually independent, and are independent of
+<span class="math display">\[
+\boldsymbol\alpha_0\sim\mathcal N(a_{0\mid0},\Sigma_{0\mid0}).
+\]</span>
+The covariances <span class="math inline">\(Q_t,R_t\)</span> may be positive semidefinite; zero measurement noise and lower-rank state shocks are useful special cases. The inverses used below require the corresponding prediction covariances to be nonsingular. Contemporaneously correlated state and measurement disturbances require modified formulas; they cannot silently be included in the independent-noise recursions.</p>
+<p>We can also condition on strictly exogenous regressors and their coefficient paths, provided the stated Gaussian independence assumptions hold conditional on those paths. The time-varying regression example below uses this interpretation. Merely observing a regressor does not make it exogenous.</p>
+<p>Write <span class="math inline">\(\mathcal I_t=\sigma(\mathbf{y}_1,\ldots,\mathbf{y}_t)\)</span>, with any conditioned-on exogenous information understood. Define
+<span class="math display">\[
+a_{t\mid r}=\mathbb E(\boldsymbol\alpha_t\mid\mathcal I_r),\qquad
+\Sigma_{t\mid r}=\mathbb Var(\boldsymbol\alpha_t\mid\mathcal I_r).
+\]</span>
+Prediction uses <span class="math inline">\(r=t-1\)</span>, filtering uses <span class="math inline">\(r=t\)</span>, and smoothing uses <span class="math inline">\(r=T\ge t\)</span>. These are estimates of a random state, distinct from estimates of the fixed model parameters <span class="math inline">\(\theta\)</span>.</p>
+</div>
+<div id="models-already-encountered-in-the-course" class="section level3 hasAnchor" number="9.1.2">
+<h3><span class="header-section-number">9.1.2</span> Models already encountered in the course<a href="kalman.html#models-already-encountered-in-the-course" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>Observed autoregression.</strong> The companion form of an AR(<span class="math inline">\(p\)</span>) in Chapter <a href="Univariate.html#Univariate">2</a> is a state transition. A row vector selecting the first coordinate gives its measurement equation, with <span class="math inline">\(R=0\)</span>. Introducing a state does not require every state coordinate to be unobserved.</p>
+<p><strong>Signal plus noise.</strong> A stationary AR(1) signal measured with error has
+<span class="math display">\[
+y_t=\alpha_t+\varepsilon_t,\qquad
+\alpha_t=\phi\alpha_{t-1}+\eta_t,\qquad |\phi|&lt;1.
+\]</span>
+Even though the signal is AR(1), the noisy observed series generally is not an AR(1) with independent disturbances.</p>
+<p><strong>ARMA(1,1).</strong> In our notation,
+<span class="math display">\[
+y_t-\mu=\phi(y_{t-1}-\mu)+u_t+\theta u_{t-1},
+\qquad u_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2).
+\]</span>
+For <span class="math inline">\(\boldsymbol\alpha_t=(y_t-\mu,u_t)&#39;\)</span>, choose
+<span class="math display" id="eq:kf-arma">\[\begin{equation}
+F=\begin{pmatrix}\phi&amp;\theta\\0&amp;0\end{pmatrix},\quad
+Z=\begin{pmatrix}1&amp;0\end{pmatrix},\quad
+Q=\sigma^2\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix},\quad R=0.\tag{9.2}
+\end{equation}\]</span>
+The state disturbance is <span class="math inline">\((u_t,u_t)&#39;\)</span>: its coordinates are the <strong>same</strong> shock, explaining the off-diagonal covariances and the rank-one <span class="math inline">\(Q\)</span>. Setting <span class="math inline">\(Q=\sigma^2 I_2\)</span> would produce a different observed process. The measurement intercept is <span class="math inline">\(d=\mu\)</span>; the transition intercept is zero. Recall that the recursion intercept of the uncentered ARMA is <span class="math inline">\(\mu(1-\phi)\)</span>.</p>
+<p>For a stable constant <span class="math inline">\(F\)</span>, stationary initialization uses
+<span class="math display">\[
+a_{0\mid0}=(I_m-F)^{-1}c,\qquad
+\Sigma_{0\mid0}=F\Sigma_{0\mid0}F&#39;+Q.
+\]</span>
+The latter is a discrete Lyapunov equation. It has a unique solution when the spectral radius of <span class="math inline">\(F\)</span> is below one. A local level or a random-walk coefficient has a unit root and no finite stationary covariance.</p>
+</div>
+</div>
+<div id="kf-filter" class="section level2 hasAnchor" number="9.2">
+<h2><span class="header-section-number">9.2</span> Prediction and updating<a href="kalman.html#kf-filter" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="the-scalar-intuition" class="section level3 hasAnchor" number="9.2.1">
+<h3><span class="header-section-number">9.2.1</span> The scalar intuition<a href="kalman.html#the-scalar-intuition" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Suppose that the predicted signal is <span class="math inline">\(\alpha_t\mid\mathcal I_{t-1}\sim\mathcal N(a,V)\)</span> and that <span class="math inline">\(y_t=\alpha_t+\varepsilon_t\)</span>, with independent measurement noise of variance <span class="math inline">\(r&gt;0\)</span>. Observing <span class="math inline">\(y_t\)</span> gives
+<span class="math display">\[
+a_{t\mid t}=a+\frac{V}{V+r}(y_t-a),\qquad
+\Sigma_{t\mid t}=\frac{Vr}{V+r}.
+\]</span>
+The <strong>innovation</strong> is the observation minus its prediction. A noisy measurement has a small weight; an uncertain prior puts more weight on the measurement. In this scalar unit-loading case the gain lies between zero and one. A general matrix gain has no such entrywise restriction, and can have negative entries when loadings are negative.</p>
+</div>
+<div id="the-matrix-recursion" class="section level3 hasAnchor" number="9.2.2">
+<h3><span class="header-section-number">9.2.2</span> The matrix recursion<a href="kalman.html#the-matrix-recursion" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Given the preceding filtered state, the next observation is incorporated in two steps.</p>
+<div class="proposition">
+<p><span id="prp:kalmanFilter" class="proposition"><strong>Proposition 9.1  (Kalman prediction and update) </strong></span>Starting from <span class="math inline">\((a_{0\mid0},\Sigma_{0\mid0})\)</span>, predict
+<span class="math display" id="eq:kf-prediction">\[\begin{equation}
+\begin{aligned}
+a_{t\mid t-1}&amp;=c_t+F_ta_{t-1\mid t-1},\\
+\Sigma_{t\mid t-1}&amp;=F_t\Sigma_{t-1\mid t-1}F_t&#39;+Q_t,\\
+\hat{\mathbf{y}}_{t\mid t-1}&amp;=d_t+Z_ta_{t\mid t-1},\\
+v_t&amp;=\mathbf{y}_t-\hat{\mathbf{y}}_{t\mid t-1},\qquad
+S_t=Z_t\Sigma_{t\mid t-1}Z_t&#39;+R_t.
+\end{aligned}\tag{9.3}
+\end{equation}\]</span>
+If <span class="math inline">\(S_t\)</span> is positive definite, the gain and update are
+<span class="math display" id="eq:kf-update">\[\begin{equation}
+\begin{aligned}
+K_t&amp;=\Sigma_{t\mid t-1}Z_t&#39;S_t^{-1},\\
+a_{t\mid t}&amp;=a_{t\mid t-1}+K_tv_t,\\
+\Sigma_{t\mid t}&amp;=\Sigma_{t\mid t-1}-K_tS_tK_t&#39;.
+\end{aligned}\tag{9.4}
+\end{equation}\]</span></p>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-24" class="proof"><em>Proof</em>. </span>Induction gives a Gaussian predicted state. Conditional on <span class="math inline">\(\mathcal I_{t-1}\)</span>, the joint vector <span class="math inline">\((\boldsymbol\alpha_t&#39;,\mathbf{y}_t&#39;)&#39;\)</span> is Gaussian, with covariance
+<span class="math display">\[
+\begin{pmatrix}
+\Sigma_{t\mid t-1}&amp;\Sigma_{t\mid t-1}Z_t&#39;\\
+Z_t\Sigma_{t\mid t-1}&amp;S_t
+\end{pmatrix}.
+\]</span>
+The Gaussian conditioning formula gives the update mean and its Schur-complement covariance. Transitioning the updated state gives the next prediction. This establishes the recursion without inverting the covariance of the entire observation history.</p>
+</div>
+<p>The update reduces the covariance in the positive-semidefinite order:
+<span class="math display">\[
+\Sigma_{t\mid t-1}-\Sigma_{t\mid t}=K_tS_tK_t&#39;\succeq0.
+\]</span>
+It does not guarantee that every realized state error becomes smaller. There can also be no useful reduction for a direction uncorrelated with the measurement.</p>
+<p>Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best <strong>linear</strong> predictor. They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.</p>
+</div>
+<div id="numerical-implementation" class="section level3 hasAnchor" number="9.2.3">
+<h3><span class="header-section-number">9.2.3</span> Numerical implementation<a href="kalman.html#numerical-implementation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The algebraic covariance update also equals the <strong>Joseph form</strong>
+<span class="math display">\[
+\Sigma_{t\mid t}=(I_m-K_tZ_t)\Sigma_{t\mid t-1}(I_m-K_tZ_t)&#39;
+                 +K_tR_tK_t&#39;.
+\]</span>
+The teaching routine uses this form, symmetrizes covariance matrices after rounding, and uses Cholesky solves rather than explicitly forming <span class="math inline">\(S_t^{-1}\)</span>. It reports a singular observation covariance instead of adding an arbitrary numerical disturbance that would change the likelihood. Redundant exact measurements must be removed or handled by an appropriate degenerate-Gaussian algorithm.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="kalman.html#cb81-1" tabindex="-1"></a><span class="co"># The initial covariance is for alpha_0, before the first transition.</span></span>
+<span id="cb81-2"><a href="kalman.html#cb81-2" tabindex="-1"></a>one.kf <span class="ot">&lt;-</span> <span class="fu">kf_filter</span>(<span class="at">y=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">0</span>),<span class="at">Z=</span><span class="fu">matrix</span>(<span class="dv">1</span>),<span class="at">F=</span><span class="fu">matrix</span>(<span class="dv">1</span>),</span>
+<span id="cb81-3"><a href="kalman.html#cb81-3" tabindex="-1"></a>  <span class="at">Q=</span><span class="fu">matrix</span>(<span class="dv">1</span>),<span class="at">R=</span><span class="fu">matrix</span>(<span class="dv">1</span>),<span class="at">a0=</span><span class="dv">0</span>,<span class="at">P0=</span><span class="fu">matrix</span>(<span class="dv">1</span>))</span>
+<span id="cb81-4"><a href="kalman.html#cb81-4" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">Date=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="at">Predicted=</span>one.kf<span class="sc">$</span>predicted[,<span class="dv">1</span>],</span>
+<span id="cb81-5"><a href="kalman.html#cb81-5" tabindex="-1"></a>  <span class="at">Filtered=</span>one.kf<span class="sc">$</span>filtered[,<span class="dv">1</span>],<span class="at">Smoothed=</span>one.kf<span class="sc">$</span>smoothed[,<span class="dv">1</span>]),<span class="at">digits=</span><span class="dv">3</span>,</span>
+<span id="cb81-6"><a href="kalman.html#cb81-6" tabindex="-1"></a>  <span class="at">caption=</span><span class="st">&quot;Two observations: prediction, filtering and full-sample smoothing.&quot;</span>)</span></code></pre></div>
+</details>
+<table>
+<caption><span id="tab:kf-one-update">Table 9.1: </span>Two observations: prediction, filtering and full-sample smoothing.</caption>
+<thead>
+<tr class="header">
+<th align="right">Date</th>
+<th align="right">Predicted</th>
+<th align="right">Filtered</th>
+<th align="right">Smoothed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="right">0.000</td>
+<td align="right">1.333</td>
+<td align="right">1.0</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="right">1.333</td>
+<td align="right">0.500</td>
+<td align="right">0.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="kf-missing" class="section level2 hasAnchor" number="9.3">
+<h2><span class="header-section-number">9.3</span> Missing observations and information arrivals<a href="kalman.html#kf-missing" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Let <span class="math inline">\(M_t\)</span> select the components observed at <span class="math inline">\(t\)</span>. Apply the same update to
+<span class="math display">\[
+y_t^o=M_t\mathbf{y}_t,\quad d_t^o=M_td_t,\quad
+Z_t^o=M_tZ_t,\quad R_t^o=M_tR_tM_t&#39;.
+\]</span>
+Use the corresponding submatrix of <span class="math inline">\(R_t\)</span>, including its off-diagonal covariances. Do not set a missing value to zero or interpolate it and then treat the interpolation as an independent observation. If <strong>all</strong> components are missing, skip the update: <span class="math inline">\(a_{t\mid t}=a_{t\mid t-1}\)</span>, <span class="math inline">\(\Sigma_{t\mid t}=\Sigma_{t\mid t-1}\)</span>, and the observed-data log-likelihood contribution is zero.</p>
+<p>This treatment conditions on the availability pattern. It is appropriate for a fixed calendar or an ignorable missingness mechanism; if absence itself reveals information about the latent state, a model for that selection is needed.</p>
+<p>Different publication dates create a <strong>ragged edge</strong>. The filter can incorporate the values that are actually available at each origin. Mixed-frequency data require an additional step: a quarterly flow is generally an aggregation of monthly flows, not simply the same monthly state observed once every three months. Include the relevant lags or accumulators in the state and use the correct aggregation equation. A log of a sum is not a sum of logs.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="kalman.html#cb82-1" tabindex="-1"></a>T.kf <span class="ot">&lt;-</span> <span class="dv">160</span></span>
+<span id="cb82-2"><a href="kalman.html#cb82-2" tabindex="-1"></a>signal.kf <span class="ot">&lt;-</span> <span class="fu">numeric</span>(T.kf<span class="sc">+</span><span class="dv">1</span>)</span>
+<span id="cb82-3"><a href="kalman.html#cb82-3" tabindex="-1"></a>signal.kf[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>,<span class="at">sd=</span><span class="fu">sqrt</span>(.<span class="dv">12</span><span class="sc">/</span>(<span class="dv">1</span><span class="fl">-.9</span><span class="sc">^</span><span class="dv">2</span>)))</span>
+<span id="cb82-4"><a href="kalman.html#cb82-4" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>T.kf) signal.kf[t<span class="sc">+</span><span class="dv">1</span>] <span class="ot">&lt;-</span> .<span class="dv">9</span><span class="sc">*</span>signal.kf[t]<span class="sc">+</span><span class="fu">rnorm</span>(<span class="dv">1</span>,<span class="at">sd=</span><span class="fu">sqrt</span>(.<span class="dv">12</span>))</span>
+<span id="cb82-5"><a href="kalman.html#cb82-5" tabindex="-1"></a>Z.signal <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,.<span class="dv">7</span>),<span class="dv">2</span>,<span class="dv">1</span>)</span>
+<span id="cb82-6"><a href="kalman.html#cb82-6" tabindex="-1"></a>y.signal <span class="ot">&lt;-</span> <span class="fu">outer</span>(signal.kf[<span class="sc">-</span><span class="dv">1</span>],<span class="fu">c</span>(<span class="dv">1</span>,.<span class="dv">7</span>))<span class="sc">+</span></span>
+<span id="cb82-7"><a href="kalman.html#cb82-7" tabindex="-1"></a>  <span class="fu">cbind</span>(<span class="fu">rnorm</span>(T.kf,<span class="at">sd=</span><span class="fu">sqrt</span>(.<span class="dv">6</span>)),<span class="fu">rnorm</span>(T.kf,<span class="at">sd=</span><span class="fu">sqrt</span>(<span class="fl">1.2</span>)))</span>
+<span id="cb82-8"><a href="kalman.html#cb82-8" tabindex="-1"></a>y.signal[<span class="dv">50</span><span class="sc">:</span><span class="dv">68</span>,] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb82-9"><a href="kalman.html#cb82-9" tabindex="-1"></a>y.signal[<span class="fu">seq</span>(<span class="dv">2</span>,T.kf,<span class="at">by=</span><span class="dv">3</span>),<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb82-10"><a href="kalman.html#cb82-10" tabindex="-1"></a>signal.fit <span class="ot">&lt;-</span> <span class="fu">kf_filter</span>(y.signal,Z.signal,<span class="fu">matrix</span>(.<span class="dv">9</span>),<span class="fu">matrix</span>(.<span class="dv">12</span>),</span>
+<span id="cb82-11"><a href="kalman.html#cb82-11" tabindex="-1"></a>  <span class="fu">diag</span>(<span class="fu">c</span>(.<span class="dv">6</span>,<span class="fl">1.2</span>)),<span class="dv">0</span>,<span class="fu">matrix</span>(.<span class="dv">12</span><span class="sc">/</span>(<span class="dv">1</span><span class="fl">-.9</span><span class="sc">^</span><span class="dv">2</span>)))</span>
+<span id="cb82-12"><a href="kalman.html#cb82-12" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(signal.fit<span class="sc">$</span>increments[<span class="dv">50</span><span class="sc">:</span><span class="dv">68</span>]<span class="sc">==</span><span class="dv">0</span>),</span>
+<span id="cb82-13"><a href="kalman.html#cb82-13" tabindex="-1"></a>          <span class="fu">max</span>(signal.fit<span class="sc">$</span>smooth_cov<span class="sc">-</span>signal.fit<span class="sc">$</span>filt_cov)<span class="sc">&lt;</span><span class="fl">1e-9</span>)</span></code></pre></div>
+</details>
+<div class="figure"><span style="display:block;" id="fig:kf-signal-figure"></span>
+<img src="TimeSeries_files/figure-html/kf-signal-figure-1.png" alt="A latent AR(1) measured by two noisy indicators, with known parameters. Top: true signal and available measurements (the second indicator is divided by its loading). Middle: filtered and smoothed signal estimates; the shaded band is the pointwise 95 percent smoothed conditional interval. Bottom: filtered and smoothed conditional standard deviations. The pale vertical strip marks dates with no observations. The smoother can use observations after the gap; the filter cannot." width="95%" />
+<p class="caption">
+Figure 9.1: A latent AR(1) measured by two noisy indicators, with known parameters. Top: true signal and available measurements (the second indicator is divided by its loading). Middle: filtered and smoothed signal estimates; the shaded band is the pointwise 95 percent smoothed conditional interval. Bottom: filtered and smoothed conditional standard deviations. The pale vertical strip marks dates with no observations. The smoother can use observations after the gap; the filter cannot.
+</p>
+</div>
+<p>During a run without measurements the covariance need not increase without bound: in this stable AR(1) it approaches its unconditional variance. In a random-walk signal it grows with the gap length. This distinction follows from the transition equation, rather than from a universal property of missing data.</p>
+</div>
+<div id="kf-smoothing" class="section level2 hasAnchor" number="9.4">
+<h2><span class="header-section-number">9.4</span> Backward smoothing and state uncertainty<a href="kalman.html#kf-smoothing" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="proposition">
+<p><span id="prp:kalmanSmoother" class="proposition"><strong>Proposition 9.2  (Rauch–Tung–Striebel smoother) </strong></span>Initialize with the final filtered mean and covariance, <span class="math inline">\((a_{T\mid T},\Sigma_{T\mid T})\)</span>. For <span class="math inline">\(t=T-1,\ldots,1\)</span>, if <span class="math inline">\(\Sigma_{t+1\mid t}\)</span> is invertible, compute
+<span class="math display" id="eq:kf-smoothing">\[\begin{equation}
+\begin{aligned}
+J_t&amp;=\Sigma_{t\mid t}F_{t+1}&#39;\Sigma_{t+1\mid t}^{-1},\\
+a_{t\mid T}&amp;=a_{t\mid t}+J_t(a_{t+1\mid T}-a_{t+1\mid t}),\\
+\Sigma_{t\mid T}&amp;=\Sigma_{t\mid t}
+  +J_t(\Sigma_{t+1\mid T}-\Sigma_{t+1\mid t})J_t&#39;.
+\end{aligned}\tag{9.5}
+\end{equation}\]</span></p>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-25" class="proof"><em>Proof</em>. </span>Conditional on <span class="math inline">\(\mathcal I_t\)</span>, the covariance between <span class="math inline">\(\boldsymbol\alpha_t\)</span> and <span class="math inline">\(\boldsymbol\alpha_{t+1}\)</span> is <span class="math inline">\(\Sigma_{t\mid t}F_{t+1}&#39;\)</span>. Gaussian conditioning therefore gives
+<span class="math display">\[
+\mathbb E(\boldsymbol\alpha_t\mid\boldsymbol\alpha_{t+1},\mathcal I_t)
+=a_{t\mid t}+J_t(\boldsymbol\alpha_{t+1}-a_{t+1\mid t}),
+\]</span>
+with covariance <span class="math inline">\(\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t&#39;\)</span>. Given <span class="math inline">\(\boldsymbol\alpha_{t+1}\)</span> and the observed history, later measurements contain no further information about <span class="math inline">\(\boldsymbol\alpha_t\)</span>. Taking the conditional expectation given <span class="math inline">\(\mathcal I_T\)</span> gives the mean recursion. Applying the conditional variance decomposition adds <span class="math inline">\(J_t\Sigma_{t+1\mid T}J_t&#39;\)</span> and gives the covariance recursion.</p>
+</div>
+<p>This is the fixed-interval smoother of <span class="citation">Rauch, Tung, and Striebel (<a href="#ref-Rauch_Tung_Striebel_1965">1965</a>)</span>. In the linear Gaussian model with deterministic design and fixed parameters,
+<span class="math display">\[
+0\preceq\Sigma_{t\mid T}\preceq\Sigma_{t\mid t}\preceq\Sigma_{t\mid t-1}.
+\]</span>
+It does not imply that the smoothed path is mechanically a moving average, that every realized error decreases, or that future observations were available at date <span class="math inline">\(t\)</span>.</p>
+<p>For a state coordinate <span class="math inline">\(j\)</span>, Gaussianity implies the conditional interval
+<span class="math display">\[
+a_{t\mid T,j}\ \pm\ 1.96\sqrt{\Sigma_{t\mid T,jj}}
+\]</span>
+has 95% coverage for <span class="math inline">\(\alpha_{t,j}\)</span> under the fixed-parameter model, conditional on the observations. This is a <strong>pointwise state interval</strong>, not a simultaneous band for the whole path or a confidence interval for a fixed parameter. Plugging in estimated parameters omits their estimation uncertainty. Bootstrap or parameter integration must propagate that additional source, as well as any uncertainty about the specification.</p>
+<p>With deterministic matrices and a fixed availability pattern, the covariance recursion does not depend on the observed values. The innovation changes the conditional mean, while the design and noise covariances determine the update’s precision.</p>
+</div>
+<div id="kf-likelihood" class="section level2 hasAnchor" number="9.5">
+<h2><span class="header-section-number">9.5</span> Innovations likelihood and parameter estimation<a href="kalman.html#kf-likelihood" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Let <span class="math inline">\(n_t\)</span> denote the number of observed coordinates at <span class="math inline">\(t\)</span>. Use the reduced innovation <span class="math inline">\(v_t^o\)</span> and covariance <span class="math inline">\(S_t^o\)</span> when observations are missing. The Gaussian log-likelihood is
+<span class="math display" id="eq:kf-loglik">\[\begin{equation}
+\ell_T(\theta)=-\frac12\sum_{t:n_t&gt;0}
+\left[n_t\log(2\pi)+\log\det S_t^o
++(v_t^o)&#39;(S_t^o)^{-1}v_t^o\right].\tag{9.6}
+\end{equation}\]</span>
+The normalizing constant has a <strong>negative</strong> sign. This is a density for the observed data, integrating out the states. At each trial <span class="math inline">\(\theta\)</span>, run the filter; optimize this scalar criterion over the fixed parameters. The smoother is then used to recover the full-sample state path.</p>
+<p>For correctly specified Gaussian parameters, standardized innovations are independent standard normal vectors on the observed subspaces. Inspect serial correlation, variance stability and large outliers. When parameters are estimated, these are fitted diagnostics rather than exact independent draws in finite samples.</p>
+<p><strong>Initialization matters.</strong> For a stable state use its stationary mean and Lyapunov covariance when appropriate. A specified finite Gaussian prior gives a proper likelihood for that prior. A large covariance is an <em>approximate diffuse</em> initialization; an arbitrarily large number can create numerical problems and is not exact diffuse likelihood. Exact diffuse methods separate the initially uninformative directions and handle their likelihood contributions explicitly. Compare models using compatible initial treatments and the same observed sample.</p>
+<p><strong>Identification matters.</strong> Changing state coordinates by an invertible matrix can leave the observation distribution unchanged. Loadings, shock scales and economic restrictions need normalization. Parameterize variances and positive-definite covariances appropriately, inspect multiple starts, and report fitted boundaries. An inverse Hessian is justified only under the corresponding identification and regularity conditions; a zero estimated variance is a boundary problem.</p>
+<div id="an-executable-maximum-likelihood-example" class="section level3 hasAnchor" number="9.5.1">
+<h3><span class="header-section-number">9.5.1</span> An executable maximum-likelihood example<a href="kalman.html#an-executable-maximum-likelihood-example" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The local-level model is <span class="math inline">\(y_t=\alpha_t+\varepsilon_t\)</span>, <span class="math inline">\(\alpha_t=\alpha_{t-1}+\eta_t\)</span>, with variances <span class="math inline">\(r,q\)</span>. Its dynamics need not be stationary for the likelihood with a proper initial prior to exist. In this simulation the same prior is used to generate the initial state and to evaluate every trial likelihood.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="kalman.html#cb83-1" tabindex="-1"></a>level.n <span class="ot">&lt;-</span> <span class="dv">300</span></span>
+<span id="cb83-2"><a href="kalman.html#cb83-2" tabindex="-1"></a>level.state <span class="ot">&lt;-</span> <span class="fu">numeric</span>(level.n<span class="sc">+</span><span class="dv">1</span>)</span>
+<span id="cb83-3"><a href="kalman.html#cb83-3" tabindex="-1"></a>level.state[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
+<span id="cb83-4"><a href="kalman.html#cb83-4" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>level.n) level.state[t<span class="sc">+</span><span class="dv">1</span>] <span class="ot">&lt;-</span> level.state[t]<span class="sc">+</span><span class="fu">rnorm</span>(<span class="dv">1</span>,<span class="at">sd=</span><span class="fu">sqrt</span>(.<span class="dv">08</span>))</span>
+<span id="cb83-5"><a href="kalman.html#cb83-5" tabindex="-1"></a>level.y <span class="ot">&lt;-</span> level.state[<span class="sc">-</span><span class="dv">1</span>]<span class="sc">+</span><span class="fu">rnorm</span>(level.n,<span class="at">sd=</span><span class="fu">sqrt</span>(.<span class="dv">5</span>))</span>
+<span id="cb83-6"><a href="kalman.html#cb83-6" tabindex="-1"></a>level.fit <span class="ot">&lt;-</span> <span class="fu">kf_fit_local_level</span>(level.y,<span class="at">a0=</span><span class="dv">0</span>,<span class="at">P0=</span><span class="dv">1</span>)</span>
+<span id="cb83-7"><a href="kalman.html#cb83-7" tabindex="-1"></a><span class="fu">stopifnot</span>(level.fit<span class="sc">$</span>converged,<span class="sc">!</span>level.fit<span class="sc">$</span>boundary)</span>
+<span id="cb83-8"><a href="kalman.html#cb83-8" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">Variance=</span><span class="fu">c</span>(<span class="st">&quot;State: q&quot;</span>,<span class="st">&quot;Measurement: r&quot;</span>),</span>
+<span id="cb83-9"><a href="kalman.html#cb83-9" tabindex="-1"></a>  <span class="at">True=</span><span class="fu">c</span>(.<span class="dv">08</span>,.<span class="dv">5</span>),<span class="at">Estimated=</span><span class="fu">unname</span>(level.fit<span class="sc">$</span>variance)),<span class="at">digits=</span><span class="dv">3</span>,</span>
+<span id="cb83-10"><a href="kalman.html#cb83-10" tabindex="-1"></a>  <span class="at">caption=</span><span class="st">&quot;Local-level likelihood estimation, with a fixed proper initial prior.&quot;</span>)</span></code></pre></div>
+</details>
+<table>
+<caption><span id="tab:kf-local-level-ml">Table 9.2: </span>Local-level likelihood estimation, with a fixed proper initial prior.</caption>
+<thead>
+<tr class="header">
+<th align="left">Variance</th>
+<th align="right">True</th>
+<th align="right">Estimated</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">State: q</td>
+<td align="right">0.08</td>
+<td align="right">0.085</td>
+</tr>
+<tr class="even">
+<td align="left">Measurement: r</td>
+<td align="right">0.50</td>
+<td align="right">0.547</td>
+</tr>
+</tbody>
+</table>
+<p>The routine uses three starting points and optimizes log variances with stated bounds. Its lower variance bound is 10^{-6}; its upper bound is 118.79. Neither binds here. The estimated states still have nonzero conditional uncertainty even if these variance parameters were known exactly.</p>
+<p>The ARMA representation above also computes the exact stationary Gaussian likelihood with a suitable initial covariance. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/KalmanLike.html"><code>stats::KalmanLike</code></a> uses a profiled scale convention; its raw criterion should not be compared with Eq. <a href="kalman.html#eq:kf-loglik">(9.6)</a> without aligning constants and variance treatment. Our regression checks also compare the ARMA likelihood with <code>stats::arima</code> at the same fitted innovation variance.</p>
+</div>
+</div>
+<div id="kf-gdp" class="section level2 hasAnchor" number="9.6">
+<h2><span class="header-section-number">9.6</span> Application: a statistical trend in U.S. real GDP<a href="kalman.html#kf-gdp" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Use <code>QuarterlyUS$GDPC1</code>, the real-GDP level already distributed in IdSS, from BEA via FRED. It is a documented public-domain U.S. government series. The sample is a fixed historical snapshot, not a real-time data-vintage panel. Define <span class="math inline">\(y_t=100\log(\mathrm{GDP}_t/\mathrm{GDP}_1)\)</span> and consider a <strong>local linear trend</strong>:
+<span class="math display">\[
+y_t=\mu_t+\varepsilon_t,\qquad
+\begin{pmatrix}\mu_t\\b_t\end{pmatrix}
+=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}
+\begin{pmatrix}\mu_{t-1}\\b_{t-1}\end{pmatrix}
++\begin{pmatrix}0\\\zeta_t\end{pmatrix}.
+\]</span>
+Thus the level evolves using the <strong>previous</strong> slope <span class="math inline">\(b_{t-1}\)</span>; the new slope innovation affects subsequent levels. This timing determines <span class="math inline">\(Q=\operatorname{diag}(0,q_b)\)</span>. Using <span class="math inline">\(b_t\)</span> instead in the level equation would require correlated level/slope disturbances and a different <span class="math inline">\(Q\)</span>.</p>
+<p>Set <span class="math inline">\(r=1\)</span> and compare <span class="math inline">\(q_b=0.01\)</span> with <span class="math inline">\(q_b=0.0001\)</span>. These are explicit <strong>sensitivity settings</strong>, not estimated parameters. A small <span class="math inline">\(q_b/r\)</span> makes slope changes costly and produces a smoother trend. Condition on the first GDP level used as the index base; for its state set <span class="math inline">\(a_{0\mid0}=(0,0.7)&#39;\)</span>, <span class="math inline">\(\Sigma_{0\mid0}=\operatorname{diag}(4,0.25)\)</span>, and filter from the second observation.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="kalman.html#cb84-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb84-2"><a href="kalman.html#cb84-2" tabindex="-1"></a><span class="fu">data</span>(QuarterlyUS)</span>
+<span id="cb84-3"><a href="kalman.html#cb84-3" tabindex="-1"></a>gdp.log <span class="ot">&lt;-</span> <span class="dv">100</span><span class="sc">*</span><span class="fu">log</span>(QuarterlyUS<span class="sc">$</span>GDPC1<span class="sc">/</span>QuarterlyUS<span class="sc">$</span>GDPC1[<span class="dv">1</span>])</span>
+<span id="cb84-4"><a href="kalman.html#cb84-4" tabindex="-1"></a>gdp.y <span class="ot">&lt;-</span> gdp.log[<span class="sc">-</span><span class="dv">1</span>];gdp.date <span class="ot">&lt;-</span> QuarterlyUS<span class="sc">$</span>date[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb84-5"><a href="kalman.html#cb84-5" tabindex="-1"></a>F.gdp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">1</span>),<span class="dv">2</span>)</span>
+<span id="cb84-6"><a href="kalman.html#cb84-6" tabindex="-1"></a>Z.gdp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>),<span class="dv">1</span>)</span>
+<span id="cb84-7"><a href="kalman.html#cb84-7" tabindex="-1"></a>a0.gdp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,.<span class="dv">7</span>);P0.gdp <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="fu">c</span>(<span class="dv">4</span>,.<span class="dv">25</span>))</span>
+<span id="cb84-8"><a href="kalman.html#cb84-8" tabindex="-1"></a>gdp.flexible <span class="ot">&lt;-</span> <span class="fu">kf_filter</span>(gdp.y,Z.gdp,F.gdp,<span class="fu">diag</span>(<span class="fu">c</span>(<span class="dv">0</span>,.<span class="dv">01</span>)),<span class="fu">matrix</span>(<span class="dv">1</span>),a0.gdp,P0.gdp)</span>
+<span id="cb84-9"><a href="kalman.html#cb84-9" tabindex="-1"></a>gdp.smooth <span class="ot">&lt;-</span> <span class="fu">kf_filter</span>(gdp.y,Z.gdp,F.gdp,<span class="fu">diag</span>(<span class="fu">c</span>(<span class="dv">0</span>,.<span class="dv">0001</span>)),<span class="fu">matrix</span>(<span class="dv">1</span>),a0.gdp,P0.gdp)</span></code></pre></div>
+</details>
+<div class="figure"><span style="display:block;" id="fig:kf-gdp-figure"></span>
+<img src="TimeSeries_files/figure-html/kf-gdp-figure-1.png" alt="Statistical trends in the fixed historical BEA real-GDP snapshot supplied by IdSS. Top: log real GDP and two full-sample smoothed local linear trends, with different slope-variance settings. Bottom: observed log GDP minus each trend, in approximate percentage points. The smoothing choices change the decomposition. These residuals are not independently identified measures of the economic output gap." width="95%" />
+<p class="caption">
+Figure 9.2: Statistical trends in the fixed historical BEA real-GDP snapshot supplied by IdSS. Top: log real GDP and two full-sample smoothed local linear trends, with different slope-variance settings. Bottom: observed log GDP minus each trend, in approximate percentage points. The smoothing choices change the decomposition. These residuals are not independently identified measures of the economic output gap.
+</p>
+</div>
+<p>A smooth statistical component is not automatically <strong>potential GDP</strong>, and its residual is not automatically an economically identified output gap. In this model the residual is the measurement disturbance, not an independently specified persistent business-cycle state. A persistent cycle needs its own dynamics and identification restrictions.</p>
+<p>Filtering uses observations through <span class="math inline">\(t\)</span>, while smoothing uses the whole sample. Even filtered estimates cease to be real-time estimates if their parameters, transformations or revised data use future information. Here the hyperparameters are fixed, but the supplied GDP vintage is revised; this remains a historical illustration.</p>
+<div id="forecasts-from-a-genuine-sample-cutoff" class="section level3 hasAnchor" number="9.6.1">
+<h3><span class="header-section-number">9.6.1</span> Forecasts from a genuine sample cutoff<a href="kalman.html#forecasts-from-a-genuine-sample-cutoff" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For known constant matrices and no future observations,
+<span class="math display">\[
+a_{T+h\mid T}=c+Fa_{T+h-1\mid T},\qquad
+\Sigma_{T+h\mid T}=F\Sigma_{T+h-1\mid T}F&#39;+Q.
+\]</span>
+The observation forecast has mean <span class="math inline">\(d+Za_{T+h\mid T}\)</span> and covariance
+<span class="math display">\[
+S_{T+h\mid T}=Z\Sigma_{T+h\mid T}Z&#39;+R.
+\]</span>
+State uncertainty, future state disturbances and future measurement noise all matter. The last term would be omitted when forecasting the noise-free signal <span class="math inline">\(Z\boldsymbol\alpha_{T+h}\)</span> instead of the observation. For time-varying regressors, future paths must be specified or modeled; treating uncertain regressors as known omits uncertainty.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="kalman.html#cb85-1" tabindex="-1"></a>gdp.h <span class="ot">&lt;-</span> <span class="dv">12</span><span class="dt">L</span>;gdp.cut <span class="ot">&lt;-</span> <span class="fu">length</span>(gdp.y)<span class="sc">-</span>gdp.h</span>
+<span id="cb85-2"><a href="kalman.html#cb85-2" tabindex="-1"></a>train.gdp <span class="ot">&lt;-</span> <span class="fu">kf_filter</span>(gdp.y[<span class="dv">1</span><span class="sc">:</span>gdp.cut],Z.gdp,F.gdp,<span class="fu">diag</span>(<span class="fu">c</span>(<span class="dv">0</span>,.<span class="dv">01</span>)),<span class="fu">matrix</span>(<span class="dv">1</span>),</span>
+<span id="cb85-3"><a href="kalman.html#cb85-3" tabindex="-1"></a>  a0.gdp,P0.gdp,<span class="at">smooth=</span><span class="cn">FALSE</span>)</span>
+<span id="cb85-4"><a href="kalman.html#cb85-4" tabindex="-1"></a>forecast.gdp <span class="ot">&lt;-</span> <span class="fu">kf_forecast</span>(train.gdp<span class="sc">$</span>filtered[gdp.cut,],train.gdp<span class="sc">$</span>filt_cov[,,gdp.cut],</span>
+<span id="cb85-5"><a href="kalman.html#cb85-5" tabindex="-1"></a>  Z.gdp,F.gdp,<span class="fu">diag</span>(<span class="fu">c</span>(<span class="dv">0</span>,.<span class="dv">01</span>)),<span class="fu">matrix</span>(<span class="dv">1</span>),<span class="at">horizon=</span>gdp.h)</span></code></pre></div>
+</details>
+<div class="figure"><span style="display:block;" id="fig:kf-gdp-fan"></span>
+<img src="TimeSeries_files/figure-html/kf-gdp-fan-1.png" alt="A twelve-quarter observation forecast using only the training sample and the predeclared flexible-trend setting. Shading gives pointwise 50 and 90 percent Gaussian prediction intervals. The dashed path is held-out GDP, shown only for comparison. The fixed GDP vintage is revised historical data, so this is a sample-cutoff illustration, not a replication of forecasts published at the time. Bands omit parameter and specification uncertainty." width="95%" />
+<p class="caption">
+Figure 9.3: A twelve-quarter observation forecast using only the training sample and the predeclared flexible-trend setting. Shading gives pointwise 50 and 90 percent Gaussian prediction intervals. The dashed path is held-out GDP, shown only for comparison. The fixed GDP vintage is revised historical data, so this is a sample-cutoff illustration, not a replication of forecasts published at the time. Bands omit parameter and specification uncertainty.
+</p>
+</div>
+</div>
+</div>
+<div id="kf-seasonal" class="section level2 hasAnchor" number="9.7">
+<h2><span class="header-section-number">9.7</span> Seasonal components as rotating states<a href="kalman.html#kf-seasonal" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A stochastic seasonal component can be constructed from harmonics. For seasonal period <span class="math inline">\(s\)</span> and frequency <span class="math inline">\(\lambda_j=2\pi j/s\)</span>, a pair evolves as
+<span class="math display" id="eq:kf-seasonal">\[\begin{equation}
+\begin{pmatrix}\gamma_{j,t}\\\gamma^*_{j,t}\end{pmatrix}
+=\underbrace{\begin{pmatrix}
+\cos\lambda_j&amp;\sin\lambda_j\\-\sin\lambda_j&amp;\cos\lambda_j
+\end{pmatrix}}_{C_j}
+\begin{pmatrix}\gamma_{j,t-1}\\\gamma^*_{j,t-1}\end{pmatrix}
++\omega_{j,t}.\tag{9.7}
+\end{equation}\]</span>
+With zero seasonal disturbance, this is a rotation: <span class="math inline">\(C_j&#39;C_j=I_2\)</span> and amplitude is constant. With innovations, the amplitudes and phases can change. The seasonal contribution to <span class="math inline">\(y_t\)</span> is the sum of the first coordinates.</p>
+<p>For even <span class="math inline">\(s\)</span>, the Nyquist frequency <span class="math inline">\(\pi\)</span> is represented by a <strong>single</strong> state with coefficient <span class="math inline">\(-1\)</span>, rather than an unobserved redundant sine coordinate. A full seasonal specification has <span class="math inline">\(s-1\)</span> seasonal states: paired frequencies <span class="math inline">\(1,\ldots,\lfloor(s-1)/2\rfloor\)</span>, plus the Nyquist coordinate when needed. Innovation-free harmonics are periodic; adding innovations need not preserve an exact zero sum in each realized seasonal block. Seasonal adjustment removes the estimated seasonal component, not every fluctuation with a period shorter than a year.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="kalman.html#cb86-1" tabindex="-1"></a>season.n <span class="ot">&lt;-</span> <span class="dv">144</span><span class="dt">L</span>;lambda.kf <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">*</span>pi<span class="sc">/</span><span class="dv">12</span></span>
+<span id="cb86-2"><a href="kalman.html#cb86-2" tabindex="-1"></a>rotation.kf <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fu">cos</span>(lambda.kf),<span class="sc">-</span><span class="fu">sin</span>(lambda.kf),</span>
+<span id="cb86-3"><a href="kalman.html#cb86-3" tabindex="-1"></a>                       <span class="fu">sin</span>(lambda.kf),<span class="fu">cos</span>(lambda.kf)),<span class="dv">2</span>)</span>
+<span id="cb86-4"><a href="kalman.html#cb86-4" tabindex="-1"></a>F.season <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">3</span>);F.season[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>,<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> rotation.kf</span>
+<span id="cb86-5"><a href="kalman.html#cb86-5" tabindex="-1"></a>Q.season <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="fu">c</span>(.<span class="dv">01</span>,.<span class="dv">004</span>,.<span class="dv">004</span>));R.season <span class="ot">&lt;-</span> <span class="fu">matrix</span>(.<span class="dv">15</span><span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb86-6"><a href="kalman.html#cb86-6" tabindex="-1"></a>Z.season <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>),<span class="dv">1</span>)</span>
+<span id="cb86-7"><a href="kalman.html#cb86-7" tabindex="-1"></a>season.state <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,season.n<span class="sc">+</span><span class="dv">1</span>,<span class="dv">3</span>)</span>
+<span id="cb86-8"><a href="kalman.html#cb86-8" tabindex="-1"></a>season.state[<span class="dv">1</span>,] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">1</span>),<span class="fu">rnorm</span>(<span class="dv">2</span>))</span>
+<span id="cb86-9"><a href="kalman.html#cb86-9" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>season.n) season.state[t<span class="sc">+</span><span class="dv">1</span>,] <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">02</span>,<span class="dv">0</span>,<span class="dv">0</span>)<span class="sc">+</span></span>
+<span id="cb86-10"><a href="kalman.html#cb86-10" tabindex="-1"></a>  <span class="fu">as.vector</span>(F.season<span class="sc">%*%</span>season.state[t,])<span class="sc">+</span><span class="fu">rnorm</span>(<span class="dv">3</span>,<span class="at">sd=</span><span class="fu">sqrt</span>(<span class="fu">diag</span>(Q.season)))</span>
+<span id="cb86-11"><a href="kalman.html#cb86-11" tabindex="-1"></a>season.y <span class="ot">&lt;-</span> season.state[<span class="sc">-</span><span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">+</span>season.state[<span class="sc">-</span><span class="dv">1</span>,<span class="dv">2</span>]<span class="sc">+</span><span class="fu">rnorm</span>(season.n,<span class="at">sd=</span>.<span class="dv">15</span>)</span>
+<span id="cb86-12"><a href="kalman.html#cb86-12" tabindex="-1"></a>season.fit <span class="ot">&lt;-</span> <span class="fu">kf_filter</span>(season.y,Z.season,F.season,Q.season,R.season,</span>
+<span id="cb86-13"><a href="kalman.html#cb86-13" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),<span class="fu">diag</span>(<span class="dv">3</span>),<span class="at">c=</span><span class="fu">c</span>(.<span class="dv">02</span>,<span class="dv">0</span>,<span class="dv">0</span>))</span>
+<span id="cb86-14"><a href="kalman.html#cb86-14" tabindex="-1"></a>season.adjusted <span class="ot">&lt;-</span> season.y<span class="sc">-</span>season.fit<span class="sc">$</span>smoothed[,<span class="dv">2</span>]</span></code></pre></div>
+</details>
+<div class="figure"><span style="display:block;" id="fig:kf-seasonal-figure"></span>
+<img src="TimeSeries_files/figure-html/kf-seasonal-figure-1.png" alt="A simulated monthly series with a stochastic level and one annual harmonic. Top: observations and the series after subtracting the smoothed seasonal component. Bottom: true seasonal component, its smoothed estimate and a pointwise 95 percent conditional state interval. Parameters are known. This one-harmonic illustration is not a full operational seasonal-adjustment procedure." width="95%" />
+<p class="caption">
+Figure 9.4: A simulated monthly series with a stochastic level and one annual harmonic. Top: observations and the series after subtracting the smoothed seasonal component. Bottom: true seasonal component, its smoothed estimate and a pointwise 95 percent conditional state interval. Parameters are known. This one-harmonic illustration is not a full operational seasonal-adjustment procedure.
+</p>
+</div>
+</div>
+<div id="kf-tvp" class="section level2 hasAnchor" number="9.8">
+<h2><span class="header-section-number">9.8</span> Time-varying regression and financial exposure<a href="kalman.html#kf-tvp" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A regression coefficient can itself be a state. For excess asset and market returns, a simple time-varying-beta specification is
+<span class="math display">\[
+y_t=\beta_t x_t+\varepsilon_t,\qquad
+\beta_t=\beta_{t-1}+\eta_t,
+\]</span>
+where <span class="math inline">\(x_t\)</span> is treated as strictly exogenous for this illustration. Thus <span class="math inline">\(Z_t=x_t\)</span> and <span class="math inline">\(F=1\)</span>. A constant loading is the special case <span class="math inline">\(q=\mathbb Var(\eta_t)=0\)</span>; a small positive <span class="math inline">\(q\)</span> permits gradual changes. This is a statistical exposure model, rather than a derivation or a test of equilibrium asset pricing.</p>
+<p>Let <span class="math inline">\(V_t=\Sigma_{t\mid t-1}\)</span>. With measurement variance <span class="math inline">\(r&gt;0\)</span>,
+<span class="math display">\[
+K_t=\frac{V_tx_t}{x_t^2V_t+r},\qquad
+\Sigma_{t\mid t}=\left(V_t^{-1}+x_t^2/r\right)^{-1}.
+\]</span>
+When <span class="math inline">\(x_t=0\)</span>, the observation contains no information about the slope. A negative <span class="math inline">\(x_t\)</span> gives a negative gain. The coefficient is not a correlation: its units and interpretation are those of a regression slope. Independence/exogeneity assumptions must be reconsidered for empirical financial data.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="kalman.html#cb87-1" tabindex="-1"></a>beta.n <span class="ot">&lt;-</span> <span class="dv">220</span><span class="dt">L</span>;market.kf <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(beta.n)</span>
+<span id="cb87-2"><a href="kalman.html#cb87-2" tabindex="-1"></a>beta.true <span class="ot">&lt;-</span> <span class="fu">numeric</span>(beta.n<span class="sc">+</span><span class="dv">1</span>);beta.true[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="fu">sqrt</span>(.<span class="dv">1</span>))</span>
+<span id="cb87-3"><a href="kalman.html#cb87-3" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>beta.n) beta.true[t<span class="sc">+</span><span class="dv">1</span>] <span class="ot">&lt;-</span> beta.true[t]<span class="sc">+</span><span class="fu">rnorm</span>(<span class="dv">1</span>,<span class="at">sd=</span>.<span class="dv">04</span>)</span>
+<span id="cb87-4"><a href="kalman.html#cb87-4" tabindex="-1"></a>asset.kf <span class="ot">&lt;-</span> beta.true[<span class="sc">-</span><span class="dv">1</span>]<span class="sc">*</span>market.kf<span class="sc">+</span><span class="fu">rnorm</span>(beta.n,<span class="at">sd=</span>.<span class="dv">5</span>)</span>
+<span id="cb87-5"><a href="kalman.html#cb87-5" tabindex="-1"></a>beta.fit <span class="ot">&lt;-</span> <span class="fu">kf_filter</span>(asset.kf,<span class="fu">array</span>(market.kf,<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,beta.n)),<span class="fu">matrix</span>(<span class="dv">1</span>),</span>
+<span id="cb87-6"><a href="kalman.html#cb87-6" tabindex="-1"></a>  <span class="fu">matrix</span>(.<span class="dv">04</span><span class="sc">^</span><span class="dv">2</span>),<span class="fu">matrix</span>(.<span class="dv">5</span><span class="sc">^</span><span class="dv">2</span>),<span class="dv">1</span>,<span class="fu">matrix</span>(.<span class="dv">1</span>))</span>
+<span id="cb87-7"><a href="kalman.html#cb87-7" tabindex="-1"></a>beta.ols <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(asset.kf<span class="sc">~</span>market.kf<span class="sc">+</span><span class="dv">0</span>))[<span class="dv">1</span>]</span></code></pre></div>
+</details>
+<div class="figure"><span style="display:block;" id="fig:kf-tvp-figure"></span>
+<img src="TimeSeries_files/figure-html/kf-tvp-figure-1.png" alt="Recovering a changing financial exposure in simulation, conditional on an independent market-return path and known variance parameters. Top: true beta, filtered beta, smoothed beta and a pointwise 95 percent smoothed state interval; the horizontal line is the constant no-intercept OLS slope. Middle: absolute market return. Bottom: filtered beta uncertainty. Small market movements reveal little about beta. Neither the smoothed estimates nor the full-sample OLS slope were available at each historical date." width="95%" />
+<p class="caption">
+Figure 9.5: Recovering a changing financial exposure in simulation, conditional on an independent market-return path and known variance parameters. Top: true beta, filtered beta, smoothed beta and a pointwise 95 percent smoothed state interval; the horizontal line is the constant no-intercept OLS slope. Middle: absolute market return. Bottom: filtered beta uncertainty. Small market movements reveal little about beta. Neither the smoothed estimates nor the full-sample OLS slope were available at each historical date.
+</p>
+</div>
+</div>
+<div id="kf-extensions" class="section level2 hasAnchor" number="9.9">
+<h2><span class="header-section-number">9.9</span> Economic identification and extensions<a href="kalman.html#kf-extensions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Unemployment and the NAIRU.</strong> A statistical unemployment trend alone does not identify the non-accelerating inflation rate of unemployment. One can add economic restrictions through an expectations-augmented Phillips relation. For example, let <span class="math inline">\(u_t=n_t+g_t\)</span>, where <span class="math inline">\(n_t\)</span> is a slowly moving component and <span class="math inline">\(g_t\)</span> is a stationary unemployment gap. Specify
+<span class="math display">\[
+\begin{aligned}
+n_t&amp;=n_{t-1}+b_{t-1}+\eta^n_t,&amp;
+b_t&amp;=b_{t-1}+\eta^b_t,\\
+g_t&amp;=\phi_1g_{t-1}+\phi_2g_{t-2}+\eta^g_t,&amp;
+\pi_t-\pi_{t-1}&amp;=-\kappa g_t+\varepsilon_t^\pi,\quad\kappa&gt;0.
+\end{aligned}
+\]</span>
+The inflation equation assumes adaptive expectations and omits supply controls for simplicity. Taking <span class="math inline">\((n_t,b_t,g_t,g_{t-1})&#39;\)</span> as the state gives a linear system for observations <span class="math inline">\((u_t,\Delta\pi_t)&#39;\)</span>. Under these restrictions <span class="math inline">\(n_t\)</span> can be interpreted as a model-implied NAIRU. That interpretation depends on the expectations assumption, Phillips slope, supply controls and variance restrictions; it is not supplied by the filtering algorithm. See <span class="citation">Renne (<a href="#ref-Renne_2007">2007</a>)</span> for an applied discussion. Exercise <a href="kalman.html#exr:ex-kf-nairu">9.6</a> makes the matrices explicit.</p>
+<p><strong>Observability.</strong> Different states can be observationally indistinguishable. For constant matrices, the observability matrix stacks <span class="math inline">\(Z,ZF,\ldots,ZF^{m-1}\)</span>. Full column rank is a useful state-reconstruction condition for the deterministic system; a filter does not create information about a state direction that never reaches a measurement. Statistical parameter identification additionally requires restrictions on the observationally equivalent state-space representations.</p>
+<p><strong>Nonlinear and non-Gaussian models.</strong> Extended and unscented Kalman filters are approximations to nonlinear filtering. Particle methods target more general filtering distributions. Combining a continuous state with a hidden discrete regime generally generates Gaussian mixtures whose number of components grows with possible regime histories. A single Gaussian Kalman recursion cannot exactly replace that mixture merely by averaging the regime matrices.</p>
+</div>
+<div id="chapter-summary-2" class="section level2 hasAnchor" number="9.10">
+<h2><span class="header-section-number">9.10</span> Chapter summary<a href="kalman.html#chapter-summary-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The transition equation predicts a latent continuous state. The measurement innovation updates that prediction, with a gain determined by covariance and measurement quality. Missing coordinates are omitted from the update, while state uncertainty propagates through the transition. Backward smoothing uses later observations and reduces conditional covariance under the Gaussian model. The same innovations produce the observed-data likelihood and forecasts, provided initialization, noise timing and covariance conventions are aligned. Economic interpretations of trends, gaps and changing coefficients require assumptions beyond the algorithm.</p>
+</div>
+<div id="kf-exercises" class="section level2 hasAnchor" number="9.11">
+<h2><span class="header-section-number">9.11</span> Exercises<a href="kalman.html#kf-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="kalman.html#cb88-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps6&quot;</span>)</span></code></pre></div>
+</details>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-kf-scalar" class="exercise"><strong>Exercise 9.1  (A filter and a backward smoother) </strong></span><strong>PS6 | Core | Gaussian conditioning</strong><br />
+Review Section <a href="kalman.html#kf-smoothing">9.4</a>.</p>
+<p>Consider <span class="math inline">\(y_t=\alpha_t+\varepsilon_t\)</span>, <span class="math inline">\(\alpha_t=\alpha_{t-1}+\eta_t\)</span>, with independent unit-variance Gaussian innovations and <span class="math inline">\(\alpha_0\sim\mathcal N(0,1)\)</span>. Observe <span class="math inline">\(y_1=2\)</span>, <span class="math inline">\(y_2=0\)</span>; parameters are known.</p>
+<ol style="list-style-type: decimal">
+<li>Compute the two predicted and filtered state means and variances.</li>
+<li>Compute <span class="math inline">\(J_1\)</span>, <span class="math inline">\(a_{1\mid2}\)</span> and <span class="math inline">\(\Sigma_{1\mid2}\)</span>.</li>
+<li>Explain why a lower conditional variance does not imply a smaller realized error for every possible true state.</li>
+<li>Give the pointwise 95% smoothed interval for <span class="math inline">\(\alpha_1\)</span> and state what uncertainty it includes.</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-kf-arma" class="exercise"><strong>Exercise 9.2  (ARMA likelihood through a latent state) </strong></span><strong>PS6 | Core | State representation</strong><br />
+Review Section <a href="kalman.html#kf-model">9.1</a>.</p>
+<p>Let <span class="math inline">\(y_t-\mu=\phi(y_{t-1}-\mu)+u_t+\theta u_{t-1}\)</span>, with <span class="math inline">\(|\phi|&lt;1\)</span> and <span class="math inline">\(u_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>For <span class="math inline">\(\boldsymbol\alpha_t=(y_t-\mu,u_t)&#39;\)</span>, derive <span class="math inline">\(F,Z,Q,R,c,d\)</span>.</li>
+<li>Derive its stationary covariance, including the off-diagonal entry.</li>
+<li>Explain why independent state shocks would give the wrong likelihood.</li>
+<li>Explain why comparing with R’s profiled ARMA likelihood requires matching the innovation variance and constants.</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-kf-missing" class="exercise"><strong>Exercise 9.3  (A sensor outage and observation forecasts) </strong></span><strong>PS6 | Core | Missing data</strong><br />
+Review Section <a href="kalman.html#kf-missing">9.3</a>.</p>
+<p>A scalar signal follows <span class="math inline">\(\alpha_t=0.8\alpha_{t-1}+\eta_t\)</span>, with innovation variance <span class="math inline">\(q=0.36\)</span>. It is observed as <span class="math inline">\(y_t=\alpha_t+\varepsilon_t\)</span>, with measurement variance <span class="math inline">\(r=0.5\)</span>. At date <span class="math inline">\(t\)</span>, <span class="math inline">\(a_{t\mid t}=1\)</span> and <span class="math inline">\(\Sigma_{t\mid t}=0.2\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>With no observations for the next three dates, compute their predicted means and variances.</li>
+<li>Give the three-step observation forecast variance and compare it with the state forecast variance.</li>
+<li>What is the limiting state variance during a long outage? Contrast a random walk.</li>
+<li>If only one of two correlated sensors is absent, explain which measurement covariance to use.</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-kf-seasonal" class="exercise"><strong>Exercise 9.4  (A seasonal rotation) </strong></span><strong>PS6 | Core | State dynamics</strong><br />
+Review Section <a href="kalman.html#kf-seasonal">9.7</a>.</p>
+<p>For a monthly annual harmonic, let <span class="math inline">\(\lambda=2\pi/12\)</span> and
+<span class="math display">\[C=\begin{pmatrix}\cos\lambda&amp;\sin\lambda\\-\sin\lambda&amp;\cos\lambda\end{pmatrix}.\]</span></p>
+<ol style="list-style-type: decimal">
+<li>Show that <span class="math inline">\(C&#39;C=I_2\)</span> and <span class="math inline">\(C^{12}=I_2\)</span>. What happens to amplitude without shocks?</li>
+<li>Explain why replacing the top-right sine by a cosine is generally incorrect.</li>
+<li>How many states are needed for a full monthly seasonal component? Explain the Nyquist case.</li>
+<li>With seasonal innovations, must the seasonal contributions sum to exactly zero in every realized year?</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-kf-tvp" class="exercise"><strong>Exercise 9.5  (Information about a time-varying slope) </strong></span><strong>PS6 | Advanced | Gaussian regression</strong><br />
+Review Section <a href="kalman.html#kf-tvp">9.8</a>.</p>
+<p>Consider <span class="math inline">\(y_t=\beta_tx_t+\varepsilon_t\)</span>, with <span class="math inline">\(\beta_t=\beta_{t-1}+\eta_t\)</span>. Condition on a strictly exogenous regressor path. Let <span class="math inline">\(r=\operatorname{Var}(\varepsilon_t)&gt;0\)</span> and <span class="math inline">\(V_t=\operatorname{Var}(\beta_t\mid\mathcal I_{t-1})&gt;0\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>Derive <span class="math inline">\(K_t\)</span> and the filtered variance in precision form.</li>
+<li>Interpret <span class="math inline">\(x_t=0\)</span> and a negative <span class="math inline">\(x_t\)</span>. Must a Kalman gain lie in <span class="math inline">\([0,1]\)</span>?</li>
+<li>Distinguish the regression slope from a correlation.</li>
+<li>Explain why smoothing a fitted beta path is not a real-time trading rule.</li>
+</ol>
+</div>
+</div>
+<div class="exercisebox">
+<div class="exercise">
+<p><span id="exr:ex-kf-nairu" class="exercise"><strong>Exercise 9.6  (An economic state-space specification) </strong></span><strong>PS6 | Advanced | Macroeconomic identification</strong><br />
+Review Section <a href="kalman.html#kf-extensions">9.9</a>.</p>
+<p>Use the unemployment/Phillips model in Section <a href="kalman.html#kf-extensions">9.9</a>, with state <span class="math inline">\(\boldsymbol\alpha_t=(n_t,b_t,g_t,g_{t-1})&#39;\)</span> and observations <span class="math inline">\((u_t,\Delta\pi_t)&#39;\)</span>. Disturbances are mutually independent with variances <span class="math inline">\(q_n,q_b,q_g,r_\pi\)</span>.</p>
+<ol style="list-style-type: decimal">
+<li>Write <span class="math inline">\(F,Z,Q,R\)</span> and both intercepts.</li>
+<li>Which state coordinates have unit-root dynamics? Give the stationarity condition for the gap.</li>
+<li>Does stationarity of the gap permit stationary initialization of the entire state?</li>
+<li>Explain what identifying economic content the inflation equation adds, and why a smooth unemployment trend alone need not be a NAIRU.</li>
+</ol>
+</div>
+</div>
+
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Durbin_Koopman_2012" class="csl-entry">
+Durbin, James, and Siem Jan Koopman. 2012. <em>Time Series Analysis by State Space Methods</em>. 2nd ed. Oxford University Press. <a href="https://doi.org/10.1093/acprof:oso/9780199641178.001.0001">https://doi.org/10.1093/acprof:oso/9780199641178.001.0001</a>.
+</div>
+<div id="ref-Kalman_1960" class="csl-entry">
+Kalman, R. E. 1960. <span>“A New Approach to Linear Filtering and Prediction Problems.”</span> <em>Journal of Basic Engineering</em> 82 (1): 35–45. <a href="https://doi.org/10.1115/1.3662552">https://doi.org/10.1115/1.3662552</a>.
+</div>
+<div id="ref-Rauch_Tung_Striebel_1965" class="csl-entry">
+Rauch, H. E., F. Tung, and C. T. Striebel. 1965. <span>“Maximum Likelihood Estimates of Linear Dynamic Systems.”</span> <em>AIAA Journal</em> 3 (8): 1445–50. <a href="https://doi.org/10.2514/3.3166">https://doi.org/10.2514/3.3166</a>.
+</div>
+<div id="ref-Renne_2007" class="csl-entry">
+Renne, Jean-Paul. 2007. <span>“Quelles Sont Les Parts Cyclique Et Structurelle Du Chômage En France ?”</span> <em>Économie &amp; Prévision</em> 177: 129–36. <a href="https://doi.org/10.3406/ecop.2007.7985">https://doi.org/10.3406/ecop.2007.7985</a>.
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="regime-switching.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="append.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/jrenne/TimeSeries_Bookdown/edit/main/09-Kalman.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["TimeSeries.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

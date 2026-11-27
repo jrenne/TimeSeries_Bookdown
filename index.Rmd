@@ -15,7 +15,7 @@ bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
 github-repo: jrenne/TimeSeries_Bookdown
-description: "An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, and regime switching."
+description: "An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing."
 css: "my-style.css"
 ---
 
@@ -49,6 +49,8 @@ library(IdSS)
 ```
 
 The chapter on [regime-switching models](#regime-switching) adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its teaching routines use base R and the datasets already supplied by IdSS.
+
+The chapter on [state-space models and the Kalman filter](#kalman) develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the same dependencies.
 
 **Useful (R) links:**
 
