@@ -196,15 +196,15 @@
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by \href{https://www.jprenne.com}{Jean-Paul Renne} and \href{https://faculty.crest.fr/amonfort/}{Alain Monfort}.
 
-The computational examples use \textbf{IdSS 0.2.2}. The checked source
+The computational examples use \textbf{IdSS 0.3.0}. The checked source
 archive is supplied in this course's \texttt{packages/} directory. From the complete
 course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R} to
 restore the recorded environment. The following R commands then select the
 course's private package installation. See the repository README for details.
 
-The chapter on \hyperref[regime-switching]{regime-switching models} adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its teaching routines use base R and the datasets already supplied by IdSS.
+The chapter on \hyperref[regime-switching]{regime-switching models} adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its statistical routines and datasets are supplied by IdSS.
 
-The chapter on \hyperref[kalman]{state-space models and the Kalman filter} develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the same dependencies.
+The chapter on \hyperref[kalman]{state-space models and the Kalman filter} develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the functions in IdSS 0.3.0 and the same dependencies.
 
 \textbf{Useful (R) links:}
 
@@ -4685,7 +4685,7 @@ For state \(j\), the joint conditional density of \((y_t,s_t=j)\) is \(g_{j,t}\x
 
 In R, the core update is simply:
 
-The teaching implementation in \texttt{R/regime-switching.R} performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. All functions use base R; no extra package is needed.
+The function \texttt{IdSS::ms\_filter()} performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. Simulation, estimation and forecast routines are also supplied by IdSS 0.3.0. Their R help pages provide standalone examples; no additional dependency is needed.
 
 \subsection{A simulated economy: infer regimes that we know}\label{a-simulated-economy-infer-regimes-that-we-know}
 
@@ -5090,7 +5090,7 @@ Use the real-GNP and EUR/USD examples in this chapter.
 
 Many economically useful variables are not directly observed: a slowly changing trend, a cyclical component, a seasonal effect, or a firm's exposure to market risk. A \textbf{state-space model} specifies both the dynamics of such latent variables and the way they enter observed data. The Kalman filter recursively estimates the latent state and evaluates the likelihood. A backward smoother then uses later observations to revise historical estimates.
 
-This chapter complements the discrete-state framework of Chapter \ref{regime-switching}. Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter \ref{forecasting}. The original filtering contribution is \citet{Kalman_1960}; \citet{Durbin_Koopman_2012} provide a systematic treatment. We use base R routines in \texttt{R/kalman.R}, with the existing IdSS dataset for the macroeconomic application. No additional package or data download is required.
+This chapter complements the discrete-state framework of Chapter \ref{regime-switching}. Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter \ref{forecasting}. The original filtering contribution is \citet{Kalman_1960}; \citet{Durbin_Koopman_2012} provide a systematic treatment. The functions \texttt{IdSS::kf\_filter()}, \texttt{IdSS::kf\_forecast()} and their companions provide the computations, with the existing IdSS dataset for the macroeconomic application. All are documented in IdSS 0.3.0; no additional package or data download is required.
 
 \section{The state-space framework}\label{kf-model}
 

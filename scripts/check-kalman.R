@@ -1,5 +1,7 @@
 # Independent Gaussian conditioning checks; no additional package.
-source('R/kalman.R')
+source("R/companion-packages.R")
+use_companion_packages()
+library(IdSS)
 near <- function(x,y,tol=1e-8) stopifnot(max(abs(x-y))<tol)
 block_diag <- function(blocks) {
   sizes <- vapply(blocks,nrow,integer(1));ends <- cumsum(sizes)

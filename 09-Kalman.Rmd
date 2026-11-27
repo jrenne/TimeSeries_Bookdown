@@ -2,10 +2,10 @@
 
 Many economically useful variables are not directly observed: a slowly changing trend, a cyclical component, a seasonal effect, or a firm's exposure to market risk. A **state-space model** specifies both the dynamics of such latent variables and the way they enter observed data. The Kalman filter recursively estimates the latent state and evaluates the likelihood. A backward smoother then uses later observations to revise historical estimates.
 
-This chapter complements the discrete-state framework of Chapter \@ref(regime-switching). Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter \@ref(forecasting). The original filtering contribution is @Kalman_1960; @Durbin_Koopman_2012 provide a systematic treatment. We use base R routines in `R/kalman.R`, with the existing IdSS dataset for the macroeconomic application. No additional package or data download is required.
+This chapter complements the discrete-state framework of Chapter \@ref(regime-switching). Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter \@ref(forecasting). The original filtering contribution is @Kalman_1960; @Durbin_Koopman_2012 provide a systematic treatment. The functions `IdSS::kf_filter()`, `IdSS::kf_forecast()` and their companions provide the computations, with the existing IdSS dataset for the macroeconomic application. All are documented in IdSS 0.3.0; no additional package or data download is required.
 
 ```{r kf-setup,include=FALSE}
-source("R/kalman.R")
+library(IdSS)
 ```
 
 ## The state-space framework {#kf-model}

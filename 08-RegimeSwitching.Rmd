@@ -7,6 +7,7 @@ The framework connects several earlier chapters. Conditional on a regime, the ob
 We will distinguish three questions: *Which regime is likely now? What do later observations tell us about an earlier regime? How does uncertainty about future regimes affect forecasts?* The answers use filtering, smoothing, and prediction, respectively.
 
 ```{r rs-setup,include=FALSE}
+library(IdSS)
 source("R/regime-switching.R")
 ```
 
@@ -175,7 +176,7 @@ predictive.density <- sum(weight)
 filtered <- weight / predictive.density
 ```
 
-The teaching implementation in `R/regime-switching.R` performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. All functions use base R; no extra package is needed.
+The function `IdSS::ms_filter()` performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. Simulation, estimation and forecast routines are also supplied by IdSS 0.3.0. Their R help pages provide standalone examples; no additional dependency is needed.
 
 ### A simulated economy: infer regimes that we know
 

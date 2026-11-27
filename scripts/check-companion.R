@@ -10,6 +10,10 @@ if ('AEC' %in% manifest$package) {
 if ('IdSS' %in% manifest$package) {
   stopifnot('x_lags' %in% names(formals(IdSS::estim.armax)),
             nrow(data(package='IdSS')$results)==12L)
+  required <- c('ms_stationary','ms_simulate','ms_filter','fit_msar',
+                'ms_forecast_moments','ms_forecast_draws','kf_filter',
+                'kf_stationary_cov','kf_forecast','kf_fit_local_level')
+  stopifnot(all(required %in% getNamespaceExports('IdSS')))
 }
 # A wrong or edited archive must fail before installation or data evaluation.
 fixture <- tempfile('companion-integrity-');dir.create(fixture)

@@ -36,7 +36,7 @@ configure_code_display(params$show_code_in_pdf)
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by [Jean-Paul Renne](https://www.jprenne.com) and [Alain Monfort](https://faculty.crest.fr/amonfort/).
 
-The computational examples use **IdSS 0.2.2**. The checked source
+The computational examples use **IdSS 0.3.0**. The checked source
 archive is supplied in this course's `packages/` directory. From the complete
 course source directory, first run `Rscript --vanilla scripts/setup.R` to
 restore the recorded environment. The following R commands then select the
@@ -48,9 +48,9 @@ use_companion_packages()
 library(IdSS)
 ```
 
-The chapter on [regime-switching models](#regime-switching) adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its teaching routines use base R and the datasets already supplied by IdSS.
+The chapter on [regime-switching models](#regime-switching) adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its statistical routines and datasets are supplied by IdSS.
 
-The chapter on [state-space models and the Kalman filter](#kalman) develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the same dependencies.
+The chapter on [state-space models and the Kalman filter](#kalman) develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the functions in IdSS 0.3.0 and the same dependencies.
 
 **Useful (R) links:**
 

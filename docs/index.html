@@ -377,7 +377,7 @@ div.csl-indent {
 <h1>Introduction to Time Series<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <!-- # Before starting {#intro .unlisted .unnumbered} -->
 <p>Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by <a href="https://www.jprenne.com">Jean-Paul Renne</a> and <a href="https://faculty.crest.fr/amonfort/">Alain Monfort</a>.</p>
-<p>The computational examples use <strong>IdSS 0.2.2</strong>. The checked source
+<p>The computational examples use <strong>IdSS 0.3.0</strong>. The checked source
 archive is supplied in this course’s <code>packages/</code> directory. From the complete
 course source directory, first run <code>Rscript --vanilla scripts/setup.R</code> to
 restore the recorded environment. The following R commands then select the
@@ -387,8 +387,8 @@ course’s private package installation. See the repository README for details.<
 <span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a><span class="fu">use_companion_packages</span>()</span>
 <span id="cb1-3"><a href="index.html#cb1-3" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span></code></pre></div>
 </details>
-<p>The chapter on <a href="regime-switching.html#regime-switching">regime-switching models</a> adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its teaching routines use base R and the datasets already supplied by IdSS.</p>
-<p>The chapter on <a href="kalman.html#kalman">state-space models and the Kalman filter</a> develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the same dependencies.</p>
+<p>The chapter on <a href="regime-switching.html#regime-switching">regime-switching models</a> adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its statistical routines and datasets are supplied by IdSS.</p>
+<p>The chapter on <a href="kalman.html#kalman">state-space models and the Kalman filter</a> develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the functions in IdSS 0.3.0 and the same dependencies.</p>
 <p><strong>Useful (R) links:</strong></p>
 <ul>
 <li><p>Download R:</p>

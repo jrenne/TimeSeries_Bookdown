@@ -1,0 +1,29 @@
+Latent-state functions moved to IdSS 0.3.0 — 27 November 2026
+
+The regime-switching and Kalman chapters now use the ten documented public
+functions in the frozen IdSS 0.3.0 package. Their statistical implementations
+are no longer duplicated in the course. R/regime-switching.R retains only the
+course plotting helper. R/kalman.R is removed; the Kalman setup loads IdSS.
+The independent course tests exercise the installed package functions.
+
+New exports
+ms_stationary, ms_simulate, ms_filter (including backward smoothing), fit_msar,
+ms_forecast_moments, ms_forecast_draws, kf_filter (including RTS smoothing),
+kf_stationary_cov, kf_forecast, kf_fit_local_level.
+
+Each new help page documents timing, dimensions, initialization, returned
+values, assumptions and an executable standalone example. All 33 exported
+function examples pass in separate fresh R sessions. Package checks report OK;
+independent state-path and dense-Gaussian numerical tests are included.
+
+The current package archive is selected by packages/manifest.tsv and checked
+by SHA-256 before installation into the private course library. The CRAN
+lockfile and package dependencies are unchanged. Existing datasets and their
+provenance/licence files are unchanged byte-for-byte.
+
+The complete Macro HTML/PDF and private instructor PDF rebuild successfully.
+The Macro LaTeX logs contain no warnings or overfull/underfull boxes, also
+using the portable TeX Gyre Heros font. Statements remain public and all 39
+hints/solutions stay private. Structural Shocks also rebuilds in both formats
+against the candidate IdSS archive in an isolated compatibility checkout.
+Its published repository is not changed by this migration.

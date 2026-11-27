@@ -1,5 +1,7 @@
 # Independent checks for the chapter's filter, smoother, EM and forecasts.
-source('R/regime-switching.R')
+source("R/companion-packages.R")
+use_companion_packages()
+library(IdSS)
 near <- function(a,b,tol=1e-9) stopifnot(max(abs(a-b))<tol)
 P <- matrix(c(.92,.08,.13,.87),2,byrow=TRUE)
 c0 <- c(-.6,1.1); phi <- c(.3,-.2); sigma <- c(.7,1.2)

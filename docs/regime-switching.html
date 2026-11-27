@@ -554,7 +554,7 @@ f_t&amp;:=f(y_t\mid\mathcal I_{t-1};\theta)
 <span id="cb74-3"><a href="regime-switching.html#cb74-3" tabindex="-1"></a>predictive.density <span class="ot">&lt;-</span> <span class="fu">sum</span>(weight)</span>
 <span id="cb74-4"><a href="regime-switching.html#cb74-4" tabindex="-1"></a>filtered <span class="ot">&lt;-</span> weight <span class="sc">/</span> predictive.density</span></code></pre></div>
 </details>
-<p>The teaching implementation in <code>R/regime-switching.R</code> performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. All functions use base R; no extra package is needed.</p>
+<p>The function <code>IdSS::ms_filter()</code> performs this update on a logarithmic scale, using a log-sum-exp normalization. This prevents densities of unlikely observations from underflowing to zero. Simulation, estimation and forecast routines are also supplied by IdSS 0.3.0. Their R help pages provide standalone examples; no additional dependency is needed.</p>
 <div id="a-simulated-economy-infer-regimes-that-we-know" class="section level3 hasAnchor" number="8.3.1">
 <h3><span class="header-section-number">8.3.1</span> A simulated economy: infer regimes that we know<a href="regime-switching.html#a-simulated-economy-infer-regimes-that-we-know" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Generate a two-regime AR(1), with a common AR coefficient and innovation variance. Grey shading in the next figure marks the <em>true simulated regime</em>, which would not be observed in an application.</p>
