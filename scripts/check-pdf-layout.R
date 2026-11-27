@@ -3,7 +3,7 @@ args <- commandArgs(trailingOnly = TRUE)
 log <- if (length(args)) args[1] else "TimeSeries.log"
 if (!file.exists(log)) stop("Missing TeX log: rebuild the PDF first")
 lines <- readLines(log, warn = FALSE)
-problems <- grep("Warning|Overfull|Underfull", lines, value = TRUE)
+problems <- grep("Warning|Overfull|Underfull|Missing character:", lines, value = TRUE)
 if (length(problems)) {
   writeLines(problems)
   stop("LaTeX layout diagnostics remain; inspect ", log)

@@ -21,7 +21,7 @@ The moments exist at each finite date, but the variance is not constant. For the
 $$
 \mathbb E_t(w_{t+h})=w_t,\qquad \mathbb Var_t(w_{t+h})=h\sigma^2.
 $$
-By the law of total variance,
+By the law of total variance (Proposition \@ref(prp:conditionalMoments), Eq. \@ref(eq:total-covariance), with trivial $\mathcal F$),
 \begin{equation}
 \mathbb Var(w_t)=h\sigma^2+\mathbb Var(w_{t-h}).(\#eq:VarcondRW)
 \end{equation}

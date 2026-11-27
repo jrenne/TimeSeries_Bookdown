@@ -164,7 +164,7 @@ f_t&:=f(y_t\mid\mathcal I_{t-1};\theta)
 \end{equation}
 
 :::{.proof}
-For state $j$, the joint conditional density of $(y_t,s_t=j)$ is $g_{j,t}\xi_{t\mid t-1,j}$. Summing over $j$ gives $f_t$, and dividing that joint density by $f_t$ gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all $K^T$ regime paths.
+Apply Bayes' formula (Proposition \@ref(prp:bayesFinite), Eq. \@ref(eq:bayes-finite)) with prior weights $a_j=\xi_{t\mid t-1,j}$ and observation densities $g_j=g_{j,t}$. For state $j$, the joint conditional density of $(y_t,s_t=j)$ is $g_{j,t}\xi_{t\mid t-1,j}$. Summing over $j$ gives $f_t$, and dividing that joint density by $f_t$ gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all $K^T$ regime paths.
 :::
 
 In R, the core update is simply:
@@ -212,7 +212,7 @@ Initialize at the last observation with $\xi_{T\mid T}$. For $t=T-1,\ldots,1$,
 The operator $\oslash$ denotes elementwise division. With positive transition probabilities and Gaussian densities, the denominators are positive. A state with zero predictive probability has zero posterior mass and must be handled separately in numerical implementations.
 :::
 :::{.proof}
-Conditional on $s_{t+1}$ and the observed history through $t$, future observations contain no additional information about $s_t$ in this specification. Bayes' rule therefore gives
+Conditional on $s_{t+1}$ and the observed history through $t$, future observations contain no additional information about $s_t$ in this specification. Bayes' rule (Proposition \@ref(prp:bayesFinite)) applied to the finite next-state observation therefore gives
 $$
 \mathbb P(s_t=i\mid s_{t+1}=j,\mathcal I_T)
 =\frac{p_{ij}\xi_{t\mid t,i}}{\xi_{t+1\mid t,j}}.
@@ -371,7 +371,7 @@ $$
 f(y_{t+1}\mid\mathcal I_t)=\sum_j a_j\,
  f_{\mathcal N(\mu_j(y_t),\sigma_j^2)}(y_{t+1}).
 $$
-Its mean and variance satisfy
+Iterated expectation and total variance (Proposition \@ref(prp:conditionalMoments), Eqs. \@ref(eq:iterated-expectation)--\@ref(eq:total-covariance)), conditioning additionally on $s_{t+1}$, give
 \begin{equation}
 \begin{aligned}
 \hat y_{t+1\mid t}&=\sum_j a_j\mu_j(y_t),\\

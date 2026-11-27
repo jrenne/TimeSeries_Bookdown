@@ -333,8 +333,9 @@ div.csl-indent {
 <li class="chapter" data-level="10.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>10.3.1</b> Moments and statistics</a></li>
 <li class="chapter" data-level="10.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>10.3.2</b> Standard distributions</a></li>
 <li class="chapter" data-level="10.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>10.3.3</b> Stochastic convergences</a></li>
-<li class="chapter" data-level="10.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>10.3.4</b> Multivariate Gaussian distribution</a></li>
-<li class="chapter" data-level="10.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>10.3.5</b> Central limit theorem</a></li>
+<li class="chapter" data-level="10.3.4" data-path="append.html"><a href="append.html#conditioning-results"><i class="fa fa-check"></i><b>10.3.4</b> Conditioning and information sets</a></li>
+<li class="chapter" data-level="10.3.5" data-path="append.html"><a href="append.html#gaussian-results"><i class="fa fa-check"></i><b>10.3.5</b> Multivariate Gaussian distribution</a></li>
+<li class="chapter" data-level="10.3.6" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>10.3.6</b> Central limit theorem</a></li>
 </ul></li>
 <li class="chapter" data-level="10.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>10.4</b> Proofs</a></li>
 <li class="chapter" data-level="10.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>10.5</b> Inference</a>
@@ -708,22 +709,80 @@ for all <span class="math inline">\(s\)</span> at which <span class="math inline
 \]</span></p>
 </div>
 </div>
-<div id="multivariate-gaussian-distribution" class="section level3 hasAnchor" number="10.3.4">
-<h3><span class="header-section-number">10.3.4</span> Multivariate Gaussian distribution<a href="append.html#multivariate-gaussian-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="conditioning-results" class="section level3 hasAnchor" number="10.3.4">
+<h3><span class="header-section-number">10.3.4</span> Conditioning and information sets<a href="append.html#conditioning-results" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="proposition">
-<p><span id="prp:pdfMultivarGaussian" class="proposition"><strong>Proposition 10.10  (p.d.f. of a multivariate Gaussian variable) </strong></span>If <span class="math inline">\(Y \sim \mathcal{N}(\mu,\Omega)\)</span> and if <span class="math inline">\(Y\)</span> is an <span class="math inline">\(n\)</span>-dimensional vector with positive-definite covariance <span class="math inline">\(\Omega\)</span>, then the density function of <span class="math inline">\(Y\)</span> is:
+<p><span id="prp:bayesFinite" class="proposition"><strong>Proposition 10.10  (Bayes' formula for a finite state) </strong></span>Let <span class="math inline">\(s\in\{1,\ldots,K\}\)</span> and condition on information <span class="math inline">\(\mathcal I\)</span>. Write <span class="math inline">\(a_j=\mathbb P(s=j\mid\mathcal I)\)</span> and let <span class="math inline">\(g_j(y)\)</span> be the conditional density (or probability mass) of <span class="math inline">\(Y=y\)</span> given <span class="math inline">\(s=j,\mathcal I\)</span>. If <span class="math inline">\(f(y)=\sum_{k=1}^K a_kg_k(y)&gt;0\)</span>, then
+<span class="math display" id="eq:bayes-finite">\[\begin{equation}
+\mathbb P(s=j\mid Y=y,\mathcal I)
+=\frac{a_jg_j(y)}{\sum_{k=1}^K a_kg_k(y)}.
+\tag{10.3}
+\end{equation}\]</span></p>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-32" class="proof"><em>Proof</em>. </span>The joint conditional density or mass of <span class="math inline">\((s=j,Y=y)\)</span> is <span class="math inline">\(a_jg_j(y)\)</span>. Summing over the mutually exclusive states gives the marginal density or mass of <span class="math inline">\(Y\)</span>. Dividing the joint by that marginal gives the conditional probability.</p>
+</div>
+<div class="proposition">
+<p><span id="prp:conditionalMoments" class="proposition"><strong>Proposition 10.11  (Iterated expectation and total covariance) </strong></span>Let the random vector <span class="math inline">\(X\)</span> have finite second moments, and let <span class="math inline">\(\mathcal F\subseteq\mathcal G\)</span> be information sets (sigma-fields). Then
+<span class="math display" id="eq:iterated-expectation">\[\begin{equation}
+\mathbb E(X\mid\mathcal F)
+=\mathbb E\{\mathbb E(X\mid\mathcal G)\mid\mathcal F\}.
+\tag{10.4}
+\end{equation}\]</span>
+The corresponding conditional covariance decomposition is
+<span class="math display" id="eq:total-covariance">\[\begin{equation}
+\begin{aligned}
+\mathbb Var(X\mid\mathcal F)
+&amp;=\mathbb E\{\mathbb Var(X\mid\mathcal G)\mid\mathcal F\}\\
+&amp;\quad+\mathbb Var\{\mathbb E(X\mid\mathcal G)\mid\mathcal F\}.
+\end{aligned}
+\tag{10.5}
+\end{equation}\]</span>
+For a scalar <span class="math inline">\(X\)</span> this is the law of total variance. Taking <span class="math inline">\(\mathcal F\)</span> to be trivial gives the unconditional versions.</p>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-33" class="proof"><em>Proof</em>. </span>The defining property of conditional expectation gives the same integral for both sides of Eq. <a href="append.html#eq:iterated-expectation">(10.4)</a> on every event in <span class="math inline">\(\mathcal F\)</span>, proving their equality almost surely. Write <span class="math inline">\(m_{\mathcal G}=\mathbb E(X\mid\mathcal G)\)</span> and <span class="math inline">\(m_{\mathcal F}=\mathbb E(X\mid\mathcal F)\)</span>. Decompose <span class="math inline">\(X-m_{\mathcal F}=(X-m_{\mathcal G})+(m_{\mathcal G}-m_{\mathcal F})\)</span>. The conditional cross terms vanish because <span class="math inline">\(\mathbb E(X-m_{\mathcal G}\mid\mathcal G)=0\)</span>. Taking conditional outer products and applying Eq. <a href="append.html#eq:iterated-expectation">(10.4)</a> gives Eq. <a href="append.html#eq:total-covariance">(10.5)</a>.</p>
+</div>
+</div>
+<div id="gaussian-results" class="section level3 hasAnchor" number="10.3.5">
+<h3><span class="header-section-number">10.3.5</span> Multivariate Gaussian distribution<a href="append.html#gaussian-results" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="proposition">
+<p><span id="prp:pdfMultivarGaussian" class="proposition"><strong>Proposition 10.12  (p.d.f. of a multivariate Gaussian variable) </strong></span>If <span class="math inline">\(Y \sim \mathcal{N}(\mu,\Omega)\)</span> and if <span class="math inline">\(Y\)</span> is an <span class="math inline">\(n\)</span>-dimensional vector with positive-definite covariance <span class="math inline">\(\Omega\)</span>, then the density function of <span class="math inline">\(Y\)</span> is:
 <span class="math display">\[
 \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)&#39;\Omega^{-1}\left(Y-\mu\right)\right].
 \]</span></p>
 </div>
+<div class="proposition">
+<p><span id="prp:conditionalGaussian" class="proposition"><strong>Proposition 10.13  (Gaussian conditioning formula) </strong></span>Let <span class="math inline">\((X&#39;,Y&#39;)&#39;\)</span> be jointly Gaussian, with means <span class="math inline">\(\mu_X,\mu_Y\)</span> and covariance
+<span class="math display">\[
+\begin{pmatrix}\Omega_{XX}&amp;\Omega_{XY}\\
+\Omega_{YX}&amp;\Omega_{YY}\end{pmatrix},\qquad \Omega_{YY}&gt;0.
+\]</span>
+The conditional law of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span> is Gaussian, with
+<span class="math display" id="eq:gaussian-conditional-mean">\[\begin{equation}
+\mathbb E(X\mid Y=y)
+=\mu_X+\Omega_{XY}\Omega_{YY}^{-1}(y-\mu_Y)
+\tag{10.6}
+\end{equation}\]</span>
+and
+<span class="math display" id="eq:gaussian-conditional-covariance">\[\begin{equation}
+\mathbb Var(X\mid Y=y)
+=\Omega_{XX}-\Omega_{XY}\Omega_{YY}^{-1}\Omega_{YX}.
+\tag{10.7}
+\end{equation}\]</span>
+Only the covariance of the conditioning vector must be invertible; the joint law and conditional covariance may be singular. The subtracted term is positive semidefinite.</p>
 </div>
-<div id="CLTappend" class="section level3 hasAnchor" number="10.3.5">
-<h3><span class="header-section-number">10.3.5</span> Central limit theorem<a href="append.html#CLTappend" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="proof">
+<p><span id="unlabeled-div-34" class="proof"><em>Proof</em>. </span>Put <span class="math inline">\(A=\Omega_{XY}\Omega_{YY}^{-1}\)</span> and <span class="math inline">\(U=X-\mu_X-A(Y-\mu_Y)\)</span>. Then <span class="math inline">\(\mathbb E(U)=0\)</span> and <span class="math inline">\(\mathbb Cov(U,Y)=\Omega_{XY}-A\Omega_{YY}=0\)</span>. The Gaussian blocks <span class="math inline">\(U,Y\)</span> are independent: their joint Gaussian characteristic function factorizes when the cross-covariance is zero, including in the singular case. Thus conditioning leaves the law of <span class="math inline">\(U\)</span> unchanged. Its covariance is <span class="math inline">\(\Omega_{XX}-\Omega_{XY}\Omega_{YY}^{-1}\Omega_{YX}\)</span>, proving both formulas. They also apply to a jointly Gaussian conditional law given earlier information, using its conditional means and covariances.</p>
+</div>
+</div>
+<div id="CLTappend" class="section level3 hasAnchor" number="10.3.6">
+<h3><span class="header-section-number">10.3.6</span> Central limit theorem<a href="append.html#CLTappend" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="theorem">
 <p><span id="thm:LLNappendix" class="theorem"><strong>Theorem 10.4  (Law of large numbers) </strong></span>For an i.i.d. sequence with <span class="math inline">\(\mathbb E|X_1|&lt;\infty\)</span>, the sample mean converges in probability to <span class="math inline">\(\mathbb E(X_1)\)</span>. Dependence requires a separate LLN; stationarity alone does not suffice.</p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-32" class="proof"><em>Proof</em>. </span>Let’s denote by <span class="math inline">\(\phi_{X_i}\)</span> the characteristic function of a r.v. <span class="math inline">\(X_i\)</span>. If the mean of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\mu\)</span> then the Taylor expansion of the characteristic function is:
+<p><span id="unlabeled-div-35" class="proof"><em>Proof</em>. </span>Let’s denote by <span class="math inline">\(\phi_{X_i}\)</span> the characteristic function of a r.v. <span class="math inline">\(X_i\)</span>. If the mean of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\mu\)</span> then the Taylor expansion of the characteristic function is:
 <span class="math display">\[
 \phi_{X_i}(u) = \mathbb{E}(\exp(iuX)) = 1 + iu\mu + o(u).
 \]</span>
@@ -740,7 +799,7 @@ By Lévy’s continuity theorem, convergence of these characteristic functions t
 \]</span></p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-33" class="proof"><em>Proof</em>. </span>Write <span class="math inline">\(Z_i=X_i-\mu\)</span>. Finite variance gives the characteristic-function expansion <span class="math inline">\(\phi_Z(v)=1-\sigma^2v^2/2+o(v^2)\)</span> as <span class="math inline">\(v\to0\)</span>. By independence, for fixed <span class="math inline">\(u\)</span>,
+<p><span id="unlabeled-div-36" class="proof"><em>Proof</em>. </span>Write <span class="math inline">\(Z_i=X_i-\mu\)</span>. Finite variance gives the characteristic-function expansion <span class="math inline">\(\phi_Z(v)=1-\sigma^2v^2/2+o(v^2)\)</span> as <span class="math inline">\(v\to0\)</span>. By independence, for fixed <span class="math inline">\(u\)</span>,
 <span class="math display">\[
 \phi_{\sqrt n(\bar X_n-\mu)}(u)
 =\{\phi_Z(u/\sqrt n)\}^n
@@ -755,7 +814,7 @@ Levy’s continuity theorem gives the stated Gaussian limit. The remainder must 
 <h2><span class="header-section-number">10.4</span> Proofs<a href="append.html#AppendixProof" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>Proof of Eq. <a href="Intro.html#eq:TCL2">(1.3)</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-34" class="proof"><em>Proof</em>. </span>Grouping covariance pairs by their lag gives
+<p><span id="unlabeled-div-37" class="proof"><em>Proof</em>. </span>Grouping covariance pairs by their lag gives
 <span class="math display">\[
 \begin{aligned}
 T\mathbb E[(\bar y_T-\mu)^2]
@@ -792,11 +851,11 @@ If <span class="math inline">\(T&gt;\max\{q_0,f(q_0)\}\)</span>, the first term 
 </div>
 <p><strong>Proof of Proposition <a href="forecasting.html#prp:smallestMSE">4.1</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-35" class="proof"><em>Proof</em>. </span>We have:
+<p><span id="unlabeled-div-38" class="proof"><em>Proof</em>. </span>We use iterated expectation (Proposition <a href="append.html#prp:conditionalMoments">10.11</a>, Eq. <a href="append.html#eq:iterated-expectation">(10.4)</a>) to eliminate the cross term below. We have:
 <span class="math display" id="eq:1">\[\begin{eqnarray}
 \mathbb{E}([y_{t+1} - y^*_{t+1}]^2) &amp;=&amp; \mathbb{E}\left([{\color{blue}\{y_{t+1} - \mathbb{E}(y_{t+1}|x_t)\}} + {\color{red}\{\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}\}}]^2\right)\nonumber\\
 &amp;=&amp;  \mathbb{E}\left({\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right) + \mathbb{E}\left({\color{red}[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)\nonumber\\
-&amp;&amp; + 2\mathbb{E}\left( {\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}{\color{red} [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}\right). \tag{10.3}
+&amp;&amp; + 2\mathbb{E}\left( {\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}{\color{red} [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}\right). \tag{10.8}
 \end{eqnarray}\]</span>
 Let us focus on the last term. We have:
 <span class="math display">\[\begin{eqnarray*}
@@ -805,7 +864,7 @@ Let us focus on the last term. We have:
 &amp;=&amp; \mathbb{E}( {\color{red} [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]} \mathbb{E}( {\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}|x_t))\\
 &amp;=&amp; \mathbb{E}( {\color{red} [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]} {\color{blue}\underbrace{[\mathbb{E}(y_{t+1}|x_t) - \mathbb{E}(y_{t+1}|x_t)]}_{=0}})=0.
 \end{eqnarray*}\]</span></p>
-<p>Therefore, Eq. <a href="append.html#eq:1">(10.3)</a> becomes:
+<p>Therefore, Eq. <a href="append.html#eq:1">(10.8)</a> becomes:
 <span class="math display">\[\begin{eqnarray*}
 &amp;&amp;\mathbb{E}([y_{t+1} - y^*_{t+1}]^2) \\
 &amp;=&amp;  \underbrace{\mathbb{E}\left({\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right)}_{\mbox{$\ge 0$ and does not depend on $y^*_{t+1}$}} + \underbrace{\mathbb{E}\left({\color{red}[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)}_{\mbox{$\ge 0$ and depends on $y^*_{t+1}$}}.
@@ -814,7 +873,7 @@ This implies that <span class="math inline">\(\mathbb{E}([y_{t+1} - y^*_{t+1}]^2
 </div>
 <p><strong>Proof of Proposition <a href="VAR.html#prp:estimVARGaussian">3.2</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-36" class="proof"><em>Proof</em>. </span>Using Proposition <a href="append.html#prp:pdfMultivarGaussian">10.10</a>, we obtain that, conditionally on the full set of presample lagged values, the log-likelihood is given by
+<p><span id="unlabeled-div-39" class="proof"><em>Proof</em>. </span>Using Proposition <a href="append.html#prp:pdfMultivarGaussian">10.12</a>, we obtain that, conditionally on the full set of presample lagged values, the log-likelihood is given by
 <span class="math display">\[\begin{eqnarray*}
 \log\mathcal{L}(Y_{T};\theta) &amp; = &amp; -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right|\\
 &amp;  &amp; -\frac{1}{2}\sum_{t=1}^{T}\left[\left(y_{t}-\Pi&#39;x_{t}\right)&#39;\Omega^{-1}\left(y_{t}-\Pi&#39;x_{t}\right)\right].
@@ -853,7 +912,7 @@ The criterion is strictly concave in positive-definite <span class="math inline"
 </div>
 <p><strong>Proof of Proposition <a href="VAR.html#prp:OLSVAR">3.3</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-37" class="proof"><em>Proof</em>. </span>Let us drop the <span class="math inline">\(i\)</span> subscript. Rearranging Eq. <a href="VAR.html#eq:olsvar1">(3.12)</a>, we have:
+<p><span id="unlabeled-div-40" class="proof"><em>Proof</em>. </span>Let us drop the <span class="math inline">\(i\)</span> subscript. Rearranging Eq. <a href="VAR.html#eq:olsvar1">(3.12)</a>, we have:
 <span class="math display">\[
 \sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  (X&#39;X/T)^{-1}\sqrt{T}(X&#39;\boldsymbol\varepsilon/T).
 \]</span>
@@ -861,7 +920,7 @@ Let us consider the autocovariances of <span class="math inline">\(\mathbf{v}_t 
 <span class="math display">\[
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}&#39;).
 \]</span>
-If <span class="math inline">\(j&gt;0\)</span>, the iterated-expectation argument gives
+If <span class="math inline">\(j&gt;0\)</span>, iterated expectation (Proposition <a href="append.html#prp:conditionalMoments">10.11</a>, Eq. <a href="append.html#eq:iterated-expectation">(10.4)</a>) gives
 <span class="math display">\[
 \begin{aligned}
 &amp;\mathbb E(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}&#39;)\\
@@ -908,7 +967,7 @@ where <span class="math inline">\(\{X^{(i)}\}_{i=1,...,N}\)</span> are <span cla
 \sqrt{T}(\hat\beta-\beta)\overset{d}{\rightarrow}\mathcal{N}(0,\Sigma_\beta),
 \]</span>
 where <span class="math inline">\(d\)</span> denotes convergence in distribution, <span class="math inline">\(N(0,\Sigma_\beta)\)</span> denotes the multivariate normal distribution with mean vector 0 and covariance matrix <span class="math inline">\(\Sigma_\beta\)</span> and <span class="math inline">\(T\)</span> is the sample size used for estimation.</p>
-<p>Let $g() = (g_1(),…, g_m())’ be a continuously differentiable function with values in <span class="math inline">\(\mathbb{R}^m\)</span>, at the true parameter. Nonzero derivatives are needed for a nondegenerate first-order limit, not for the validity of the displayed possibly degenerate limit. Then
+<p>Let <span class="math inline">\(g(\beta) = (g_1(\beta),..., g_m(\beta))&#39;\)</span> be a continuously differentiable function with values in <span class="math inline">\(\mathbb{R}^m\)</span>, at the true parameter. Nonzero derivatives are needed for a nondegenerate first-order limit, not for the validity of the displayed possibly degenerate limit. Then
 <span class="math display">\[
 \sqrt{T}(g(\hat\beta)-g(\beta))\overset{d}{\rightarrow}\mathcal{N}\left(0,\frac{\partial g}{\partial \beta&#39;}\Sigma_\beta\frac{\partial g&#39;}{\partial \beta}\right).
 \]</span>

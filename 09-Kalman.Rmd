@@ -2,7 +2,7 @@
 
 Many economically useful variables are not directly observed: a slowly changing trend, a cyclical component, a seasonal effect, or a firm's exposure to market risk. A **state-space model** specifies both the dynamics of such latent variables and the way they enter observed data. The Kalman filter recursively estimates the latent state and evaluates the likelihood. A backward smoother then uses later observations to revise historical estimates.
 
-This chapter complements the discrete-state framework of Chapter \@ref(regime-switching). Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter \@ref(forecasting). The original filtering contribution is @Kalman_1960; @Durbin_Koopman_2012 provide a systematic treatment. The functions `IdSS::kf_filter()`, `IdSS::kf_forecast()` and their companions provide the computations, with the existing IdSS dataset for the macroeconomic application. All are documented in IdSS 0.3.0; no additional package or data download is required.
+This chapter complements the discrete-state framework of Chapter \@ref(regime-switching). Here the state is continuous and the benchmark is linear and Gaussian. The recursions use the Gaussian conditioning formula in Proposition \@ref(prp:conditionalGaussian), together with the conditional-expectation and projection results in Propositions \@ref(prp:smallestMSE) and \@ref(prp:smallestMSElinear). The original filtering contribution is @Kalman_1960; @Durbin_Koopman_2012 provide a systematic treatment. The functions `IdSS::kf_filter()`, `IdSS::kf_forecast()` and their companions provide the computations, with the existing IdSS dataset for the macroeconomic application. All are documented in IdSS 0.3.0; no additional package or data download is required.
 
 ```{r kf-setup,include=FALSE}
 library(IdSS)
@@ -112,7 +112,7 @@ $$
 Z_t\Sigma_{t\mid t-1}&S_t
 \end{pmatrix}.
 $$
-The Gaussian conditioning formula gives the update mean and its Schur-complement covariance. Transitioning the updated state gives the next prediction. This establishes the recursion without inverting the covariance of the entire observation history.
+Apply Proposition \@ref(prp:conditionalGaussian) conditionally on $\mathcal I_{t-1}$, taking $X=\boldsymbol\alpha_t$ and $Y=\bv y_t$. In its notation, $\Omega_{XY}=\Sigma_{t\mid t-1}Z_t'$ and $\Omega_{YY}=S_t$. Equations \@ref(eq:gaussian-conditional-mean) and \@ref(eq:gaussian-conditional-covariance) give the update mean and covariance in Eq. \@ref(eq:kf-update). The transition equation then gives the prediction in Eq. \@ref(eq:kf-prediction). This establishes the recursion without inverting the covariance of the entire observation history.
 :::
 
 The update reduces the covariance in the positive-semidefinite order:
@@ -121,7 +121,7 @@ $$
 $$
 It does not guarantee that every realized state error becomes smaller. There can also be no useful reduction for a direction uncorrelated with the measurement.
 
-Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best **linear** predictor. They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.
+Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best **linear** predictor, characterized by the orthogonality condition in Proposition \@ref(prp:smallestMSElinear), Eq. \@ref(eq:proj). They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.
 
 ### Numerical implementation
 
@@ -215,12 +215,12 @@ a_{t\mid T}&=a_{t\mid t}+J_t(a_{t+1\mid T}-a_{t+1\mid t}),\\
 \end{equation}
 :::
 :::{.proof}
-Conditional on $\mathcal I_t$, the covariance between $\boldsymbol\alpha_t$ and $\boldsymbol\alpha_{t+1}$ is $\Sigma_{t\mid t}F_{t+1}'$. Gaussian conditioning therefore gives
+Conditional on $\mathcal I_t$, the covariance between $\boldsymbol\alpha_t$ and $\boldsymbol\alpha_{t+1}$ is $\Sigma_{t\mid t}F_{t+1}'$. The Gaussian conditioning formula (Proposition \@ref(prp:conditionalGaussian), Eqs. \@ref(eq:gaussian-conditional-mean)--\@ref(eq:gaussian-conditional-covariance)), with $X=\boldsymbol\alpha_t$, $Y=\boldsymbol\alpha_{t+1}$ and conditioning on $\mathcal I_t$, gives
 $$
 \mathbb E(\boldsymbol\alpha_t\mid\boldsymbol\alpha_{t+1},\mathcal I_t)
 =a_{t\mid t}+J_t(\boldsymbol\alpha_{t+1}-a_{t+1\mid t}),
 $$
-with covariance $\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t'$. Given $\boldsymbol\alpha_{t+1}$ and the observed history, later measurements contain no further information about $\boldsymbol\alpha_t$. Taking the conditional expectation given $\mathcal I_T$ gives the mean recursion. Applying the conditional variance decomposition adds $J_t\Sigma_{t+1\mid T}J_t'$ and gives the covariance recursion.
+with covariance $\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t'$. Given $\boldsymbol\alpha_{t+1}$ and the observed history, later measurements contain no further information about $\boldsymbol\alpha_t$. Use iterated expectation (Proposition \@ref(prp:conditionalMoments), Eq. \@ref(eq:iterated-expectation)) with $\mathcal F=\mathcal I_T$ and $\mathcal G=\sigma(\boldsymbol\alpha_{t+1},\mathcal I_T)$ to obtain the mean recursion. The conditional independence just stated reduces the inner conditional law to the one given $\boldsymbol\alpha_{t+1},\mathcal I_t$. The total-covariance formula, Eq. \@ref(eq:total-covariance), then adds $J_t\Sigma_{t+1\mid T}J_t'$ and gives the covariance recursion in Eq. \@ref(eq:kf-smoothing).
 :::
 
 This is the fixed-interval smoother of @Rauch_Tung_Striebel_1965. In the linear Gaussian model with deterministic design and fixed parameters,

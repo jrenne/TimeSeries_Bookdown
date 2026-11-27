@@ -3572,7 +3572,7 @@ The moments exist at each finite date, but the variance is not constant. For the
 \[
 \mathbb E_t(w_{t+h})=w_t,\qquad \mathbb Var_t(w_{t+h})=h\sigma^2.
 \]
-By the law of total variance,
+By the law of total variance (Proposition \ref{prp:conditionalMoments}, Eq. \eqref{eq:total-covariance}, with trivial \(\mathcal F\)),
 \begin{equation}
 \mathbb Var(w_t)=h\sigma^2+\mathbb Var(w_{t-h}).\label{eq:VarcondRW}
 \end{equation}
@@ -4684,7 +4684,7 @@ f_t&:=f(y_t\mid\mathcal I_{t-1};\theta)
 \end{equation}
 
 \begin{proof}
-For state \(j\), the joint conditional density of \((y_t,s_t=j)\) is \(g_{j,t}\xi_{t\mid t-1,j}\). Summing over \(j\) gives \(f_t\), and dividing that joint density by \(f_t\) gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all \(K^T\) regime paths.
+Apply Bayes' formula (Proposition \ref{prp:bayesFinite}, Eq. \eqref{eq:bayes-finite}) with prior weights \(a_j=\xi_{t\mid t-1,j}\) and observation densities \(g_j=g_{j,t}\). For state \(j\), the joint conditional density of \((y_t,s_t=j)\) is \(g_{j,t}\xi_{t\mid t-1,j}\). Summing over \(j\) gives \(f_t\), and dividing that joint density by \(f_t\) gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all \(K^T\) regime paths.
 \end{proof}
 
 In R, the core update is simply:
@@ -4715,7 +4715,7 @@ The operator \(\oslash\) denotes elementwise division. With positive transition 
 \end{proposition}
 
 \begin{proof}
-Conditional on \(s_{t+1}\) and the observed history through \(t\), future observations contain no additional information about \(s_t\) in this specification. Bayes' rule therefore gives
+Conditional on \(s_{t+1}\) and the observed history through \(t\), future observations contain no additional information about \(s_t\) in this specification. Bayes' rule (Proposition \ref{prp:bayesFinite}) applied to the finite next-state observation therefore gives
 \[
 \mathbb P(s_t=i\mid s_{t+1}=j,\mathcal I_T)
 =\frac{p_{ij}\xi_{t\mid t,i}}{\xi_{t+1\mid t,j}}.
@@ -4854,7 +4854,7 @@ This is a prediction of the future state, not the future filtered probability af
 f(y_{t+1}\mid\mathcal I_t)=\sum_j a_j\,
  f_{\mathcal N(\mu_j(y_t),\sigma_j^2)}(y_{t+1}).
 \]
-Its mean and variance satisfy
+Iterated expectation and total variance (Proposition \ref{prp:conditionalMoments}, Eqs. \eqref{eq:iterated-expectation}--\eqref{eq:total-covariance}), conditioning additionally on \(s_{t+1}\), give
 \begin{equation}
 \begin{aligned}
 \hat y_{t+1\mid t}&=\sum_j a_j\mu_j(y_t),\\
@@ -5094,7 +5094,7 @@ Use the real-GNP and EUR/USD examples in this chapter.
 
 Many economically useful variables are not directly observed: a slowly changing trend, a cyclical component, a seasonal effect, or a firm's exposure to market risk. A \textbf{state-space model} specifies both the dynamics of such latent variables and the way they enter observed data. The Kalman filter recursively estimates the latent state and evaluates the likelihood. A backward smoother then uses later observations to revise historical estimates.
 
-This chapter complements the discrete-state framework of Chapter \ref{regime-switching}. Here the state is continuous and the benchmark is linear and Gaussian. The recursions follow from the conditional-expectation and projection results of Chapter \ref{forecasting}. The original filtering contribution is \citet{Kalman_1960}; \citet{Durbin_Koopman_2012} provide a systematic treatment. The functions \texttt{IdSS::kf\_filter()}, \texttt{IdSS::kf\_forecast()} and their companions provide the computations, with the existing IdSS dataset for the macroeconomic application. All are documented in IdSS 0.3.0; no additional package or data download is required.
+This chapter complements the discrete-state framework of Chapter \ref{regime-switching}. Here the state is continuous and the benchmark is linear and Gaussian. The recursions use the Gaussian conditioning formula in Proposition \ref{prp:conditionalGaussian}, together with the conditional-expectation and projection results in Propositions \ref{prp:smallestMSE} and \ref{prp:smallestMSElinear}. The original filtering contribution is \citet{Kalman_1960}; \citet{Durbin_Koopman_2012} provide a systematic treatment. The functions \texttt{IdSS::kf\_filter()}, \texttt{IdSS::kf\_forecast()} and their companions provide the computations, with the existing IdSS dataset for the macroeconomic application. All are documented in IdSS 0.3.0; no additional package or data download is required.
 
 \section{The state-space framework}\label{kf-model}
 
@@ -5201,7 +5201,7 @@ Induction gives a Gaussian predicted state. Conditional on \(\mathcal I_{t-1}\),
 Z_t\Sigma_{t\mid t-1}&S_t
 \end{pmatrix}.
 \]
-The Gaussian conditioning formula gives the update mean and its Schur-complement covariance. Transitioning the updated state gives the next prediction. This establishes the recursion without inverting the covariance of the entire observation history.
+Apply Proposition \ref{prp:conditionalGaussian} conditionally on \(\mathcal I_{t-1}\), taking \(X=\boldsymbol\alpha_t\) and \(Y=\mathbf{y}_t\). In its notation, \(\Omega_{XY}=\Sigma_{t\mid t-1}Z_t'\) and \(\Omega_{YY}=S_t\). Equations \eqref{eq:gaussian-conditional-mean} and \eqref{eq:gaussian-conditional-covariance} give the update mean and covariance in Eq. \eqref{eq:kf-update}. The transition equation then gives the prediction in Eq. \eqref{eq:kf-prediction}. This establishes the recursion without inverting the covariance of the entire observation history.
 \end{proof}
 
 The update reduces the covariance in the positive-semidefinite order:
@@ -5210,7 +5210,7 @@ The update reduces the covariance in the positive-semidefinite order:
 \]
 It does not guarantee that every realized state error becomes smaller. There can also be no useful reduction for a direction uncorrelated with the measurement.
 
-Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best \textbf{linear} predictor. They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.
+Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best \textbf{linear} predictor, characterized by the orthogonality condition in Proposition \ref{prp:smallestMSElinear}, Eq. \eqref{eq:proj}. They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.
 
 \subsection{Numerical implementation}\label{numerical-implementation}
 
@@ -5270,12 +5270,12 @@ a_{t\mid T}&=a_{t\mid t}+J_t(a_{t+1\mid T}-a_{t+1\mid t}),\\
 \end{proposition}
 
 \begin{proof}
-Conditional on \(\mathcal I_t\), the covariance between \(\boldsymbol\alpha_t\) and \(\boldsymbol\alpha_{t+1}\) is \(\Sigma_{t\mid t}F_{t+1}'\). Gaussian conditioning therefore gives
+Conditional on \(\mathcal I_t\), the covariance between \(\boldsymbol\alpha_t\) and \(\boldsymbol\alpha_{t+1}\) is \(\Sigma_{t\mid t}F_{t+1}'\). The Gaussian conditioning formula (Proposition \ref{prp:conditionalGaussian}, Eqs. \eqref{eq:gaussian-conditional-mean}--\eqref{eq:gaussian-conditional-covariance}), with \(X=\boldsymbol\alpha_t\), \(Y=\boldsymbol\alpha_{t+1}\) and conditioning on \(\mathcal I_t\), gives
 \[
 \mathbb E(\boldsymbol\alpha_t\mid\boldsymbol\alpha_{t+1},\mathcal I_t)
 =a_{t\mid t}+J_t(\boldsymbol\alpha_{t+1}-a_{t+1\mid t}),
 \]
-with covariance \(\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t'\). Given \(\boldsymbol\alpha_{t+1}\) and the observed history, later measurements contain no further information about \(\boldsymbol\alpha_t\). Taking the conditional expectation given \(\mathcal I_T\) gives the mean recursion. Applying the conditional variance decomposition adds \(J_t\Sigma_{t+1\mid T}J_t'\) and gives the covariance recursion.
+with covariance \(\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t'\). Given \(\boldsymbol\alpha_{t+1}\) and the observed history, later measurements contain no further information about \(\boldsymbol\alpha_t\). Use iterated expectation (Proposition \ref{prp:conditionalMoments}, Eq. \eqref{eq:iterated-expectation}) with \(\mathcal F=\mathcal I_T\) and \(\mathcal G=\sigma(\boldsymbol\alpha_{t+1},\mathcal I_T)\) to obtain the mean recursion. The conditional independence just stated reduces the inner conditional law to the one given \(\boldsymbol\alpha_{t+1},\mathcal I_t\). The total-covariance formula, Eq. \eqref{eq:total-covariance}, then adds \(J_t\Sigma_{t+1\mid T}J_t'\) and gives the covariance recursion in Eq. \eqref{eq:kf-smoothing}.
 \end{proof}
 
 This is the fixed-interval smoother of \citet{Rauch_Tung_Striebel_1965}. In the linear Gaussian model with deterministic design and fixed parameters,
@@ -6006,7 +6006,45 @@ It is denoted as: \(x_n \overset{d}{\rightarrow} x\).
 \]
 \end{theorem}
 
-\subsection{Multivariate Gaussian distribution}\label{multivariate-gaussian-distribution}
+\subsection{Conditioning and information sets}\label{conditioning-results}
+
+\begin{proposition}[Bayes' formula for a finite state]
+\protect\hypertarget{prp:bayesFinite}{}\label{prp:bayesFinite}Let \(s\in\{1,\ldots,K\}\) and condition on information \(\mathcal I\). Write \(a_j=\mathbb P(s=j\mid\mathcal I)\) and let \(g_j(y)\) be the conditional density (or probability mass) of \(Y=y\) given \(s=j,\mathcal I\). If \(f(y)=\sum_{k=1}^K a_kg_k(y)>0\), then
+\begin{equation}
+\mathbb P(s=j\mid Y=y,\mathcal I)
+=\frac{a_jg_j(y)}{\sum_{k=1}^K a_kg_k(y)}.
+\label{eq:bayes-finite}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The joint conditional density or mass of \((s=j,Y=y)\) is \(a_jg_j(y)\). Summing over the mutually exclusive states gives the marginal density or mass of \(Y\). Dividing the joint by that marginal gives the conditional probability.
+\end{proof}
+
+\begin{proposition}[Iterated expectation and total covariance]
+\protect\hypertarget{prp:conditionalMoments}{}\label{prp:conditionalMoments}Let the random vector \(X\) have finite second moments, and let \(\mathcal F\subseteq\mathcal G\) be information sets (sigma-fields). Then
+\begin{equation}
+\mathbb E(X\mid\mathcal F)
+=\mathbb E\{\mathbb E(X\mid\mathcal G)\mid\mathcal F\}.
+\label{eq:iterated-expectation}
+\end{equation}
+The corresponding conditional covariance decomposition is
+\begin{equation}
+\begin{aligned}
+\mathbb Var(X\mid\mathcal F)
+&=\mathbb E\{\mathbb Var(X\mid\mathcal G)\mid\mathcal F\}\\
+&\quad+\mathbb Var\{\mathbb E(X\mid\mathcal G)\mid\mathcal F\}.
+\end{aligned}
+\label{eq:total-covariance}
+\end{equation}
+For a scalar \(X\) this is the law of total variance. Taking \(\mathcal F\) to be trivial gives the unconditional versions.
+\end{proposition}
+
+\begin{proof}
+The defining property of conditional expectation gives the same integral for both sides of Eq. \eqref{eq:iterated-expectation} on every event in \(\mathcal F\), proving their equality almost surely. Write \(m_{\mathcal G}=\mathbb E(X\mid\mathcal G)\) and \(m_{\mathcal F}=\mathbb E(X\mid\mathcal F)\). Decompose \(X-m_{\mathcal F}=(X-m_{\mathcal G})+(m_{\mathcal G}-m_{\mathcal F})\). The conditional cross terms vanish because \(\mathbb E(X-m_{\mathcal G}\mid\mathcal G)=0\). Taking conditional outer products and applying Eq. \eqref{eq:iterated-expectation} gives Eq. \eqref{eq:total-covariance}.
+\end{proof}
+
+\subsection{Multivariate Gaussian distribution}\label{gaussian-results}
 
 \begin{proposition}[p.d.f. of a multivariate Gaussian variable]
 \protect\hypertarget{prp:pdfMultivarGaussian}{}\label{prp:pdfMultivarGaussian}If \(Y \sim \mathcal{N}(\mu,\Omega)\) and if \(Y\) is an \(n\)-dimensional vector with positive-definite covariance \(\Omega\), then the density function of \(Y\) is:
@@ -6014,6 +6052,31 @@ It is denoted as: \(x_n \overset{d}{\rightarrow} x\).
 \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)'\Omega^{-1}\left(Y-\mu\right)\right].
 \]
 \end{proposition}
+
+\begin{proposition}[Gaussian conditioning formula]
+\protect\hypertarget{prp:conditionalGaussian}{}\label{prp:conditionalGaussian}Let \((X',Y')'\) be jointly Gaussian, with means \(\mu_X,\mu_Y\) and covariance
+\[
+\begin{pmatrix}\Omega_{XX}&\Omega_{XY}\\
+\Omega_{YX}&\Omega_{YY}\end{pmatrix},\qquad \Omega_{YY}>0.
+\]
+The conditional law of \(X\) given \(Y=y\) is Gaussian, with
+\begin{equation}
+\mathbb E(X\mid Y=y)
+=\mu_X+\Omega_{XY}\Omega_{YY}^{-1}(y-\mu_Y)
+\label{eq:gaussian-conditional-mean}
+\end{equation}
+and
+\begin{equation}
+\mathbb Var(X\mid Y=y)
+=\Omega_{XX}-\Omega_{XY}\Omega_{YY}^{-1}\Omega_{YX}.
+\label{eq:gaussian-conditional-covariance}
+\end{equation}
+Only the covariance of the conditioning vector must be invertible; the joint law and conditional covariance may be singular. The subtracted term is positive semidefinite.
+\end{proposition}
+
+\begin{proof}
+Put \(A=\Omega_{XY}\Omega_{YY}^{-1}\) and \(U=X-\mu_X-A(Y-\mu_Y)\). Then \(\mathbb E(U)=0\) and \(\mathbb Cov(U,Y)=\Omega_{XY}-A\Omega_{YY}=0\). The Gaussian blocks \(U,Y\) are independent: their joint Gaussian characteristic function factorizes when the cross-covariance is zero, including in the singular case. Thus conditioning leaves the law of \(U\) unchanged. Its covariance is \(\Omega_{XX}-\Omega_{XY}\Omega_{YY}^{-1}\Omega_{YX}\), proving both formulas. They also apply to a jointly Gaussian conditional law given earlier information, using its conditional means and covariances.
+\end{proof}
 
 \subsection{Central limit theorem}\label{CLTappend}
 
@@ -6095,7 +6158,7 @@ If \(T>\max\{q_0,f(q_0)\}\), the first term in the bound for \(|D_T|\) is below
 \textbf{Proof of Proposition \ref{prp:smallestMSE}}
 
 \begin{proof}
-We have:
+We use iterated expectation (Proposition \ref{prp:conditionalMoments}, Eq. \eqref{eq:iterated-expectation}) to eliminate the cross term below. We have:
 \begin{eqnarray}
 \mathbb{E}([y_{t+1} - y^*_{t+1}]^2) &=& \mathbb{E}\left([{\color{blue}\{y_{t+1} - \mathbb{E}(y_{t+1}|x_t)\}} + {\color{red}\{\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}\}}]^2\right)\nonumber\\
 &=&  \mathbb{E}\left({\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right) + \mathbb{E}\left({\color{red}[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)\nonumber\\
@@ -6171,7 +6234,7 @@ Let us consider the autocovariances of \(\mathbf{v}_t = x_t \varepsilon_t\), den
 \[
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}').
 \]
-If \(j>0\), the iterated-expectation argument gives
+If \(j>0\), iterated expectation (Proposition \ref{prp:conditionalMoments}, Eq. \eqref{eq:iterated-expectation}) gives
 \[
 \begin{aligned}
 &\mathbb E(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}')\\
@@ -6228,7 +6291,7 @@ Suppose \(\beta\) is a vector of parameters and \(\hat\beta\) is an estimator su
 \]
 where \(d\) denotes convergence in distribution, \(N(0,\Sigma_\beta)\) denotes the multivariate normal distribution with mean vector 0 and covariance matrix \(\Sigma_\beta\) and \(T\) is the sample size used for estimation.
 
-Let \$g(\beta) = (g\_1(\beta),\ldots, g\_m(\beta))' be a continuously differentiable function with values in \(\mathbb{R}^m\), at the true parameter. Nonzero derivatives are needed for a nondegenerate first-order limit, not for the validity of the displayed possibly degenerate limit. Then
+Let \(g(\beta) = (g_1(\beta),..., g_m(\beta))'\) be a continuously differentiable function with values in \(\mathbb{R}^m\), at the true parameter. Nonzero derivatives are needed for a nondegenerate first-order limit, not for the validity of the displayed possibly degenerate limit. Then
 \[
 \sqrt{T}(g(\hat\beta)-g(\beta))\overset{d}{\rightarrow}\mathcal{N}\left(0,\frac{\partial g}{\partial \beta'}\Sigma_\beta\frac{\partial g'}{\partial \beta}\right).
 \]

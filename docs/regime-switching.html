@@ -333,8 +333,9 @@ div.csl-indent {
 <li class="chapter" data-level="10.3.1" data-path="append.html"><a href="append.html#moments-and-statistics"><i class="fa fa-check"></i><b>10.3.1</b> Moments and statistics</a></li>
 <li class="chapter" data-level="10.3.2" data-path="append.html"><a href="append.html#standard-distributions"><i class="fa fa-check"></i><b>10.3.2</b> Standard distributions</a></li>
 <li class="chapter" data-level="10.3.3" data-path="append.html"><a href="append.html#StochConvergences"><i class="fa fa-check"></i><b>10.3.3</b> Stochastic convergences</a></li>
-<li class="chapter" data-level="10.3.4" data-path="append.html"><a href="append.html#multivariate-gaussian-distribution"><i class="fa fa-check"></i><b>10.3.4</b> Multivariate Gaussian distribution</a></li>
-<li class="chapter" data-level="10.3.5" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>10.3.5</b> Central limit theorem</a></li>
+<li class="chapter" data-level="10.3.4" data-path="append.html"><a href="append.html#conditioning-results"><i class="fa fa-check"></i><b>10.3.4</b> Conditioning and information sets</a></li>
+<li class="chapter" data-level="10.3.5" data-path="append.html"><a href="append.html#gaussian-results"><i class="fa fa-check"></i><b>10.3.5</b> Multivariate Gaussian distribution</a></li>
+<li class="chapter" data-level="10.3.6" data-path="append.html"><a href="append.html#CLTappend"><i class="fa fa-check"></i><b>10.3.6</b> Central limit theorem</a></li>
 </ul></li>
 <li class="chapter" data-level="10.4" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>10.4</b> Proofs</a></li>
 <li class="chapter" data-level="10.5" data-path="append.html"><a href="append.html#Inference"><i class="fa fa-check"></i><b>10.5</b> Inference</a>
@@ -545,7 +546,7 @@ f_t&amp;:=f(y_t\mid\mathcal I_{t-1};\theta)
 \end{aligned}\tag{8.7}
 \end{equation}\]</span></p>
 <div class="proof">
-<p><span id="unlabeled-div-22" class="proof"><em>Proof</em>. </span>For state <span class="math inline">\(j\)</span>, the joint conditional density of <span class="math inline">\((y_t,s_t=j)\)</span> is <span class="math inline">\(g_{j,t}\xi_{t\mid t-1,j}\)</span>. Summing over <span class="math inline">\(j\)</span> gives <span class="math inline">\(f_t\)</span>, and dividing that joint density by <span class="math inline">\(f_t\)</span> gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all <span class="math inline">\(K^T\)</span> regime paths.</p>
+<p><span id="unlabeled-div-22" class="proof"><em>Proof</em>. </span>Apply Bayes’ formula (Proposition <a href="append.html#prp:bayesFinite">10.10</a>, Eq. <a href="append.html#eq:bayes-finite">(10.3)</a>) with prior weights <span class="math inline">\(a_j=\xi_{t\mid t-1,j}\)</span> and observation densities <span class="math inline">\(g_j=g_{j,t}\)</span>. For state <span class="math inline">\(j\)</span>, the joint conditional density of <span class="math inline">\((y_t,s_t=j)\)</span> is <span class="math inline">\(g_{j,t}\xi_{t\mid t-1,j}\)</span>. Summing over <span class="math inline">\(j\)</span> gives <span class="math inline">\(f_t\)</span>, and dividing that joint density by <span class="math inline">\(f_t\)</span> gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all <span class="math inline">\(K^T\)</span> regime paths.</p>
 </div>
 <p>In R, the core update is simply:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
@@ -586,7 +587,7 @@ f_t&amp;:=f(y_t\mid\mathcal I_{t-1};\theta)
 The operator <span class="math inline">\(\oslash\)</span> denotes elementwise division. With positive transition probabilities and Gaussian densities, the denominators are positive. A state with zero predictive probability has zero posterior mass and must be handled separately in numerical implementations.</p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-23" class="proof"><em>Proof</em>. </span>Conditional on <span class="math inline">\(s_{t+1}\)</span> and the observed history through <span class="math inline">\(t\)</span>, future observations contain no additional information about <span class="math inline">\(s_t\)</span> in this specification. Bayes’ rule therefore gives
+<p><span id="unlabeled-div-23" class="proof"><em>Proof</em>. </span>Conditional on <span class="math inline">\(s_{t+1}\)</span> and the observed history through <span class="math inline">\(t\)</span>, future observations contain no additional information about <span class="math inline">\(s_t\)</span> in this specification. Bayes’ rule (Proposition <a href="append.html#prp:bayesFinite">10.10</a>) applied to the finite next-state observation therefore gives
 <span class="math display">\[
 \mathbb P(s_t=i\mid s_{t+1}=j,\mathcal I_T)
 =\frac{p_{ij}\xi_{t\mid t,i}}{\xi_{t+1\mid t,j}}.
@@ -772,7 +773,7 @@ This is a prediction of the future state, not the future filtered probability af
 f(y_{t+1}\mid\mathcal I_t)=\sum_j a_j\,
 f_{\mathcal N(\mu_j(y_t),\sigma_j^2)}(y_{t+1}).
 \]</span>
-Its mean and variance satisfy
+Iterated expectation and total variance (Proposition <a href="append.html#prp:conditionalMoments">10.11</a>, Eqs. <a href="append.html#eq:iterated-expectation">(10.4)</a>–<a href="append.html#eq:total-covariance">(10.5)</a>), conditioning additionally on <span class="math inline">\(s_{t+1}\)</span>, give
 <span class="math display" id="eq:rs-forecast-variance">\[\begin{equation}
 \begin{aligned}
 \hat y_{t+1\mid t}&amp;=\sum_j a_j\mu_j(y_t),\\
