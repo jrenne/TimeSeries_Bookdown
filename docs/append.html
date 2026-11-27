@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-26" />
+<meta name="date" content="2026-11-27" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -316,17 +316,17 @@ div.csl-indent {
 <div id="PCAapp" class="section level2 hasAnchor" number="8.1">
 <h2><span class="header-section-number">8.1</span> Principal component analysis (PCA)<a href="append.html#PCAapp" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>Principal component analysis (PCA)</strong> is a classical and easy-to-use statistical method to reduce the dimension of large datasets containing variables that are linearly driven by a relatively small number of factors. This approach is widely used in data analysis and image compression.</p>
-<p>Suppose that we have <span class="math inline">\(T\)</span> observations of a <span class="math inline">\(n\)</span>-dimensional random vector <span class="math inline">\(x\)</span>, denoted by <span class="math inline">\(x_{1},x_{2},\ldots,x_{T}\)</span>. We suppose that each component of <span class="math inline">\(x\)</span> is of mean zero.</p>
+<p>Suppose that we have <span class="math inline">\(T\)</span> observations of a <span class="math inline">\(n\)</span>-dimensional random vector <span class="math inline">\(x\)</span>, denoted by <span class="math inline">\(x_{1},x_{2},\ldots,x_{T}\)</span>. Center each column of the observed data matrix by its sample mean. PCA below maximizes sample variance; it does not require the unknown population mean to be zero. Standardizing columns is an additional choice and changes the units of the variance criterion.</p>
 <p>Let denote with <span class="math inline">\(X\)</span> the matrix given by <span class="math inline">\(\left[\begin{array}{cccc}
 x_{1} &amp; x_{2} &amp; \ldots &amp; x_{T}\end{array}\right]&#39;\)</span>. Denote the <span class="math inline">\(j^{th}\)</span> column of <span class="math inline">\(X\)</span> by <span class="math inline">\(X_{j}\)</span>.</p>
-<p>We want to find the linear combination of the <span class="math inline">\(x_{i}\)</span>’s (<span class="math inline">\(x.u\)</span>), with <span class="math inline">\(\left\Vert u\right\Vert =1\)</span>, with “maximum variance.” That is, we want to solve:
+<p>We want to find the linear combination of the observed variables (<span class="math inline">\(u&#39;x_t\)</span>), with <span class="math inline">\(\left\Vert u\right\Vert =1\)</span>, with “maximum variance.” That is, we want to solve:
 <span class="math display" id="eq:PCA11">\[\begin{equation}
 \begin{array}{clll}
 \underset{u}{\arg\max} &amp; u&#39;X&#39;Xu. \\
 \mbox{s.t. } &amp; \left\Vert u \right\Vert =1
 \end{array}\tag{8.1}
 \end{equation}\]</span></p>
-<p>Since <span class="math inline">\(X&#39;X\)</span> is a positive definite matrix, it admits the following decomposition:
+<p>Since <span class="math inline">\(X&#39;X\)</span> is a symmetric positive semidefinite matrix, it admits the following decomposition:
 <span class="math display">\[\begin{eqnarray*}
 X&#39;X &amp; = &amp; PDP&#39;\\
 &amp; = &amp; P\left[\begin{array}{ccc}
@@ -336,14 +336,14 @@ X&#39;X &amp; = &amp; PDP&#39;\\
 \end{array}\right]P&#39;,
 \end{eqnarray*}\]</span>
 where <span class="math inline">\(P\)</span> is an orthogonal matrix whose columns are the eigenvectors of <span class="math inline">\(X&#39;X\)</span>.</p>
-<p>We can order the eigenvalues such that <span class="math inline">\(\lambda_{1}\geq\ldots\geq\lambda_{n}\)</span>. (Since <span class="math inline">\(X&#39;X\)</span> is positive definite, all these eigenvalues are positive.)</p>
+<p>We can order the eigenvalues such that <span class="math inline">\(\lambda_{1}\geq\ldots\geq\lambda_{n}\)</span>. (These eigenvalues are nonnegative; some are zero for collinear variables or a rank-deficient sample. Assume positive total variance.)</p>
 <p>Since <span class="math inline">\(P\)</span> is orthogonal, we have <span class="math inline">\(u&#39;X&#39;Xu=u&#39;PDP&#39;u=y&#39;Dy\)</span> where <span class="math inline">\(\left\Vert y\right\Vert =1\)</span>. Therefore, we have <span class="math inline">\(y_{i}^{2}\leq 1\)</span> for any <span class="math inline">\(i\leq n\)</span>.</p>
 <p>As a consequence:
 <span class="math display">\[
 y&#39;Dy=\sum_{i=1}^{n}y_{i}^{2}\lambda_{i}\leq\lambda_{1}\sum_{i=1}^{n}y_{i}^{2}=\lambda_{1}.
 \]</span></p>
-<p>It is easily seen that the maximum is reached for <span class="math inline">\(y=\left[1,0,\cdots,0\right]&#39;\)</span>. Therefore, the maximum of the optimization program (Eq. <a href="append.html#eq:PCA11">(8.1)</a>) is obtained for <span class="math inline">\(u=P\left[1,0,\cdots,0\right]&#39;\)</span>. That is, <span class="math inline">\(u\)</span> is the eigenvector of <span class="math inline">\(X&#39;X\)</span> that is associated with its larger eigenvalue (first column of <span class="math inline">\(P\)</span>).</p>
-<p>Let us denote with <span class="math inline">\(F\)</span> the vector that is given by the matrix product <span class="math inline">\(XP\)</span>. The columns of <span class="math inline">\(F\)</span>, denoted by <span class="math inline">\(F_{j}\)</span>, are called <strong>factors</strong>. We have:
+<p>It is easily seen that the maximum is reached for <span class="math inline">\(y=\left[1,0,\cdots,0\right]&#39;\)</span>. Therefore, the maximum of the optimization program (Eq. <a href="append.html#eq:PCA11">(8.1)</a>) is obtained for <span class="math inline">\(u=P\left[1,0,\cdots,0\right]&#39;\)</span>. That is, <span class="math inline">\(u\)</span> is a unit eigenvector associated with its largest eigenvalue. Its sign is arbitrary; with tied largest eigenvalues any unit vector in the corresponding eigenspace is optimal.</p>
+<p>Let us denote with <span class="math inline">\(F\)</span> the <span class="math inline">\(T\times n\)</span> matrix that is given by the matrix product <span class="math inline">\(XP\)</span>. The columns of <span class="math inline">\(F\)</span>, denoted by <span class="math inline">\(F_{j}\)</span>, are called <strong>factors</strong>. We have:
 <span class="math display">\[
 F&#39;F=P&#39;X&#39;XP=D.
 \]</span>
@@ -365,36 +365,36 @@ X_{i} &amp; = &amp; \sum_{j}\hat{X}_{i,j}=\sum_{j}p_{ij}F_{j}.
 <p>Let us illustrate PCA on the term structure of yields. The term structure of yields (or yield curve) is known to be driven by only a small number of factors (e.g., <span class="citation">Litterman and Scheinkman (<a href="#ref-Litterman_Scheinkman_1991">1991</a>)</span>). One can employ PCA to recover such factors. The data used in the example below are taken from the <a href="https://fred.stlouisfed.org">FRED database</a>. The second panel shows the factor loadings: the first factor (solid black line) is a level factor, the second (dashed dark-grey line) is a slope factor, and the third (dotted light-grey line) is a curvature factor.</p>
 <p>To run a PCA, one simply has to apply function <code>prcomp</code> to a matrix of data:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="append.html#cb75-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
-<span id="cb75-2"><a href="append.html#cb75-2" tabindex="-1"></a>USyields <span class="ot">&lt;-</span> USyields[<span class="fu">complete.cases</span>(USyields),]</span>
-<span id="cb75-3"><a href="append.html#cb75-3" tabindex="-1"></a>yds <span class="ot">&lt;-</span> USyields[<span class="fu">c</span>(<span class="st">&quot;Y1&quot;</span>,<span class="st">&quot;Y2&quot;</span>,<span class="st">&quot;Y3&quot;</span>,<span class="st">&quot;Y5&quot;</span>,<span class="st">&quot;Y7&quot;</span>,<span class="st">&quot;Y10&quot;</span>,<span class="st">&quot;Y20&quot;</span>,<span class="st">&quot;Y30&quot;</span>)]</span>
-<span id="cb75-4"><a href="append.html#cb75-4" tabindex="-1"></a>PCA.yds <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(yds,<span class="at">center=</span><span class="cn">TRUE</span>,<span class="at">scale. =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="append.html#cb73-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb73-2"><a href="append.html#cb73-2" tabindex="-1"></a>USyields <span class="ot">&lt;-</span> USyields[<span class="fu">complete.cases</span>(USyields),]</span>
+<span id="cb73-3"><a href="append.html#cb73-3" tabindex="-1"></a>yds <span class="ot">&lt;-</span> USyields[<span class="fu">c</span>(<span class="st">&quot;Y1&quot;</span>,<span class="st">&quot;Y2&quot;</span>,<span class="st">&quot;Y3&quot;</span>,<span class="st">&quot;Y5&quot;</span>,<span class="st">&quot;Y7&quot;</span>,<span class="st">&quot;Y10&quot;</span>,<span class="st">&quot;Y20&quot;</span>,<span class="st">&quot;Y30&quot;</span>)]</span>
+<span id="cb73-4"><a href="append.html#cb73-4" tabindex="-1"></a>PCA.yds <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(yds,<span class="at">center=</span><span class="cn">TRUE</span>,<span class="at">scale. =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </details>
 <p>Let us know visualize some results. The first plot of Figure <a href="append.html#fig:USydsPCA1">8.1</a> shows the share of total variance explained by the different principal components (PCs). The second plot shows the factor loadings. The two bottom plots show how yields (in black) are fitted by linear combinations of the first two PCs only.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="append.html#cb76-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span>
-<span id="cb76-2"><a href="append.html#cb76-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">2</span>,.<span class="dv">8</span>))</span>
-<span id="cb76-3"><a href="append.html#cb76-3" tabindex="-1"></a><span class="fu">barplot</span>(PCA.yds<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="fu">sum</span>(PCA.yds<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb76-4"><a href="append.html#cb76-4" tabindex="-1"></a>        <span class="at">main=</span><span class="st">&quot;(a) Variance explained by each PC&quot;</span>)</span>
-<span id="cb76-5"><a href="append.html#cb76-5" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at=</span><span class="dv">1</span><span class="sc">:</span><span class="fu">dim</span>(yds)[<span class="dv">2</span>], <span class="at">labels=</span><span class="fu">colnames</span>(PCA.yds<span class="sc">$</span>x))</span>
-<span id="cb76-6"><a href="append.html#cb76-6" tabindex="-1"></a>nb.PC <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb76-7"><a href="append.html#cb76-7" tabindex="-1"></a><span class="fu">plot</span>(<span class="sc">-</span>PCA.yds<span class="sc">$</span>rotation[,<span class="dv">1</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">1</span>),</span>
-<span id="cb76-8"><a href="append.html#cb76-8" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(b) Loadings of the first three PCs&quot;</span>,<span class="at">xaxt=</span><span class="st">&quot;n&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>)</span>
-<span id="cb76-9"><a href="append.html#cb76-9" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at=</span><span class="dv">1</span><span class="sc">:</span><span class="fu">dim</span>(yds)[<span class="dv">2</span>], <span class="at">labels=</span><span class="fu">colnames</span>(yds))</span>
-<span id="cb76-10"><a href="append.html#cb76-10" tabindex="-1"></a><span class="fu">lines</span>(PCA.yds<span class="sc">$</span>rotation[,<span class="dv">2</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>)</span>
-<span id="cb76-11"><a href="append.html#cb76-11" tabindex="-1"></a><span class="fu">lines</span>(PCA.yds<span class="sc">$</span>rotation[,<span class="dv">3</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey70&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
-<span id="cb76-12"><a href="append.html#cb76-12" tabindex="-1"></a>Y1.hat <span class="ot">&lt;-</span> PCA.yds<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span>nb.PC] <span class="sc">%*%</span> PCA.yds<span class="sc">$</span>rotation[<span class="st">&quot;Y1&quot;</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
-<span id="cb76-13"><a href="append.html#cb76-13" tabindex="-1"></a>Y1.hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(USyields<span class="sc">$</span>Y1) <span class="sc">+</span> <span class="fu">sd</span>(USyields<span class="sc">$</span>Y1) <span class="sc">*</span> Y1.hat</span>
-<span id="cb76-14"><a href="append.html#cb76-14" tabindex="-1"></a><span class="fu">plot</span>(USyields<span class="sc">$</span>date,USyields<span class="sc">$</span>Y1,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
-<span id="cb76-15"><a href="append.html#cb76-15" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(c) One-year yield&quot;</span>,</span>
-<span id="cb76-16"><a href="append.html#cb76-16" tabindex="-1"></a>     <span class="at">ylab=</span><span class="st">&quot;Yield (percent)&quot;</span>)</span>
-<span id="cb76-17"><a href="append.html#cb76-17" tabindex="-1"></a><span class="fu">lines</span>(USyields<span class="sc">$</span>date,Y1.hat,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
-<span id="cb76-18"><a href="append.html#cb76-18" tabindex="-1"></a>Y10.hat <span class="ot">&lt;-</span> PCA.yds<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span>nb.PC] <span class="sc">%*%</span> PCA.yds<span class="sc">$</span>rotation[<span class="st">&quot;Y10&quot;</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
-<span id="cb76-19"><a href="append.html#cb76-19" tabindex="-1"></a>Y10.hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(USyields<span class="sc">$</span>Y10) <span class="sc">+</span> <span class="fu">sd</span>(USyields<span class="sc">$</span>Y10) <span class="sc">*</span> Y10.hat</span>
-<span id="cb76-20"><a href="append.html#cb76-20" tabindex="-1"></a><span class="fu">plot</span>(USyields<span class="sc">$</span>date,USyields<span class="sc">$</span>Y10,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
-<span id="cb76-21"><a href="append.html#cb76-21" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(d) Ten-year yield&quot;</span>,</span>
-<span id="cb76-22"><a href="append.html#cb76-22" tabindex="-1"></a>     <span class="at">ylab=</span><span class="st">&quot;Yield (percent)&quot;</span>)</span>
-<span id="cb76-23"><a href="append.html#cb76-23" tabindex="-1"></a><span class="fu">lines</span>(USyields<span class="sc">$</span>date,Y10.hat,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="append.html#cb74-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span>
+<span id="cb74-2"><a href="append.html#cb74-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">2</span>,.<span class="dv">8</span>))</span>
+<span id="cb74-3"><a href="append.html#cb74-3" tabindex="-1"></a><span class="fu">barplot</span>(PCA.yds<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="fu">sum</span>(PCA.yds<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb74-4"><a href="append.html#cb74-4" tabindex="-1"></a>        <span class="at">main=</span><span class="st">&quot;(a) Variance explained by each PC&quot;</span>)</span>
+<span id="cb74-5"><a href="append.html#cb74-5" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at=</span><span class="dv">1</span><span class="sc">:</span><span class="fu">dim</span>(yds)[<span class="dv">2</span>], <span class="at">labels=</span><span class="fu">colnames</span>(PCA.yds<span class="sc">$</span>x))</span>
+<span id="cb74-6"><a href="append.html#cb74-6" tabindex="-1"></a>nb.PC <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb74-7"><a href="append.html#cb74-7" tabindex="-1"></a><span class="fu">plot</span>(<span class="sc">-</span>PCA.yds<span class="sc">$</span>rotation[,<span class="dv">1</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">1</span>),</span>
+<span id="cb74-8"><a href="append.html#cb74-8" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(b) Loadings of the first three PCs&quot;</span>,<span class="at">xaxt=</span><span class="st">&quot;n&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>)</span>
+<span id="cb74-9"><a href="append.html#cb74-9" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at=</span><span class="dv">1</span><span class="sc">:</span><span class="fu">dim</span>(yds)[<span class="dv">2</span>], <span class="at">labels=</span><span class="fu">colnames</span>(yds))</span>
+<span id="cb74-10"><a href="append.html#cb74-10" tabindex="-1"></a><span class="fu">lines</span>(PCA.yds<span class="sc">$</span>rotation[,<span class="dv">2</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>)</span>
+<span id="cb74-11"><a href="append.html#cb74-11" tabindex="-1"></a><span class="fu">lines</span>(PCA.yds<span class="sc">$</span>rotation[,<span class="dv">3</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey70&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
+<span id="cb74-12"><a href="append.html#cb74-12" tabindex="-1"></a>Y1.hat <span class="ot">&lt;-</span> PCA.yds<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span>nb.PC] <span class="sc">%*%</span> PCA.yds<span class="sc">$</span>rotation[<span class="st">&quot;Y1&quot;</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb74-13"><a href="append.html#cb74-13" tabindex="-1"></a>Y1.hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(USyields<span class="sc">$</span>Y1) <span class="sc">+</span> <span class="fu">sd</span>(USyields<span class="sc">$</span>Y1) <span class="sc">*</span> Y1.hat</span>
+<span id="cb74-14"><a href="append.html#cb74-14" tabindex="-1"></a><span class="fu">plot</span>(USyields<span class="sc">$</span>date,USyields<span class="sc">$</span>Y1,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
+<span id="cb74-15"><a href="append.html#cb74-15" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(c) One-year yield&quot;</span>,</span>
+<span id="cb74-16"><a href="append.html#cb74-16" tabindex="-1"></a>     <span class="at">ylab=</span><span class="st">&quot;Yield (percent)&quot;</span>)</span>
+<span id="cb74-17"><a href="append.html#cb74-17" tabindex="-1"></a><span class="fu">lines</span>(USyields<span class="sc">$</span>date,Y1.hat,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb74-18"><a href="append.html#cb74-18" tabindex="-1"></a>Y10.hat <span class="ot">&lt;-</span> PCA.yds<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span>nb.PC] <span class="sc">%*%</span> PCA.yds<span class="sc">$</span>rotation[<span class="st">&quot;Y10&quot;</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb74-19"><a href="append.html#cb74-19" tabindex="-1"></a>Y10.hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(USyields<span class="sc">$</span>Y10) <span class="sc">+</span> <span class="fu">sd</span>(USyields<span class="sc">$</span>Y10) <span class="sc">*</span> Y10.hat</span>
+<span id="cb74-20"><a href="append.html#cb74-20" tabindex="-1"></a><span class="fu">plot</span>(USyields<span class="sc">$</span>date,USyields<span class="sc">$</span>Y10,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
+<span id="cb74-21"><a href="append.html#cb74-21" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(d) Ten-year yield&quot;</span>,</span>
+<span id="cb74-22"><a href="append.html#cb74-22" tabindex="-1"></a>     <span class="at">ylab=</span><span class="st">&quot;Yield (percent)&quot;</span>)</span>
+<span id="cb74-23"><a href="append.html#cb74-23" tabindex="-1"></a><span class="fu">lines</span>(USyields<span class="sc">$</span>date,Y10.hat,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:USydsPCA1"></span>
 <img src="TimeSeries_files/figure-html/USydsPCA1-1.png" alt="Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED." width="95%" />
@@ -406,7 +406,7 @@ Figure 8.1: Principal-component analysis of eight monthly U.S. Treasury yields: 
 <div id="LinAlgebra" class="section level2 hasAnchor" number="8.2">
 <h2><span class="header-section-number">8.2</span> Linear algebra: definitions and results<a href="append.html#LinAlgebra" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="definition">
-<p><span id="def:determinant" class="definition"><strong>Definition 8.1  (Eigenvalues) </strong></span>The eigenvalues of of a matrix <span class="math inline">\(M\)</span> are the numbers <span class="math inline">\(\lambda\)</span> for which:
+<p><span id="def:eigenvalue" class="definition"><strong>Definition 8.1  (Eigenvalues) </strong></span>The eigenvalues of a square matrix <span class="math inline">\(M\)</span> are the numbers <span class="math inline">\(\lambda\)</span> for which:
 <span class="math display">\[
 |M - \lambda I| = 0,
 \]</span>
@@ -428,17 +428,16 @@ where <span class="math inline">\(| \bullet |\)</span> is the determinant operat
 <ol style="list-style-type: lower-roman">
 <li><span class="math inline">\(M M^* M = M\)</span></li>
 <li><span class="math inline">\(M^* M M^* = M^*\)</span></li>
-<li><span class="math inline">\((M M^*)&#39;=M M^*\)</span>
-.iv <span class="math inline">\((M^* M)&#39;=M^* M\)</span>.</li>
+<li><span class="math inline">\((M M^*)&#39;=M M^*\)</span></li>
+<li><span class="math inline">\((M^* M)&#39;=M^* M\)</span>.</li>
 </ol>
 </div>
 <div class="proposition">
-<p><span id="prp:MoorPenrose" class="proposition"><strong>Proposition 8.2  (Properties of the Moore-Penrose inverse) </strong></span></p>
+<p><span id="prp:MoorPenroseProperties" class="proposition"><strong>Proposition 8.2  (Properties of the Moore-Penrose inverse) </strong></span></p>
 <ul>
 <li>If <span class="math inline">\(M\)</span> is invertible then <span class="math inline">\(M^* = M^{-1}\)</span>.</li>
-<li>The pseudo-inverse of a zero matrix is its transpose.
-*
-The pseudo-inverse of the pseudo-inverse is the original matrix.</li>
+<li>The pseudo-inverse of a zero matrix is its transpose.</li>
+<li>The pseudo-inverse of the pseudo-inverse is the original matrix.</li>
 </ul>
 </div>
 <div class="definition">
@@ -458,7 +457,7 @@ The pseudo-inverse of the pseudo-inverse is the original matrix.</li>
 <p><span id="unlabeled-div-23" class="proof"><em>Proof</em>. </span>The result follows from Prop. <a href="append.html#prp:rootsidempotent">8.3</a>, combined with the fact that the rank of a symmetric matrix is equal to the number of its nonzero eigenvalues.</p>
 </div>
 <div class="proposition">
-<p><span id="prp:constrainedLS" class="proposition"><strong>Proposition 8.5  (Constrained least squares) </strong></span>The solution of the following optimisation problem:
+<p><span id="prp:constrainedLS" class="proposition"><strong>Proposition 8.5  (Constrained least squares) </strong></span>Assume <span class="math inline">\(X\)</span> has full column rank and <span class="math inline">\(R\)</span> has full row rank. For compatible restrictions, the solution of the following optimisation problem:
 <span class="math display">\[\begin{eqnarray*}
 \underset{\boldsymbol\beta}{\min} &amp;&amp; || \mathbf{y} - \mathbf{X}\boldsymbol\beta ||^2 \\
 &amp;&amp; \mbox{subject to } \mathbf{R}\boldsymbol\beta = \mathbf{q}
@@ -473,7 +472,7 @@ where <span class="math inline">\(\boldsymbol\beta_0=(\mathbf{X}&#39;\mathbf{X})
 <p><span id="unlabeled-div-24" class="proof"><em>Proof</em>. </span>See for instance <a href="http://jackman.stanford.edu/classes/350B/07/ftestforWeb.pdf">Jackman, 2007</a>.</p>
 </div>
 <div class="proposition">
-<p><span id="prp:inversepartitioned" class="proposition"><strong>Proposition 8.6  (Inverse of a partitioned matrix) </strong></span>We have:
+<p><span id="prp:inversepartitioned" class="proposition"><strong>Proposition 8.6  (Inverse of a partitioned matrix) </strong></span>Assume the square diagonal blocks and their Schur complements appearing below are invertible. Then:
 <span class="math display">\[\begin{eqnarray*}
 &amp;&amp;\left[ \begin{array}{cc} \mathbf{A}_{11} &amp; \mathbf{A}_{12} \\ \mathbf{A}_{21} &amp; \mathbf{A}_{22} \end{array}\right]^{-1} = \\
 &amp;&amp;\left[ \begin{array}{cc} (\mathbf{A}_{11} - \mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21})^{-1} &amp; - \mathbf{A}_{11}^{-1}\mathbf{A}_{12}(\mathbf{A}_{22} - \mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12})^{-1} \\
@@ -500,7 +499,7 @@ We use the notation:
 <p><span id="prp:partial" class="proposition"><strong>Proposition 8.7  </strong></span>We have:</p>
 <ul>
 <li>If <span class="math inline">\(f(\mathbf{b}) = A&#39; \mathbf{b}\)</span> where <span class="math inline">\(A\)</span> is a <span class="math inline">\(K \times 1\)</span> vector then <span class="math inline">\(\frac{\partial f}{\partial \mathbf{b}}(\mathbf{b}) = A\)</span>.</li>
-<li>If <span class="math inline">\(f(\mathbf{b}) = \mathbf{b}&#39;A\mathbf{b}\)</span> where <span class="math inline">\(A\)</span> is a <span class="math inline">\(K \times K\)</span> matrix, then <span class="math inline">\(\frac{\partial f}{\partial \mathbf{b}}(\mathbf{b}) = 2A\mathbf{b}\)</span>.</li>
+<li>If <span class="math inline">\(f(\mathbf{b}) = \mathbf{b}&#39;A\mathbf{b}\)</span> where <span class="math inline">\(A\)</span> is a <span class="math inline">\(K \times K\)</span> matrix, then <span class="math inline">\(\frac{\partial f}{\partial \mathbf{b}}(\mathbf{b}) = (A+A\prime)\mathbf{b}\)</span>. This equals <span class="math inline">\(2A\mathbf{b}\)</span> when <span class="math inline">\(A\)</span> is symmetric.</li>
 </ul>
 </div>
 <div class="proposition">
@@ -525,7 +524,7 @@ r_{yz}^\mathbf{X} = \frac{\mathbf{z^*}&#39;\mathbf{y^*}}{\sqrt{(\mathbf{z^*}&#39
 \end{equation}\]</span></p>
 </div>
 <div class="definition">
-<p><span id="def:skewnesskurtosis" class="definition"><strong>Definition 8.6  (Skewness and kurtosis) </strong></span>Let <span class="math inline">\(Y\)</span> be a random variable whose fourth moment exists. The expectation of <span class="math inline">\(Y\)</span> is denoted by <span class="math inline">\(\mu\)</span>.</p>
+<p><span id="def:skewnesskurtosis" class="definition"><strong>Definition 8.6  (Skewness and kurtosis) </strong></span>Let <span class="math inline">\(Y\)</span> be a random variable whose fourth moment exists and whose variance is strictly positive. The expectation of <span class="math inline">\(Y\)</span> is denoted by <span class="math inline">\(\mu\)</span>.</p>
 <ul>
 <li>The skewness of <span class="math inline">\(Y\)</span> is given by:
 <span class="math display">\[
@@ -542,7 +541,7 @@ r_{yz}^\mathbf{X} = \frac{\mathbf{z^*}&#39;\mathbf{y^*}}{\sqrt{(\mathbf{z^*}&#39
 <span class="math display">\[
 |\mathbb{C}ov(X,Y)| \le \sqrt{\mathbb{V}ar(X)\mathbb{V}ar(Y)}
 \]</span>
-and, if <span class="math inline">\(X \ne =\)</span> and <span class="math inline">\(Y \ne 0\)</span>, the equality holds iff <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are the same up to an affine transformation.</p>
+and, if both variances are positive, the equality holds iff <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are the same up to an affine transformation.</p>
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-26" class="proof"><em>Proof</em>. </span>If <span class="math inline">\(\mathbb{V}ar(X)=0\)</span>, this is trivial. If this is not the case, then let’s define <span class="math inline">\(Z\)</span> as <span class="math inline">\(Z = Y - \frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X\)</span>. It is easily seen that <span class="math inline">\(\mathbb{C}ov(X,Z)=0\)</span>. Then, the variance of <span class="math inline">\(Y=Z+\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X\)</span> is equal to the sum of the variance of <span class="math inline">\(Z\)</span> and of the variance of <span class="math inline">\(\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X\)</span>, that is:
@@ -579,7 +578,7 @@ then <span class="math inline">\(F \sim \mathcal{F}(n_1,n_2)\)</span>. (See Tabl
 <span class="math display">\[
 Z = X_0 \bigg/ \sqrt{\frac{\sum_{i=1}^{\nu}X_i^2}{\nu}}, \quad X_i \sim i.i.d. \mathcal{N}(0,1).
 \]</span>
-We have <span class="math inline">\(\mathbb{E}(Z)=0\)</span>, and <span class="math inline">\(\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}\)</span> if <span class="math inline">\(\nu&gt;2\)</span>. (See Table <a href="append.html#tab:Student">8.2</a> for quantiles.)</p>
+The mean exists and equals zero only for <span class="math inline">\(\nu&gt;1\)</span>, and <span class="math inline">\(\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}\)</span> if <span class="math inline">\(\nu&gt;2\)</span>. (See Table <a href="append.html#tab:Student">8.2</a> for quantiles.)</p>
 </div>
 <div class="definition">
 <p><span id="def:chi2" class="definition"><strong>Definition 8.11  (Chi-square distribution) </strong></span><span class="math inline">\(Z\)</span> follows a <span class="math inline">\(\chi^2\)</span> distribution with <span class="math inline">\(\nu\)</span> d.f. if <span class="math inline">\(Z = \sum_{i=1}^{\nu}X_i^2\)</span> where <span class="math inline">\(X_i \sim i.i.d. \mathcal{N}(0,1)\)</span>.
@@ -600,13 +599,13 @@ Figure 8.2: Pdf of the Cauchy distribution (<span class="math inline">\(\mu=0\)<
 </div>
 </div>
 <div class="proposition">
-<p><span id="prp:waldtypeproduct" class="proposition"><strong>Proposition 8.9  (Quadratic form of a Gaussian vector) </strong></span>Let <span class="math inline">\(X\sim\mathcal N(0,\Sigma)\)</span> be an <span class="math inline">\(n\)</span>-dimensional Gaussian vector. Then
+<p><span id="prp:waldtypeproduct" class="proposition"><strong>Proposition 8.9  (Quadratic form of a Gaussian vector) </strong></span>Let <span class="math inline">\(X\sim\mathcal N(0,\Sigma)\)</span> be an <span class="math inline">\(n\)</span>-dimensional Gaussian vector with positive-definite covariance <span class="math inline">\(\Sigma\)</span>. Then
 <span class="math display">\[
 X&#39; \Sigma^{-1}X \sim \chi^2(n).
 \]</span></p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-27" class="proof"><em>Proof</em>. </span>Because <span class="math inline">\(\Sigma\)</span> is a symmetrical definite positive matrix, it admits the spectral decomposition <span class="math inline">\(PDP&#39;\)</span> where <span class="math inline">\(P\)</span> is an orthogonal matrix (i.e. <span class="math inline">\(PP&#39;=Id\)</span>) and D is a diagonal matrix with non-negative entries. Denoting by <span class="math inline">\(\sqrt{D^{-1}}\)</span> the diagonal matrix whose diagonal entries are the inverse of those of <span class="math inline">\(D\)</span>, it is easily checked that the covariance matrix of <span class="math inline">\(Y:=\sqrt{D^{-1}}P&#39;X\)</span> is <span class="math inline">\(Id\)</span>. Therefore <span class="math inline">\(Y\)</span> is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of <span class="math inline">\(Y\)</span> are then also independent. Hence <span class="math inline">\(Y&#39;Y=\sum_i Y_i^2 \sim \chi^2(n)\)</span>.</p>
+<p><span id="unlabeled-div-27" class="proof"><em>Proof</em>. </span>Because <span class="math inline">\(\Sigma\)</span> is a symmetrical definite positive matrix, it admits the spectral decomposition <span class="math inline">\(PDP&#39;\)</span> where <span class="math inline">\(P\)</span> is an orthogonal matrix (i.e. <span class="math inline">\(PP&#39;=Id\)</span>) and D is a diagonal matrix with strictly positive entries. Denoting by <span class="math inline">\(\sqrt{D^{-1}}\)</span> the diagonal matrix whose diagonal entries are the inverse square roots of those of <span class="math inline">\(D\)</span>, it is easily checked that the covariance matrix of <span class="math inline">\(Y:=\sqrt{D^{-1}}P&#39;X\)</span> is <span class="math inline">\(Id\)</span>. Therefore <span class="math inline">\(Y\)</span> is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of <span class="math inline">\(Y\)</span> are then also independent. Hence <span class="math inline">\(Y&#39;Y=\sum_i Y_i^2 \sim \chi^2(n)\)</span>.</p>
 <p>It remains to note that <span class="math inline">\(Y&#39;Y=X&#39;PD^{-1}P&#39;X=X&#39;\mathbb{V}ar(X)^{-1}X\)</span> to conclude.</p>
 </div>
 </div>
@@ -615,7 +614,7 @@ X&#39; \Sigma^{-1}X \sim \chi^2(n).
 <div class="definition">
 <p><span id="def:convergenceproba" class="definition"><strong>Definition 8.13  (Convergence in probability) </strong></span>A sequence <span class="math inline">\(x_n\)</span> converges in probability to <span class="math inline">\(c\)</span> if
 <span class="math display">\[
-\forall\varepsilon,\qquad \lim_{n\to\infty}\mathbb P(|x_n-c|&gt;\varepsilon)=0.
+\forall\varepsilon&gt;0,\qquad \lim_{n\to\infty}\mathbb P(|x_n-c|&gt;\varepsilon)=0.
 \]</span></p>
 <p>It is denoted as: <span class="math inline">\(\mbox{plim } x_n = c\)</span>.</p>
 </div>
@@ -624,7 +623,7 @@ X&#39; \Sigma^{-1}X \sim \chi^2(n).
 <span class="math display">\[
 \lim_{n \rightarrow \infty} \mathbb{E}(|x_n - x|^r) = 0.
 \]</span>
-It is denoted as: <span class="math inline">\(x_n \overset{L^r}{\rightarrow} c\)</span>.</p>
+It is denoted as: <span class="math inline">\(x_n \overset{L^r}{\rightarrow} x\)</span>.</p>
 <p>For <span class="math inline">\(r=2\)</span>, this convergence is called <strong>mean square convergence</strong>.</p>
 </div>
 <div class="definition">
@@ -646,7 +645,7 @@ for all <span class="math inline">\(s\)</span> at which <span class="math inline
 \]</span></p>
 </div>
 <div class="theorem">
-<p><span id="thm:cauchycritstochastic" class="theorem"><strong>Theorem 8.3  (Cauchy criterion (stochastic case)) </strong></span>We have that <span class="math inline">\(\sum_{i=0}^{T} \theta_i \varepsilon_{t-i}\)</span> converges in mean square (<span class="math inline">\(T \rightarrow \infty\)</span>) to a random variable iff, for any <span class="math inline">\(\eta &gt; 0\)</span>, there exists an integer <span class="math inline">\(N\)</span> such that, for all <span class="math inline">\(M\ge N\)</span>,
+<p><span id="thm:cauchycritstochastic" class="theorem"><strong>Theorem 8.3  (Cauchy criterion (stochastic case)) </strong></span>Assume each summand is square-integrable. Then <span class="math inline">\(\sum_{i=0}^{T} \theta_i \varepsilon_{t-i}\)</span> converges in mean square (<span class="math inline">\(T \rightarrow \infty\)</span>) to a random variable iff, for any <span class="math inline">\(\eta &gt; 0\)</span>, there exists an integer <span class="math inline">\(N\)</span> such that, for all <span class="math inline">\(M\ge N\)</span>,
 <span class="math display">\[
 \mathbb{E}\left[\left(\sum_{i=N+1}^{M} \theta_i \varepsilon_{t-i}\right)^2\right] &lt; \eta.
 \]</span></p>
@@ -655,7 +654,7 @@ for all <span class="math inline">\(s\)</span> at which <span class="math inline
 <div id="multivariate-gaussian-distribution" class="section level3 hasAnchor" number="8.3.4">
 <h3><span class="header-section-number">8.3.4</span> Multivariate Gaussian distribution<a href="append.html#multivariate-gaussian-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="proposition">
-<p><span id="prp:pdfMultivarGaussian" class="proposition"><strong>Proposition 8.10  (p.d.f. of a multivariate Gaussian variable) </strong></span>If <span class="math inline">\(Y \sim \mathcal{N}(\mu,\Omega)\)</span> and if <span class="math inline">\(Y\)</span> is a <span class="math inline">\(n\)</span>-dimensional vector, then the density function of <span class="math inline">\(Y\)</span> is:
+<p><span id="prp:pdfMultivarGaussian" class="proposition"><strong>Proposition 8.10  (p.d.f. of a multivariate Gaussian variable) </strong></span>If <span class="math inline">\(Y \sim \mathcal{N}(\mu,\Omega)\)</span> and if <span class="math inline">\(Y\)</span> is an <span class="math inline">\(n\)</span>-dimensional vector with positive-definite covariance <span class="math inline">\(\Omega\)</span>, then the density function of <span class="math inline">\(Y\)</span> is:
 <span class="math display">\[
 \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)&#39;\Omega^{-1}\left(Y-\mu\right)\right].
 \]</span></p>
@@ -664,7 +663,7 @@ for all <span class="math inline">\(s\)</span> at which <span class="math inline
 <div id="CLTappend" class="section level3 hasAnchor" number="8.3.5">
 <h3><span class="header-section-number">8.3.5</span> Central limit theorem<a href="append.html#CLTappend" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="theorem">
-<p><span id="thm:LLNappendix" class="theorem"><strong>Theorem 8.4  (Law of large numbers) </strong></span>The sample mean is a consistent estimator of the population mean.</p>
+<p><span id="thm:LLNappendix" class="theorem"><strong>Theorem 8.4  (Law of large numbers) </strong></span>For an i.i.d. sequence with <span class="math inline">\(\mathbb E|X_1|&lt;\infty\)</span>, the sample mean converges in probability to <span class="math inline">\(\mathbb E(X_1)\)</span>. Dependence requires a separate LLN; stationarity alone does not suffice.</p>
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-28" class="proof"><em>Proof</em>. </span>Let’s denote by <span class="math inline">\(\phi_{X_i}\)</span> the characteristic function of a r.v. <span class="math inline">\(X_i\)</span>. If the mean of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\mu\)</span> then the Talyor expansion of the characteristic function is:
@@ -678,23 +677,20 @@ The properties of characteristic functions imply that:
 The facts that (a) <span class="math inline">\(e^{iu\mu}\)</span> is the characteristic function of the constant <span class="math inline">\(\mu\)</span> and (b) that a characteristic function uniquely characterises a distribution imply that the sample mean converges in distribution to the constant <span class="math inline">\(\mu\)</span>, which further implies that it converges in probability to <span class="math inline">\(\mu\)</span>.</p>
 </div>
 <div class="theorem">
-<p><span id="thm:LindbergLevyCLT" class="theorem"><strong>Theorem 8.5  (Lindberg-Levy Central limit theorem, CLT) </strong></span>If <span class="math inline">\(x_n\)</span> is an i.i.d. sequence of random variables with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span> (<span class="math inline">\(\in ]0,+\infty[\)</span>), then:
+<p><span id="thm:LindbergLevyCLT" class="theorem"><strong>Theorem 8.5  (Lindeberg–Lévy central limit theorem, CLT) </strong></span>If <span class="math inline">\(x_n\)</span> is an i.i.d. sequence of random variables with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span> (<span class="math inline">\(\in ]0,+\infty[\)</span>), then:
 <span class="math display">\[
 \boxed{\sqrt{n} (\bar{x}_n - \mu) \overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2), \quad \mbox{where} \quad \bar{x}_n = \frac{1}{n} \sum_{i=1}^{n} x_i.}
 \]</span></p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-29" class="proof"><em>Proof</em>. </span>Let us introduce the r.v. <span class="math inline">\(Y_n:=\sqrt n(\bar X_n-\mu)\)</span>. Its characteristic function is
+<p><span id="unlabeled-div-29" class="proof"><em>Proof</em>. </span>Write <span class="math inline">\(Z_i=X_i-\mu\)</span>. Finite variance gives the characteristic-function expansion <span class="math inline">\(\phi_Z(v)=1-\sigma^2v^2/2+o(v^2)\)</span> as <span class="math inline">\(v\to0\)</span>. By independence, for fixed <span class="math inline">\(u\)</span>,
 <span class="math display">\[
-\phi_{Y_n}(u)=\left[\mathbb E\left(\exp\left(i\frac{u(X_1-\mu)}{\sqrt n}\right)\right)\right]^n.
+\phi_{\sqrt n(\bar X_n-\mu)}(u)
+=\{\phi_Z(u/\sqrt n)\}^n
+=\{1-\sigma^2u^2/(2n)+o(1/n)\}^n
+\longrightarrow e^{-\sigma^2u^2/2}.
 \]</span>
-We have:
-<span class="math display">\[\begin{eqnarray*}
-&amp;&amp;\left[ \mathbb{E}\left( \exp\left(i \frac{1}{\sqrt{n}} u (X_1 - \mu)\right) \right) \right]^n\\
-&amp;=&amp; \left[ \mathbb{E}\left( 1 + i \frac{1}{\sqrt{n}} u (X_1 - \mu) - \frac{1}{2n} u^2 (X_1 - \mu)^2 + o(u^2) \right) \right]^n \\
-&amp;=&amp; \left( 1 - \frac{1}{2n}u^2\sigma^2 + o(u^2)\right)^n.
-\end{eqnarray*}\]</span>
-Therefore <span class="math inline">\(\phi_{Y_n}(u) \underset{n \rightarrow \infty}{\rightarrow} \exp \left( - \frac{1}{2}u^2\sigma^2 \right)\)</span>, which is the characteristic function of <span class="math inline">\(\mathcal{N}(0,\sigma^2)\)</span>.</p>
+Levy’s continuity theorem gives the stated Gaussian limit. The remainder must be <span class="math inline">\(o(1/n)\)</span> inside the <span class="math inline">\(n\)</span>-th power; an unscaled <span class="math inline">\(o(u^2)\)</span> would not justify the limit.</p>
 </div>
 </div>
 </div>
@@ -761,7 +757,7 @@ This implies that <span class="math inline">\(\mathbb{E}([y_{t+1} - y^*_{t+1}]^2
 </div>
 <p><strong>Proof of Proposition <a href="VAR.html#prp:estimVARGaussian">3.2</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-32" class="proof"><em>Proof</em>. </span>Using Proposition <a href="append.html#prp:pdfMultivarGaussian">8.10</a>, we obtain that, conditionally on <span class="math inline">\(x_1\)</span>, the log-likelihood is given by
+<p><span id="unlabeled-div-32" class="proof"><em>Proof</em>. </span>Using Proposition <a href="append.html#prp:pdfMultivarGaussian">8.10</a>, we obtain that, conditionally on the full set of presample lagged values, the log-likelihood is given by
 <span class="math display">\[\begin{eqnarray*}
 \log\mathcal{L}(Y_{T};\theta) &amp; = &amp; -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right|\\
 &amp;  &amp; -\frac{1}{2}\sum_{t=1}^{T}\left[\left(y_{t}-\Pi&#39;x_{t}\right)&#39;\Omega^{-1}\left(y_{t}-\Pi&#39;x_{t}\right)\right].
@@ -791,15 +787,16 @@ Since <span class="math inline">\(\Omega\)</span> is a positive definite matrix,
 <span class="math display">\[\begin{eqnarray*}
 \log\mathcal{L}(Y_{T};\hat{\Pi},\Omega) &amp; = &amp; -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right| -\frac{1}{2}\sum_{t=1}^{T}\left[\hat{\varepsilon}_{t}&#39;\Omega^{-1}\hat{\varepsilon}_{t}\right].
 \end{eqnarray*}\]</span></p>
-<p>Matrix <span class="math inline">\(\hat{\Omega}\)</span> is a symmetric positive definite. It is easily checked that the (unrestricted) matrix that maximizes the latter expression is symmetric positive definite matrix. Indeed:
+<p>Let <span class="math inline">\(K=\Omega^{-1}\)</span> and <span class="math inline">\(S=\sum_t\hat\varepsilon_t\hat\varepsilon_t&#39;\)</span>. The part depending on <span class="math inline">\(K\)</span> is <span class="math inline">\((T/2)\log|K|-(1/2)\operatorname{tr}(KS)\)</span>, so
 <span class="math display">\[
-\frac{\partial \log\mathcal{L}(Y_{T};\hat{\Pi},\Omega)}{\partial\Omega}=\frac{T}{2}\Omega&#39;-\frac{1}{2}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}&#39;_{t}\Rightarrow\hat{\Omega}&#39;=\frac{1}{T}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}&#39;_{t},
+\frac{\partial\ell}{\partial K}=\frac T2K^{-T}-\frac12S&#39;,\qquad
+\hat\Omega=S/T.
 \]</span>
-which leads to the result.</p>
+The criterion is strictly concave in positive-definite <span class="math inline">\(K\)</span> and has this unique maximum when <span class="math inline">\(S\)</span> is positive definite. Differentiating with respect to <span class="math inline">\(\Omega\)</span> instead gives a different derivative; the precision and covariance derivatives must not be confused.</p>
 </div>
 <p><strong>Proof of Proposition <a href="VAR.html#prp:OLSVAR">3.3</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-33" class="proof"><em>Proof</em>. </span>Let us drop the <span class="math inline">\(i\)</span> subscript. Rearranging Eq. <a href="Univariate.html#eq:olsar1">(2.24)</a>, we have:
+<p><span id="unlabeled-div-33" class="proof"><em>Proof</em>. </span>Let us drop the <span class="math inline">\(i\)</span> subscript. Rearranging Eq. <a href="VAR.html#eq:olsvar1">(3.12)</a>, we have:
 <span class="math display">\[
 \sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  (X&#39;X/T)^{-1}\sqrt{T}(X&#39;\boldsymbol\varepsilon/T).
 \]</span>
@@ -822,14 +819,14 @@ The inner conditional expectation is zero because <span class="math inline">\(\{
 <span class="math display">\[
 \gamma^v_0 = \mathbb{E}(\varepsilon_t^2x_tx_{t}&#39;)= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(x_tx_{t}&#39;)=\sigma^2\mathbf{Q}.
 \]</span>
-The convergence in distribution of <span class="math inline">\(\sqrt{T}(X&#39;\boldsymbol\varepsilon/T)=\sqrt{T}\frac{1}{T}\sum_{t=1}^Tv_t\)</span> results from the Central Limit Theorem for covariance-stationary processes, using the <span class="math inline">\(\gamma_j^v\)</span> computed above.</p>
+Under stable causal dynamics and i.i.d. innovations, <span class="math inline">\(v_t\)</span> is a stationary ergodic martingale difference with finite second moment. Its conditional variance average converges to <span class="math inline">\(\sigma^2Q\)</span>. The martingale CLT and the ergodic LLN for <span class="math inline">\(X&#39;X/T\)</span>, followed by Slutsky’s theorem, give the stated normal limit. Computing zero serial covariances alone would not establish this CLT.</p>
 </div>
 </div>
 <div id="Inference" class="section level2 hasAnchor" number="8.5">
 <h2><span class="header-section-number">8.5</span> Inference<a href="append.html#Inference" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="MonteCarlo" class="section level3 hasAnchor" number="8.5.1">
 <h3><span class="header-section-number">8.5.1</span> Monte Carlo method<a href="append.html#MonteCarlo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>We use Monte Carlo when we need to approximate the distribution of a variable whose distribution is unknown but which is a function of another variable whose distribution is known. For instance, suppose we know the distribution of a random variable <span class="math inline">\(X\)</span>, which takes values in <span class="math inline">\(\mathbb{R}\)</span>, with density function <span class="math inline">\(p\)</span>. Assume we want to compute the mean of <span class="math inline">\(\varphi(X)\)</span>. We have:
+<p>We use Monte Carlo when we need to approximate the distribution of a variable whose distribution is unknown but which is a function of another variable whose distribution is known. For instance, suppose we know the distribution of a random variable <span class="math inline">\(X\)</span>, which takes values in <span class="math inline">\(\mathbb{R}\)</span>, with density function <span class="math inline">\(p\)</span>. Assume <span class="math inline">\(\mathbb E|\varphi(X)|&lt;\infty\)</span> and that we want to compute its mean. We have:
 <span class="math display">\[
 \mathbb{E}(\varphi(X))=\int_{-\infty}^{+\infty}\varphi(x)p(x)dx
 \]</span>
@@ -837,63 +834,34 @@ Suppose that the above integral does not have a simple expression. We cannot com
 <span class="math display">\[
 \mathbb{E}(\varphi(X))\approx\frac{1}{N}\sum_{i=1}^N\varphi(X^{(i)}),
 \]</span>
-where <span class="math inline">\(\{X^{(i)}\}_{i=1,...,N}\)</span> are <span class="math inline">\(N\)</span> independent draws of <span class="math inline">\(X\)</span>. More generally, the distribution of <span class="math inline">\(\varphi(X)\)</span> can be approximated by the empirical distribution of the <span class="math inline">\(\varphi(X^{(i)})\)</span>’s. Typically, if 10’000 values of <span class="math inline">\(\varphi(X^{(i)})\)</span> are drawn, the <span class="math inline">\(5^{th}\)</span> percentile of the p.d.f. of <span class="math inline">\(\varphi(X)\)</span> can be approximated by the <span class="math inline">\(500^{th}\)</span> value of the 10’000 draws of <span class="math inline">\(\varphi(X^{(i)})\)</span> (after arranging these values in ascending order).</p>
+where <span class="math inline">\(\{X^{(i)}\}_{i=1,...,N}\)</span> are <span class="math inline">\(N\)</span> independent draws of <span class="math inline">\(X\)</span>. More generally, the distribution of <span class="math inline">\(\varphi(X)\)</span> can be approximated by the empirical distribution of the <span class="math inline">\(\varphi(X^{(i)})\)</span>’s. Typically, if 10’000 values of <span class="math inline">\(\varphi(X^{(i)})\)</span> are drawn, the <span class="math inline">\(5^{th}\)</span> percentile of the distribution of <span class="math inline">\(\varphi(X)\)</span> can be approximated by the <span class="math inline">\(500^{th}\)</span> value of the 10’000 draws of <span class="math inline">\(\varphi(X^{(i)})\)</span> (after arranging these values in ascending order).</p>
 <p>For instance, as regards the computation of confidence intervals around IRFs, one has to think of <span class="math inline">\(\{\widehat{\Phi}_j\}_{j=1,...,p}\)</span>, and of <span class="math inline">\(\widehat{\Omega}\)</span> as <span class="math inline">\(X\)</span> and <span class="math inline">\(\{\widehat{\Psi}_j\}_{j=1,...}\)</span> as <span class="math inline">\(\varphi(X)\)</span>. (Proposition <a href="VAR.html#prp:OLSVAR2">3.4</a> provides us with the asymptotic distribution of the “<span class="math inline">\(X\)</span>.”)</p>
 <p>To summarize, here are the steps one can implement to derive confidence intervals for the IRFs using the Monte-Carlo approach: For each iteration <span class="math inline">\(k\)</span>,</p>
 <ol style="list-style-type: decimal">
-<li>Draw <span class="math inline">\(\{\widehat{\Phi}_j^{(k)}\}_{j=1,...,p}\)</span> and <span class="math inline">\(\widehat{\Omega}^{(k)}\)</span> from their asymptotic distribution (using Proposition <a href="VAR.html#prp:OLSVAR2">3.4</a>).</li>
-<li>Compute the matrix <span class="math inline">\(B^{(k)}\)</span> so that <span class="math inline">\(\widehat{\Omega}^{(k)}=B^{(k)}B^{(k)&#39;}\)</span>, according to your identification strategy.</li>
+<li>Draw the parameters from a plug-in normal approximation centered at the fitted estimates with covariance equal to the estimated asymptotic covariance divided by <span class="math inline">\(T\)</span> (using Proposition <a href="VAR.html#prp:OLSVAR2">3.4</a>).</li>
+<li>Unconstrained normal draws of covariance elements can fail to be positive definite. Work with a Cholesky parameterization, or explicitly reject inadmissible draws while recognizing this changes the finite-sample approximation. Compute the matrix <span class="math inline">\(B^{(k)}\)</span> so that <span class="math inline">\(\widehat{\Omega}^{(k)}=B^{(k)}B^{(k)&#39;}\)</span>, according to your identification strategy.</li>
 <li>Compute the associated IRFs <span class="math inline">\(\{\widehat{\Psi}_j\}^{(k)}\)</span>.</li>
 </ol>
-<p>Perform <span class="math inline">\(N\)</span> replications and report the median impulse response (and its confidence intervals).</p>
+<p>Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.</p>
 </div>
 <div id="Delta" class="section level3 hasAnchor" number="8.5.2">
 <h3><span class="header-section-number">8.5.2</span> Delta method<a href="append.html#Delta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Suppose <span class="math inline">\(\beta\)</span> is a vector of parameters and <span class="math inline">\(\beta\)</span> is an estimator such that
+<p>Suppose <span class="math inline">\(\beta\)</span> is a vector of parameters and <span class="math inline">\(\hat\beta\)</span> is an estimator such that
 <span class="math display">\[
 \sqrt{T}(\hat\beta-\beta)\overset{d}{\rightarrow}\mathcal{N}(0,\Sigma_\beta),
 \]</span>
 where <span class="math inline">\(d\)</span> denotes convergence in distribution, <span class="math inline">\(N(0,\Sigma_\beta)\)</span> denotes the multivariate normal distribution with mean vector 0 and covariance matrix <span class="math inline">\(\Sigma_\beta\)</span> and <span class="math inline">\(T\)</span> is the sample size used for estimation.</p>
-<p>Let <span class="math inline">\(g(\beta) = (g_l(\beta),..., g_m(\beta))&#39;\)</span> be a continuously differentiable function with values in <span class="math inline">\(\mathbb{R}^m\)</span>, and assume that <span class="math inline">\(\partial g_i/\partial
-\beta&#39; = (\partial g_i/\partial \beta_j)\)</span> is nonzero at <span class="math inline">\(\beta\)</span> for <span class="math inline">\(i = 1,\dots, m\)</span>. Then
+<p>Let $g() = (g_1(),…, g_m())’ be a continuously differentiable function with values in <span class="math inline">\(\mathbb{R}^m\)</span>, at the true parameter. Nonzero derivatives are needed for a nondegenerate first-order limit, not for the validity of the displayed possibly degenerate limit. Then
 <span class="math display">\[
 \sqrt{T}(g(\hat\beta)-g(\beta))\overset{d}{\rightarrow}\mathcal{N}\left(0,\frac{\partial g}{\partial \beta&#39;}\Sigma_\beta\frac{\partial g&#39;}{\partial \beta}\right).
 \]</span>
 Using this property, <span class="citation">Lütkepohl (<a href="#ref-Lutkepohl_1990">1990</a>)</span> provides the asymptotic distributions of the <span class="math inline">\(\Psi_j\)</span>’s. The following lines of code can be used to get approximate confidence intervals for IRFs.</p>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="append.html#cb77-1" tabindex="-1"></a>irf.function <span class="ot">&lt;-</span> <span class="cf">function</span>(THETA){</span>
-<span id="cb77-2"><a href="append.html#cb77-2" tabindex="-1"></a>  c <span class="ot">&lt;-</span> THETA[<span class="dv">1</span>]</span>
-<span id="cb77-3"><a href="append.html#cb77-3" tabindex="-1"></a>  phi <span class="ot">&lt;-</span> THETA[<span class="dv">2</span><span class="sc">:</span>(p<span class="sc">+</span><span class="dv">1</span>)]</span>
-<span id="cb77-4"><a href="append.html#cb77-4" tabindex="-1"></a>  <span class="cf">if</span>(q<span class="sc">&gt;</span><span class="dv">0</span>){</span>
-<span id="cb77-5"><a href="append.html#cb77-5" tabindex="-1"></a>    theta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,THETA[(<span class="dv">1</span><span class="sc">+</span>p<span class="sc">+</span><span class="dv">1</span>)<span class="sc">:</span>(<span class="dv">1</span><span class="sc">+</span>p<span class="sc">+</span>q)])</span>
-<span id="cb77-6"><a href="append.html#cb77-6" tabindex="-1"></a>  }<span class="cf">else</span>{theta <span class="ot">&lt;-</span> <span class="dv">1</span>}</span>
-<span id="cb77-7"><a href="append.html#cb77-7" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> THETA[<span class="dv">1</span><span class="sc">+</span>p<span class="sc">+</span>q<span class="sc">+</span><span class="dv">1</span>]</span>
-<span id="cb77-8"><a href="append.html#cb77-8" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">dim</span>(Matrix.of.Exog)[<span class="dv">2</span>] <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb77-9"><a href="append.html#cb77-9" tabindex="-1"></a>  beta <span class="ot">&lt;-</span> THETA[(<span class="dv">1</span><span class="sc">+</span>p<span class="sc">+</span>q<span class="sc">+</span><span class="dv">1</span><span class="sc">+</span><span class="dv">1</span>)<span class="sc">:</span>(<span class="dv">1</span><span class="sc">+</span>p<span class="sc">+</span>q<span class="sc">+</span><span class="dv">1</span><span class="sc">+</span>(r<span class="sc">+</span><span class="dv">1</span>))]</span>
-<span id="cb77-10"><a href="append.html#cb77-10" tabindex="-1"></a>  beta.by.horizon <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">max</span>(vec.lags) <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb77-11"><a href="append.html#cb77-11" tabindex="-1"></a>  beta.by.horizon[vec.lags <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> beta</span>
-<span id="cb77-12"><a href="append.html#cb77-12" tabindex="-1"></a>  </span>
-<span id="cb77-13"><a href="append.html#cb77-13" tabindex="-1"></a>  irf <span class="ot">&lt;-</span> <span class="fu">sim.arma</span>(<span class="dv">0</span>,phi,beta.by.horizon,</span>
-<span id="cb77-14"><a href="append.html#cb77-14" tabindex="-1"></a>                  <span class="at">sigma=</span><span class="fu">sd</span>(USmonthly<span class="sc">$</span>BRW,<span class="at">na.rm=</span><span class="cn">TRUE</span>),<span class="at">T=</span><span class="dv">60</span>,</span>
-<span id="cb77-15"><a href="append.html#cb77-15" tabindex="-1"></a>                  <span class="at">y.0=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="fu">length</span>(x<span class="sc">$</span>phi)),<span class="at">nb.sim=</span><span class="dv">1</span>,<span class="at">make.IRF=</span><span class="dv">1</span>,</span>
-<span id="cb77-16"><a href="append.html#cb77-16" tabindex="-1"></a>                  <span class="at">X=</span><span class="cn">NaN</span>,<span class="at">beta=</span><span class="cn">NaN</span>)</span>
-<span id="cb77-17"><a href="append.html#cb77-17" tabindex="-1"></a>  <span class="fu">return</span>(irf)}</span>
-<span id="cb77-18"><a href="append.html#cb77-18" tabindex="-1"></a>IRF<span class="fl">.0</span> <span class="ot">&lt;-</span> <span class="dv">100</span><span class="sc">*</span><span class="fu">irf.function</span>(x<span class="sc">$</span>THETA)</span>
-<span id="cb77-19"><a href="append.html#cb77-19" tabindex="-1"></a>eps <span class="ot">&lt;-</span> .<span class="dv">00000001</span></span>
-<span id="cb77-20"><a href="append.html#cb77-20" tabindex="-1"></a>d.IRF <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb77-21"><a href="append.html#cb77-21" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(x<span class="sc">$</span>THETA)){</span>
-<span id="cb77-22"><a href="append.html#cb77-22" tabindex="-1"></a>  THETA.i <span class="ot">&lt;-</span> x<span class="sc">$</span>THETA</span>
-<span id="cb77-23"><a href="append.html#cb77-23" tabindex="-1"></a>  THETA.i[i] <span class="ot">&lt;-</span> THETA.i[i] <span class="sc">+</span> eps</span>
-<span id="cb77-24"><a href="append.html#cb77-24" tabindex="-1"></a>  IRF.i <span class="ot">&lt;-</span> <span class="dv">100</span><span class="sc">*</span><span class="fu">irf.function</span>(THETA.i)</span>
-<span id="cb77-25"><a href="append.html#cb77-25" tabindex="-1"></a>  d.IRF <span class="ot">&lt;-</span> <span class="fu">cbind</span>(d.IRF,</span>
-<span id="cb77-26"><a href="append.html#cb77-26" tabindex="-1"></a>                 (IRF.i <span class="sc">-</span> IRF<span class="fl">.0</span>)<span class="sc">/</span>eps)}</span>
-<span id="cb77-27"><a href="append.html#cb77-27" tabindex="-1"></a>mat.var.cov.IRF <span class="ot">&lt;-</span> d.IRF <span class="sc">%*%</span> x<span class="sc">$</span>I <span class="sc">%*%</span> <span class="fu">t</span>(d.IRF)</span></code></pre></div>
-</details>
-<p>A limit of the last two approaches (Monte Carlo and the Delta method) is that they rely on asymptotic results. Boostrapping approaches are more robust in small-sample situations.</p>
+<p>For the scalar ARX multiplier example in Section <a href="Univariate.html#ARMAIRF">2.7</a>, the executed code computes the Jacobian by centered finite differences and uses <span class="math inline">\(G\widehat{\operatorname{Var}}(\hat\beta)G&#39;\)</span>. The covariance already contains the sample-size scaling; it must not be divided by <span class="math inline">\(T\)</span> again. The resulting bands are pointwise, not a simultaneous band for the whole response path.</p>
+<p>A limit of the last two approaches (Monte Carlo and the Delta method) is that they rely on asymptotic results. A bootstrap can improve finite-sample approximations under suitable assumptions, but is not automatically more accurate; near-unit-root dynamics, heteroskedasticity, and weak identification need special treatment.</p>
 </div>
 <div id="Bootstrap" class="section level3 hasAnchor" number="8.5.3">
 <h3><span class="header-section-number">8.5.3</span> Bootstrap<a href="append.html#Bootstrap" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>IRFs’ confidence intervals are intervals where 90% (or 95%, 75%, …) of the IRFs would lie, if we were to repeat the estimation a large number of times in similar conditions (<span class="math inline">\(T\)</span> observations). We obviously cannot do this, because we have only one sample: <span class="math inline">\(\{y_t\}_{t=1,..,T}\)</span>. But we can try to <em>construct</em> such samples.</p>
+<p>A nominal 95% confidence procedure covers the fixed true IRF at a given horizon in approximately 95% of repeated samples under the maintained model. It is not a statement that 95% of true IRFs vary within the observed interval. A residual bootstrap approximates the sampling distribution by generating new samples from the fitted model.</p>
 <p>Bootstrapping consists in:</p>
 <ul>
 <li>re-sampling <span class="math inline">\(N\)</span> times, i.e., constructing <span class="math inline">\(N\)</span> samples of <span class="math inline">\(T\)</span> observations, using the estimated
@@ -910,12 +878,13 @@ VAR coefficients and</li>
 <ol style="list-style-type: decimal">
 <li>Construct a sample
 <span class="math display">\[
-y_t^{(k)}=\widehat{\Phi}_1 y_{t-1}^{(k)} + \dots + \widehat{\Phi}_p y_{t-p}^{(k)} + \hat\varepsilon_t^{(k)},
+y_t^{(k)}=\hat c+\widehat{\Phi}_1 y_{t-1}^{(k)} + \dots + \widehat{\Phi}_p y_{t-p}^{(k)} + \hat\varepsilon_t^{(k)},
 \]</span>
-with <span class="math inline">\(\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}\)</span>, where <span class="math inline">\(\{s_1^{(k)},..,s_T^{(k)}\}\)</span> is a random set from <span class="math inline">\(\{1,..,T\}^T\)</span>.</li>
-<li>Re-estimate the SVAR and compute the IRFs <span class="math inline">\(\{\widehat{\Psi}_j\}^{(k)}\)</span>.</li>
+with <span class="math inline">\(\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}\)</span> (center the residual vectors before resampling), where <span class="math inline">\(\{s_1^{(k)},..,s_T^{(k)}\}\)</span> is a random set from <span class="math inline">\(\{1,..,T\}^T\)</span>.
+Initialize each generated sample using specified presample values or a justified burn-in. Resample entire residual vectors jointly, preserving contemporaneous dependence. Independent residual resampling assumes serially independent innovations; a wild or dependent bootstrap is needed under appropriate heteroskedastic or dependent alternatives.</li>
+<li>Re-estimate the SVAR, reapply identification and column-sign normalizations, and compute the IRFs <span class="math inline">\(\{\widehat{\Psi}_j\}^{(k)}\)</span>.</li>
 </ol>
-<p>Perform <span class="math inline">\(N\)</span> replications and report the median impulse response (and its confidence intervals).</p>
+<p>Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.</p>
 </div>
 </div>
 <div id="statistical-tables" class="section level2 hasAnchor" number="8.6">

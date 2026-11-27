@@ -9,20 +9,20 @@ output:
 
 A time series is a sequence of random variables indexed by time, $\{y_t\}_{t\in\mathbb{Z}}$. The process may be scalar or vector-valued; in this chapter, $y_t$ is scalar. In applications, we observe only a finite sample, typically $\{y_1,\dots,y_T\}$.
 
-Let $\mathcal{I}_t$ denote the information available at date $t$, including observations dated $t$ and earlier, and write $\mathbb{E}_t(\cdot)=\mathbb{E}(\cdot\mid\mathcal{I}_t)$. Time-series models are commonly expressed in terms of **shocks**, denoted by $\varepsilon_t$. These disturbances are usually centered at zero. The restrictions imposed on them determine whether they are merely serially uncorrelated or genuinely unpredictable from past information.
+Let $\mathcal{I}_t$ denote the information available at date $t$, including observations dated $t$ and earlier, with $\mathcal I_{t-1}\subseteq\mathcal I_t$, and write $\mathbb{E}_t(\cdot)=\mathbb{E}(\cdot\mid\mathcal{I}_t)$. Time-series models are commonly expressed in terms of **shocks**, denoted by $\varepsilon_t$. These disturbances are usually centered at zero. The restrictions imposed on them determine whether they are merely serially uncorrelated or genuinely unpredictable from past information.
 
 :::{.definition #whitenoise name="White noise"}
 The process $\{\varepsilon_t\}_{t\in\mathbb{Z}}$ is a white noise if, for every $t$:
 
 a. $\mathbb{E}(\varepsilon_t)=0$,
-b. $\mathbb{E}(\varepsilon_t^2)=\sigma^2<\infty$,
+b. $\mathbb{E}(\varepsilon_t^2)=\sigma^2\in(0,\infty)$ (except when a degenerate innovation is explicitly allowed),
 c. for all $s\ne t$, $\mathbb{E}(\varepsilon_t \varepsilon_s)=0$.
 :::
 
 White noise imposes zero serial correlation, but not necessarily serial independence. A different and important notion is that of a martingale difference sequence.
 
 :::{.definition #MDS name="Martingale Difference Sequence"}
-The process $\{\varepsilon_t\}_{t\in\mathbb{Z}}$ is a martingale difference sequence (MDS) with respect to $\{\mathcal{I}_t\}$ if $\mathbb{E}(|\varepsilon_t|)<\infty$ and, for every $t$,
+The process $\{\varepsilon_t\}_{t\in\mathbb{Z}}$ is a martingale difference sequence (MDS) with respect to $\{\mathcal{I}_t\}$ if it is adapted ($\varepsilon_t$ is $\mathcal I_t$-measurable), $\mathbb{E}(|\varepsilon_t|)<\infty$, and, for every $t$,
 $$
 \mathbb{E}_{t-1}(\varepsilon_t)=0.
 $$
@@ -31,27 +31,31 @@ $$
 Thus, an MDS is unpredictable from past information. In particular, if $y_t$ is a martingale, then $y_t-y_{t-1}$ is an MDS.
 
 :::{.example #ARCH name="ARCH process"}
-The ARCH process studied in Section \@ref(ARCHGARCH) has innovations that are both white noise and an MDS, but are not i.i.d.:
+The strictly stationary ARCH process studied in Section \@ref(ARCHGARCH) has innovations that are both white noise and an MDS, but are not i.i.d.:
 $$
 \varepsilon_{t} = \sigma_t \times z_{t},
 $$
-where $z_t \sim i.i.d.\,\mathcal{N}(0,1)$ and $\sigma_t^2 = w + \alpha \varepsilon_{t-1}^2$ (with $w>0$ and $0 \leq \alpha <1$).
+where $z_t \sim i.i.d.\,\mathcal{N}(0,1)$ and $\sigma_t^2 = w + \alpha \varepsilon_{t-1}^2$ (with $w>0$ and $0 < \alpha <1$).
 
-```{r simulGARCHointro, fig.cap="Simulated ARCH(1) innovation $\\varepsilon_t=\\sigma_tz_t$ with $z_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$ and $\\sigma_t^2=1+0.98\\varepsilon_{t-1}^2$. The sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r simulGARCHointro, fig.cap="Simulated ARCH(1) innovation $\\varepsilon_t=\\sigma_tz_t$ with $z_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$ and $\\sigma_t^2=1+0.98\\varepsilon_{t-1}^2$. After discarding 5,000 initialization observations, the sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
 set.seed(101)
 T <- 500
+burn.in <- 5000
 w <- 1; alpha <- .98
 all_epsilon <- NULL; epsilon_1 <- 0
-for(t in 1:T){
+for(t in 1:(T + burn.in)){
   sigma <- sqrt(w + alpha * epsilon_1^2)
   epsilon <- sigma * rnorm(1)
   all_epsilon <- c(all_epsilon,epsilon)
   epsilon_1 <- epsilon
 }
+all_epsilon <- tail(all_epsilon,T)
 par(plt=c(.15,.95,.1,.95))
 plot(all_epsilon,type="l",lwd=2,
      ylab=expression(epsilon[t]),xlab="")
 ```
+
+The stationary solution has $\mathbb E(\varepsilon_t^2)=w/(1-\alpha)$. At $\alpha=0$ it is i.i.d.; for Gaussian shocks its fourth moment is finite only if $3\alpha^2<1$. The simulation uses a burn-in to approximate the stationary law.
 
 :::
 
@@ -70,7 +74,7 @@ Hence, $\varepsilon_t$ is white noise but not an MDS with respect to $\{\mathcal
 :::
 
 
-Unless stated otherwise, the shocks used below will be **strong white noise**: they are white noise and serially independent. Independence implies
+Unless stated otherwise, the shocks used below will be **strong white noise**: they are i.i.d. with zero mean and finite positive variance. Independence implies
 $$
 \mathbb{E}(\varepsilon_t\mid\varepsilon_{t-1},\varepsilon_{t-2},\dots)
 =\mathbb{E}(\varepsilon_t)=0,
@@ -113,7 +117,7 @@ $$
 y_{t+1}=(1-\phi)m+\phi y_t+\varepsilon_{t+1},
 \qquad |\phi|<1,
 $$
-where $\varepsilon_{t+1}$ has mean zero and variance $\sigma^2$. Its unconditional moments are
+where the innovations are i.i.d. with mean zero and variance $\sigma^2$, independent of $\mathcal I_t$, and the causal solution is initialized in its stationary distribution. Its unconditional moments are
 $$
 \mathbb{E}(y_t)=m
 \qquad\mbox{and}\qquad
@@ -140,7 +144,7 @@ A positive value means that observations $j$ periods apart tend to deviate from 
 In particular, note that $\gamma_{0,t} = \mathbb{V}ar(y_t)$.
 
 :::{.definition #covstat name="Covariance stationarity"}
-The process $y_t$ is covariance stationary ---or weakly stationary--- if its mean is finite and constant and if its autocovariances depend on the lag $j$, but not on the calendar date $t$. That is, for all $t$ and $j$,
+The process $y_t$ is covariance stationary ---or weakly stationary--- if its second moments are finite, its mean is constant, and its autocovariances depend on the lag $j$, but not on the calendar date $t$. That is, for all $t$ and $j$,
 $$
 \mathbb{E}(y_t) = \mu \quad \mbox{and} \quad \mathbb{E}\{(y_t - \mu)(y_{t-j} - \mu)\} = \gamma_j.
 $$
@@ -178,7 +182,7 @@ $$
 
 
 :::{.definition #autocor name="Autocorrelation"}
-The $j^{th}$ autocorrelation of a covariance-stationary process is
+For $\gamma_0>0$, the $j^{th}$ autocorrelation of a covariance-stationary process is
 $$
 \rho_j = \frac{\gamma_j}{\gamma_0}.
 $$
@@ -199,7 +203,7 @@ plot(data$year,data$growth,type="l",xlab="",ylab="",lwd=2)
 abline(h=mean(data$growth,na.rm = TRUE),col="grey45",lty=2,xlab="",ylab="")
 ```
 
-Figure \@ref(fig:autocov2) relates current GDP growth to its own lagged values. In panel (a), each point has coordinates $(y_{t-1},y_t)$. The slope of the OLS line is $\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})$. Under covariance stationarity, it estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation.
+Figure \@ref(fig:autocov2) relates current GDP growth to its own lagged values. In panel (a), each point has coordinates $(y_{t-1},y_t)$. The slope of the OLS line is $\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})$. Under covariance stationarity and ergodicity for the required sample moments, it consistently estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation. These plots do not establish that the historical series is stationary.
 
 
 ```{r autocov2, echo=FALSE, fig.cap="Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\\hat{\\gamma}_j/\\widehat{\\mathbb{V}ar}(y_t)$, where hats denote sample moments.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
@@ -228,7 +232,7 @@ Suppose that $y_t$ is covariance stationary, its autocovariances are absolutely 
 $$
 \sum_{j=-\infty}^{+\infty}|\gamma_j|<\infty,
 $$
-and the process satisfies regularity conditions ensuring a CLT, such as appropriate mixing and moment conditions. Then
+Then the first two conclusions below hold. For the distributional conclusion, assume additionally strict stationarity and a dependence condition implying a CLT. One concrete sufficient condition is: for some $\delta>0$, $\mathbb E|y_t|^{2+\delta}<\infty$ and the strong-mixing coefficients $\alpha(j)$ satisfy $\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}<\infty$; see [Shalizi, Theorem 355](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf). Under these additional conditions,
 \begin{eqnarray}
 \bar{y}_T \overset{m.s.}{\rightarrow} \mu &=& \mathbb{E}(y_t) (\#eq:TCL20)\\
 \mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] &=& \sum_{j=-\infty}^{+\infty} \gamma_j (\#eq:TCL2)\\
@@ -266,7 +270,7 @@ A truncated estimator of $S$ is then
 \begin{equation}
 \hat\gamma_0 + 2 \sum_{\nu=1}^{q} \hat\gamma_\nu, (\#eq:covSmplMean)
 \end{equation}
-where the truncation lag $q$ may increase slowly with the sample size.
+where the truncation lag $q$ may increase slowly with the sample size. A fixed $q$ estimates only a truncated covariance sum. Consistency for the full long-run variance requires suitable moment and dependence conditions as well as bandwidth restrictions (typically $q_T\to\infty$ and $q_T/T\to0$); bandwidth growth alone is insufficient.
 
 In finite samples, however, the estimate in Eq. \@ref(eq:covSmplMean) can be negative. The @Newey_West_1987 estimator avoids this problem by applying Bartlett weights:
 \begin{equation}

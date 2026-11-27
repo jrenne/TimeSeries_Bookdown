@@ -1,0 +1,170 @@
+RELECTURE SCIENTIFIQUE — COURS DE MACROÉCONOMÉTRIE
+Date : 27 novembre 2026
+Base examinée : efed34df526188fcf06480f9fc07ef4fba68fefc
+Périmètre : TimeSeries_Bookdown uniquement.
+
+COUVERTURE
+Lecture des sept chapitres de cours et de l’annexe, des énoncés, hypothèses,
+démonstrations, interprétations, blocs R et 29 exercices. Les 29 corrigés ont été
+examinés séparément dans le dossier privé de l’enseignant. L’audit comprend
+76 points de contrôle regroupant erreurs, hypothèses manquantes et précisions
+d’interprétation ; ce nombre ne doit pas être lu comme 76 erreurs distinctes.
+
+1. BASES ET CONVERGENCES
+Définition d’une différence de martingale : adaptation et filtration explicites.
+Bruit blanc fort défini comme i.i.d. La simulation ARCH utilise une période
+initiale éliminée et distingue variance et quatrième moment. Les moments
+conditionnels AR supposent des innovations indépendantes du passé.
+Le TCL distingue sommabilité des autocovariances et conditions supplémentaires
+de dépendance/moments. Un exemple de conditions de mélange suffisantes est
+donné. La croissance de la fenêtre HAC ne suffit pas à elle seule.
+
+2. PROCESSUS UNIVARIÉS ET ESTIMATION
+Les critères de stabilité ARMA sont formulés pour les polynômes réduits sans
+facteur commun. Un contre-exemple montre pourquoi cette précision est requise.
+Invertibilité stable, innovations fondamentales et cas des racines MA sur le
+cercle unité sont distingués. La composante déterministe de Wold et le cas de
+variance d’innovation nulle sont précisés. Une réponse à une innovation réduite
+n’identifie pas automatiquement un effet causal économique.
+La variance conditionnelle ML d’un AR(p) utilise T-p observations. Les vecteurs
+de régresseurs, transpositions et indices des sommes sont harmonisés. Les
+preuves asymptotiques utilisent un TCL de différences de martingale ; une
+absence d’autocorrélation ne suffit pas. Les arguments sur le biais fini et la
+convergence des espérances sont corrigés.
+CSS, vraisemblance exacte, initialisation et équivalence asymptotique sont
+séparés. Dans arima, « intercept » est la moyenne, et non la constante dynamique.
+La proposition de sélection d’ordre est limitée à une famille finie régulière
+contenant le vrai modèle ; la preuve n’invoque plus une loi chi-deux exacte.
+La sélection AIC vérifie la convergence et utilise un échantillon commun.
+
+3. MODÈLES MULTIVARIÉS ET IDENTIFICATION
+Innovations structurelles : moyenne nulle, covariance identité, indépendance
+sérielle et covariance réduite définie positive. La confusion entre corrélation
+contemporaine et corrélation sérielle est supprimée. La convention de signe MA
+est uniforme, y compris dans l’interface IdSS utilisée par l’exemple.
+Sommabilité quadratique et absolue sont distinguées. Les autocovariances
+matricielles à retards opposés sont transposées ; la matrice Q est corrigée.
+Les formules de ML conditionnel, dimensions et diviseurs de covariance sont
+corrigés. La loi jointe des estimateurs de coefficients et de covariance est
+explicitement gaussienne : son ancienne formulation était trop générale.
+Les tests LR et de Granger sont asymptotiques, évalués avec des observations
+comparables et les hypothèses adéquates. La causalité de Granger reste une
+notion prédictive relative à l’information retenue.
+Les effets de long terme incluent la réponse contemporaine. Les matrices de
+sélection du compagnon sont explicites. L’identification Blanchard–Quah est
+calculée par une factorisation exacte, avec contrôles numériques des deux
+restrictions et normalisation des signes. Les parts FEVD sont définies variable
+par variable et pour l’ensemble des innovations futures de chaque type.
+
+4. PRÉVISIONS ET EXEMPLES ÉCONOMIQUES
+La prévision optimale dépend de la perte : moyenne conditionnelle pour la perte
+quadratique. Les hypothèses qui permettent d’assimiler projection linéaire,
+espérance conditionnelle et variance conditionnelle sont explicitées.
+Les logarithmes ne garantissent pas la stationnarité. La comparaison de modèles
+imbriqués par DM et la distinction entre évaluation en temps réel et pseudo
+hors échantillon sont précisées. Une non-réjection ne prouve pas l’égalité.
+« Freezing-degree-days » est une somme de degrés-jours, pas un nombre de jours.
+Les réponses aux chocs BRW utilisent une estimation ARX alignée, une covariance
+HAC et une dérivée numérique centrée. Les bandes sont ponctuelles, nominales à
+95 %, pour un choc d’un écart-type de la série mensuelle observée. Elles ne
+constituent pas une preuve d’exogénéité ou une bande simultanée de trajectoire.
+
+5. NON-STATIONNARITÉ ET COINTÉGRATION
+Une marche aléatoire initialisée avec variance finie a des moments à chaque
+date ; sa variance croît avec le temps. L’argument qui concluait à l’absence de
+tous moments a été remplacé. Les conditions initiales et termes déterministes
+requis pour les limites Dickey–Fuller sont explicités.
+Phillips–Perron : correction des puissances et facteurs dans la statistique de
+coefficient et dans le dénominateur de la limite de la statistique t.
+KPSS : rétablissement des carrés dans les deux fonctionnelles limites et
+correction du pont brownien dans le cas avec tendance.
+Cointégration : écart-type de long terme au lieu de variance, TCL fonctionnel
+au lieu d’un TCL seulement ponctuel, conditions de la décomposition permanente
+et transitoire, indépendance pour l’intégrale croisée simplifiée. Le rang de
+cointégration exige les conditions de représentation I(1), pas seulement une
+inclusion d’espaces. Le signe du coefficient d’ajustement empirique est -B,
+selon la convention du chapitre. La superconsistance seule ne valide pas tous
+les tests de seconde étape.
+
+6. ARCH/GARCH ET ANNEXE
+Le chapitre part désormais de la représentation multiplicative qui garantit
+la positivité. L’erreur sur le processus des carrés est une différence de
+martingale, mais n’est pas nécessairement de variance finie. Variance des
+rendements, quatrième moment et stationnarité stricte sont distingués.
+L’exemple minimise bien la log-vraisemblance négative renvoyée par IdSS. Des
+paramètres transformés imposent positivité et somme des persistances inférieure
+à un. L’optimiseur doit converger ; les erreurs-types sont des erreurs-types
+sandwich de quasi-vraisemblance, sous les hypothèses de validité indiquées.
+Les bandes de rendements ne sont plus appelées intervalles de confiance de
+volatilité. Le test ARCH emploie le nombre effectif d’observations.
+L’annexe corrige notamment semi-définie/définie positive en ACP, la dérivée d’une
+forme quadratique générale, les conditions des inverses, l’existence de la
+moyenne de Student, le reste de Taylor dans la preuve du TCL et la dérivée de
+la vraisemblance VAR par rapport à la matrice de précision. La définition de
+couverture d’un intervalle et l’algorithme bootstrap sont précisés.
+
+7. EXERCICES ET CONFIDENTIALITÉ
+Les 29 paires énoncé/corrigé ont été relues et les calculs analytiques vérifiés.
+Des énoncés précisent les innovations non dégénérées, le caractère causal, les
+conditions initiales, l’information de prévision et les conditions du TCL.
+L’exercice de représentation MA/Wold distingue désormais les deux notions.
+L’exercice de fréquence périodique traite l’identification et les vitesses de
+convergence différentes. La variance d’une intervention initialisée à zéro est
+corrigée dans le corrigé privé. Les restrictions récursives sont accompagnées
+des conditions de covariance et de normalisation nécessaires.
+Les réponses et contrôles chiffrés des exercices restent dans le dossier privé.
+
+VALIDATION
+Les contrôles publics scripts/check-science.R vérifient les signes VARMA,
+les récurrences de réponses avec matrices non commutatives, l’orientation des
+autocovariances, les effets cumulés, la FEVD, la paramétrisation de variance
+IdSS et le pont KPSS par comparaison à une projection numérique indépendante.
+Les exemples sont réexécutés lors des compilations HTML et PDF. Des contrôles
+supplémentaires de calculs d’exercices sont conservés dans le dossier privé.
+Les dépendances enregistrées restent celles du cours : aucune mise à jour des
+packages des autres cours n’est requise par cette révision.
+
+PORTÉE DES CONCLUSIONS
+Les résultats sont présentés sous leurs hypothèses. Les applications empiriques
+illustrent des modèles maintenus ; leur compilation et leur cohérence interne
+n’établissent ni la vérité du modèle ni l’identification économique des chocs.
+Cette relecture systématique ne constitue pas une garantie d’absence absolue
+d’erreur scientifique.
+
+RÉFÉRENCES DE CONTRÔLE
+
+https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf
+Theorem 355: strongly mixing CLT with 2+delta moments and summable alpha^(delta/(2+delta)).
+
+https://www.stat.berkeley.edu/~bartlett/courses/153-fall2010/lectures/6.pdf
+Causal/stationary/invertible ARMA criteria and parameter cancellation; distinguish noncausal stationary solutions.
+
+https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf
+Primary GARCH stationary variance and parameter conditions.
+
+https://search.r-project.org/CRAN/refmans/AER/html/FrozenJuice.html
+FrozenJuice variables and degree-day units; price/ppi transformation and HAC examples.
+
+https://www.federalreserve.gov/econres/feds/a-unified-measure-of-fed-monetary-policy-shocks.htm
+BRW shock data and interpretation; follow definitions TXT and original paper.
+
+https://www.stat.berkeley.edu/~bartlett/courses/fall2007/lectures/17.pdf
+Wold decomposition and deterministic versus nondeterministic components
+
+https://users.ssc.wisc.edu/~behansen/718/PhillipsPerron1988.pdf
+Primary Phillips–Perron statistics and limiting distributions
+
+https://doi.org/10.1016/0304-4076(92)90104-Y
+Original KPSS paper: squared Brownian bridge functionals
+
+https://users.ssc.wisc.edu/~behansen/718/EngleGranger1987.pdf
+Cointegration representation, two-step estimation and residual tests
+
+https://doi.org/10.1080/07350015.2014.983236
+Diebold on the scope of predictive accuracy tests and model comparisons
+
+https://www.nber.org/papers/t0055
+Newey–West PSD covariance estimator and consistency conditions
+
+https://stat.ethz.ch/R-manual/R-devel/library/stats/html/arima.html
+Official arima documentation, intercept/mean and exact/CSS likelihood conventions

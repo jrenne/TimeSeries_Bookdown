@@ -8,7 +8,7 @@ related: "ARsection"
 
 ## Statement
 
-Let $\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)$ and
+Let $\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)$, $\sigma^2>0$, and
 $$
 (1-0.5L^2)x_t=0.1+0.5x_{t-1}+\varepsilon_t,
 $$
@@ -18,6 +18,8 @@ $$
 $$
 z_t+0.8z_{t-1}=(1+L+L^2)\varepsilon_t.
 $$
+
+Consider causal solutions; use the stationary initialization whenever a stable solution exists.
 
 State whether each assertion is true or false and justify your answer.
 

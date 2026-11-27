@@ -10,6 +10,8 @@ related: "Intro"
 
 A covariance-stationary process has $\gamma_0=4$, $\gamma_1=3$, $\gamma_2=1$, and $\sum_{h=3}^{\infty}\gamma_h=2$. Let $\bar y_T=T^{-1}\sum_{t=1}^T y_t$ and $\mathbb E(y_t)=\mu$.
 
+For the Gaussian approximation and confidence interval, additionally assume a CLT with the stated long-run variance; covariance stationarity alone is insufficient. Assume the autocovariances are absolutely summable.
+
 State whether each assertion is true or false and justify your answer.
 
 1. $\mathbb{V}ar(y_t+y_{t-1})=14$.

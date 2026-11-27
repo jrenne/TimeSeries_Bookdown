@@ -18,6 +18,8 @@ jobs:
         run: Rscript --vanilla scripts/setup.R
       - name: Verify companion package and integrity guard
         run: Rscript --vanilla scripts/check-companion.R
+      - name: Check scientific numerical identities
+        run: Rscript --vanilla scripts/check-science.R
       - name: Rebuild HTML and PDF
         run: Rscript --vanilla scripts/build.R all
       - uses: actions/upload-artifact@v4

@@ -1,6 +1,6 @@
 # Forecasting {#forecasting}
 
-Forecasting has always been an important part of the time series field (@DEGOOIJER2006443). Macroeconomic forecasts are done in many places: Public Administration (notably Treasuries), Central Banks, International Institutions (e.g. IMF, OECD), banks, big firms. These institutions are interested in the **point estimates** ($\sim$ most likely value) of the variable of interest. They also sometimes need to measure the **uncertainty** ($\sim$ dispersion of likely outcomes) associated to the point estimates.[^FootnoteFamChart]
+Forecasting has always been an important part of the time series field (@DEGOOIJER2006443). Macroeconomic forecasts are done in many places: Public Administration (notably Treasuries), Central Banks, International Institutions (e.g. IMF, OECD), banks, big firms. These institutions are interested in the **point forecasts** (a single predicted value, chosen according to a loss function) of the variable of interest. They also sometimes need to measure the **uncertainty** ($\sim$ dispersion of likely outcomes) associated to the point estimates.[^FootnoteFamChart]
 
 [^FootnoteFamChart]: In its inflation report, the Bank of England displays charts showing the conditional distribution of future inflation, called fan charts. This fan charts show the uncertainty associated with future inflation. See  [this page](https://www.bankofengland.co.uk/quarterly-bulletin/1998/q1/the-inflation-report-projections-understanding-the-fan-chart).
 
@@ -21,14 +21,14 @@ $$
 where $y^*_{t+1}$ is the forecast of $y_{t+1}$ (function of $x_t$).
 
 :::{.proposition #smallestMSE name="Smallest MSE"}
-The smallest MSE is obtained with the expectation of $y_{t+1}$ conditional on $x_t$.
+If $\mathbb E(y_{t+1}^2)<\infty$, the conditional mean $\mathbb E(y_{t+1}\mid x_t)$ uniquely minimizes MSE, up to almost-sure equality, among square-integrable forecasts measurable with respect to $x_t$. Under absolute-error loss the optimum is a conditional median; the mean need not be the most likely outcome.
 :::
 :::{.proof}
 See Appendix \@ref(AppendixProof).
 :::
 
 :::{.proposition #smallestMSElinear names="Smallest MSE for linear forecasts"}
-Among the class of linear forecasts, the smallest MSE is obtained with the linear projection of $y_{t+1}$ on $x_t$.
+Assume finite second moments for $y_{t+1}$ and $x_t$. Include a constant in $x_t$ when affine forecasts are desired. Among the class of linear forecasts, the smallest MSE is obtained with the linear projection of $y_{t+1}$ on $x_t$.
 This projection, denoted by $\hat{P}(y_{t+1}|x_t):=\boldsymbol\alpha'x_t$, satisfies:
 \begin{equation}
 \mathbb{E}\left( [y_{t+1} - \boldsymbol\alpha'x_t]x_t \right)=\bv{0}.(\#eq:proj)
@@ -37,12 +37,12 @@ This projection, denoted by $\hat{P}(y_{t+1}|x_t):=\boldsymbol\alpha'x_t$, satis
 :::{.proof}
 Consider the function $f:$ $\boldsymbol\alpha \rightarrow \mathbb{E}\left( [y_{t+1} - \boldsymbol\alpha'x_t]^2 \right)$. We have:
 $$
-f(\boldsymbol\alpha) = \mathbb{E}\left( y_{t+1}^2 - 2 y_t x_t'\boldsymbol\alpha + \boldsymbol\alpha'x_t x_t'\boldsymbol\alpha] \right).
+f(\boldsymbol\alpha) = \mathbb{E}\left( y_{t+1}^2 - 2 y_{t+1} x_t'\boldsymbol\alpha + \boldsymbol\alpha'x_t x_t'\boldsymbol\alpha \right).
 $$
 We have $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha = \mathbb{E}(-2 y_{t+1} x_t + 2 x_t x_t'\boldsymbol\alpha)$. The function is minimised for $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha =0$.
 :::
 
-Eq. \@ref(eq:proj) implies that $\mathbb{E}\left( y_{t+1}x_t \right)=\mathbb{E}\left(x_tx_t' \right)\boldsymbol\alpha$. (Note that $x_t x_t'\boldsymbol\alpha=x_t (x_t'\boldsymbol\alpha)=(\boldsymbol\alpha'x_t) x_t'$.)
+Eq. \@ref(eq:proj) implies that $\mathbb{E}\left( y_{t+1}x_t \right)=\mathbb{E}\left(x_tx_t' \right)\boldsymbol\alpha$. (Note that $x_t x_t'\boldsymbol\alpha=x_t (x_t'\boldsymbol\alpha)=(\boldsymbol\alpha'x_t) x_t$.)
 
 Hence, if $\mathbb{E}\left(x_tx_t' \right)$ is nonsingular,
 \begin{equation}
@@ -56,7 +56,7 @@ $$
 
 Consider the regression $y_{t+1} = \boldsymbol\beta'\bv{x}_t + \varepsilon_{t+1}$. The OLS estimate is:
 $$
-\bv{b} = \left[ \underbrace{ \frac{1}{T} \sum_{i=1}^T \bv{x}_t\bv{x}_t'}_{\bv{m}_1} \right]^{-1}\left[  \underbrace{ \frac{1}{T} \sum_{i=1}^T \bv{x}_t'y_{t+1}}_{\bv{m}_2} \right].
+\bv{b} = \left[ \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t\bv{x}_t'}_{\bv{m}_1} \right]^{-1}\left[  \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t y_{t+1}}_{\bv{m}_2} \right].
 $$
 If $\{x_t,y_t\}$ is covariance-stationary and ergodic for the second moments then the sample moments ($\bv{m}_1$ and $\bv{m}_2$) converges in probability to the associated population moments and $\bv{b} \overset{p}{\rightarrow} \boldsymbol\alpha$ (where $\boldsymbol\alpha$ is defined in Eq. \@ref(eq:linproj)).
 
@@ -66,7 +66,7 @@ Consider the MA(q) process:
 $$
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q},
 $$
-where $\{\varepsilon_t\}$ is a white noise sequence (Def. \@ref(def:whitenoise)).
+where the innovations are i.i.d. with zero mean and variance $\sigma^2$, independent of past information. Parameters are treated as known.
 
 We have:^[The present reasoning relies on the assumption that the $\varepsilon_t$'s are observed. But this is generally not the case in practice, where the $\varepsilon_t$'s generally have to be estimated.]
 \begin{eqnarray*}
@@ -80,7 +80,7 @@ We have:^[The present reasoning relies on the assumption that the $\varepsilon_t
 \end{eqnarray*}
 and
 \begin{eqnarray*}
-&&\mathbb{V}ar(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)= \mathbb{E}\left( [y_{t+h} - \mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)]^2 \right) =\\
+&&\mathbb{V}ar(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)= \mathbb{E}\left( [y_{t+h} - \mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)]^2\mid\varepsilon_t,\varepsilon_{t-1},\dots \right) =\\
 &&\left\{
 \begin{array}{lll}
 \sigma^2(1+\theta_1^2+\dots+\theta_{h-1}^2) \quad &for& \quad h \in [1,q]\\
@@ -96,7 +96,7 @@ and
 $$
 y_t = c + \phi_1 y_{t-1} + \phi_2 y_{t-2} + \dots + \phi_p y_{t-p} + \varepsilon_t,
 $$
-where $\{\varepsilon_t\}$ is a white noise sequence (Def. \@ref(def:whitenoise)).
+where the innovations are i.i.d. with zero mean and variance $\sigma^2$, independent of past information. Parameters are treated as known.
 
 Using the notation of Eq. \@ref(eq:F), we have:
 $$
@@ -104,7 +104,7 @@ $$
 $$
 with $\boldsymbol\mu = [\mu,\dots,\mu]'$ ($\mu$ is defined in Eq. \@ref(eq:EAR)). Hence:
 $$
-\bv{y}_{t+h} - \boldsymbol\mu = \boldsymbol\xi_{t+h} + F \boldsymbol\xi_{t+h-1} + \dots + F^{h-1} \boldsymbol\xi_{t+1} + F^h (\bv{y}_{t}- \mu).
+\bv{y}_{t+h} - \boldsymbol\mu = \boldsymbol\xi_{t+h} + F \boldsymbol\xi_{t+h-1} + \dots + F^{h-1} \boldsymbol\xi_{t+1} + F^h (\bv{y}_{t}- \boldsymbol\mu).
 $$
 Therefore:
 \begin{eqnarray*}
@@ -124,7 +124,7 @@ $$
 
 Alternative approach: Taking the (conditional) expectations of both sides of
 $$
-y_{t+h} - \mu = \phi_1 (y_{t+h-1} - \mu) + \phi_2 (y_{t+h-2} - \mu) + \dots + \phi_p (y_{t-p} - \mu) + \varepsilon_{t+h},
+y_{t+h} - \mu = \phi_1 (y_{t+h-1} - \mu) + \phi_2 (y_{t+h-2} - \mu) + \dots + \phi_p (y_{t+h-p} - \mu) + \varepsilon_{t+h},
 $$
 we obtain:
 \begin{eqnarray*}
@@ -144,7 +144,7 @@ Consider the process:
 \begin{equation}
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q},(\#eq:armaForecast)
 \end{equation}
-where $\{\varepsilon_t\}$ is a white noise sequence (Def. \@ref(def:whitenoise)). We assume that the MA part of the process is invertible (see Eq. \@ref(eq:invertible)), which implies that the information contained in $\{y_{t},y_{t-1},y_{t-2},\dots\}$ is identical to that in $\{\varepsilon_{t},\varepsilon_{t-1},\varepsilon_{t-2},\dots\}$.
+where the innovations are i.i.d. with zero mean and variance $\sigma^2$, independent of past information. Parameters are treated as known. We assume the causal stationary solution (stable AR polynomial) and that the MA part is invertible (see Eq. \@ref(eq:invertible)), which implies that the information contained in $\{y_{t},y_{t-1},y_{t-2},\dots\}$ is identical to that in $\{\varepsilon_{t},\varepsilon_{t-1},\varepsilon_{t-2},\dots\}$.
 
 While one could use a recursive algorithm to compute the conditional mean (as in Example \@ref(exm:fcstARp)), it is convenient to employ the Wold decomposition of this process (see Theorem \@ref(thm:Wold) and Prop. \@ref(prp:computPsi) for the computation of the $\psi_i$'s in the context of ARMA processes):
 <!-- We have: -->
@@ -181,7 +181,7 @@ $$
 
 How to use the previous formulas in practice?
 
-One has first to select a specification and to estimate the model.
+One first selects a specification and estimates its parameters. The preceding formulas assume the infinite past or known innovation histories. In practice, innovations are filtered from a finite sample, and plug-in prediction variances omit parameter-estimation uncertainty. For merely weak white noise, the same recursions describe best linear projections and unconditional linear forecast-error variances, not necessarily conditional expectations or conditional variances. Gaussian innovations justify Gaussian prediction intervals; non-Gaussian innovations need their own forecast-error distribution.
 Two methods to determine relevant specifications:
 
 a. Information criteria (see Definition \@ref(def:infocriteria)).
@@ -189,7 +189,7 @@ b. Box-Jenkins approach.
 
 @boxjen76 have proposed an approach that is now widely used.
 
-1. Data transformation. The data should be transformed to "make them stationary". To do so, one can e.g. take logarithms, take changes in the considered series, remove (deterministic) trends.
+1. Data transformation. Choose transformations justified by the data and the model. Logarithms can stabilize variance but do not generally remove a trend. Remove a deterministic trend for a trend-stationary series, or difference a unit-root series; unnecessary differencing can introduce an MA unit root. Choose transformations and model orders using the training sample.
 2. Select $p$ and $q$. This can be based on the PACF approach (see Section \@ref(PACFapproach)), or on selection criteria (see Definition \@ref(def:infocriteria)).
 3. Estimate the model parameters. See Section \@ref(estimARMA).
 4. Check that the estimated model is consistent with the data. See below.
@@ -247,7 +247,7 @@ b. Box-Jenkins approach.
 
 **Assessing the performances of a forecasting model**
 
-Once one has fitted a model on a given dataset (of length $T$, say), one compute MSE (mean square errors) to evaluate the performance of the model. But this MSE is the **in-sample** one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates mechanically reduces the MSE. That is, even if additional data are irrelevant, the $R^2$ of the regression increases. Adding irrelevant variables increases the (in-sample) $R^2$ but is bound to increase the **out-of-sample** MSE.
+Once one has fitted a model on a given dataset (of length $T$, say), one compute MSE (mean square errors) to evaluate the performance of the model. But this MSE is the **in-sample** one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary $R^2$ cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.
 
 Therefore, it is important to analyse **out-of-sample** performances of the forecasting model:
 
@@ -256,16 +256,18 @@ b. Use the remaining available periods ($T^*+1,\dots,T$) to compute **out-of-sam
 
 **Diebold-Mariano test**
 
+This test compares forecast losses under an appropriate sampling scheme. When estimated models are nested, the loss differential can have a degenerate limit under the null, and conventional DM critical values need not be valid. See [Diebold (2015)](https://doi.org/10.1080/07350015.2014.983236).
+
 How to compare different forecasting approaches? @Diebold_Mariano_1995 have proposed a simple test to address this question.
 
 Assume that you want to compare approaches A and B. You have historical data sets and you have implemented both approaches in the past, providing you with two sets of forecasting errors: $\{e^{A}_t\}_{t=1,\dots,T}$ and $\{e^{B}_t\}_{t=1,\dots,T}$.
 
 It may be the case that your forecasts serve a specific purpose and that, for instance, you dislike positive forecasting errors and you care less about negative errors. We assume you are able to formalise this by means of a **loss function $L(e)$**. For instance:
 
-* If you dislike large positive errors, you may set $L(e)=\exp(e)$.
+* If you dislike large positive errors, you may set $L(e)=\exp(ae)-ae-1$ with $a>0$ (LINEX loss, provided the required moments exist).
 * If you are concerned about both positive and negative errors (indifferently), you may set $L(e)=e^2$ (standard approach).
 
-Let us define the sequence $\{d_t\}_{t=1,\dots,T} \equiv \{L(e^{A}_t)-L(e^{B}_t)\}_{t=1,\dots,T}$ and assume that this sequence is covariance stationary. We consider the following null hypothesis: $H_0:$ $\bar{d}=0$, where $\bar{d}$ denotes the population mean of the $d_t$s. Under $H_0$ and under the assumption of covariance-stationarity of $d_t$, we have (Theorem \@ref(thm:CLTcovstat)):
+Let us define the sequence $\{d_t\}_{t=1,\dots,T} \equiv \{L(e^{A}_t)-L(e^{B}_t)\}_{t=1,\dots,T}$ and assume that this sequence is covariance stationary. We consider the following null hypothesis: $H_0:$ $\bar{d}=0$, where $\bar{d}$ denotes the population mean of the $d_t$s. Assume a CLT for the loss differential, for example the mixing and moment conditions of Theorem \@ref(thm:CLTcovstat), and a finite positive long-run variance. Covariance stationarity alone is insufficient. Under $H_0$, we have (Theorem \@ref(thm:CLTcovstat)):
 $$
 \sqrt{T} \bar{d}_T \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right),
 $$	
@@ -289,7 +291,7 @@ where $\Phi$ is the c.d.f. of the standard normal distribution.
 
 We use a long historical time series of the Swiss GDP growth taken from the @JST_2017 dataset (see Figure \@ref(fig:autocov), and Example \@ref(exm:SwissGrowthAIC)).
 
-We want to forecast this GDP growth. We envision two specifications : an AR(1) specification (the one advocated by the AIC criteria, see Example \@ref(exm:SwissGrowthAIC)), and an ARMA(2,2) specification. We are interested in 2-year-ahead forecasts (i.e., $h=2$ since the data are yearly).
+We want to forecast this GDP growth. We envision two specifications : an AR(1) specification and an ARMA(2,2) specification, fixed in advance for this illustration. Selecting these models from the full evaluation sample would contaminate the exercise. We are interested in 2-year-ahead forecasts (i.e., $h=2$ since the data are yearly). This is a pseudo-out-of-sample exercise with revised historical data, rather than a real-time evaluation using data vintages available at each forecast origin.
 
 ```{r fcstARMA, warning=FALSE}
 library(IdSS)
@@ -300,15 +302,16 @@ y <- c(NaN,log(data$gdp[2:T]/data$gdp[1:(T-1)]))
 first.date <- T-50
 e1 <- NULL; e2 <- NULL;h<-2
 for(T.star in first.date:(T-h)){
-  estim.model.1 <- arima(y[1:T.star],order=c(1,0,0))
-  estim.model.2 <- arima(y[1:T.star],order=c(2,0,2))
+  estim.model.1 <- arima(y[1:T.star],order=c(1,0,0),method="ML",optim.control=list(maxit=2000))
+  estim.model.2 <- arima(y[1:T.star],order=c(2,0,2),method="ML",optim.control=list(maxit=2000))
+  stopifnot(estim.model.1$code == 0L, estim.model.2$code == 0L)
   e1 <- c(e1,y[T.star+h] - predict(estim.model.1,n.ahead=h)$pred[h])
   e2 <- c(e2,y[T.star+h] - predict(estim.model.2,n.ahead=h)$pred[h])
 }
 res.DM <- dm.test(e1,e2,h = h,alternative = "greater")
 res.DM
 ```
-With `alternative = "greater"` The alternative hypothesis is that method 2 is more accurate than method 1. Since we do not reject the null (the p-value being of `r round(res.DM$p.value,3)`), we are not led to use the more sophisticated model (ARMA(2,2)) and we keep the simple AR(1) model.
+With `alternative = "greater"` The alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is `r round(res.DM$p.value,3)`. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.
 
 Assume now that we want to compare the AR(1) process to a VAR model (see Def. \@ref(def:SVAR)). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation rate.
 
@@ -324,7 +327,7 @@ for(T.star in first.date:(T-h)){
 res.DM <- dm.test(e1,e3,h = h,alternative = "greater")
 res.DM
 ```
-Again, we do not find that the alternative model (here the VAR(1) model) is better than the AR(1) model to forecast GDP growth.
+The VAR comparison also involves nested forecasting restrictions, so the conventional DM p-value has the same qualification. The sample MSEs are `r signif(mean(e1^2),4)` (AR), `r signif(mean(e2^2),4)` (ARMA), and `r signif(mean(e3^2),4)` (VAR); these are realized scores on this evaluation sample, not proofs of population dominance.
 :::
 
 

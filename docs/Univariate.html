@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-26" />
+<meta name="date" content="2026-11-27" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -345,11 +345,11 @@ where <span class="math inline">\(\{\varepsilon_t\}_{t = -\infty}^{+\infty}\)</s
 \end{array}
 \right.
 \]</span></p>
-<p>The process in Eq. <a href="Univariate.html#eq:MA1111">(2.1)</a>, with <span class="math inline">\(\mathbb{V}ar(\varepsilon_t)=\sigma^2\)</span>, has the same mean and autocovariances as
+<p>For <span class="math inline">\(\theta\ne0\)</span>, the process in Eq. <a href="Univariate.html#eq:MA1111">(2.1)</a>, with <span class="math inline">\(\mathbb{V}ar(\varepsilon_t)=\sigma^2\)</span>, has the same mean and autocovariances as
 <span class="math display">\[
 y_t = \mu + \varepsilon^*_t +\frac{1}{\theta}\varepsilon^*_{t-1},
 \]</span>
-where <span class="math inline">\(\mathbb{V}ar(\varepsilon^*_t)=\theta^2\sigma^2\)</span>. Thus, second moments alone cannot distinguish the coefficients <span class="math inline">\(\theta\)</span> and <span class="math inline">\(1/\theta\)</span>. The representation satisfying <span class="math inline">\(|\theta|&lt;1\)</span> is the <strong>invertible</strong>, or <strong>fundamental</strong>, one: its innovations can be recovered from current and past observations of <span class="math inline">\(y_t\)</span>.</p>
+where <span class="math inline">\(\mathbb{V}ar(\varepsilon^*_t)=\theta^2\sigma^2\)</span>. Thus, second moments alone cannot distinguish the coefficients <span class="math inline">\(\theta\)</span> and <span class="math inline">\(1/\theta\)</span>. The representation satisfying <span class="math inline">\(|\theta|&lt;1\)</span> has a stable, absolutely summable inverse filter. When <span class="math inline">\(|\theta|=1\)</span>, neither reciprocal representation is stably invertible. Stable invertibility is stronger than recovery in the closed linear span of the past used in Wold theory.</p>
 <div class="definition">
 <p><span id="def:MAq" class="definition"><strong>Definition 2.2  (MA(q) process) </strong></span>A <span class="math inline">\(q^{th}\)</span>-order Moving Average process <span class="math inline">\(\{y_t\}\)</span> is defined through:
 <span class="math display">\[
@@ -372,7 +372,7 @@ where we use the notation <span class="math inline">\(\theta_0=1\)</span>, and <
 \]</span>
 for <span class="math inline">\(0\le j\le q\)</span>. When <span class="math inline">\(j&gt;q\)</span>, the two variables share no common innovation and <span class="math inline">\(\gamma_j=0\)</span>.</p>
 </div>
-<p>Figure <a href="Univariate.html#fig:simMA">2.1</a> displays simulated paths of two MA processes (an MA(1) and an MA(4)). Such simulations can also be produced by using panel “ARMA(p,q)” of <a href="https://jrenne.shinyapps.io/MacroEc/">this web interface</a>.</p>
+<p>These particular all-one MA polynomials have zeros on the unit circle: the simulations illustrate covariance stationarity, not stable invertibility. The simulator initializes presample errors at zero, so the first few observations have an initialization transient. Figure <a href="Univariate.html#fig:simMA">2.1</a> displays simulated paths of two MA processes (an MA(1) and an MA(4)). Such simulations can also be produced by using panel “ARMA(p,q)” of <a href="https://jrenne.shinyapps.io/MacroEc/">this web interface</a>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="Univariate.html#cb7-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
 <span id="cb7-2"><a href="Univariate.html#cb7-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">201</span>)</span>
@@ -448,7 +448,7 @@ y_t=c\sum_{i=0}^{k-1}\phi^i
 +\sum_{i=0}^{k-1}\phi^i\varepsilon_{t-i}
 +\phi^k y_{t-k}.
 \]</span>
-If <span class="math inline">\(|\phi|&lt;1\)</span>, the final term vanishes in mean square as <span class="math inline">\(k\)</span> increases, and the causal stationary solution is
+If <span class="math inline">\(|\phi|&lt;1\)</span> and the solution is bounded in second moment, the final term vanishes in mean square as <span class="math inline">\(k\)</span> increases. Conversely, constructing the infinite sum gives the unique causal stationary solution
 <span class="math display">\[
 y_t=\mu+\sum_{i=0}^{+\infty}\phi^i\varepsilon_{t-i},
 \qquad \mu=\frac{c}{1-\phi}.
@@ -586,16 +586,11 @@ y_{t-p+1}
 </ol>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-8" class="proof"><em>Proof</em>. </span>We consider the case where the eigenvalues of <span class="math inline">\(F\)</span> are distinct.<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a> When the eigenvalues of <span class="math inline">\(F\)</span> are distinct, <span class="math inline">\(F\)</span> admits the following spectral decomposition: <span class="math inline">\(F = PDP^{-1}\)</span>, where <span class="math inline">\(D\)</span> is diagonal. Using the notations introduced in Eq. <a href="Univariate.html#eq:F">(2.4)</a>, we have:
+<p><span id="unlabeled-div-8" class="proof"><em>Proof</em>. </span>If the spectral radius of <span class="math inline">\(F\)</span> is less than one, a Jordan decomposition gives constants <span class="math inline">\(C&lt;\infty\)</span> and <span class="math inline">\(r&lt;1\)</span> such that <span class="math inline">\(\|F^j\|\le Cr^j\)</span>. Therefore
 <span class="math display">\[
-\mathbf{y}_{t} = \mathbf{c} + F \mathbf{y}_{t-1} + \boldsymbol\xi_{t}.
+\mathbf{y}_t=(I-F)^{-1}\mathbf{c}+\sum_{j\ge0}F^j e_1\varepsilon_{t-j}
 \]</span>
-Let’s introduce <span class="math inline">\(\mathbf{d} = P^{-1}\mathbf{c}\)</span>, <span class="math inline">\(\mathbf{z}_t = P^{-1}\mathbf{y}_t\)</span> and <span class="math inline">\(\boldsymbol\eta_t = P^{-1}\boldsymbol\xi_t\)</span>. We have:
-<span class="math display">\[
-\mathbf{z}_{t} = \mathbf{d} + D \mathbf{z}_{t-1} + \boldsymbol\eta_{t}.
-\]</span>
-Because <span class="math inline">\(D\)</span> is diagonal, the components of <span class="math inline">\(\mathbf{z}_t\)</span>, denoted by <span class="math inline">\(z_{i,t}\)</span>, follow AR(1) processes. Their autoregressive parameters are the diagonal entries of <span class="math inline">\(D\)</span>, which are also the eigenvalues of <span class="math inline">\(F\)</span> and are denoted by <span class="math inline">\(\lambda_i\)</span>.</p>
-<p>The transformation <span class="math inline">\(P^{-1}\)</span> is nonsingular, so <span class="math inline">\(\mathbf{y}_t\)</span> is covariance stationary if and only if every <span class="math inline">\(z_{i,t}\)</span> is covariance stationary. By Proposition <a href="Univariate.html#prp:statioAR1">2.3</a>, this requires <span class="math inline">\(|\lambda_i|&lt;1\)</span> for every <span class="math inline">\(i\)</span>, proving the equivalence of (i) and (ii). Proposition <a href="Univariate.html#prp:Feigen">2.4</a> establishes the equivalence of (ii) and (iv). Finally, (iii) and (iv) are equivalent because their roots are reciprocals when <span class="math inline">\(\phi_p\ne0\)</span>.</p>
+converges in mean square and is the causal stationary solution. Conversely, a causal stationary AR(p) with positive innovation variance has a square-summable impulse-response sequence. The transfer function <span class="math inline">\(1/(1-\phi_1z-\cdots-\phi_pz^p)\)</span> has no numerator factors to cancel a pole; square summability requires all its poles outside the unit circle. Proposition <a href="Univariate.html#prp:Feigen">2.4</a> and reciprocal roots give the remaining equivalences.</p>
 </div>
 <!-- Note that we have: -->
 <!-- \begin{equation} -->
@@ -697,7 +692,7 @@ y_t = c + \underbrace{\phi_1 y_{t-1} + \dots + \phi_p y_{t-p}}_{\mbox{AR part}} 
 where <span class="math inline">\(\{\varepsilon_t\}_{t \in ] -\infty,+\infty[}\)</span>, of variance <span class="math inline">\(\sigma^2\)</span> (say), is a white noise process (see Def. <a href="Intro.html#def:whitenoise">1.1</a>).</p>
 </div>
 <div class="proposition">
-<p><span id="prp:statioARMApq" class="proposition"><strong>Proposition 2.6  (Stationarity of an ARMA(p,q) process) </strong></span>The ARMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(q\)</span>) process defined in <a href="Univariate.html#def:ARMApq">2.6</a> has a causal covariance-stationary solution if and only if the roots of
+<p><span id="prp:statioARMApq" class="proposition"><strong>Proposition 2.6  (Stationarity of an ARMA(p,q) process) </strong></span>Assume that the AR and MA polynomials have no common zero (a minimal representation). The ARMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(q\)</span>) process defined in <a href="Univariate.html#def:ARMApq">2.6</a> has a causal covariance-stationary solution if and only if the roots of
 <span class="math display">\[
 1 - \phi_1 z - \dots - \phi_p z^p=0
 \]</span>
@@ -708,7 +703,7 @@ lie strictly outside the unit circle or, equivalently, if and only if those of
 lie strictly within the unit circle.</p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-9" class="proof"><em>Proof</em>. </span>The proof of Proposition <a href="Univariate.html#prp:stability">2.5</a> applies directly. A finite MA polynomial is always covariance stationary, so causality and stationarity depend on the AR polynomial alone. Equivalently, every eigenvalue of the companion matrix <span class="math inline">\(F\)</span> must have modulus strictly below one.</p>
+<p><span id="unlabeled-div-9" class="proof"><em>Proof</em>. </span>The transfer function <span class="math inline">\(\theta(z)/\phi(z)\)</span> has a causal square-summable expansion when every AR zero is outside the unit circle. Conversely, in a minimal representation an AR zero on or inside the unit circle is an uncancelled pole, preventing that expansion. Common factors must be cancelled first: <span class="math inline">\((1-2L)y_t=(1-2L)\varepsilon_t\)</span> admits <span class="math inline">\(y_t=\varepsilon_t\)</span> despite the unstable unreduced AR factor. See <a href="https://www.stat.berkeley.edu/~bartlett/courses/153-fall2010/lectures/6.pdf">Bartlett, lecture 6</a>.</p>
 </div>
 <p>We can write:
 <span class="math display">\[
@@ -722,9 +717,9 @@ where
 <span class="math display">\[
 \psi(L) = \frac{1 + \theta_1 L + \dots + \theta_q L^q}{1 - \phi_1 L - \dots - \phi_p L^p} \quad and \quad \mu = \dfrac{c}{1-\phi_1 -\dots - \phi_p}.
 \]</span></p>
-<p>Equation <a href="Univariate.html#eq:ARMAwold">(2.11)</a> is a causal MA(<span class="math inline">\(\infty\)</span>) representation. If the MA polynomial is invertible, <span class="math inline">\(\varepsilon_t\)</span> can be recovered from current and past observations and coincides with the one-step forecast innovation. In that case, Eq. <a href="Univariate.html#eq:ARMAwold">(2.11)</a> is the <strong>Wold representation</strong> of the ARMA process. If the MA polynomial is not invertible, an observationally equivalent invertible representation delivers the Wold innovations.</p>
+<p>Equation <a href="Univariate.html#eq:ARMAwold">(2.11)</a> is a causal MA(<span class="math inline">\(\infty\)</span>) representation. If the MA polynomial is invertible, <span class="math inline">\(\varepsilon_t\)</span> can be recovered from current and past observations and coincides with the one-step forecast innovation. In that case, Eq. <a href="Univariate.html#eq:ARMAwold">(2.11)</a> is the <strong>Wold representation</strong> of the ARMA process. MA zeros strictly inside the unit circle can be reflected to obtain a representation with the same second moments (and the same Gaussian law when Gaussian). Unit-circle zeros cannot be removed by reflection to obtain a stable inverse.</p>
 <p>Section <a href="Univariate.html#IRFARMA">2.6</a>, and in particular Proposition <a href="Univariate.html#prp:computPsi">2.7</a>, shows how to compute the coefficients of <span class="math inline">\(\psi(L)\)</span> recursively.</p>
-<p>Importantly, note that the stationarity of the process depends only on the AR specification (or on the eigenvalues of matrix <span class="math inline">\(F\)</span>, exactly as in Prop. <a href="Univariate.html#prp:stability">2.5</a>). When an ARMA process is stationary, the weights in <span class="math inline">\(\psi(L)\)</span> decay at a geometric rate.</p>
+<p>Importantly, note that for a minimal causal representation, stationarity depends on the AR specification (or on the eigenvalues of matrix <span class="math inline">\(F\)</span>, exactly as in Prop. <a href="Univariate.html#prp:stability">2.5</a>). When an ARMA process is stationary, the weights in <span class="math inline">\(\psi(L)\)</span> decay at a geometric rate.</p>
 </div>
 <div id="PACFapproach" class="section level2 hasAnchor" number="2.4">
 <h2><span class="header-section-number">2.4</span> PACF approach to identify AR/MA processes<a href="Univariate.html#PACFapproach" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -744,13 +739,13 @@ y_{t+h} = c + \phi_1 y_{t+h-1}+\dots+ \phi_p  y_{t+h-p} +\underbrace{0 \times y_
 \]</span>
 The residuals of the latter regressions (<span class="math inline">\(\varepsilon_{t+h}\)</span>) are uncorrelated to <span class="math inline">\(y_t\)</span>. Then the partial autocorrelation is zero for <span class="math inline">\(h&gt;p\)</span>.</p>
 <p>Besides, it can be shown that <span class="math inline">\(\phi_{p,p}=\phi_p\)</span>. Hence <span class="math inline">\(\phi_{p,p}=\phi_p\)</span> but <span class="math inline">\(\phi_{h,h}=0\)</span> for <span class="math inline">\(h&gt;p\)</span>. This can be used to determine the order of an AR process. By contrast (importantly) if <span class="math inline">\(y_t\)</span> follows an MA(q) process, then <span class="math inline">\(\phi_{k,k}\)</span> asymptotically approaches zero instead of cutting off abruptly.</p>
-<p>The R functions <code>acf</code> and <code>pacf</code> implement these diagnostics. Figure <a href="Univariate.html#fig:pacf">2.2</a> contrasts their characteristic patterns for simulated MA(2) and AR(1) processes.</p>
+<p>The R functions <code>acf</code> and <code>pacf</code> implement sample diagnostics. Population cutoffs need not be visible exactly in finite samples; default ACF bands are white-noise reference bands, not universal simultaneous confidence bands for an MA process. Figure <a href="Univariate.html#fig:pacf">2.2</a> contrasts their characteristic patterns for simulated MA(2) and AR(1) processes.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="Univariate.html#cb10-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
 <span id="cb10-2"><a href="Univariate.html#cb10-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">202</span>)</span>
 <span id="cb10-3"><a href="Univariate.html#cb10-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">2</span>))</span>
 <span id="cb10-4"><a href="Univariate.html#cb10-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">2</span>,.<span class="dv">9</span>,.<span class="dv">2</span>,.<span class="dv">95</span>))</span>
-<span id="cb10-5"><a href="Univariate.html#cb10-5" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>);phi<span class="ot">=</span><span class="dv">0</span></span>
+<span id="cb10-5"><a href="Univariate.html#cb10-5" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,.<span class="dv">6</span>,.<span class="dv">2</span>);phi<span class="ot">=</span><span class="dv">0</span></span>
 <span id="cb10-6"><a href="Univariate.html#cb10-6" tabindex="-1"></a>y.sim <span class="ot">&lt;-</span> <span class="fu">sim.arma</span>(<span class="at">c=</span><span class="dv">0</span>,phi,theta,<span class="at">sigma=</span><span class="dv">1</span>,<span class="at">T=</span><span class="dv">1000</span>,<span class="at">y.0=</span><span class="dv">0</span>,<span class="at">nb.sim=</span><span class="dv">1</span>)</span>
 <span id="cb10-7"><a href="Univariate.html#cb10-7" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfg=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>));<span class="fu">plot</span>(y.sim,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">main=</span><span class="st">&quot;(a) Simulated MA(2)&quot;</span>)</span>
 <span id="cb10-8"><a href="Univariate.html#cb10-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfg=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">1</span>));<span class="fu">acf</span>(y.sim,<span class="at">main=</span><span class="st">&quot;(c) ACF: MA(2)&quot;</span>,<span class="at">ci.col=</span><span class="st">&quot;grey45&quot;</span>)</span>
@@ -777,19 +772,20 @@ Figure 2.2: Simulated samples and correlograms for two processes, each with 1,00
 \]</span>
 By construction, <span class="math inline">\(\varepsilon_t\)</span> is uncorrelated with every variable used in the forecast. It is therefore the part of <span class="math inline">\(y_t\)</span> that could not have been inferred linearly from its past.</p>
 <div class="theorem">
-<p><span id="thm:Wold" class="theorem"><strong>Theorem 2.2  (Wold decomposition) </strong></span>Every covariance-stationary process can be written uniquely as
+<p><span id="thm:Wold" class="theorem"><strong>Theorem 2.2  (Wold decomposition) </strong></span>Every covariance-stationary process has the orthogonal decomposition
 <span class="math display" id="eq:WoldRepresentation">\[\begin{equation}
 y_t=\mu+\kappa_t+\sum_{j=0}^{+\infty}\psi_j\varepsilon_{t-j}.\tag{2.12}
 \end{equation}\]</span>
 where</p>
 <ul>
 <li><span class="math inline">\(\mu=\mathbb{E}(y_t)\)</span>, <span class="math inline">\(\psi_0=1\)</span>, and <span class="math inline">\(\sum_{j=0}^{\infty}\psi_j^2&lt;\infty\)</span>;</li>
-<li><span class="math inline">\(\varepsilon_t=y_t-\widehat y_{t\mid t-1}\)</span> is the one-step-ahead linear forecast error, and <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise;</li>
+<li><span class="math inline">\(\varepsilon_t=y_t-\widehat y_{t\mid t-1}\)</span> is the one-step-ahead linear forecast error, and <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise, possibly degenerate;</li>
+<li>The two orthogonal components are unique. When innovation variance is positive, the normalized coefficients are unique; for a purely deterministic process the innovation variance is zero and the coefficients are not identified.</li>
 <li><span class="math inline">\(\kappa_t\)</span> is the mean-zero deterministic component: it is uncorrelated with the innovations and can be predicted exactly from the infinite past of the process.</li>
 </ul>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-10" class="proof"><em>Proof</em>. </span>See <span class="citation">Anderson (<a href="#ref-Anderson_1971">1971</a>)</span>. A partial proof is also available in <a href="http://faculty.wcas.northwestern.edu/~lchrist/finc520/wold.pdf">L. Christiano’s lecture notes</a>.</p>
+<p><span id="unlabeled-div-10" class="proof"><em>Proof</em>. </span>See <span class="citation">Anderson (<a href="#ref-Anderson_1971">1971</a>)</span>. See also <a href="https://www.stat.berkeley.edu/~bartlett/courses/fall2007/lectures/17.pdf">Bartlett’s lecture notes on Wold decomposition</a>.</p>
 </div>
 <p>The adjective <em>deterministic</em> does not mean that <span class="math inline">\(\kappa_t\)</span> must be a time trend. It means that this component contains no new forecast error: once the infinite past is known, its future is known. Most of the stationary ARMA processes used below are <strong>purely nondeterministic</strong>, so <span class="math inline">\(\kappa_t=0\)</span>.</p>
 <div id="what-the-wold-representation-provides" class="section level3 hasAnchor" number="2.5.1">
@@ -800,7 +796,7 @@ y_t=\mu+\varepsilon_t+\psi_1\varepsilon_{t-1}
 +\psi_2\varepsilon_{t-2}+\cdots.
 \]</span>
 This equation gives a direct interpretation to each coefficient. The value <span class="math inline">\(\psi_h\)</span> measures how an innovation occurring today contributes to the series <span class="math inline">\(h\)</span> periods later. Large coefficients at long horizons indicate persistent effects; rapidly declining coefficients indicate transitory effects.</p>
-<p>The same representation also produces forecasts. At date <span class="math inline">\(t\)</span>, future innovations have mean zero and past innovations are known from the history of the process. The best linear forecast at horizon <span class="math inline">\(h\)</span> is therefore
+<p>The same representation also produces forecasts. Future innovations are orthogonal to the linear span of observations available at date <span class="math inline">\(t\)</span>, and past innovations belong to that closed linear span. The best linear forecast at horizon <span class="math inline">\(h\)</span> is therefore
 <span class="math display" id="eq:WoldForecast">\[\begin{equation}
 \widehat y_{t+h\mid t}
 =\mu+\sum_{j=h}^{+\infty}\psi_j\varepsilon_{t+h-j}.\tag{2.13}
@@ -860,7 +856,7 @@ Construct a counterfactual path by increasing <span class="math inline">\(\varep
 \frac{\partial y_{t+h}}{\partial\varepsilon_t}=\psi_h,
 \qquad h=0,1,2,\dots.
 \]</span>
-The sequence <span class="math inline">\(\{\psi_h\}_{h\ge0}\)</span> is therefore the <strong>impulse response function (IRF)</strong> of <span class="math inline">\(y_t\)</span> to its innovation. The impact response is normalized to <span class="math inline">\(\psi_0=1\)</span>; <span class="math inline">\(\psi_1\)</span> is the effect one period later, and so forth. An IRF is thus not an additional object imposed on the model: it is the Wold representation read as a dynamic counterfactual.</p>
+The sequence <span class="math inline">\(\{\psi_h\}_{h\ge0}\)</span> is therefore the <strong>impulse response function (IRF)</strong> of <span class="math inline">\(y_t\)</span> to its innovation. The impact response is normalized to <span class="math inline">\(\psi_0=1\)</span>; <span class="math inline">\(\psi_1\)</span> is the effect one period later, and so forth. This is a response within a fixed linear filter. An economically causal intervention additionally requires a structurally identified shock and invariant model equations; a reduced-form forecast innovation alone need not have that interpretation.</p>
 <p>For ARMA processes, the IRF coefficients can be computed with a simple recursive algorithm.</p>
 <div class="proposition">
 <p><span id="prp:computPsi" class="proposition"><strong>Proposition 2.7  (IRF of an ARMA(p,q) process) </strong></span>The coefficients <span class="math inline">\(\psi_h\)</span> defining the IRF of <span class="math inline">\(y_t\)</span> to <span class="math inline">\(\varepsilon_t\)</span> can be computed recursively as follows:</p>
@@ -931,7 +927,7 @@ Figure 2.4: IRFs associated with the three processes. Process 1 (MA(2)): <span c
 Figure 2.5: Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth series; (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.
 </p>
 </div>
-<p>The two bottom plots of Figure <a href="Univariate.html#fig:IRFgdp1">2.5</a> suggest that either an MA(2)<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a> or an AR(1)<a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a>could be used to model the GDP growth rate series. Figure <a href="Univariate.html#fig:IRFgdp2">2.6</a> shows the IRFs based on these two respective specifications.</p>
+<p>The two bottom plots of Figure <a href="Univariate.html#fig:IRFgdp1">2.5</a> suggest an MA(2) or an AR(1) as candidate models for GDP growth. Sample ACF/PACF reference bands are approximate diagnostic guides; these plots alone neither select the true order nor establish the model assumptions. Compare fitted residuals, information criteria and out-of-sample performance. Figure <a href="Univariate.html#fig:IRFgdp2">2.6</a> shows the IRFs from these two specifications.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="Univariate.html#cb13-1" tabindex="-1"></a><span class="co"># Fit an AR process:</span></span>
 <span id="cb13-2"><a href="Univariate.html#cb13-2" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">arima</span>(growth,<span class="at">order=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>))</span>
@@ -999,32 +995,29 @@ Figure 2.6: Dynamic response of Swiss annual growth to a shock on the innovation
 y_t &amp;=&amp; \underbrace{c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p}}_{\mbox{AR(p) part}} + \underbrace{\beta_0 x_t + \dots + \beta_{r} x_{t-r}}_{\mbox{X(r) part}} + \nonumber \\
 &amp;&amp;\underbrace{\varepsilon_t + \theta_1\varepsilon_{t-1}+\dots +\theta_{q}\varepsilon_{t-q},}_{\mbox{MA(q) part}} \tag{2.16}
 \end{eqnarray}\]</span>
-where <span class="math inline">\(\{\varepsilon_t\}\)</span> is an i.i.d. white noise sequence and <span class="math inline">\(\{x_t\}\)</span> is exogenous to <span class="math inline">\(y_t\)</span>.</p>
+where <span class="math inline">\(\{\varepsilon_t\}\)</span> is an i.i.d. white noise sequence and <span class="math inline">\(\{x_t\}\)</span> is strictly mean-exogenous to these errors. For the conditional Gaussian likelihood examples we maintain the stronger assumption that the entire <span class="math inline">\(x\)</span> process is independent of the innovation process and that each innovation is independent of initial conditions.</p>
 </div>
 <!-- The Autoregressive Distributed Lag (ADL) Model ADL(p,r) is an ARMA-X(p,0,r) model (see @Stock_Watson_2003, Chapter 16). -->
 </div>
 <div id="ARMAXDynamic" class="section level3 hasAnchor" number="2.7.2">
 <h3><span class="header-section-number">2.7.2</span> Dynamic multipliers in ARMA-X models<a href="Univariate.html#ARMAXDynamic" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>What is the effect of a one-unit increase in <span class="math inline">\(x_t\)</span> on <span class="math inline">\(y_t\)</span>? To address this question, this notion of “effect” has to be formalized. Let us introduce two related sequences of values for <span class="math inline">\(\{x\}\)</span>. Denote the first by <span class="math inline">\(\{a\}\)</span> and the second by <span class="math inline">\(\{\tilde{a}^t\}\)</span>. Further, we posit <span class="math inline">\(a_s = \tilde{a}_s^t\)</span> for all <span class="math inline">\(s \ne t\)</span>, and <span class="math inline">\(\tilde{a}_t^t = a_t+1\)</span>.</p>
-<p>With these notations, we define <span class="math inline">\(\frac{\partial y_{t+h}}{\partial x_t}\)</span> as follows:
+<p>Holding all innovations and initial conditions fixed, define the dynamic multiplier as the path difference
 <span class="math display" id="eq:dynmultX">\[\begin{equation}
-\frac{\partial y_{t+h}}{\partial x_t} := \mathbb{E}_{t-1}(y_{t+h}|\{x\} = \{\tilde{a}^t\}) - \mathbb{E}_{t-1}(y_{t+h}|\{x\} = \{a\}).\tag{2.17}
+\frac{\partial y_{t+h}}{\partial x_t}:=
+y_{t+h}(\tilde a^t,\varepsilon)-y_{t+h}(a,\varepsilon).\tag{2.17}
 \end{equation}\]</span>
-Under the exogeneity assumption, it is easily seen that
-<!-- \begin{eqnarray*} -->
-<!-- y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \\ -->
-<!-- &&\beta_0 x_t + \dots + \beta_{r} x_{t-r} +\\ -->
-<!-- &&\varepsilon_t + \theta_1\varepsilon_{t-1}+\dots +\theta_{q}\varepsilon_{t-q}. -->
-<!-- \end{eqnarray*} --></p>
-<p><span class="math display">\[
-\frac{\partial y_t}{\partial x_t} = \beta_0.
+Linearity makes this difference independent of the baseline paths. In particular,
+<span class="math display">\[
+\frac{\partial y_t}{\partial x_t}=\beta_0.
 \]</span>
-Now, since
+It also equals a difference of conditional means if innovations remain mean-zero after conditioning jointly on past information and the entire <span class="math inline">\(x\)</span> path, as under the stronger independence assumption above. Strict mean exogeneity with respect to <span class="math inline">\(x\)</span> alone does not ensure this joint conditioning property. A causal economic interpretation requires invariant structural equations and a credible exogeneity assumption.</p>
+<p>Now, since
 <span class="math display">\[\begin{eqnarray*}
 y_{t+1} &amp;=&amp; c + \phi_1 y_{t} + \dots + \phi_p y_{t+1-p} + \beta_0 x_{t+1} + \dots + \beta_{r} x_{t+1-r} +\\
 &amp;&amp;\varepsilon_{t+1} + \theta_1\varepsilon_{t}+\dots +\theta_{q}\varepsilon_{t+1-q},
 \end{eqnarray*}\]</span>
-and using the exogeneity assumption, we obtain:
+holding the innovations fixed, we obtain:
 <span class="math display">\[
 \frac{\partial y_{t+1}}{\partial x_t} := \phi_1 \frac{\partial y_{t}}{\partial x_t} + \beta_1 = \phi_1\beta_0 + \beta_1.
 \]</span>
@@ -1043,7 +1036,7 @@ where we use the notation <span class="math inline">\(\beta_h=0\)</span> if <spa
 <p>The recursion is the same as for the ARMA impulse responses in Proposition <a href="Univariate.html#prp:computPsi">2.7</a>, with the coefficients <span class="math inline">\(\beta_i\)</span> replacing <span class="math inline">\(\theta_i\)</span>.</p>
 <p>These dynamic multipliers compare paths that differ only in <span class="math inline">\(x_t\)</span> at one date. They do not incorporate any persistence of <span class="math inline">\(x_t\)</span> itself. Doing so requires a model for the joint dynamics of <span class="math inline">\(x_t\)</span> and <span class="math inline">\(y_t\)</span>, such as a VAR model.</p>
 <div class="example">
-<p><span id="exm:OrangeJuice" class="example"><strong>Example 2.2  (Influence of the number of freezing days on the price of orange juice) </strong></span>This example uses the data in <span class="citation">J. Stock and Watson (<a href="#ref-Stock_Watson_2003">2003</a>)</span> (Chapter 16) to study how freezing weather affects orange-juice prices. We first estimate an ARMA-X(0,0,3) model.</p>
+<p><span id="exm:OrangeJuice" class="example"><strong>Example 2.2  (Freezing-degree-days and the price of orange juice) </strong></span>This example uses the data in <span class="citation">J. Stock and Watson (<a href="#ref-Stock_Watson_2003">2003</a>)</span> (Chapter 16). The variable <code>fdd</code> sums <span class="math inline">\(\max(0,32-\text{daily minimum temperature in degrees Fahrenheit})\)</span> within a month: it measures freezing-degree-days, not a count of freezing days; see the <a href="https://search.r-project.org/CRAN/refmans/AER/html/FrozenJuice.html">AER documentation</a>. Weather exogeneity and stable dynamics are maintained modeling assumptions; the simplified specifications do not establish a causal effect by themselves. We first estimate an ARMA-X(0,0,3) model.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="Univariate.html#cb14-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(AER)</span>
 <span id="cb14-2"><a href="Univariate.html#cb14-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;FrozenJuice&quot;</span>)</span>
@@ -1061,12 +1054,12 @@ where we use the notation <span class="math inline">\(\beta_h=0\)</span> if <spa
 <span id="cb14-14"><a href="Univariate.html#cb14-14" tabindex="-1"></a><span class="fu">plot</span>(date,<span class="fu">c</span>(<span class="cn">NaN</span>,dprice),<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
 <span id="cb14-15"><a href="Univariate.html#cb14-15" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(b) Monthly pct Change (y)&quot;</span>)</span>
 <span id="cb14-16"><a href="Univariate.html#cb14-16" tabindex="-1"></a><span class="fu">plot</span>(date,FJ<span class="sc">$</span>fdd,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb14-17"><a href="Univariate.html#cb14-17" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(c) Number of freezing days (x)&quot;</span>)</span></code></pre></div>
+<span id="cb14-17"><a href="Univariate.html#cb14-17" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;(c) Freezing-degree-days (x)&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure"><span style="display:block;" id="fig:freez"></span>
-<img src="TimeSeries_files/figure-html/freez-1.png" alt="Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)." width="95%" />
+<img src="TimeSeries_files/figure-html/freez-1.png" alt="Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) freezing-degree-days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)." width="95%" />
 <p class="caption">
-Figure 2.7: Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003).
+Figure 2.7: Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) freezing-degree-days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003).
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
@@ -1137,9 +1130,9 @@ Figure 2.7: Orange-juice data used in the ARMAX example: (a) real orange-juice p
 <span id="cb18-12"><a href="Univariate.html#cb18-12" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:freez4"></span>
-<img src="TimeSeries_files/figure-html/freez4-1.png" alt="Response of changes in orange juice price (in percent) to the number of freezing days. The solid (respectively dashed) line corresponds to the ARMAX(0,0,3) (resp. ARMAX(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE." width="95%" />
+<img src="TimeSeries_files/figure-html/freez4-1.png" alt="Response of changes in orange juice price (in percent) to a one-unit increase in freezing-degree-days. The solid (respectively dashed) line corresponds to the ARMAX(0,0,3) (resp. ARMAX(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE." width="95%" />
 <p class="caption">
-Figure 2.8: Response of changes in orange juice price (in percent) to the number of freezing days. The solid (respectively dashed) line corresponds to the ARMAX(0,0,3) (resp. ARMAX(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE.
+Figure 2.8: Response of changes in orange juice price (in percent) to a one-unit increase in freezing-degree-days. The solid (respectively dashed) line corresponds to the ARMAX(0,0,3) (resp. ARMAX(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE.
 </p>
 </div>
 </div>
@@ -1202,24 +1195,32 @@ Figure 2.9: U.S. industrial production and monetary-policy shocks. The solid bla
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="Univariate.html#cb20-1" tabindex="-1"></a><span class="co"># Estimate an AR(1) with distributed shock lags 6 to 12:</span></span>
-<span id="cb20-2"><a href="Univariate.html#cb20-2" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">1</span>; q <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb20-3"><a href="Univariate.html#cb20-3" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">estim.armax</span>(USmonthly<span class="sc">$</span>growth[indic.good.dates],p,q,</span>
-<span id="cb20-4"><a href="Univariate.html#cb20-4" tabindex="-1"></a>                 <span class="at">X=</span>Matrix.of.Exog[indic.good.dates,], <span class="at">x_lags=</span>vec.lags)</span>
-<span id="cb20-5"><a href="Univariate.html#cb20-5" tabindex="-1"></a><span class="co"># Place each estimated coefficient at its actual horizon before computing the</span></span>
-<span id="cb20-6"><a href="Univariate.html#cb20-6" tabindex="-1"></a><span class="co"># dynamic multiplier. Horizons 0 to 5 therefore have no direct shock effect.</span></span>
-<span id="cb20-7"><a href="Univariate.html#cb20-7" tabindex="-1"></a>beta.by.horizon <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">max</span>(x<span class="sc">$</span>x.lags) <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb20-8"><a href="Univariate.html#cb20-8" tabindex="-1"></a>beta.by.horizon[x<span class="sc">$</span>x.lags <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> x<span class="sc">$</span>beta</span>
-<span id="cb20-9"><a href="Univariate.html#cb20-9" tabindex="-1"></a>irf <span class="ot">&lt;-</span> <span class="fu">sim.arma</span>(<span class="dv">0</span>,x<span class="sc">$</span>phi,beta.by.horizon,x<span class="sc">$</span>sigma,<span class="at">T=</span><span class="dv">60</span>,</span>
-<span id="cb20-10"><a href="Univariate.html#cb20-10" tabindex="-1"></a>                <span class="at">y.0=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="fu">length</span>(x<span class="sc">$</span>phi)),</span>
-<span id="cb20-11"><a href="Univariate.html#cb20-11" tabindex="-1"></a>                <span class="at">nb.sim=</span><span class="dv">1</span>,<span class="at">make.IRF=</span><span class="dv">1</span>,<span class="at">X=</span><span class="cn">NaN</span>,<span class="at">beta=</span><span class="cn">NaN</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="Univariate.html#cb20-1" tabindex="-1"></a><span class="co"># Conditional ARX fit on explicitly aligned dates; q=0 gives OLS.</span></span>
+<span id="cb20-2"><a href="Univariate.html#cb20-2" tabindex="-1"></a>y.arx <span class="ot">&lt;-</span> USmonthly<span class="sc">$</span>growth[indic.good.dates]</span>
+<span id="cb20-3"><a href="Univariate.html#cb20-3" tabindex="-1"></a>X.arx <span class="ot">&lt;-</span> Matrix.of.Exog[indic.good.dates,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb20-4"><a href="Univariate.html#cb20-4" tabindex="-1"></a>lag.y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>,<span class="fu">head</span>(y.arx,<span class="sc">-</span><span class="dv">1</span>))</span>
+<span id="cb20-5"><a href="Univariate.html#cb20-5" tabindex="-1"></a>fit.arx <span class="ot">&lt;-</span> <span class="fu">lm</span>(y.arx <span class="sc">~</span> lag.y <span class="sc">+</span> X.arx)</span>
+<span id="cb20-6"><a href="Univariate.html#cb20-6" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">coef</span>(fit.arx))))</span>
+<span id="cb20-7"><a href="Univariate.html#cb20-7" tabindex="-1"></a>V.arx <span class="ot">&lt;-</span> sandwich<span class="sc">::</span><span class="fu">NeweyWest</span>(fit.arx,<span class="at">lag=</span><span class="dv">12</span>,<span class="at">prewhite=</span><span class="cn">FALSE</span>,<span class="at">adjust=</span><span class="cn">TRUE</span>)</span>
+<span id="cb20-8"><a href="Univariate.html#cb20-8" tabindex="-1"></a>shock.size <span class="ot">&lt;-</span> <span class="fu">sd</span>(USmonthly<span class="sc">$</span>BRW[indic.good.dates])</span>
+<span id="cb20-9"><a href="Univariate.html#cb20-9" tabindex="-1"></a><span class="co"># A one-sample-standard-deviation BRW shock, holding later shocks fixed.</span></span>
+<span id="cb20-10"><a href="Univariate.html#cb20-10" tabindex="-1"></a>irf.function <span class="ot">&lt;-</span> <span class="cf">function</span>(b){</span>
+<span id="cb20-11"><a href="Univariate.html#cb20-11" tabindex="-1"></a>  response <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">60</span>)</span>
+<span id="cb20-12"><a href="Univariate.html#cb20-12" tabindex="-1"></a>  distributed <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">60</span>)</span>
+<span id="cb20-13"><a href="Univariate.html#cb20-13" tabindex="-1"></a>  distributed[vec.lags<span class="sc">+</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">tail</span>(b,<span class="fu">length</span>(vec.lags))</span>
+<span id="cb20-14"><a href="Univariate.html#cb20-14" tabindex="-1"></a>  <span class="cf">for</span>(h <span class="cf">in</span> <span class="fu">seq_along</span>(response)){</span>
+<span id="cb20-15"><a href="Univariate.html#cb20-15" tabindex="-1"></a>    response[h] <span class="ot">&lt;-</span> distributed[h] <span class="sc">+</span> <span class="cf">if</span>(h<span class="sc">&gt;</span><span class="dv">1</span>) b[<span class="dv">2</span>]<span class="sc">*</span>response[h<span class="dv">-1</span>] <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb20-16"><a href="Univariate.html#cb20-16" tabindex="-1"></a>  }</span>
+<span id="cb20-17"><a href="Univariate.html#cb20-17" tabindex="-1"></a>  <span class="dv">100</span><span class="sc">*</span>shock.size<span class="sc">*</span>response</span>
+<span id="cb20-18"><a href="Univariate.html#cb20-18" tabindex="-1"></a>}</span>
+<span id="cb20-19"><a href="Univariate.html#cb20-19" tabindex="-1"></a>IRF<span class="fl">.0</span> <span class="ot">&lt;-</span> <span class="fu">irf.function</span>(<span class="fu">coef</span>(fit.arx))</span></code></pre></div>
 </details>
-<p>The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not something inferred by <code>estim.armax</code> from the order of the columns in <code>Matrix.of.Exog</code>.</p>
-<p>Figure <a href="Univariate.html#fig:Ramey3">2.10</a> displays the resulting dynamic multiplier, with a 95% confidence band. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix <a href="append.html#Delta">8.5.2</a>).<a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></p>
+<p>The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.</p>
+<p>Figure <a href="Univariate.html#fig:Ramey3">2.10</a> displays the resulting dynamic multiplier, with nominal 95% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix <a href="append.html#Delta">8.5.2</a>).<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a></p>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:Ramey3"></span>
-<img src="TimeSeries_files/figure-html/Ramey3-1.png" alt="Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are pointwise bands equal to the estimate plus or minus two standard errors, computed with the delta method." width="95%" />
+<img src="TimeSeries_files/figure-html/Ramey3-1.png" alt="Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are nominal 95 percent pointwise bands using a HAC covariance and the delta method, for a one-sample-standard-deviation BRW shock." width="95%" />
 <p class="caption">
-Figure 2.10: Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are pointwise bands equal to the estimate plus or minus two standard errors, computed with the delta method.
+Figure 2.10: Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are nominal 95 percent pointwise bands using a HAC covariance and the delta method, for a one-sample-standard-deviation BRW shock.
 </p>
 </div>
 </div>
@@ -1233,9 +1234,9 @@ Figure 2.10: Estimated response of U.S. industrial-production growth to a BRW mo
 <span class="math display">\[
 \boxed{\boldsymbol\theta_{MLE} = \arg \max_{\boldsymbol\theta} \mathcal{L}(\boldsymbol\theta;\mathbf{y})  = \arg \max_{\boldsymbol\theta} \log \mathcal{L}(\boldsymbol\theta;\mathbf{y}).}
 \]</span>
-It is useful to remember Bayes’ formula:
+The product rule for joint and conditional densities gives:
 <span class="math display">\[
-\mathbb{P}(X_2=x,X_1=y) = \mathbb{P}(X_2=x|X_1=y)\mathbb{P}(X_1=y).
+f_{X_2,X_1}(x,y)=f_{X_2\mid X_1}(x\mid y)f_{X_1}(y).
 \]</span>
 Using it leads to the following decomposition of our likelihood function (by considering that <span class="math inline">\(X_2=Y_T\)</span> and <span class="math inline">\(X_1=(Y_{T-1},Y_{T-2},\dots,Y_1)\)</span>):
 <span class="math display">\[\begin{eqnarray*}
@@ -1280,8 +1281,8 @@ f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\the
 \]</span>
 But what about <span class="math inline">\(f_{Y_1}(y_1;\boldsymbol\theta)\)</span>? There exist two possibilities:</p>
 <ol style="list-style-type: decimal">
-<li><strong>Case 1</strong>: We use the marginal distribution: <span class="math inline">\(y_1 \sim \mathcal{N}\left(\dfrac{c}{1-\phi_1},\dfrac{\sigma^2}{1-\phi_1^2}\right)\)</span>.</li>
-<li><strong>Case 2</strong>: <span class="math inline">\(y_1\)</span> is considered to be deterministic. In a way, that means that the first observation is “sacrificed”.</li>
+<li><strong>Case 1</strong>: Under stability and a stationary Gaussian initialization, we use the marginal distribution: <span class="math inline">\(y_1 \sim \mathcal{N}\left(\dfrac{c}{1-\phi_1},\dfrac{\sigma^2}{1-\phi_1^2}\right)\)</span>.</li>
+<li><strong>Case 2</strong>: We condition on the observed <span class="math inline">\(y_1\)</span>; this does not assert that it is a nonrandom variable. In a way, that means that the first observation is “sacrificed”.</li>
 </ol>
 <p>For a Gaussian AR(1) process, we have:</p>
 <ol style="list-style-type: decimal">
@@ -1298,7 +1299,7 @@ The Maximum Likelihood Estimator of <span class="math inline">\(\boldsymbol\thet
 \end{eqnarray}\]</span></p></li>
 </ol>
 <p>Exact MLE and conditional MLE have the same asymptotic (i.e. large-sample) distribution. Indeed, when the process is stationary, <span class="math inline">\(f_{Y_1}(y_1;\boldsymbol\theta)\)</span> makes a relatively negligible contribution to <span class="math inline">\(\log \mathcal{L}(\boldsymbol\theta;\mathbf{y})\)</span>.</p>
-<p>The conditional MLE has a substantial advantage: in the Gaussian case, the conditional MLE is simply obtained by OLS. Indeed, let us introduce the notations:
+<p>When the OLS solution is in the permitted parameter space and the design has full column rank, the conditional MLE has a substantial advantage: in the Gaussian case, the conditional MLE is simply obtained by OLS. Indeed, let us introduce the notations:
 <span class="math display">\[
 Y = \left[\begin{array}{c}
 y_2\\
@@ -1316,7 +1317,7 @@ Eq. <a href="Univariate.html#eq:Lstar">(2.20)</a> then rewrites:
 \log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})  &amp;=&amp; - \frac{T-1}{2} \log(2\pi) - (T-1)\log(\sigma) \nonumber \\
 &amp;&amp; - \frac{1}{2\sigma^2} \underbrace{(Y-X[c,\phi_1]&#39;)&#39;(Y-X[c,\phi_1]&#39;)}_{=\displaystyle \sum_{t=2}^T (y_t-c-\phi_1 y_{t-1})^2},
 \end{eqnarray}\]</span>
-which is maximised for<a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a>:
+which is maximised for<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>:
 <span class="math display" id="eq:AROLSsigma" id="eq:AROLSmean">\[\begin{eqnarray}
 [\hat{c},\hat\phi_1]&#39; &amp;=&amp; (X&#39;X)^{-1}X&#39;Y \tag{2.21} \\
 \hat{\sigma^2} &amp;=&amp; \frac{1}{T-1} \sum_{t=2}^T (y_t - \hat{c} - \hat{\phi_1}y_{t-1})^2 \nonumber \\
@@ -1325,7 +1326,7 @@ which is maximised for<a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</su
 </div>
 <div id="estimARp" class="section level4 hasAnchor" number="2.8.2.2">
 <h4><span class="header-section-number">2.8.2.2</span> Maximum Likelihood Estimation of an AR(p) process<a href="Univariate.html#estimARp" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<p>Let us turn to the case of an AR(p) process which is Markovian of order <span class="math inline">\(p\)</span>. We have:
+<p>Let us turn to a stable Gaussian AR(p), initialized in its stationary distribution, which is Markovian of order <span class="math inline">\(p\)</span>. We have:
 <span class="math display">\[\begin{eqnarray*}
 \log \mathcal{L}(\boldsymbol\theta;\mathbf{y}) &amp;=&amp; \log f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta) +\\
 &amp;&amp; \underbrace{\sum_{t=p+1}^{T} \log f_{Y_t|Y_{t-1},\dots,Y_{t-p}}(y_t,\dots,y_{t-p};\boldsymbol\theta)}_{\log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})}.
@@ -1340,7 +1341,7 @@ where <span class="math inline">\(f_{Y_p,\dots,Y_{1}}(y_p,\dots,y_{1};\boldsymbo
 \gamma_{p-1} &amp; \gamma_{p-2} &amp; \dots &amp; \gamma_{0} \\
 \end{array}\right],
 \end{eqnarray*}\]</span>
-where the <span class="math inline">\(\gamma_i\)</span>’s are computed using the Yule-Walker equations (Eq. <a href="Univariate.html#eq:gammas">(2.9)</a>). Note that they depend, in a non-linear way, on the model parameters. Hence, the maximization of the exact log-likelihood necessitates numerical optimization procedures. By contrast, the maximization of the conditional log-likelihood <span class="math inline">\(\log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})\)</span> only requires OLS, using Eqs. <a href="Univariate.html#eq:AROLSmean">(2.21)</a> and <a href="Univariate.html#eq:AROLSsigma">(2.22)</a>, with:
+where the <span class="math inline">\(\gamma_i\)</span>’s are computed using the Yule-Walker equations (Eq. <a href="Univariate.html#eq:gammas">(2.9)</a>). Note that they depend, in a non-linear way, on the model parameters. Hence, the maximization of the exact log-likelihood necessitates numerical optimization procedures. By contrast, the maximization of the conditional log-likelihood <span class="math inline">\(\log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})\)</span> only requires OLS, using Eq. <a href="Univariate.html#eq:AROLSmean">(2.21)</a> for the coefficient vector and <span class="math inline">\(\hat\sigma^2=\sum_{t=p+1}^T\hat\varepsilon_t^2/(T-p)\)</span> for the variance. The divisor is the number of conditional observations, not <span class="math inline">\(T-1\)</span>; the regression degrees-of-freedom correction is a different convention. Here:
 <span class="math display">\[
 Y = \left[\begin{array}{c}
 y_{p+1}\\
@@ -1355,25 +1356,25 @@ X = \left[\begin{array}{cccc}
 \]</span></p>
 <p>Again, for stationary processes, conditional and exact MLE have the same asymptotic (large-sample) distribution. In small samples, the OLS formula is however biased. Indeed, consider the regression (where <span class="math inline">\(y_t\)</span> follows an AR(p) process):
 <span class="math display" id="eq:OLSregARp">\[\begin{equation}
-y_t = \mathbf{x}_t \boldsymbol\beta+ \varepsilon_t,\tag{2.23}
+y_t = \mathbf{x}_t&#39; \boldsymbol\beta+ \varepsilon_t,\tag{2.23}
 \end{equation}\]</span>
-with <span class="math inline">\(\mathbf{x}_t = [1,y_{t-1},\dots,y_{t-p}]\)</span> of dimensions <span class="math inline">\(1\times (p+1)\)</span> and <span class="math inline">\(\boldsymbol\beta = [c,\phi_1,\dots,\phi_p]&#39;\)</span> of dimensions <span class="math inline">\((p+1)\times 1\)</span>.</p>
-<p>The bias results from the fact that <span class="math inline">\(\mathbf{x}_t\)</span> correlates to the <span class="math inline">\(\varepsilon_s\)</span>’s for <span class="math inline">\(s&lt;t\)</span>. To be sure:
+with <span class="math inline">\(\mathbf{x}_t = [1,y_{t-1},\dots,y_{t-p}]&#39;\)</span> of dimensions <span class="math inline">\((p+1)\times1\)</span> and <span class="math inline">\(\boldsymbol\beta = [c,\phi_1,\dots,\phi_p]&#39;\)</span> of dimensions <span class="math inline">\((p+1)\times 1\)</span>.</p>
+<p>Lagged dependent variables are predetermined: <span class="math inline">\(\mathbb E(x_t\varepsilon_t)=0\)</span>, but later rows of the full design depend on earlier innovations. Thus full-design strict exogeneity generally fails. Indeed,
 <span class="math display" id="eq:olsar1">\[\begin{equation}
-\mathbf{b} = \boldsymbol{\beta} + (X&#39;X)^{-1}X&#39;\boldsymbol\varepsilon,\tag{2.24}
+\mathbf{b}=\boldsymbol\beta+(X&#39;X)^{-1}X&#39;\boldsymbol\varepsilon.\tag{2.24}
 \end{equation}\]</span>
-and because of the specific form of <span class="math inline">\(X\)</span>, we have non-zero correlation<a href="#fn7" class="footnote-ref" id="fnref7"><sup>7</sup></a> between <span class="math inline">\(\mathbf{x}_t\)</span> and <span class="math inline">\(\varepsilon_s\)</span> for <span class="math inline">\(s&lt;t\)</span>, therefore <span class="math inline">\(\mathbb{E}[(X&#39;X)^{-1}X&#39;\boldsymbol\varepsilon] \ne 0\)</span>. Again, asymptotically, the previous expectation goes to zero, and we have:</p>
+The random inverse is not independent of the score, and finite-sample bias can result. Correlation with earlier errors alone is not a proof that the bias is always nonzero. Consistency below does not, without uniform integrability, imply convergence of expectations.</p>
 <div class="proposition">
 <p><span id="prp:cgceOLSARp" class="proposition"><strong>Proposition 2.9  (Large-sample properties of the OLS estimator of AR(p) models) </strong></span>Assume <span class="math inline">\(\{y_t\}\)</span> follows the AR(p) process:
 <span class="math display">\[
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t
 \]</span>
-where <span class="math inline">\(\{\varepsilon_{t}\}\)</span> is an i.i.d. white noise process. If <span class="math inline">\(\mathbf{b}\)</span> is the OLS estimator of <span class="math inline">\(\boldsymbol\beta\)</span> (Eq. <a href="Univariate.html#eq:OLSregARp">(2.23)</a>), we have:
+where <span class="math inline">\(\{\varepsilon_t\}\)</span> is i.i.d. with mean zero and finite variance <span class="math inline">\(\sigma^2&gt;0\)</span>. Assume the causal stationary solution of a stable AR polynomial; it is ergodic, and <span class="math inline">\(Q=\mathbb E(x_tx_t\prime)\)</span> is positive definite. If <span class="math inline">\(\mathbf{b}\)</span> is the OLS estimator of <span class="math inline">\(\boldsymbol\beta\)</span> (Eq. <a href="Univariate.html#eq:OLSregARp">(2.23)</a>), we have:
 <span class="math display">\[
-\sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  \underbrace{\left[\frac{1}{T}\sum_{t=p}^T \mathbf{x}_t\mathbf{x}_t&#39; \right]^{-1}}_{\overset{p}{\rightarrow} \mathbf{Q}^{-1}}
-\underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=1}^T \mathbf{x}_t\varepsilon_t \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2\mathbf{Q})},
+\sqrt{T}(\mathbf{b}-\boldsymbol{\beta}) =  \underbrace{\left[\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\mathbf{x}_t&#39; \right]^{-1}}_{\overset{p}{\rightarrow} \mathbf{Q}^{-1}}
+\underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\varepsilon_t \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2\mathbf{Q})},
 \]</span>
-where <span class="math inline">\(\mathbf{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p}^T \mathbf{x}_t\mathbf{x}_t&#39;= \mbox{plim }\frac{1}{T}\sum_{t=1}^T \mathbf{x}_t\mathbf{x}_t&#39;\)</span> is given by:
+where <span class="math inline">\(\mathbf{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\mathbf{x}_t&#39;= \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \mathbf{x}_t\mathbf{x}_t&#39;\)</span> is given by:
 <span class="math display" id="eq:Qols">\[\begin{equation}
 \mathbf{Q} = \left[
 \begin{array}{ccccc}
@@ -1412,7 +1413,7 @@ Note that, for <span class="math inline">\(j&gt;0\)</span>, we have <span class=
 <span class="math display">\[
 \gamma^v_0 = \mathbb{E}(\varepsilon_t^2\mathbf{x}_t\mathbf{x}_{t}&#39;)= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(\mathbf{x}_t\mathbf{x}_{t}&#39;)=\sigma^2\mathbf{Q}.
 \]</span>
-The convergence in distribution of <span class="math inline">\(\sqrt{T}(X&#39;\boldsymbol\varepsilon/T)=\sqrt{T}\frac{1}{T}\sum_{t=1}^Tv_t\)</span> results from Theorem <a href="Intro.html#thm:CLTcovstat">1.1</a> (applied on <span class="math inline">\(\mathbf{v}_t=\mathbf{x}_t\varepsilon_t\)</span>), using the <span class="math inline">\(\gamma_j^v\)</span> computed above.</p>
+The stationary ergodic martingale-difference CLT, applied to <span class="math inline">\(x_t\varepsilon_t\)</span> with conditional variance average converging to <span class="math inline">\(\sigma^2Q\)</span>, establishes the convergence in distribution of <span class="math inline">\(\sqrt{T}(X&#39;\boldsymbol\varepsilon/T)=\sqrt{T}\frac{1}{T}\sum_{t=p+1}^Tv_t\)</span> stated above. Zero autocovariances alone would not establish a CLT.</p>
 </div>
 <p>These two cases (exact or conditional log-likelihoods) can be implemented when asking R to fit an AR process by means of function <code>arima</code>. Let us for instance use the output gap of the <code>US3var</code> dataset (US quarterly data, covering the period 1959:2 to 2015:1, used in <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span>).</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
@@ -1425,7 +1426,7 @@ The convergence in distribution of <span class="math inline">\(\sqrt{T}(X&#39;\b
 <pre><code>##           ar1         ar2        ar3  intercept
 ## [1,] 1.191267 -0.08934705 -0.1781163 -0.9226007
 ## [2,] 1.192003 -0.08811150 -0.1787662 -1.0341696</code></pre>
-<p>The two sets of estimated coefficients appear to be very close to each other.</p>
+<p>The two sets of estimated coefficients can be compared directly. In <code>stats::arima</code>, the coefficient named <code>intercept</code> is the unconditional mean <span class="math inline">\(\mu\)</span>, not the recursion constant <span class="math inline">\(c\)</span>; convert with <span class="math inline">\(c=\mu(1-\sum_i\phi_i)\)</span>.</p>
 </div>
 </div>
 <div id="estimMA" class="section level3 hasAnchor" number="2.8.3">
@@ -1446,21 +1447,18 @@ Assume that one wants to recover the sequence of <span class="math inline">\(\{\
 \]</span>
 Clearly, if <span class="math inline">\(|\theta_1|&lt;1\)</span>, then the error becomes small for large <span class="math inline">\(t\)</span>. Formally, when <span class="math inline">\(|\theta_1|&lt;1\)</span>, we have:
 <span class="math display">\[
-\hat\varepsilon_t \overset{p}{\rightarrow} \varepsilon_t.
+\hat\varepsilon_t-\varepsilon_t \overset{p}{\rightarrow}0\quad(t\to\infty).
 \]</span>
-Hence, when <span class="math inline">\(|\theta_1|&lt;1\)</span>, a consistent estimate of the conditional log-likelihood is given by:
+Hence, when <span class="math inline">\(|\theta_1|&lt;1\)</span>, an initialized conditional-sum-of-squares (CSS) Gaussian objective is given by:
 <span class="math display" id="eq:MALstar">\[\begin{equation}
 \log \hat{\mathcal{L}}^*(\boldsymbol\theta;\mathbf{y}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^T \frac{\hat\varepsilon_t^2}{2\sigma^2}.\tag{2.26}
 \end{equation}\]</span>
-Loosely speaking, if <span class="math inline">\(|\theta_1|&lt;1\)</span> and if <span class="math inline">\(T\)</span> is sufficiently large:
-<span class="math display">\[
-\mbox{approximate conditional MLE $\approx$ exact MLE.}
-\]</span></p>
+This objective fixes unobserved presample errors to zero; it is not the exact likelihood conditional only on observed data. Under stable invertibility, the total initialization effect is generally <span class="math inline">\(O_p(1)\)</span>, so the difference divided by <span class="math inline">\(T\)</span> vanishes. Under the usual identification and interior regularity conditions, CSS and exact Gaussian ML have the same first-order asymptotic distribution; this does not make their unnormalized log-likelihoods equal.</p>
 <p>Note that <span class="math inline">\(\hat{\mathcal{L}}^*(\boldsymbol\theta;\mathbf{y})\)</span> is a complicated nonlinear function of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\theta\)</span>. Its maximization therefore has to be based on numerical optimization procedures.</p>
 </div>
 <div id="estimMAq" class="section level4 hasAnchor" number="2.8.3.2">
 <h4><span class="header-section-number">2.8.3.2</span> Maximum Likelihood Estimation of MA(q) processes<a href="Univariate.html#estimMAq" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<p>Let us not consider the case of a Gaussian MA(<span class="math inline">\(q\)</span>) process:
+<p>Let us now consider the case of a Gaussian MA(<span class="math inline">\(q\)</span>) process:
 <span class="math display" id="eq:estimMAq">\[\begin{equation}
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q} , \quad \varepsilon_t \sim i.i.d.\mathcal{N}(0,\sigma^2). \tag{2.27}
 \end{equation}\]</span></p>
@@ -1480,24 +1478,16 @@ with
 <span class="math display" id="eq:condiVarepsiMA">\[\begin{equation}
 \hat\varepsilon_{0}=\dots=\hat\varepsilon_{-q+1}=0.\tag{2.30}
 \end{equation}\]</span></p>
-<p>In this context, a consistent estimate of the conditional log-likelihood is still given by Eq. <a href="Univariate.html#eq:MALstar">(2.26)</a>, using Eqs. <a href="Univariate.html#eq:condiVarepsiMABB">(2.29)</a> and <a href="Univariate.html#eq:condiVarepsiMA">(2.30)</a> to recursively compute the <span class="math inline">\(\hat\varepsilon_t\)</span>’s.</p>
+<p>In this context, the initialized CSS objective is still given by Eq. <a href="Univariate.html#eq:MALstar">(2.26)</a>, using Eqs. <a href="Univariate.html#eq:condiVarepsiMABB">(2.29)</a> and <a href="Univariate.html#eq:condiVarepsiMA">(2.30)</a> to recursively compute the <span class="math inline">\(\hat\varepsilon_t\)</span>’s.</p>
 <p>Note that we could determine the exact likelihood of an MA process. Indeed, vector <span class="math inline">\(\mathbf{y} = [y_1,\dots,y_T]&#39;\)</span> is a Gaussian-distributed vector of mean <span class="math inline">\(\boldsymbol\mu = [\mu,\dots,\mu]&#39;\)</span> and of variance:
 <span class="math display">\[
-\boldsymbol\Omega = \left[\begin{array}{ccccccc}
-\gamma_0 &amp; \gamma_1&amp;\dots&amp;\gamma_q&amp;0&amp;\dots&amp;0\\
-\gamma_1 &amp; \gamma_0&amp;\gamma_1&amp;&amp;\ddots&amp;\ddots&amp;\vdots\\
-\vdots &amp; \gamma_1&amp;\ddots&amp;\ddots&amp;&amp;\ddots&amp;0\\
-\gamma_q &amp;&amp;\ddots&amp;&amp;&amp;&amp;\gamma_q\\
-0 &amp;&amp;&amp;\ddots&amp;\ddots&amp;\ddots&amp;\vdots\\
-\vdots&amp;\ddots&amp;\ddots&amp;&amp;\gamma_1&amp;\gamma_0&amp;\gamma_1\\
-0&amp;\dots&amp;0&amp;\gamma_q&amp;\dots&amp;\gamma_1&amp;\gamma_0
-\end{array}\right],
+\Omega_{ij}=\gamma_{|i-j|},\qquad 1\le i,j\le T,
 \]</span>
 where the <span class="math inline">\(\gamma_j\)</span>’s are given by Eq. <a href="Univariate.html#eq:autocovMA">(2.2)</a>. The p.d.f. of <span class="math inline">\(\mathbf{y}\)</span> is then given by (see Prop. <a href="append.html#prp:pdfMultivarGaussian">8.10</a>):
 <span class="math display">\[
 (2\pi)^{-T/2}|\boldsymbol\Omega|^{-1/2}\exp\left( -\frac{1}{2} (\mathbf{y}-\boldsymbol\mu)&#39; \boldsymbol\Omega^{-1} (\mathbf{y}-\boldsymbol\mu)\right).
 \]</span>
-For large samples, the computation of this likelihood however becomes numerically demanding.</p>
+A dense covariance calculation can be expensive; innovations or Kalman-filter algorithms compute the exact Gaussian likelihood efficiently without a dense matrix inverse.</p>
 </div>
 </div>
 <div id="estimARMApq" class="section level3 hasAnchor" number="2.8.4">
@@ -1507,7 +1497,7 @@ For large samples, the computation of this likelihood however becomes numericall
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} +
 \dots + \theta_q \varepsilon_{t-q} , \; \varepsilon_t \sim i.i.d.\,\mathcal{N}(0,\sigma^2).
 \]</span>
-If the MA part of this process is invertible, the log-likelihood function can be consistently approximated by its conditional counterpart (of the form of Eq. <a href="Univariate.html#eq:MALstar">(2.26)</a>), using consistent estimates <span class="math inline">\(\hat\varepsilon_t\)</span> of the <span class="math inline">\(\varepsilon_t\)</span>. The <span class="math inline">\(\hat\varepsilon_t\)</span>’s are computed recursively as:
+If the MA part of this process is invertible, the normalized log-likelihood can be approximated by its initialized CSS counterpart under stability, invertibility and regular identifiable interior parameters (of the form of Eq. <a href="Univariate.html#eq:MALstar">(2.26)</a>), using consistent estimates <span class="math inline">\(\hat\varepsilon_t\)</span> of the <span class="math inline">\(\varepsilon_t\)</span>. The <span class="math inline">\(\hat\varepsilon_t\)</span>’s are computed recursively as:
 <span class="math display" id="eq:recvareps">\[\begin{equation}
 \hat\varepsilon_t = y_t - c - \phi_1 y_{t-1} - \dots - \phi_p y_{t-p} - \theta_1 \hat\varepsilon_{t-1} - \dots - \theta_q \hat\varepsilon_{t-q},\tag{2.31}
 \end{equation}\]</span>
@@ -1526,11 +1516,11 @@ given some initial conditions, for instance:</p>
 <li>Too rich a specification may lead to “overfitting”/misspecification, implying additional estimation errors (in out-of-sample forecasts).</li>
 <li>Too simple a specification may lead to potential omission of valuable information (e.g., contained in older lags).</li>
 </ol>
-<p>The lag selection approach based on the so-called <strong>information criteria</strong> consists in maximizing the fit of the data, but adding a penalty for the “richness” of the model. More precisely, using this approach amounts to minimizing a loss function that (a) negatively depends on the fitting errors and (b) positively depends on the number of parameters in the model.</p>
+<p>The lag selection approach based on the so-called <strong>information criteria</strong> consists in maximizing the fit of the data, but adding a penalty for the “richness” of the model. More precisely, using this approach amounts to minimizing a loss function that (a) increases with fitting errors and (b) positively depends on the number of parameters in the model.</p>
 <div class="definition">
 <p><span id="def:infocriteria" class="definition"><strong>Definition 2.11  (Information Criteria) </strong></span>The Akaike (AIC), Hannan-Quinn (HQ) and Schwarz information (BIC) criteria are of the form
 <span class="math display">\[
-c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})}{T}}_{\mbox{decreases w.r.t. $k$}} \quad +
+c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})}{T}}_{\mbox{nonincreasing for nested models}} \quad +
 \underbrace{
 \frac{k\phi^{(i)}(T)}{T},}_{\mbox{increases w.r.t. $k$}}
 \]</span>
@@ -1567,59 +1557,28 @@ with <span class="math inline">\((i) \in\{AIC,HQ,BIC\}\)</span> and where <span 
 \boxed{\hat{k}^{(i)} = \underset{k}{\mbox{argmin}} \quad c^{(i)}(k).}
 \]</span></p>
 </div>
-<p>In the case of an ARMA(p,q) process, <span class="math inline">\(k=2+p+q\)</span>.</p>
+<p>For a minimal ARMA(p,q) with estimated mean and innovation variance, <span class="math inline">\(k=2+p+q\)</span>; fixed or omitted parameters change this count. Model order and parameter dimension are different notions.</p>
 <div class="proposition">
-<p><span id="prp:infocriteria" class="proposition"><strong>Proposition 2.10  (Consistency of the criteria-based lag selection) </strong></span>The lag selection procedure is consistent if
+<p><span id="prp:infocriteria" class="proposition"><strong>Proposition 2.10  (Consistency of finite-family order selection) </strong></span>Consider a fixed finite nested family of stable identifiable Gaussian AR models, containing the true finite order, with all likelihoods evaluated on the same usable observations. Suppose each underfitted model has a strictly smaller limiting expected log-likelihood, and each overfitted model has a likelihood-ratio gain <span class="math inline">\(O_p(1)\)</span> under the usual interior regularity conditions. The selected order converges in probability to the true order if
 <span class="math display">\[
-\lim_{T \rightarrow \infty} \phi(T) = \infty \quad and \quad \lim_{T \rightarrow \infty} \phi(T)/T = 0.
+\phi(T)\to\infty,\qquad \phi(T)/T\to0.
 \]</span>
-This is notably the case of the HQ and the BIC criteria.</p>
+BIC and HQ satisfy these conditions. AIC generally does not consistently recover a true finite order. This proposition is not a blanket result for every overparameterized ARMA family, where common-factor nonidentification can invalidate regular likelihood theory.</p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-13" class="proof"><em>Proof</em>. </span>The true number of lags is denoted by <span class="math inline">\(k_0\)</span>. We will show that <span class="math inline">\(\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}_T \ne k_0)=0\)</span>.</p>
-<ul>
-<li>Case <span class="math inline">\(k &lt; k_0\)</span>: The model with <span class="math inline">\(k\)</span> parameter is misspecified, therefore:
-<span class="math display">\[
-\mbox{plim}_{T \rightarrow \infty}  \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})/T &lt; \mbox{plim}_{T \rightarrow \infty}  \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})/T.
-\]</span>
-Hence, if <span class="math inline">\(\lim_{T \rightarrow \infty} \phi(T)/T = 0\)</span>, we have: <span class="math inline">\(\lim_{T \rightarrow \infty} \mathbb{P}(c(k_0) \ge c(k)) \rightarrow 0\)</span> and
-<span class="math display">\[
-\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}&lt;k_0) \le \lim_{T \rightarrow \infty} \mathbb{P}\left\{c(k_0) \ge c(k) \mbox{ for some $k &lt; k_0$}\right\} = 0.
-\]</span></li>
-<li>Case <span class="math inline">\(k &gt; k_0\)</span>: under the null hypothesis, the likelihood ratio (LR) test statistic satisfies:
-<span class="math display">\[
-2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\right) \sim \chi^2(k-k_0).
-\]</span>
-If <span class="math inline">\(\lim_{T \rightarrow \infty} \phi(T) = \infty\)</span>, we have
-<span class="math display">\[
-\underset{T\to\infty}{\operatorname{plim}}\,
-\frac{-2\bigl(\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})
--\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\mathbf{y})\bigr)}{\phi(T)}=0.
-\]</span>
-Hence <span class="math inline">\(\operatorname{plim}_{T\to\infty}T[c(k_0)-c(k)]/\phi(T)\le-1\)</span>, so
-<span class="math display">\[
-\mathbb P\bigl(c(k_0)\ge c(k)\bigr)\longrightarrow0.
-\]</span>
-As in the preceding case, this implies
-<span class="math inline">\(\lim_{T\to\infty}\mathbb P(\hat k&gt;k_0)=0\)</span>.</li>
-</ul>
-<p>Therefore, <span class="math inline">\(\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}=k_0) = 1\)</span>.</p>
+<p><span id="unlabeled-div-13" class="proof"><em>Proof</em>. </span>An underfitted model loses an order-<span class="math inline">\(T\)</span> amount of log-likelihood, which dominates its <span class="math inline">\(o(T)\)</span> penalty advantage. An overfitted model gains only <span class="math inline">\(O_p(1)\)</span> log-likelihood, which is dominated by its diverging penalty. Taking a union over the fixed finite candidate set proves that the probability of selecting any wrong order tends to zero. In regular nested models the likelihood-ratio statistic converges in distribution to a chi-square law; this is an asymptotic statement, not a finite-sample equality.</p>
 </div>
 <div class="example">
-<p><span id="exm:ICOLS" class="example"><strong>Example 2.4  (Linear regression) </strong></span>Consider a linear regression with normal disturbances:
+<p><span id="exm:ICOLS" class="example"><strong>Example 2.4  (Linear regression) </strong></span>Consider a linear regression with Gaussian disturbances independent of the full regressor design (or with a fixed design):
 <span class="math display">\[
 y_t = \mathbf{x}_t&#39; \boldsymbol\beta + \varepsilon_t, \quad \varepsilon_t \sim i.i.d. \mathcal{N}(0,\sigma^2).
 \]</span>
-The associated log-likelihood is of the form of Eq. <a href="Univariate.html#eq:MALstar">(2.26)</a>. In that case, we have:
-<span class="math display">\[\begin{eqnarray*}
-c^{(i)}(k) &amp;=&amp; \frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\mathbf{y})}{T} + \frac{k\phi^{(i)}(T)}{T}\\
-&amp;\approx&amp; \log(2\pi) + \log(\widehat{\sigma^2}) + \frac{1}{T}\sum_{t=1}^T \frac{\varepsilon_t^2}{\widehat{\sigma^2}} + \frac{k\phi^{(i)}(T)}{T}.
-\end{eqnarray*}\]</span>
-For a large <span class="math inline">\(T\)</span>, for all consistent estimation scheme, we have:
+The maximized Gaussian likelihood uses fitted residuals <span class="math inline">\(\hat\varepsilon_t\)</span> and <span class="math inline">\(SSR=\sum_t\hat\varepsilon_t^2\)</span>, with <span class="math inline">\(\hat\sigma^2=SSR/T\)</span>. Exactly,
 <span class="math display">\[
-\widehat{\sigma^2} \approx \frac{1}{T}\sum_{t=1}^T \varepsilon_t^2 = SSR/T.
+-2\log\mathcal L(\hat\theta)/T
+=\log(2\pi)+1+\log(SSR/T).
 \]</span>
-Hence <span class="math inline">\(\hat{k}^{(i)} \approx \underset{k}{\mbox{argmin}} \quad  \log(SSR/T) + \dfrac{k\phi^{(i)}(T)}{T}\)</span>.</p>
+Thus one minimizes <span class="math inline">\(\log(SSR/T)+k\phi(T)/T\)</span> over models evaluated on the same observations, counting all estimated parameters. This equality concerns the conditional Gaussian likelihood; a stationary exact likelihood can include additional initial-density terms.</p>
 </div>
 <div class="example">
 <p><span id="exm:SwissGrowthAIC" class="example"><strong>Example 2.5  (Swiss GDP growth) </strong></span>Consider a long historical time series of the Swiss GDP growth (see Figure <a href="Intro.html#fig:autocov">1.3</a>), taken from the <span class="citation">Jordà, Schularick, and Taylor (<a href="#ref-JST_2017">2017</a>)</span> dataset. Let us look for the best ARMA specification using the AIC criteria:</p>
@@ -1630,16 +1589,23 @@ Hence <span class="math inline">\(\hat{k}^{(i)} \approx \underset{k}{\mbox{argmi
 <span id="cb23-4"><a href="Univariate.html#cb23-4" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="fu">log</span>(data<span class="sc">$</span>gdp[<span class="dv">2</span><span class="sc">:</span>T]<span class="sc">/</span>data<span class="sc">$</span>gdp[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)]))</span>
 <span id="cb23-5"><a href="Univariate.html#cb23-5" tabindex="-1"></a><span class="co"># Use AIC criteria to look for appropriate specif:</span></span>
 <span id="cb23-6"><a href="Univariate.html#cb23-6" tabindex="-1"></a>max.p <span class="ot">&lt;-</span> <span class="dv">3</span>;max.q <span class="ot">&lt;-</span> <span class="dv">3</span>;</span>
-<span id="cb23-7"><a href="Univariate.html#cb23-7" tabindex="-1"></a>all.AIC <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb23-7"><a href="Univariate.html#cb23-7" tabindex="-1"></a>all.AIC <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>,max.p<span class="sc">+</span><span class="dv">1</span>,max.q<span class="sc">+</span><span class="dv">1</span>)</span>
 <span id="cb23-8"><a href="Univariate.html#cb23-8" tabindex="-1"></a><span class="cf">for</span>(p <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span>max.p){</span>
 <span id="cb23-9"><a href="Univariate.html#cb23-9" tabindex="-1"></a>  <span class="cf">for</span>(q <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span>max.q){</span>
-<span id="cb23-10"><a href="Univariate.html#cb23-10" tabindex="-1"></a>    res <span class="ot">&lt;-</span> <span class="fu">arima</span>(y,<span class="at">order=</span><span class="fu">c</span>(p,<span class="dv">0</span>,q))</span>
-<span id="cb23-11"><a href="Univariate.html#cb23-11" tabindex="-1"></a>    <span class="cf">if</span>(res<span class="sc">$</span>aic<span class="sc">&lt;</span><span class="fu">min</span>(all.AIC)){best.p<span class="ot">&lt;-</span>p;best.q<span class="ot">&lt;-</span>q}</span>
-<span id="cb23-12"><a href="Univariate.html#cb23-12" tabindex="-1"></a>    all.AIC <span class="ot">&lt;-</span> <span class="fu">c</span>(all.AIC,res<span class="sc">$</span>aic)}}</span>
-<span id="cb23-13"><a href="Univariate.html#cb23-13" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">c</span>(best.p,best.q))</span></code></pre></div>
+<span id="cb23-10"><a href="Univariate.html#cb23-10" tabindex="-1"></a>    res <span class="ot">&lt;-</span> <span class="fu">arima</span>(y[<span class="sc">-</span><span class="dv">1</span>],<span class="at">order=</span><span class="fu">c</span>(p,<span class="dv">0</span>,q),<span class="at">method=</span><span class="st">&quot;ML&quot;</span>,</span>
+<span id="cb23-11"><a href="Univariate.html#cb23-11" tabindex="-1"></a>                 <span class="at">optim.control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">2000</span>))</span>
+<span id="cb23-12"><a href="Univariate.html#cb23-12" tabindex="-1"></a>    <span class="fu">stopifnot</span>(res<span class="sc">$</span>code <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span>)</span>
+<span id="cb23-13"><a href="Univariate.html#cb23-13" tabindex="-1"></a>    all.AIC[p<span class="sc">+</span><span class="dv">1</span>,q<span class="sc">+</span><span class="dv">1</span>] <span class="ot">&lt;-</span> res<span class="sc">$</span>aic</span>
+<span id="cb23-14"><a href="Univariate.html#cb23-14" tabindex="-1"></a>  }</span>
+<span id="cb23-15"><a href="Univariate.html#cb23-15" tabindex="-1"></a>}</span>
+<span id="cb23-16"><a href="Univariate.html#cb23-16" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">which</span>(all.AIC<span class="sc">==</span><span class="fu">min</span>(all.AIC),<span class="at">arr.ind=</span><span class="cn">TRUE</span>)[<span class="dv">1</span>,]<span class="sc">-</span><span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb23-17"><a href="Univariate.html#cb23-17" tabindex="-1"></a>best.p <span class="ot">&lt;-</span> best[<span class="dv">1</span>]; best.q <span class="ot">&lt;-</span> best[<span class="dv">2</span>]</span>
+<span id="cb23-18"><a href="Univariate.html#cb23-18" tabindex="-1"></a></span>
+<span id="cb23-19"><a href="Univariate.html#cb23-19" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">c</span>(best.p,best.q))</span></code></pre></div>
 </details>
-<pre><code>## [1] 1 0</code></pre>
-<p>The selected specification is therefore an AR(1). Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.</p>
+<pre><code>## row col 
+##   1   0</code></pre>
+<p>The selected specification is ARMA(1,0) in this candidate grid. Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.</p>
 </div>
 </div>
 <div id="chapter-summary" class="section level2 hasAnchor" number="2.10">
@@ -1665,7 +1631,7 @@ Hence <span class="math inline">\(\hat{k}^{(i)} \approx \underset{k}{\mbox{argmi
 <div class="exercise">
 <p><span id="exr:ex-stationarity" class="exercise"><strong>Exercise 2.1  (Stationarity of ARMA processes) </strong></span><strong>PS1 | Core | Analytical</strong><br />
 Review Section <a href="Univariate.html#ARsection">2.2</a>.</p>
-<p>For each process below, determine whether it is covariance stationary. When it is, identify an ARMA representation and justify your answer using the roots of the autoregressive polynomial.</p>
+<p>For each process below, determine whether it admits a causal covariance-stationary solution. Use that stationary solution whenever it exists; noncausal solutions depending on future shocks are excluded. When it is, identify an ARMA representation and justify your answer using the roots of the autoregressive polynomial.</p>
 <ol style="list-style-type: decimal">
 <li><span class="math inline">\(y_t=y_{t-1}+\varepsilon_t\)</span>.</li>
 <li><span class="math inline">\(y_t=0.9y_{t-1}+\varepsilon_t+\varepsilon_{t-1}\)</span>.</li>
@@ -1673,14 +1639,14 @@ Review Section <a href="Univariate.html#ARsection">2.2</a>.</p>
 <li><span class="math inline">\(y_t=0.9y_{t-1}+0.2y_{t-2}+\varepsilon_t\)</span>.</li>
 <li><span class="math inline">\(y_t=0.9y_{t-1}-0.2y_{t-2}+\varepsilon_t\)</span>.</li>
 </ol>
-<p>Assume throughout that <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise with finite variance.</p>
+<p>Assume throughout that <span class="math inline">\(\{\varepsilon_t\}\)</span> is i.i.d. with zero mean and finite positive variance.</p>
 </div>
 </div>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:ex-stationarity-transformation" class="exercise"><strong>Exercise 2.2  (A stationary transformation) </strong></span><strong>PS1 | Core | Analytical</strong><br />
 Review Section <a href="Univariate.html#Univariate">2</a>.</p>
-<p>Let <span class="math inline">\(y_t=y_{t-1}+\varepsilon_t\)</span>, where <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise, and define <span class="math inline">\(x_t=y_t-y_{t-1}\)</span>.</p>
+<p>Let <span class="math inline">\(y_t=y_{t-1}+\varepsilon_t\)</span>, where <span class="math inline">\(\{\varepsilon_t\}\)</span> is i.i.d. with mean zero and positive finite variance and <span class="math inline">\(y_0\)</span> has finite variance and is independent of future innovations, and define <span class="math inline">\(x_t=y_t-y_{t-1}\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li>Is <span class="math inline">\(y_t\)</span> covariance stationary?</li>
 <li>Express <span class="math inline">\(x_t\)</span> in terms of the innovation and determine whether <span class="math inline">\(x_t\)</span> is covariance stationary.</li>
@@ -1696,7 +1662,7 @@ Review Section <a href="Univariate.html#Univariate">2</a>.</p>
 <span class="math display">\[
 y_t=\phi_1y_{t-1}+\phi_2y_{t-2}+\varepsilon_t+\varepsilon_{t-1},
 \]</span>
-where <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise with variance <span class="math inline">\(\sigma^2\)</span> and the AR polynomial is stable. Let <span class="math inline">\(\gamma_h=\mathbb{C}ov(y_t,y_{t-h})\)</span>.</p>
+where <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise with variance <span class="math inline">\(\sigma^2\)</span> and the AR polynomial is stable. Use its causal stationary solution. Let <span class="math inline">\(\gamma_h=\mathbb{C}ov(y_t,y_{t-h})\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li>Compute <span class="math inline">\(\mathbb{C}ov(\varepsilon_t,y_t)\)</span> and <span class="math inline">\(\mathbb{C}ov(\varepsilon_{t-1},y_t)\)</span>.</li>
 <li>Derive the equations linking <span class="math inline">\(\gamma_0\)</span>, <span class="math inline">\(\gamma_1\)</span>, and <span class="math inline">\(\gamma_2\)</span>.</li>
@@ -1707,15 +1673,15 @@ where <span class="math inline">\(\{\varepsilon_t\}\)</span> is white noise with
 </div>
 <div class="exercisebox">
 <div class="exercise">
-<p><span id="exr:ex-wold-forecast" class="exercise"><strong>Exercise 2.4  (Wold representations and forecasts) </strong></span><strong>PS1 | Advanced | Analytical</strong><br />
+<p><span id="exr:ex-wold-forecast" class="exercise"><strong>Exercise 2.4  (Moving-average representations and forecasts) </strong></span><strong>PS1 | Advanced | Analytical</strong><br />
 Review Section <a href="Univariate.html#IRFARMA">2.6</a>.</p>
 <p>For each stationary process in Exercise <a href="Univariate.html#exr:ex-stationarity">2.1</a>:</p>
 <ol style="list-style-type: decimal">
-<li>Derive the first four Wold coefficients <span class="math inline">\(\psi_0,\ldots,\psi_3\)</span> in <span class="math inline">\(y_t-\mu=\sum_{j=0}^{\infty}\psi_j\varepsilon_{t-j}\)</span>.</li>
+<li>Derive the first four causal MA coefficients <span class="math inline">\(\psi_0,\ldots,\psi_3\)</span> in <span class="math inline">\(y_t-\mu=\sum_{j=0}^{\infty}\psi_j\varepsilon_{t-j}\)</span>.</li>
 <li>Compute the three-step-ahead conditional forecast <span class="math inline">\(\mathbb E_t(y_{t+3})\)</span>.</li>
 <li>Compute the corresponding forecast-error variance.</li>
 </ol>
-<p>Take the innovations to have variance <span class="math inline">\(\sigma^2\)</span> and state clearly which information set is used.</p>
+<p>Take the innovations to be i.i.d. with variance <span class="math inline">\(\sigma^2&gt;0\)</span> and use their full history <span class="math inline">\(\mathcal F_t=\sigma(\varepsilon_t,\varepsilon_{t-1},\ldots)\)</span>. Use the causal stationary solution in each case. Explain why the supplied MA representation need not itself be the Wold representation based on the history of <span class="math inline">\(y\)</span>; stable invertibility is sufficient, but not necessary, for fundamentalness.</p>
 </div>
 </div>
 <div class="exercisebox">
@@ -1756,12 +1722,12 @@ Review Section <a href="Univariate.html#estimAR1">2.8.2.1</a>.</p>
 y_t=\cos(\psi t)+\rho\{y_{t-1}-\cos[\psi(t-1)]\}+\varepsilon_t,
 \qquad \varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2),
 \]</span>
-with <span class="math inline">\(|\rho|&lt;1\)</span>.</p>
+with <span class="math inline">\(|\rho|&lt;1\)</span>, <span class="math inline">\(\sigma^2&gt;0\)</span>, and the centered AR(1) initialized in its stationary distribution, independently of future innovations. The observed <span class="math inline">\(y_0\)</span> is used for the conditional likelihood over <span class="math inline">\(t=1,\ldots,T\)</span>. Restrict the unknown frequency to <span class="math inline">\(0&lt;\psi&lt;\pi\)</span> to eliminate the cosine sign/alias ambiguity; assume an identifiable interior solution.</p>
 <ol style="list-style-type: decimal">
 <li>Identify the process followed by <span class="math inline">\(x_t=y_t-\cos(\psi t)\)</span>.</li>
 <li>Derive the unconditional mean and variance of <span class="math inline">\(y_t\)</span>.</li>
 <li>Derive the conditional Gaussian log-likelihood for <span class="math inline">\(\theta=(\psi,\rho,\sigma^2)&#39;\)</span>.</li>
-<li>Explain how to estimate <span class="math inline">\(\theta\)</span> and its asymptotic covariance matrix.</li>
+<li>Explain how to estimate <span class="math inline">\(\theta\)</span> and its covariance matrix from the observed information. Does the frequency <span class="math inline">\(\psi\)</span> have the same convergence rate as <span class="math inline">\(\rho\)</span> and <span class="math inline">\(\sigma^2\)</span>?</li>
 <li>For monthly data, interpret <span class="math inline">\(\psi=2\pi/12\)</span>.</li>
 <li>Describe Wald and likelihood-ratio tests of <span class="math inline">\(H_0:\psi=2\pi/12\)</span> and <span class="math inline">\(\rho=0.9\)</span>. Give the 5% and 1% critical values.</li>
 </ol>
@@ -1795,7 +1761,7 @@ Review Section <a href="Univariate.html#IRFARMA">2.6</a>.</p>
 <li><span class="math inline">\(y_t=1+0.9y_{t-1}+\varepsilon_t\)</span>;</li>
 <li><span class="math inline">\(y_t=1+0.5y_{t-1}+\varepsilon_t+0.5\varepsilon_{t-1}\)</span>.</li>
 </ol>
-<p>For each process:</p>
+<p>Use the causal stationary solution and parameters treated as known. For each process:</p>
 <ol style="list-style-type: decimal">
 <li>Compute the impulse responses at horizons 0 through 4.</li>
 <li>State the corresponding first five Wold coefficients.</li>
@@ -1820,6 +1786,7 @@ Review Section <a href="Univariate.html#IRFARMA">2.6</a>.</p>
 <p><span id="exr:ex-exam2024-shared-ar1" class="exercise"><strong>Exercise 2.10  (Two AR(1) processes driven by a common shock) </strong></span><strong>EXAM-2024 | Exam | True/false</strong><br />
 Review Section <a href="Univariate.html#ARsection">2.2</a>.</p>
 <p>Let <span class="math inline">\(x_t=\rho_xx_{t-1}+\varepsilon_t\)</span> and <span class="math inline">\(y_t=\rho_yy_{t-1}+\varepsilon_t\)</span>, where <span class="math inline">\(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\)</span>, <span class="math inline">\(\sigma^2&gt;0\)</span>, and <span class="math inline">\(0&lt;\rho_x&lt;\rho_y&lt;1\)</span>. Conditional moments at date <span class="math inline">\(t\)</span> use the history of both processes.</p>
+<p>Use causal stationary solutions for stable components and initial values independent of future innovations. Take innovation variances as positive.</p>
 <p>State whether each assertion is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li>The contemporaneous correlation between <span class="math inline">\(x_t\)</span> and <span class="math inline">\(y_t\)</span> is zero.</li>
@@ -1849,7 +1816,7 @@ Review Section <a href="Univariate.html#Univariate">2</a>.</p>
 <div class="exercise">
 <p><span id="exr:ex-exam2024-arma-roots" class="exercise"><strong>Exercise 2.12  (ARMA roots and moments) </strong></span><strong>EXAM-2024 | Exam | True/false</strong><br />
 Review Section <a href="Univariate.html#ARsection">2.2</a>.</p>
-<p>Let <span class="math inline">\(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\)</span> and
+<p>Let <span class="math inline">\(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\)</span>, <span class="math inline">\(\sigma^2&gt;0\)</span>, and
 <span class="math display">\[
 (1-0.5L^2)x_t=0.1+0.5x_{t-1}+\varepsilon_t,
 \]</span>
@@ -1859,6 +1826,7 @@ Review Section <a href="Univariate.html#ARsection">2.2</a>.</p>
 <span class="math display">\[
 z_t+0.8z_{t-1}=(1+L+L^2)\varepsilon_t.
 \]</span></p>
+<p>Consider causal solutions; use the stationary initialization whenever a stable solution exists.</p>
 <p>State whether each assertion is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li><span class="math inline">\(x_t\)</span> is covariance stationary.</li>
@@ -1873,9 +1841,9 @@ z_t+0.8z_{t-1}=(1+L+L^2)\varepsilon_t.
 <div class="exercise">
 <p><span id="exr:ex-exam2024-dynamic-multiplier" class="exercise"><strong>Exercise 2.13  (A one-date exogenous intervention) </strong></span><strong>EXAM-2024 | Exam | True/false</strong><br />
 Review Section <a href="Univariate.html#ARMAXDynamic">2.7.2</a>.</p>
-<p>For <span class="math inline">\(t\ge0\)</span>, let
+<p>For <span class="math inline">\(t\ge1\)</span>, let
 <span class="math display">\[y_t=0.5y_{t-1}+x_t+\varepsilon_t,\qquad \widetilde y_t=0.5\widetilde y_{t-1}+\widetilde x_t+\varepsilon_t,\]</span>
-with <span class="math inline">\(y_0=\widetilde y_0=0\)</span>. The inputs are deterministic, <span class="math inline">\(\widetilde x_t=x_t\)</span> except at one date <span class="math inline">\(s&gt;0\)</span>, and <span class="math inline">\(\widetilde x_s=x_s+1\)</span>.</p>
+with <span class="math inline">\(y_0=\widetilde y_0=0\)</span>. The common innovations are i.i.d. with mean zero and variance <span class="math inline">\(\sigma^2&gt;0\)</span>, independent of the initial state. The inputs are deterministic, <span class="math inline">\(\widetilde x_t=x_t\)</span> except at one date <span class="math inline">\(s&gt;0\)</span>, and <span class="math inline">\(\widetilde x_s=x_s+1\)</span>.</p>
 <p>State whether each assertion is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li>For <span class="math inline">\(t&lt;s\)</span>, <span class="math inline">\(\widetilde y_t=y_t\)</span>.</li>
@@ -1906,6 +1874,7 @@ x_t=\rho_xx_{t-1}+\varepsilon_t,
 y_t=\rho_yy_{t-1}+\varepsilon_t,
 \]</span>
 where <span class="math inline">\(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\)</span>, <span class="math inline">\(\sigma^2&gt;0\)</span>, and <span class="math inline">\(0&lt;\rho_x&lt;\rho_y&lt;1\)</span>. Conditional moments at date <span class="math inline">\(t\)</span> use the history of both processes.</p>
+<p>Use causal stationary solutions for stable components and initial values independent of future innovations. Take innovation variances as positive.</p>
 <p>State whether each assertion is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li><span class="math inline">\(\mathbb{V}ar(y_t)&gt;\mathbb{V}ar(x_t)\)</span>.</li>
@@ -1924,7 +1893,7 @@ Review Section <a href="Univariate.html#ARMAXDynamic">2.7.2</a>.</p>
 <span class="math display">\[
 y_t=\phi_1y_{t-1}+\beta_0x_t+\beta_1x_{t-1}+\varepsilon_t,
 \]</span>
-where <span class="math inline">\(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\)</span> and <span class="math inline">\(x_t\overset{i.i.d.}{\sim}\mathcal N(\mu_x,\sigma_x^2)\)</span>. The two innovation sequences are independent. Conditional moments at date <span class="math inline">\(t\)</span> use the history of <span class="math inline">\(x_t\)</span>, <span class="math inline">\(y_t\)</span>, and <span class="math inline">\(\varepsilon_t\)</span>.</p>
+where <span class="math inline">\(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\)</span> and <span class="math inline">\(x_t\overset{i.i.d.}{\sim}\mathcal N(\mu_x,\sigma_x^2)\)</span>. The two innovation sequences are independent, with <span class="math inline">\(\sigma^2&gt;0\)</span> and <span class="math inline">\(\sigma_x^2&gt;0\)</span>. Maintain the causal solution and initial conditions independent of future innovations. Interpret “everything else equal” as holding all other shocks and input dates fixed. Conditional moments at date <span class="math inline">\(t\)</span> use the history of <span class="math inline">\(x_t\)</span>, <span class="math inline">\(y_t\)</span>, and <span class="math inline">\(\varepsilon_t\)</span>.</p>
 <p>State whether each assertion is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li>Everything else equal, a unit increase in <span class="math inline">\(x_t\)</span> increases <span class="math inline">\(y_{t+1}\)</span> by <span class="math inline">\(\beta_1\)</span>.</li>
@@ -1960,12 +1929,8 @@ Stock, James, and Mark W. Watson. 2003. <em>Introduction to Econometrics</em>. N
 <div class="footnotes">
 <hr />
 <ol start="2">
-<li id="fn2"><p>The Jordan matrix decomposition can be used in the general case.<a href="Univariate.html#fnref2" class="footnote-back">↩︎</a></p></li>
-<li id="fn3"><p>Indeed, the sample autocorrelation coefficients, (<span class="math inline">\(\rho_j\)</span>), are statistically significant for <span class="math inline">\(j \leq 2\)</span> where <span class="math inline">\(\rho_2\)</span> is barely significant<a href="Univariate.html#fnref3" class="footnote-back">↩︎</a></p></li>
-<li id="fn4"><p>Indeed, the sample partial autocorrelation coefficients, <span class="math inline">\(\rho_{j,j}\)</span>, are statistically significant for <span class="math inline">\(j=1\)</span> only<a href="Univariate.html#fnref4" class="footnote-back">↩︎</a></p></li>
-<li id="fn5"><p>This method consists in approximating <span class="math inline">\(\mathbb{V}ar(f(\theta))\)</span> with <span class="math inline">\(\frac{\partial f(\theta)}{\partial \theta}&#39; \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}\)</span>.<a href="Univariate.html#fnref5" class="footnote-back">↩︎</a></p></li>
-<li id="fn6"><p>Writing <span class="math inline">\(\beta=[c,\phi_1]&#39;\)</span>, the residual sum of squares is <span class="math inline">\(Y&#39;Y-2\beta&#39;X&#39;Y+\beta&#39;X&#39;X\beta\)</span>. Its derivative is <span class="math inline">\(-2X&#39;Y+2X&#39;X\beta\)</span>. The first-order condition gives <span class="math inline">\(X&#39;X\hat\beta=X&#39;Y\)</span>, hence <span class="math inline">\(\hat\beta=[\hat c,\hat\phi_1]&#39;=(X&#39;X)^{-1}X&#39;Y\)</span>.<a href="Univariate.html#fnref6" class="footnote-back">↩︎</a></p></li>
-<li id="fn7"><p>The Gauss-Markov theorem’s strict exogeneity assumption is therefore not satisfied.<a href="Univariate.html#fnref7" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>This method consists in approximating <span class="math inline">\(\mathbb{V}ar(f(\theta))\)</span> with <span class="math inline">\(\frac{\partial f(\theta)}{\partial \theta}&#39; \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}\)</span>.<a href="Univariate.html#fnref2" class="footnote-back">↩︎</a></p></li>
+<li id="fn3"><p>Writing <span class="math inline">\(\beta=[c,\phi_1]&#39;\)</span>, the residual sum of squares is <span class="math inline">\(Y&#39;Y-2\beta&#39;X&#39;Y+\beta&#39;X&#39;X\beta\)</span>. Its derivative is <span class="math inline">\(-2X&#39;Y+2X&#39;X\beta\)</span>. The first-order condition gives <span class="math inline">\(X&#39;X\hat\beta=X&#39;Y\)</span>, hence <span class="math inline">\(\hat\beta=[\hat c,\hat\phi_1]&#39;=(X&#39;X)^{-1}X&#39;Y\)</span>.<a href="Univariate.html#fnref3" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

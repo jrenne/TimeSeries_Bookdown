@@ -15,6 +15,8 @@ $$
 $$
 Let $\bar y_T=T^{-1}\sum_{t=1}^T y_t$, where $T$ is large.
 
+For the Gaussian approximation and confidence interval, additionally assume a CLT with the stated long-run variance; covariance stationarity alone is insufficient. Assume the autocovariances are absolutely summable.
+
 State whether each assertion is true or false and justify your answer.
 
 1. The process can be a nondegenerate AR(4).

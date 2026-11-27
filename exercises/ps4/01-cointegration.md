@@ -10,7 +10,7 @@ related: "cointeg"
 
 Consider
 $$Y_t=\begin{bmatrix}.7&-.6\\-.2&.6\end{bmatrix}Y_{t-1}+\varepsilon_t,$$
-where $\varepsilon_t$ is i.i.d. Gaussian with mean zero and nonsingular covariance matrix. The coefficient matrix has eigenvalues 1 and 0.3.
+where $\varepsilon_t$ is i.i.d. Gaussian with mean zero and nonsingular covariance matrix. The coefficient matrix has eigenvalues 1 and 0.3. Initialize its stable transitory component in its stationary law; innovations are independent of the initial state.
 
 1. Express $\Delta Y_t$ in terms of $Y_{t-1}$.
 2. Show that $\Delta Y_t=Bz_{t-1}+\varepsilon_t$, where $z_t=\gamma'Y_t$, $\gamma'=(1,2)$, and identify $B$.

@@ -8,7 +8,7 @@ related: "NonStat"
 
 ## Statement
 
-Find the order of integration of each process. Innovations $\varepsilon_t$ and $\eta_t$ are independent white noises.
+Find the order of integration of each process. Innovations $\varepsilon_t$ and $\eta_t$ are independent i.i.d. sequences of mean zero and positive finite variance. Use stationary initialization of stable components, and finite-variance initial values for integrated components.
 
 1. $x_t=\rho x_{t-1}+\varepsilon_t$, $|\rho|<1$.
 2. $x_t=x_{t-1}+\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}$, assuming the MA polynomial does not cancel the unit root.

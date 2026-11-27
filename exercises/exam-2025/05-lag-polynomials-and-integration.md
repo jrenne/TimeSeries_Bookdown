@@ -19,6 +19,8 @@ $$
 (1-0.5L)w_t=0.5w_{t-1}+\varepsilon_t.
 $$
 
+Use causal stationary solutions for stable components and initial values independent of future innovations. Take innovation variances as positive.
+
 State whether each assertion is true or false and justify your answer.
 
 1. $y_t$ is integrated of order one.

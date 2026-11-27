@@ -12,7 +12,7 @@ Consider
 $$
 y_t=\phi_1y_{t-1}+\beta_0x_t+\beta_1x_{t-1}+\varepsilon_t,
 $$
-where $\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)$ and $x_t\overset{i.i.d.}{\sim}\mathcal N(\mu_x,\sigma_x^2)$. The two innovation sequences are independent. Conditional moments at date $t$ use the history of $x_t$, $y_t$, and $\varepsilon_t$.
+where $\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)$ and $x_t\overset{i.i.d.}{\sim}\mathcal N(\mu_x,\sigma_x^2)$. The two innovation sequences are independent, with $\sigma^2>0$ and $\sigma_x^2>0$. Maintain the causal solution and initial conditions independent of future innovations. Interpret “everything else equal” as holding all other shocks and input dates fixed. Conditional moments at date $t$ use the history of $x_t$, $y_t$, and $\varepsilon_t$.
 
 State whether each assertion is true or false and justify your answer.
 

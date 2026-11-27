@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-26" />
+<meta name="date" content="2026-11-27" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -323,7 +323,7 @@ div.csl-indent {
 Figure 7.1: EUR/USD returns and volatility clustering: (a) daily log returns, <span class="math inline">\(100\Delta\log(S_t)\)</span>, in percent; (b) 30-day rolling root mean square of daily returns, used as a descriptive volatility measure. Periods of large absolute returns coincide with sustained increases in the rolling measure. Source: Board of Governors of the Federal Reserve System, H.10 series DEXUSEU, retrieved from FRED; 5 January 1999–31 December 2025.
 </p>
 </div>
-<p>In order to test whether a times series of shocks <span class="math inline">\(\{u_1,\dots,u_T\}\)</span> features persistent conditional heteroskedasticity, a simple test has been designed by <span class="citation">Engle (<a href="#ref-Engle_1982">1982</a>)</span>. This test consists in regressing <span class="math inline">\(u_t^2\)</span> on it last <span class="math inline">\(m\)</span> lags (i.e., on <span class="math inline">\(u_{t-1}^2,\dots,u_{t-m}^2\)</span>) by OLS.Under the null hypothesis that <span class="math inline">\(u_t\)</span> is i.i.d., we have:
+<p>In order to test whether a times series of shocks <span class="math inline">\(\{u_1,\dots,u_T\}\)</span> features persistent conditional heteroskedasticity, a simple test has been designed by <span class="citation">Engle (<a href="#ref-Engle_1982">1982</a>)</span>. This test consists in regressing <span class="math inline">\(u_t^2\)</span> on it last <span class="math inline">\(m\)</span> lags (i.e., on <span class="math inline">\(u_{t-1}^2,\dots,u_{t-m}^2\)</span>) by OLS with an intercept. Under an i.i.d. null with finite fourth moment, nondegenerate squared innovations and a correctly specified conditional-mean model, the ARCH LM statistic satisfies:
 <span class="math display">\[
 T \times R^2 \overset{d}{\rightarrow} \chi^2(m),
 \]</span>
@@ -335,10 +335,10 @@ where <span class="math inline">\(R^2\)</span> is the centered <span class="math
 <span id="cb70-3"><a href="ARCHGARCH.html#cb70-3" tabindex="-1"></a>u_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,u[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
 <span id="cb70-4"><a href="ARCHGARCH.html#cb70-4" tabindex="-1"></a>u_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,u[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
 <span id="cb70-5"><a href="ARCHGARCH.html#cb70-5" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(u <span class="sc">~</span> u_1 <span class="sc">+</span> u_2)</span>
-<span id="cb70-6"><a href="ARCHGARCH.html#cb70-6" tabindex="-1"></a>test.stat <span class="ot">&lt;-</span> <span class="fu">length</span>(u)<span class="sc">*</span><span class="fu">summary</span>(eq)<span class="sc">$</span>r.squared</span>
+<span id="cb70-6"><a href="ARCHGARCH.html#cb70-6" tabindex="-1"></a>test.stat <span class="ot">&lt;-</span> <span class="fu">nobs</span>(eq)<span class="sc">*</span><span class="fu">summary</span>(eq)<span class="sc">$</span>r.squared</span>
 <span id="cb70-7"><a href="ARCHGARCH.html#cb70-7" tabindex="-1"></a>pvalue <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pchisq</span>(<span class="at">q =</span> test.stat,<span class="at">df=</span><span class="dv">2</span>)</span></code></pre></div>
 </details>
-<p>The p-value is extremely close to zero. Hence we strongly reject the null of i.i.d. EUR/USD returns.</p>
+<p>The p-value is extremely close to zero. This rejects the no-ARCH restriction in this auxiliary regression. It is evidence of dependence in squared returns, not a test of every feature of an i.i.d. distribution.</p>
 </div>
 <div id="ARCH" class="section level2 hasAnchor" number="7.2">
 <h2><span class="header-section-number">7.2</span> The ARCH model<a href="ARCHGARCH.html#ARCH" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -349,44 +349,31 @@ where <span class="math inline">\(R^2\)</span> is the centered <span class="math
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + u_t,\tag{7.1}
 \end{equation}\]</span>
 where <span class="math inline">\(u_t\)</span> is a white noise (Def. <a href="Intro.html#def:whitenoise">1.1</a>), i.e. <span class="math inline">\(\mathbb{E}(u_t)=0\)</span>, <span class="math inline">\(\mathbb{E}(u_t^2)=\sigma^2\)</span> and <span class="math inline">\(\mathbb{E}(u_t u_s)=0\)</span> if <span class="math inline">\(s \ne t\)</span>. Importantly, note that while the <em>unconditional variance</em> of <span class="math inline">\(u_t\)</span> is <span class="math inline">\(\sigma^2\)</span>, its <em>conditional variance</em> can be time-varying. This is the case in the context of (G)ARCH models.</p>
-<p>In the ARCH(m) model, <span class="math inline">\(u_t\)</span> follows:
-<span class="math display" id="eq:ut2">\[\begin{equation}
-u_t^2 = \zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2 + w_t,\tag{7.2}
-\end{equation}\]</span>
-where <span class="math inline">\(w_t\)</span> is a non-autocorrelated white noise process that is exogenous to <span class="math inline">\(u_t\)</span>, in the sense that:
-<span class="math display">\[
-\mathbb{E}(w_t|u_{t-1},u_{t-2},\dots)=0.
-\]</span>
-In this case:
-<span class="math display" id="eq:condvar">\[\begin{equation}
-\mathbb{E}(u_t^2|u_{t-1},u_{t-2},\dots) = \zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2.\tag{7.3}
-\end{equation}\]</span></p>
-<p>For Eq. <a href="ARCHGARCH.html#eq:ut2">(7.2)</a> to make sense, it has to be the case that
-<span class="math display">\[
-\zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2 + w_t \ge 0
-\]</span>
-for all realisations of <span class="math inline">\(\{u_t\}\)</span>. This is the case if <span class="math inline">\(w_t &gt; -\zeta\)</span>, with <span class="math inline">\(\zeta&gt;0\)</span>, and if <span class="math inline">\(\alpha_i \ge 0\)</span> for <span class="math inline">\(i \in \{1,\dots,m\}\)</span>. Assuming this is the case, <span class="math inline">\(u_t^2\)</span> is covariance-stationary if the roots of:
-<span class="math display">\[
-g(z) = 1 - \alpha_1 z - \dots - \alpha_m z^m = 0
-\]</span>
-lie outside the unit circle (Prop. <a href="Univariate.html#prp:stability">2.5</a>). A necessary condition for not having a root between 0 and 1 is that <span class="math inline">\(\sum_i \alpha_i&lt;1\)</span>.<a href="#fn15" class="footnote-ref" id="fnref15"><sup>15</sup></a> This is also a sufficient condition.<a href="#fn16" class="footnote-ref" id="fnref16"><sup>16</sup></a></p>
-<p>If <span class="math inline">\(w_t &gt; -\zeta\)</span>, with <span class="math inline">\(\zeta&gt;0\)</span>, <span class="math inline">\(\alpha_i\ge0\)</span> for <span class="math inline">\(i \in \{1,\dots,m\}\)</span> and <span class="math inline">\(\sum_i \alpha_i&lt;1\)</span>, then the unconditional variance of <span class="math inline">\(u_t\)</span> is:
-<span class="math display">\[
-\sigma^2 = \mathbb{E}(u_t^2) = \frac{\zeta}{1 - \sum_{i=1}^m \alpha_i}.
-\]</span></p>
-<p>An alternative representation of an ARCH(m) process is as follows:
+<p>Define ARCH(m) through the multiplicative representation
 <span class="math display" id="eq:uhv">\[\begin{equation}
-u_t = \sqrt{h_t}v_t,\tag{7.4}
+u_t=\sqrt{h_t}v_t,\tag{7.2}
 \end{equation}\]</span>
-where <span class="math inline">\(v_t\)</span> is an i.i.d. sequence with zero mean and unit variance, i.e.:
-<span class="math display">\[
-\mathbb{E}(v_t) = 0, \quad \mathbb{E}(v_t^2) = 1.
-\]</span>
-If <span class="math inline">\(h_t\)</span> follows:
+where <span class="math inline">\(v_t\)</span> is i.i.d., independent of the past, with zero mean and unit variance, and
 <span class="math display" id="eq:hARCH">\[\begin{equation}
-h_t = \zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2,\tag{7.5}
+h_t=\zeta+\sum_{j=1}^m\alpha_j u_{t-j}^2,\qquad
+\zeta&gt;0,\quad\alpha_j\ge0.\tag{7.3}
 \end{equation}\]</span>
-then Eq. <a href="ARCHGARCH.html#eq:condvar">(7.3)</a> is also true. Since <span class="math inline">\(u_t^2 = h_t v_t^2\)</span>, Eq. <a href="ARCHGARCH.html#eq:ut2">(7.2)</a> holds with <span class="math inline">\(w_t = h_t (v_t^2-1)\)</span>. This alternative representation is convenient because <span class="math inline">\(v_t\)</span> is not necessarily bounded.</p>
+Consequently <span class="math inline">\(u_t\)</span> is an MDS and
+<span class="math display" id="eq:condvar">\[\begin{equation}
+\mathbb E(u_t^2\mid\mathcal I_{t-1})=h_t.\tag{7.4}
+\end{equation}\]</span>
+A causal strictly stationary solution with finite unconditional variance exists when <span class="math inline">\(\sum_j\alpha_j&lt;1\)</span>. In this stationary solution,
+<span class="math display">\[
+\mathbb E(u_t^2)=\frac{\zeta}{1-\sum_j\alpha_j}.
+\]</span>
+Starting a simulation from fixed presample values introduces a transient; it does not initialize that stationary law exactly.</p>
+<p>The equivalent squared-error recursion is
+<span class="math display" id="eq:ut2">\[\begin{equation}
+u_t^2=\zeta+\sum_{j=1}^m\alpha_j u_{t-j}^2+w_t,
+\qquad w_t=h_t(v_t^2-1).\tag{7.5}
+\end{equation}\]</span>
+Here <span class="math inline">\(w_t\)</span> is an integrable MDS; it need not have finite variance. In particular, <span class="math inline">\(w_t\ge-h_t\)</span>, not necessarily <span class="math inline">\(w_t&gt;-\zeta\)</span>. An arbitrary additive white noise in this equation would not ensure nonnegative squares or mean-zero <span class="math inline">\(u_t\)</span>.</p>
+<p>Finite variance of <span class="math inline">\(u_t\)</span> must be distinguished from covariance stationarity of <span class="math inline">\(u_t^2\)</span>, which requires a finite fourth moment. For Gaussian ARCH(1), the additional condition is <span class="math inline">\(3\alpha_1^2&lt;1\)</span>. Thus <span class="math inline">\(\alpha_1&lt;1\)</span> alone is insufficient for the squared process. When <span class="math inline">\(w_t\)</span> has finite variance, the displayed squared recursion can be treated as a weak AR model. Its polynomial has no roots in <span class="math inline">\(|z|\le1\)</span> when <span class="math inline">\(\sum_j\alpha_j&lt;1\)</span>, since <span class="math inline">\(|\sum_j\alpha_jz^j|\le\sum_j\alpha_j&lt;1\)</span>; that argument alone does not establish the missing fourth moment.</p>
 </div>
 <div id="maximum-likelihood-estimation-of-an-arch-process" class="section level3 hasAnchor" number="7.2.2">
 <h3><span class="header-section-number">7.2.2</span> Maximum Likelihood Estimation of an ARCH process<a href="ARCHGARCH.html#maximum-likelihood-estimation-of-an-arch-process" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -394,12 +381,12 @@ then Eq. <a href="ARCHGARCH.html#eq:condvar">(7.3)</a> is also true. Since <span
 <span class="math display">\[
 y_t = \mathbf{x}_t&#39;\boldsymbol\beta + u_t,
 \]</span>
-where <span class="math inline">\(\mathbf{x}_t\)</span> is a <span class="math inline">\(k \times 1\)</span> vector of explanatory variables and <span class="math inline">\(u_t\)</span> is as specified in Eq. <a href="ARCHGARCH.html#eq:uhv">(7.4)</a>.</p>
+where <span class="math inline">\(\mathbf{x}_t\)</span> is a <span class="math inline">\(k \times 1\)</span> vector of explanatory variables and <span class="math inline">\(u_t\)</span> is as specified in Eq. <a href="ARCHGARCH.html#eq:uhv">(7.2)</a>.</p>
 <p>To write the likelihood function, it is convenient to condition on the first <span class="math inline">\(m\)</span> observations. Let us denote by <span class="math inline">\(\mathcal{I}_t\)</span> the following information set:
 <span class="math display">\[
 \mathcal{I}_t = (y_t,y_{t-1},\dots,y_0,y_{-1},\dots,y_{-m+1}, \mathbf{x}_t,\mathbf{x}_{t-1},\dots,\mathbf{x}_0,\mathbf{x}_{-1},\dots,\mathbf{x}_{-m+1}).
 \]</span></p>
-<p>If <span class="math inline">\(v_t \sim \mathcal{N}(0,1)\)</span>, we have, for <span class="math inline">\(t\ge1\)</span>:
+<p>If <span class="math inline">\(v_t\sim i.i.d.\,\mathcal N(0,1)\)</span> and is independent of <span class="math inline">\((x_t,\mathcal I_{t-1})\)</span>, we have, for <span class="math inline">\(t\ge1\)</span>:
 <span class="math display" id="eq:densityN">\[\begin{equation}
 f(y_t|\mathbf{x_t},\mathcal{I}_{t-1}) = \frac{1}{\sqrt{2 \pi h_t}}\exp\left(\frac{-(y_t-\mathbf{x}_t&#39;\boldsymbol\beta)^2}{2h_t}\right),\tag{7.6}
 \end{equation}\]</span>
@@ -420,151 +407,142 @@ where <span class="math inline">\(\theta\)</span>, the vector of unknown paramet
 <li><code>m</code> is the number of lags in the ARCH specification.</li>
 <li><code>r</code> is the number of lags in the GARCH specification (see Subsection <a href="ARCHGARCH.html#GARCH">7.3</a> below).</li>
 </ul>
-<p>Function <code>compute.garch</code> returns a list, one entry of each is the log-likelihood associated with a parameterization <span class="math inline">\([\zeta,\boldsymbol\alpha&#39;]&#39;\)</span>, the second being the resulting sequence of <span class="math inline">\(h_t\)</span>’s (see Eq. <a href="ARCHGARCH.html#eq:hARCH">(7.5)</a>). Let us create a function that returns only the log-likelihood:</p>
+<p>Function <code>compute.garch</code> returns the <strong>negative</strong> Gaussian log-likelihood in <code>logf</code>, together with the fitted variance path <code>h</code>. Consequently an optimizer must minimize <code>logf</code>. We maintain zero conditional mean for this return illustration. A mean equation should be fitted first or jointly if that assumption is inappropriate.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="ARCHGARCH.html#cb71-1" tabindex="-1"></a>loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(theta,x,m,r){</span>
 <span id="cb71-2"><a href="ARCHGARCH.html#cb71-2" tabindex="-1"></a>  <span class="co"># first parameter of theta: zeta</span></span>
 <span id="cb71-3"><a href="ARCHGARCH.html#cb71-3" tabindex="-1"></a>  <span class="co"># next: alpha&#39;s (ARCH)</span></span>
 <span id="cb71-4"><a href="ARCHGARCH.html#cb71-4" tabindex="-1"></a>  <span class="co"># next: delta&#39;s (GARCH)</span></span>
 <span id="cb71-5"><a href="ARCHGARCH.html#cb71-5" tabindex="-1"></a>  Garch <span class="ot">&lt;-</span> <span class="fu">compute.garch</span>(theta,x,m,r)</span>
-<span id="cb71-6"><a href="ARCHGARCH.html#cb71-6" tabindex="-1"></a>  <span class="fu">return</span>(Garch<span class="sc">$</span>logf)</span>
+<span id="cb71-6"><a href="ARCHGARCH.html#cb71-6" tabindex="-1"></a>  <span class="fu">return</span>(Garch<span class="sc">$</span>logf) <span class="co"># negative log likelihood</span></span>
 <span id="cb71-7"><a href="ARCHGARCH.html#cb71-7" tabindex="-1"></a>}</span></code></pre></div>
 </details>
-<p>Now, let us maximize the log-likelihood:</p>
+<p>The course helper below optimizes unconstrained transformed parameters: a logarithm ensures <span class="math inline">\(\zeta&gt;0\)</span> and a softmax ensures nonnegative lag coefficients whose sum is strictly below one. It stops on nonconvergence or invalid information matrices and transforms the sandwich covariance back to the reported parameterization.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="ARCHGARCH.html#cb72-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb72-2"><a href="ARCHGARCH.html#cb72-2" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="dv">0</span> <span class="co"># for ARCH models, r=0</span></span>
-<span id="cb72-3"><a href="ARCHGARCH.html#cb72-3" tabindex="-1"></a>par0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.62</span>,<span class="fl">0.2</span>,<span class="fl">0.2</span>)</span>
-<span id="cb72-4"><a href="ARCHGARCH.html#cb72-4" tabindex="-1"></a>res.opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="at">par=</span>par0,<span class="at">x=</span>fx<span class="sc">$</span>r,<span class="at">m=</span>m,<span class="at">r=</span>r,loglik,</span>
-<span id="cb72-5"><a href="ARCHGARCH.html#cb72-5" tabindex="-1"></a>                 <span class="at">method=</span><span class="st">&quot;BFGS&quot;</span>,<span class="at">hessian=</span><span class="cn">TRUE</span>,</span>
-<span id="cb72-6"><a href="ARCHGARCH.html#cb72-6" tabindex="-1"></a>                 <span class="at">control =</span> <span class="fu">list</span>(<span class="at">trace=</span><span class="cn">TRUE</span>,<span class="at">maxit =</span> <span class="dv">10</span>))</span>
-<span id="cb72-7"><a href="ARCHGARCH.html#cb72-7" tabindex="-1"></a>estim.param <span class="ot">&lt;-</span> res.opt<span class="sc">$</span>par</span>
-<span id="cb72-8"><a href="ARCHGARCH.html#cb72-8" tabindex="-1"></a>std.dev <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">solve</span>(res.opt<span class="sc">$</span>hessian)))</span>
-<span id="cb72-9"><a href="ARCHGARCH.html#cb72-9" tabindex="-1"></a>t.stat <span class="ot">&lt;-</span> estim.param<span class="sc">/</span>std.dev</span></code></pre></div>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="ARCHGARCH.html#cb72-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/volatility-fit.R&quot;</span>)</span>
+<span id="cb72-2"><a href="ARCHGARCH.html#cb72-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="dv">2</span>; r <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb72-3"><a href="ARCHGARCH.html#cb72-3" tabindex="-1"></a>fit.arch <span class="ot">&lt;-</span> <span class="fu">fit_course_volatility</span>(fx<span class="sc">$</span>r,m,r)</span>
+<span id="cb72-4"><a href="ARCHGARCH.html#cb72-4" tabindex="-1"></a>estim.param <span class="ot">&lt;-</span> fit.arch<span class="sc">$</span>par</span>
+<span id="cb72-5"><a href="ARCHGARCH.html#cb72-5" tabindex="-1"></a>std.dev <span class="ot">&lt;-</span> fit.arch<span class="sc">$</span>se</span>
+<span id="cb72-6"><a href="ARCHGARCH.html#cb72-6" tabindex="-1"></a>t.stat <span class="ot">&lt;-</span> estim.param<span class="sc">/</span>std.dev</span>
+<span id="cb72-7"><a href="ARCHGARCH.html#cb72-7" tabindex="-1"></a><span class="fu">stopifnot</span>(fit.arch<span class="sc">$</span>convergence<span class="sc">==</span><span class="dv">0</span><span class="dt">L</span>,fit.arch<span class="sc">$</span>persistence<span class="sc">&lt;</span><span class="dv">1</span>)</span></code></pre></div>
 </details>
-<p>Table <a href="ARCHGARCH.html#tab:estimGARCH2">7.1</a> reports the estimated parameters and their standard deviation. Figure <a href="ARCHGARCH.html#fig:estimGARCH3">7.2</a> displays the resulting 95% confidence intervals (i.e., <span class="math inline">\(\pm 2 \sqrt{h_t}\)</span>).</p>
+<p>Table <a href="ARCHGARCH.html#tab:estimGARCH2">7.1</a> reports Gaussian quasi-likelihood estimates with sandwich standard errors. They allow non-Gaussian innovation kurtosis under correct conditional-variance specification and the usual moment/interior regularity assumptions. Symmetric Wald inference for zero ARCH coefficients is nonstandard at the positivity boundary. Figure <a href="ARCHGARCH.html#fig:estimGARCH3">7.2</a> shows <span class="math inline">\(\pm1.96\sqrt{\hat h_t}\)</span>: nominal Gaussian conditional return prediction bands, not confidence intervals for volatility. They omit parameter uncertainty and need not have 95% coverage for heavy-tailed returns.</p>
 <table>
-<caption><span id="tab:estimGARCH2">Table 7.1: </span>ARCH(2) maximum-likelihood estimates.
+<caption><span id="tab:estimGARCH2">Table 7.1: </span>ARCH(2) Gaussian quasi-likelihood estimates with sandwich standard errors.
 Data: daily EUR/USD log returns, in percent.</caption>
 <thead>
 <tr class="header">
 <th align="left"></th>
-<th align="right">Estim. param.</th>
-<th align="right">Std dev.</th>
-<th align="right">t-stat</th>
+<th align="right">Estimate</th>
+<th align="right">Robust s.e.</th>
+<th align="right">Wald ratio</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td align="left">zeta</td>
-<td align="right">-0.2676</td>
-<td align="right">0.0069</td>
-<td align="right">-38.8331</td>
+<td align="right">0.2676</td>
+<td align="right">0.0094</td>
+<td align="right">28.6175</td>
 </tr>
 <tr class="even">
 <td align="left">alpha1</td>
-<td align="right">-0.0805</td>
-<td align="right">0.0141</td>
-<td align="right">-5.7278</td>
+<td align="right">0.0805</td>
+<td align="right">0.0217</td>
+<td align="right">3.7154</td>
 </tr>
 <tr class="odd">
 <td align="left">alpha2</td>
-<td align="right">-0.1224</td>
-<td align="right">0.0153</td>
-<td align="right">-8.0204</td>
+<td align="right">0.1225</td>
+<td align="right">0.0207</td>
+<td align="right">5.9216</td>
 </tr>
 </tbody>
 </table>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:estimGARCH3"></span>
-<img src="TimeSeries_files/figure-html/estimGARCH3-1.png" alt="Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\pm 2\sqrt{h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025." width="95%" />
+<img src="TimeSeries_files/figure-html/estimGARCH3-1.png" alt="Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\pm1.96\sqrt{\hat h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025." width="95%" />
 <p class="caption">
-Figure 7.2: Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show <span class="math inline">\(\pm 2\sqrt{h_t}\)</span>. The estimation sample runs from 5 January 1999 through 31 December 2025.
+Figure 7.2: Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show <span class="math inline">\(\pm1.96\sqrt{\hat h_t}\)</span>. The estimation sample runs from 5 January 1999 through 31 December 2025.
 </p>
 </div>
 </div>
 </div>
 <div id="GARCH" class="section level2 hasAnchor" number="7.3">
 <h2><span class="header-section-number">7.3</span> The GARCH model<a href="ARCHGARCH.html#GARCH" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>One can generalize the model and replace Eq. <a href="ARCHGARCH.html#eq:hARCH">(7.5)</a> with:
+<p>One can generalize the model and replace Eq. <a href="ARCHGARCH.html#eq:hARCH">(7.3)</a> with:
 <span class="math display" id="eq:hGARCH">\[\begin{eqnarray}
 h_t &amp;=&amp; (1-\delta_1 - \delta_2 - \dots - \delta_r) \zeta + \nonumber \\
 &amp;&amp;\delta_1 h_{t-1} + \delta_2 h_{t-2} + \dots + \delta_r h_{t-r} + \nonumber \\
 &amp;&amp;\alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2. \tag{7.7}
 \end{eqnarray}\]</span>
-This generalisation of the ARCH model is denoted by GARCH(r,m). Non-negativity is satisfied as soon as <span class="math inline">\(\kappa&gt;0\)</span>, <span class="math inline">\(\alpha_j \ge 0\)</span>, <span class="math inline">\(\delta_j \ge 0\)</span> for <span class="math inline">\(j \le p\)</span>.</p>
-<p>Denoting <span class="math inline">\(u_t^2 - h_t\)</span> by <span class="math inline">\(w_t\)</span>, and <span class="math inline">\((1-\delta_1 - \dots - \delta_r) \zeta\)</span> by <span class="math inline">\(\kappa\)</span>, it can be checked that:<a href="#fn17" class="footnote-ref" id="fnref17"><sup>17</sup></a>
-<span class="math display">\[\begin{eqnarray}
-u_t^2 &amp;=&amp; \kappa + (\delta_1 + \alpha_1)u_{t-1}^2 + (\delta_2 + \alpha_2)u_{t-2}^2 + \dots \nonumber \\
-&amp;&amp; + (\delta_p + \alpha_p)u_{t-p}^2 + w_t - \delta_1 w_{t-1} - \dots - \delta_r w_{t-r},
-\end{eqnarray}\]</span>
-where <span class="math inline">\(p=max(m,r)\)</span>, <span class="math inline">\(\alpha_j=0\)</span> for <span class="math inline">\(j&gt;m\)</span> and <span class="math inline">\(\delta_j=0\)</span> for <span class="math inline">\(j&gt;r\)</span>.</p>
-<p>We have <span class="math inline">\(w_t = h_t(v_t^2 - 1)\)</span>. Under regularity assumptions, <span class="math inline">\(\{w_t\}\)</span> is a white noise. Hence, <span class="math inline">\(u_t^2\)</span> follows an ARMA(p,r) process. Accordingly, it comes that <span class="math inline">\(u_t^2\)</span> is covariance stationary if the roots of:
+This specification is denoted GARCH(r,m). Write <span class="math inline">\(\kappa=(1-\sum_j\delta_j)\zeta\)</span>. Positivity is ensured by <span class="math inline">\(\kappa&gt;0\)</span>, <span class="math inline">\(\alpha_j\ge0\)</span>, and <span class="math inline">\(\delta_j\ge0\)</span>. The causal stationary solution has finite variance if
 <span class="math display">\[
-1 - (\delta_1 + \alpha_1)z - \dots - (\delta_1 + \alpha_1)z^p = 0
+\sum_j\alpha_j+\sum_j\delta_j&lt;1,
+\qquad
+\mathbb E(u_t^2)=\frac{\kappa}{1-\sum_j\alpha_j-\sum_j\delta_j}.
 \]</span>
-lie outside the unit circle (Prop. <a href="Univariate.html#prp:stability">2.5</a>). When the <span class="math inline">\(\delta_i + \alpha_i\)</span> are nonnegative, and using the same reasoning as for ARCH models, this is the case iff:
+See <a href="https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf">Bollerslev (1986)</a>. This is a second-moment condition; strict stationarity can exist without finite variance. For GARCH(1,1), a standard strict-stationarity condition is <span class="math inline">\(\mathbb E\log(\alpha_1v_t^2+\delta_1)&lt;0\)</span>.</p>
+<p>With <span class="math inline">\(w_t=u_t^2-h_t=h_t(v_t^2-1)\)</span>, algebra gives
 <span class="math display">\[
-\sum_i \delta_i + \sum_i \alpha_i &lt; 1.
+u_t^2=\kappa+\sum_{j=1}^{p}(\alpha_j+\delta_j)u_{t-j}^2
++w_t-\sum_{j=1}^r\delta_jw_{t-j},
+\qquad p=\max(m,r),
 \]</span>
-In that case, the unconditional variance of <span class="math inline">\(u_t\)</span>, i.e. the unconditional mean of <span class="math inline">\(u_t^2\)</span>, is:
+with missing coefficients set to zero. This is a weak ARMA representation of squares only if <span class="math inline">\(\mathbb E(u_t^4)&lt;\infty\)</span>, so that <span class="math inline">\(w_t\)</span> has finite variance. For Gaussian GARCH(1,1) that extra condition is
 <span class="math display">\[
-\mathbb{E}(u_t^2) = \sigma^2 = \frac{\kappa}{1 - \sum_i \delta_i - \sum_i \alpha_i}.
-\]</span></p>
-<p>GARCH models can also be estimated by the ML approach.Table <a href="ARCHGARCH.html#tab:estimGARCH2X">7.2</a> reports the estimated parameters when fitting an GARCH(1,1) model on the EUR/USD return dataset. Figure</p>
+3\alpha_1^2+2\alpha_1\delta_1+\delta_1^2&lt;1.
+\]</span>
+A finite variance of returns alone does not imply a finite variance of squared returns.</p>
+<p>GARCH models can also be estimated by the ML approach.Table <a href="ARCHGARCH.html#tab:estimGARCH2X">7.2</a> reports the estimated parameters when fitting a GARCH(1,1) model on the EUR/USD return dataset.</p>
 <p>Figure <a href="ARCHGARCH.html#fig:estimGARCH3X">7.3</a> compare the condiitonal standard deviations (<span class="math inline">\(\sqrt{h_t}\)</span>) resulting from the ARCH(2) and the GARCH(1,1) specifications.</p>
-<pre><code>## initial  value 6589.631790 
-## iter  10 value 5610.514412
-## final  value 5610.514412 
-## stopped after 10 iterations</code></pre>
-<pre><code>## Warning in sqrt(diag(solve(res.opt$hessian))): NaNs produced</code></pre>
 <table>
-<caption><span id="tab:estimGARCH2X">Table 7.2: </span>GARCH(1,1) maximum-likelihood estimates.
-Data: daily EUR/USD log returns, in percent.</caption>
+<caption><span id="tab:estimGARCH2X">Table 7.2: </span>GARCH(1,1) Gaussian quasi-likelihood estimates with sandwich standard errors. Daily EUR/USD log returns, in percent.</caption>
 <thead>
 <tr class="header">
 <th align="left"></th>
-<th align="right">Estim. param.</th>
-<th align="right">Std dev.</th>
-<th align="right">t-stat</th>
+<th align="right">Estimate</th>
+<th align="right">Robust s.e.</th>
+<th align="right">Wald ratio</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td align="left">zeta</td>
-<td align="right">-0.2128</td>
-<td align="right">NaN</td>
-<td align="right">NaN</td>
+<td align="right">0.0310</td>
+<td align="right">0.0115</td>
+<td align="right">2.7003</td>
 </tr>
 <tr class="even">
 <td align="left">alpha1</td>
-<td align="right">-0.0591</td>
-<td align="right">NaN</td>
-<td align="right">NaN</td>
+<td align="right">0.0327</td>
+<td align="right">0.0037</td>
+<td align="right">8.9393</td>
 </tr>
 <tr class="odd">
 <td align="left">delta1</td>
-<td align="right">0.8600</td>
-<td align="right">NaN</td>
-<td align="right">NaN</td>
+<td align="right">0.9641</td>
+<td align="right">0.0041</td>
+<td align="right">233.9913</td>
 </tr>
 </tbody>
 </table>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:estimGARCH3X"></span>
-<img src="TimeSeries_files/figure-html/estimGARCH3X-1.png" alt="Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025." width="95%" />
+<img src="TimeSeries_files/figure-html/estimGARCH3X-1.png" alt="Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models use a zero conditional mean and are estimated by Gaussian quasi-likelihood over 5 January 1999–31 December 2025." width="95%" />
 <p class="caption">
-Figure 7.3: Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models are estimated by Gaussian maximum likelihood over 5 January 1999–31 December 2025.
+Figure 7.3: Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models use a zero conditional mean and are estimated by Gaussian quasi-likelihood over 5 January 1999–31 December 2025.
 </p>
 </div>
 </div>
 <div id="arch-in-mean" class="section level2 hasAnchor" number="7.4">
 <h2><span class="header-section-number">7.4</span> ARCH-in-mean<a href="ARCHGARCH.html#arch-in-mean" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Another extension of the ARCH model is the <strong>ARCH-in-Mean</strong>, or ARCH-M model. That model is close to that specified by Eqs. <a href="ARCHGARCH.html#eq:linearreg">(7.1)</a>, <a href="ARCHGARCH.html#eq:uhv">(7.4)</a> and <a href="ARCHGARCH.html#eq:hARCH">(7.5)</a>, but it also allows for a potential effect of <span class="math inline">\(h_t\)</span> on <span class="math inline">\(\mathbb{E}_{t-1}(y_{t})\)</span>:
+<p>Another extension of the ARCH model is the <strong>ARCH-in-Mean</strong>, or ARCH-M model. That model is close to that specified by Eqs. <a href="ARCHGARCH.html#eq:linearreg">(7.1)</a>, <a href="ARCHGARCH.html#eq:uhv">(7.2)</a> and <a href="ARCHGARCH.html#eq:hARCH">(7.3)</a>, but it also allows for a potential effect of <span class="math inline">\(h_t\)</span> on <span class="math inline">\(\mathbb{E}_{t-1}(y_{t})\)</span>:
 <span class="math display">\[\begin{eqnarray*}
 y_t &amp;=&amp; c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + {\color{blue}\delta h_t}+ u_t \\
 u_t &amp;=&amp; \sqrt{h_t} v_t \\
 h_t &amp;=&amp; \zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2,
 \end{eqnarray*}\]</span>
-where <span class="math inline">\(v_t\)</span> is a zero-mean unit-variance i.i.d. sequence.</p>
+where <span class="math inline">\(v_t\)</span> is a zero-mean unit-variance i.i.d. sequence independent of past information. The additional conditional-mean term requires separate stability and moment conditions; stability of the AR polynomial alone does not establish covariance stationarity of this nonlinear mean model.</p>
 
 </div>
 </div>
@@ -576,14 +554,6 @@ Engle, Robert F. 1982. <span>“Autoregressive Conditional Heteroscedasticity wi
 <div id="ref-Mandelbrot_1963" class="csl-entry">
 Mandelbrot, Benoit. 1963. <span>“The Variation of Certain Speculative Prices.”</span> <em>The Journal of Business</em> 36. <a href="https://EconPapers.repec.org/RePEc:ucp:jnlbus:v:36:y:1963:p:394">https://EconPapers.repec.org/RePEc:ucp:jnlbus:v:36:y:1963:p:394</a>.
 </div>
-</div>
-<div class="footnotes">
-<hr />
-<ol start="15">
-<li id="fn15"><p>If we have <span class="math inline">\(1-\sum_i \alpha_i \le 0\)</span>, then <span class="math inline">\(g(1) \le 0\)</span>. We would then have <span class="math inline">\(g(0)=1&gt;0\)</span> and <span class="math inline">\(g(1)\le 0\)</span>. Since <span class="math inline">\(g\)</span> is continuous, this would imply that <span class="math inline">\(\exists z \in [0,1]\)</span> s.t. <span class="math inline">\(g(z)=0\)</span>.<a href="ARCHGARCH.html#fnref15" class="footnote-back">↩︎</a></p></li>
-<li id="fn16"><p>Indeed, for <span class="math inline">\(z \in [-1,1]\)</span>, we have <span class="math inline">\(1 - \alpha_1 z - \dots - \alpha_m z^m \ge 1 - \sum_i |\alpha_iz^i| \ge 1 - \sum_i \alpha_i &gt; 0\)</span>.<a href="ARCHGARCH.html#fnref16" class="footnote-back">↩︎</a></p></li>
-<li id="fn17"><p>Note that <span class="math inline">\(w_t=h_t(v_t^2 - 1)\)</span> is a martingale difference sequence (see Def. <a href="Intro.html#def:MDS">1.2</a>) because <span class="math inline">\(v_t\)</span> is a zero-mean unit-root i.i.d. sequence.<a href="ARCHGARCH.html#fnref17" class="footnote-back">↩︎</a></p></li>
-</ol>
 </div>
             </section>
 

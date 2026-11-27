@@ -4,12 +4,12 @@
 
 **Principal component analysis (PCA)** is a classical and easy-to-use statistical method to reduce the dimension of large datasets containing variables that are linearly driven by a relatively small number of factors. This approach is widely used in data analysis and image compression.
 
-Suppose that we have $T$ observations of a $n$-dimensional random vector $x$, denoted by $x_{1},x_{2},\ldots,x_{T}$. We suppose that each component of $x$ is of mean zero.
+Suppose that we have $T$ observations of a $n$-dimensional random vector $x$, denoted by $x_{1},x_{2},\ldots,x_{T}$. Center each column of the observed data matrix by its sample mean. PCA below maximizes sample variance; it does not require the unknown population mean to be zero. Standardizing columns is an additional choice and changes the units of the variance criterion.
 
 Let denote with $X$ the matrix given by $\left[\begin{array}{cccc}
 x_{1} & x_{2} & \ldots & x_{T}\end{array}\right]'$. Denote the $j^{th}$ column of $X$ by $X_{j}$.
 
-We want to find the linear combination of the $x_{i}$'s ($x.u$), with $\left\Vert u\right\Vert =1$, with "maximum variance." That is, we want to solve:
+We want to find the linear combination of the observed variables ($u'x_t$), with $\left\Vert u\right\Vert =1$, with "maximum variance." That is, we want to solve:
 \begin{equation}
 \begin{array}{clll}
 \underset{u}{\arg\max} & u'X'Xu. \\
@@ -17,7 +17,7 @@ We want to find the linear combination of the $x_{i}$'s ($x.u$), with $\left\Ver
 \end{array}(\#eq:PCA11)
 \end{equation}
 
-Since $X'X$ is a positive definite matrix, it admits the following decomposition:
+Since $X'X$ is a symmetric positive semidefinite matrix, it admits the following decomposition:
 \begin{eqnarray*}
 X'X & = & PDP'\\
 & = & P\left[\begin{array}{ccc}
@@ -28,7 +28,7 @@ X'X & = & PDP'\\
 \end{eqnarray*}
 where $P$ is an orthogonal matrix whose columns are the eigenvectors of $X'X$.
 
-We can order the eigenvalues such that $\lambda_{1}\geq\ldots\geq\lambda_{n}$. (Since $X'X$ is positive definite, all these eigenvalues are positive.)
+We can order the eigenvalues such that $\lambda_{1}\geq\ldots\geq\lambda_{n}$. (These eigenvalues are nonnegative; some are zero for collinear variables or a rank-deficient sample. Assume positive total variance.)
 
 Since $P$ is orthogonal, we have $u'X'Xu=u'PDP'u=y'Dy$ where $\left\Vert y\right\Vert =1$. Therefore, we have $y_{i}^{2}\leq 1$ for any $i\leq n$.
 
@@ -37,9 +37,9 @@ As a consequence:
 y'Dy=\sum_{i=1}^{n}y_{i}^{2}\lambda_{i}\leq\lambda_{1}\sum_{i=1}^{n}y_{i}^{2}=\lambda_{1}.
 \]
 
-It is easily seen that the maximum is reached for $y=\left[1,0,\cdots,0\right]'$. Therefore, the maximum of the optimization program (Eq. \@ref(eq:PCA11)) is obtained for $u=P\left[1,0,\cdots,0\right]'$. That is, $u$ is the eigenvector of $X'X$ that is associated with its larger eigenvalue (first column of $P$).
+It is easily seen that the maximum is reached for $y=\left[1,0,\cdots,0\right]'$. Therefore, the maximum of the optimization program (Eq. \@ref(eq:PCA11)) is obtained for $u=P\left[1,0,\cdots,0\right]'$. That is, $u$ is a unit eigenvector associated with its largest eigenvalue. Its sign is arbitrary; with tied largest eigenvalues any unit vector in the corresponding eigenspace is optimal.
 
-Let us denote with $F$ the vector that is given by the matrix product $XP$. The columns of $F$, denoted by $F_{j}$, are called **factors**. We have:
+Let us denote with $F$ the $T\times n$ matrix that is given by the matrix product $XP$. The columns of $F$, denoted by $F_{j}$, are called **factors**. We have:
 \[
 F'F=P'X'XP=D.
 \]
@@ -107,9 +107,9 @@ lines(USyields$date,Y10.hat,col="grey45",lty=2,lwd=2)
 
 ## Linear algebra: definitions and results {#LinAlgebra}
 
-:::{.definition #determinant name="Eigenvalues"}
+:::{.definition #eigenvalue name="Eigenvalues"}
 
-The eigenvalues of of a matrix $M$ are the numbers $\lambda$ for which:
+The eigenvalues of a square matrix $M$ are the numbers $\lambda$ for which:
 $$
 |M - \lambda I| = 0,
 $$
@@ -133,14 +133,14 @@ If $M \in \mathbb{R}^{m \times n}$, then its Moore-Penrose pseudo inverse (exist
 i. $M M^* M = M$
 ii. $M^* M M^* = M^*$
 iii. $(M M^*)'=M M^*$
-.iv $(M^* M)'=M^* M$.
+iv. $(M^* M)'=M^* M$.
 :::
 
-:::{.proposition #MoorPenrose name="Properties of the Moore-Penrose inverse"}
+:::{.proposition #MoorPenroseProperties name="Properties of the Moore-Penrose inverse"}
 
 * If $M$ is invertible then $M^* = M^{-1}$.
 * The pseudo-inverse of a zero matrix is its transpose.
-*\item* The pseudo-inverse of the pseudo-inverse is the original matrix.
+* The pseudo-inverse of the pseudo-inverse is the original matrix.
 :::
 
 :::{.definition #idempotent name="Idempotent matrix"}
@@ -165,7 +165,7 @@ The result follows from Prop. \@ref(prp:rootsidempotent), combined with the fact
 
 
 :::{.proposition #constrainedLS name="Constrained least squares"}
-The solution of the following optimisation problem:
+Assume $X$ has full column rank and $R$ has full row rank. For compatible restrictions, the solution of the following optimisation problem:
 \begin{eqnarray*}
 \underset{\boldsymbol\beta}{\min} && || \bv{y} - \bv{X}\boldsymbol\beta ||^2 \\
 && \mbox{subject to } \bv{R}\boldsymbol\beta = \bv{q}
@@ -183,7 +183,7 @@ See for instance [Jackman, 2007](http://jackman.stanford.edu/classes/350B/07/fte
 
 
 :::{.proposition #inversepartitioned name="Inverse of a partitioned matrix"}
-We have:
+Assume the square diagonal blocks and their Schur complements appearing below are invertible. Then:
 \begin{eqnarray*}
 &&\left[ \begin{array}{cc} \bv{A}_{11} & \bv{A}_{12} \\ \bv{A}_{21} & \bv{A}_{22} \end{array}\right]^{-1} = \\
 &&\left[ \begin{array}{cc} (\bv{A}_{11} - \bv{A}_{12}\bv{A}_{22}^{-1}\bv{A}_{21})^{-1} & - \bv{A}_{11}^{-1}\bv{A}_{12}(\bv{A}_{22} - \bv{A}_{21}\bv{A}_{11}^{-1}\bv{A}_{12})^{-1} \\
@@ -214,7 +214,7 @@ $$
 We have:
 
 * If $f(\bv{b}) = A' \bv{b}$ where $A$ is a $K \times 1$ vector then $\frac{\partial f}{\partial \bv{b}}(\bv{b}) = A$.
-* If $f(\bv{b}) = \bv{b}'A\bv{b}$ where $A$ is a $K \times K$ matrix, then $\frac{\partial f}{\partial \bv{b}}(\bv{b}) = 2A\bv{b}$.
+* If $f(\bv{b}) = \bv{b}'A\bv{b}$ where $A$ is a $K \times K$ matrix, then $\frac{\partial f}{\partial \bv{b}}(\bv{b}) = (A+A\prime)\bv{b}$. This equals $2A\bv b$ when $A$ is symmetric.
 :::
 
 
@@ -258,7 +258,7 @@ r_{yz}^\bv{X} = \frac{\bv{z^*}'\bv{y^*}}{\sqrt{(\bv{z^*}'\bv{z^*})(\bv{y^*}'\bv{
 :::
 
 :::{.definition #skewnesskurtosis name="Skewness and kurtosis"}
-Let $Y$ be a random variable whose fourth moment exists. The expectation of $Y$ is denoted by $\mu$.
+Let $Y$ be a random variable whose fourth moment exists and whose variance is strictly positive. The expectation of $Y$ is denoted by $\mu$.
 
 * The skewness of $Y$ is given by:
 $$
@@ -276,7 +276,7 @@ We have:
 $$
 |\mathbb{C}ov(X,Y)| \le \sqrt{\mathbb{V}ar(X)\mathbb{V}ar(Y)}
 $$
-and, if $X \ne =$ and $Y \ne 0$, the equality holds iff $X$ and $Y$ are the same up to an affine transformation.
+and, if both variances are positive, the equality holds iff $X$ and $Y$ are the same up to an affine transformation.
 :::
 :::{.proof}
 If $\mathbb{V}ar(X)=0$, this is trivial. If this is not the case, then let's define $Z$ as $Z = Y - \frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$. It is easily seen that $\mathbb{C}ov(X,Z)=0$. Then, the variance of $Y=Z+\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$ is equal to the sum of the variance of $Z$ and of the variance of $\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$, that is:
@@ -320,7 +320,7 @@ $Z$ follows a Student-t (or $t$) distribution with $\nu$ degrees of freedom (d.f
 $$
 Z = X_0 \bigg/ \sqrt{\frac{\sum_{i=1}^{\nu}X_i^2}{\nu}}, \quad X_i \sim i.i.d. \mathcal{N}(0,1).
 $$
-We have $\mathbb{E}(Z)=0$, and $\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}$ if $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
+The mean exists and equals zero only for $\nu>1$, and $\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}$ if $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
 :::
 
 :::{.definition #chi2 name="Chi-square distribution"}
@@ -341,13 +341,13 @@ plot(x,dcauchy(x),type="l",lwd=2,xlab="",ylab="")
 :::
 
 :::{.proposition #waldtypeproduct name="Quadratic form of a Gaussian vector"}
-Let $X\sim\mathcal N(0,\Sigma)$ be an $n$-dimensional Gaussian vector. Then
+Let $X\sim\mathcal N(0,\Sigma)$ be an $n$-dimensional Gaussian vector with positive-definite covariance $\Sigma$. Then
 $$
 X' \Sigma^{-1}X \sim \chi^2(n).
 $$
 :::
 :::{.proof}
-Because $\Sigma$ is a symmetrical definite positive matrix, it admits the spectral decomposition $PDP'$ where $P$ is an orthogonal matrix (i.e. $PP'=Id$) and D is a diagonal matrix with non-negative entries. Denoting by $\sqrt{D^{-1}}$ the diagonal matrix whose diagonal entries are the inverse of those of $D$, it is easily checked that the covariance matrix of $Y:=\sqrt{D^{-1}}P'X$ is $Id$. Therefore $Y$ is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of $Y$ are then also independent. Hence $Y'Y=\sum_i Y_i^2 \sim \chi^2(n)$.
+Because $\Sigma$ is a symmetrical definite positive matrix, it admits the spectral decomposition $PDP'$ where $P$ is an orthogonal matrix (i.e. $PP'=Id$) and D is a diagonal matrix with strictly positive entries. Denoting by $\sqrt{D^{-1}}$ the diagonal matrix whose diagonal entries are the inverse square roots of those of $D$, it is easily checked that the covariance matrix of $Y:=\sqrt{D^{-1}}P'X$ is $Id$. Therefore $Y$ is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of $Y$ are then also independent. Hence $Y'Y=\sum_i Y_i^2 \sim \chi^2(n)$.
 
 It remains to note that $Y'Y=X'PD^{-1}P'X=X'\mathbb{V}ar(X)^{-1}X$ to conclude.
 :::
@@ -359,7 +359,7 @@ It remains to note that $Y'Y=X'PD^{-1}P'X=X'\mathbb{V}ar(X)^{-1}X$ to conclude.
 :::{.definition #convergenceproba name="Convergence in probability"}
 A sequence $x_n$ converges in probability to $c$ if
 $$
-\forall\varepsilon,\qquad \lim_{n\to\infty}\mathbb P(|x_n-c|>\varepsilon)=0.
+\forall\varepsilon>0,\qquad \lim_{n\to\infty}\mathbb P(|x_n-c|>\varepsilon)=0.
 $$
 
 It is denoted as: $\mbox{plim } x_n = c$.
@@ -370,7 +370,7 @@ $x_n$ converges in the $r$-th mean (or in the $L^r$-norm) towards $x$, if $\math
 $$
 \lim_{n \rightarrow \infty} \mathbb{E}(|x_n - x|^r) = 0.
 $$
-It is denoted as: $x_n \overset{L^r}{\rightarrow} c$.
+It is denoted as: $x_n \overset{L^r}{\rightarrow} x$.
 
 For $r=2$, this convergence is called **mean square convergence**.
 :::
@@ -399,7 +399,7 @@ $$
 :::
 
 :::{.theorem #cauchycritstochastic name="Cauchy criterion (stochastic case)"}
-We have that $\sum_{i=0}^{T} \theta_i \varepsilon_{t-i}$ converges in mean square ($T \rightarrow \infty$) to a random variable iff, for any $\eta > 0$, there exists an integer $N$ such that, for all $M\ge N$,
+Assume each summand is square-integrable. Then $\sum_{i=0}^{T} \theta_i \varepsilon_{t-i}$ converges in mean square ($T \rightarrow \infty$) to a random variable iff, for any $\eta > 0$, there exists an integer $N$ such that, for all $M\ge N$,
 $$
 \mathbb{E}\left[\left(\sum_{i=N+1}^{M} \theta_i \varepsilon_{t-i}\right)^2\right] < \eta.
 $$
@@ -410,7 +410,7 @@ $$
 ### Multivariate Gaussian distribution
 
 :::{.proposition #pdfMultivarGaussian name="p.d.f. of a multivariate Gaussian variable"}
-If $Y \sim \mathcal{N}(\mu,\Omega)$ and if $Y$ is a $n$-dimensional vector, then the density function of $Y$ is:
+If $Y \sim \mathcal{N}(\mu,\Omega)$ and if $Y$ is an $n$-dimensional vector with positive-definite covariance $\Omega$, then the density function of $Y$ is:
 $$
 \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)'\Omega^{-1}\left(Y-\mu\right)\right].
 $$
@@ -422,7 +422,7 @@ $$
 ### Central limit theorem {#CLTappend}
 
 :::{.theorem #LLNappendix name="Law of large numbers"}
-The sample mean is a consistent estimator of the population mean.
+For an i.i.d. sequence with $\mathbb E|X_1|<\infty$, the sample mean converges in probability to $\mathbb E(X_1)$. Dependence requires a separate LLN; stationarity alone does not suffice.
 :::
 :::{.proof}
 Let's denote by $\phi_{X_i}$ the characteristic function of a r.v. $X_i$. If the mean of $X_i$ is $\mu$ then the Talyor expansion of the characteristic function is:
@@ -436,24 +436,21 @@ $$
 The facts that (a) $e^{iu\mu}$ is the characteristic function of the constant $\mu$ and (b) that a characteristic function uniquely characterises a distribution imply that the sample mean converges in distribution to the constant $\mu$, which further implies that it converges in probability to $\mu$.
 :::
 
-:::{.theorem #LindbergLevyCLT name="Lindberg-Levy Central limit theorem, CLT"}
+:::{.theorem #LindbergLevyCLT name="Lindeberg–Lévy central limit theorem, CLT"}
 If $x_n$ is an i.i.d. sequence of random variables with mean $\mu$ and variance $\sigma^2$ ($\in ]0,+\infty[$), then:
 $$
 \boxed{\sqrt{n} (\bar{x}_n - \mu) \overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2), \quad \mbox{where} \quad \bar{x}_n = \frac{1}{n} \sum_{i=1}^{n} x_i.}
 $$
 :::
 :::{.proof}
-Let us introduce the r.v. $Y_n:=\sqrt n(\bar X_n-\mu)$. Its characteristic function is
+Write $Z_i=X_i-\mu$. Finite variance gives the characteristic-function expansion $\phi_Z(v)=1-\sigma^2v^2/2+o(v^2)$ as $v\to0$. By independence, for fixed $u$,
 $$
-\phi_{Y_n}(u)=\left[\mathbb E\left(\exp\left(i\frac{u(X_1-\mu)}{\sqrt n}\right)\right)\right]^n.
+\phi_{\sqrt n(\bar X_n-\mu)}(u)
+=\{\phi_Z(u/\sqrt n)\}^n
+=\{1-\sigma^2u^2/(2n)+o(1/n)\}^n
+\longrightarrow e^{-\sigma^2u^2/2}.
 $$
-We have:
-\begin{eqnarray*}
-&&\left[ \mathbb{E}\left( \exp\left(i \frac{1}{\sqrt{n}} u (X_1 - \mu)\right) \right) \right]^n\\
-&=& \left[ \mathbb{E}\left( 1 + i \frac{1}{\sqrt{n}} u (X_1 - \mu) - \frac{1}{2n} u^2 (X_1 - \mu)^2 + o(u^2) \right) \right]^n \\
-&=& \left( 1 - \frac{1}{2n}u^2\sigma^2 + o(u^2)\right)^n.
-\end{eqnarray*}
-Therefore $\phi_{Y_n}(u) \underset{n \rightarrow \infty}{\rightarrow} \exp \left( - \frac{1}{2}u^2\sigma^2 \right)$, which is the characteristic function of $\mathcal{N}(0,\sigma^2)$.
+Levy's continuity theorem gives the stated Gaussian limit. The remainder must be $o(1/n)$ inside the $n$-th power; an unscaled $o(u^2)$ would not justify the limit.
 :::
 
 
@@ -530,7 +527,7 @@ This implies that $\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)$ is always larger than ${
 **Proof of Proposition \@ref(prp:estimVARGaussian)**
 
 :::{.proof}
-Using Proposition \@ref(prp:pdfMultivarGaussian), we obtain that, conditionally on $x_1$, the log-likelihood is given by
+Using Proposition \@ref(prp:pdfMultivarGaussian), we obtain that, conditionally on the full set of presample lagged values, the log-likelihood is given by
 \begin{eqnarray*}
 \log\mathcal{L}(Y_{T};\theta) & = & -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right|\\
 &  & -\frac{1}{2}\sum_{t=1}^{T}\left[\left(y_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\Pi'x_{t}\right)\right].
@@ -562,17 +559,18 @@ The MLE of $\Omega$ is the matrix $\hat{\Omega}$ that maximizes $\Omega\overset{
 \log\mathcal{L}(Y_{T};\hat{\Pi},\Omega) & = & -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right| -\frac{1}{2}\sum_{t=1}^{T}\left[\hat{\varepsilon}_{t}'\Omega^{-1}\hat{\varepsilon}_{t}\right].
 \end{eqnarray*}
 
-Matrix $\hat{\Omega}$ is a symmetric positive definite. It is easily checked that the (unrestricted) matrix that maximizes the latter expression is symmetric positive definite matrix. Indeed:
+Let $K=\Omega^{-1}$ and $S=\sum_t\hat\varepsilon_t\hat\varepsilon_t'$. The part depending on $K$ is $(T/2)\log|K|-(1/2)\operatorname{tr}(KS)$, so
 $$
-\frac{\partial \log\mathcal{L}(Y_{T};\hat{\Pi},\Omega)}{\partial\Omega}=\frac{T}{2}\Omega'-\frac{1}{2}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}'_{t}\Rightarrow\hat{\Omega}'=\frac{1}{T}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}'_{t},
+\frac{\partial\ell}{\partial K}=\frac T2K^{-T}-\frac12S',\qquad
+\hat\Omega=S/T.
 $$
-which leads to the result.
+The criterion is strictly concave in positive-definite $K$ and has this unique maximum when $S$ is positive definite. Differentiating with respect to $\Omega$ instead gives a different derivative; the precision and covariance derivatives must not be confused.
 :::
 
 **Proof of Proposition \@ref(prp:OLSVAR)**
 
 :::{.proof}
-Let us drop the $i$ subscript. Rearranging Eq. \@ref(eq:olsar1), we have:
+Let us drop the $i$ subscript. Rearranging Eq. \@ref(eq:olsvar1), we have:
 $$
 \sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  (X'X/T)^{-1}\sqrt{T}(X'\boldsymbol\varepsilon/T).
 $$
@@ -595,7 +593,7 @@ The inner conditional expectation is zero because $\{\varepsilon_t\}$ is an i.i.
 $$
 \gamma^v_0 = \mathbb{E}(\varepsilon_t^2x_tx_{t}')= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(x_tx_{t}')=\sigma^2\bv{Q}.
 $$
-The convergence in distribution of $\sqrt{T}(X'\boldsymbol\varepsilon/T)=\sqrt{T}\frac{1}{T}\sum_{t=1}^Tv_t$ results from the Central Limit Theorem for covariance-stationary processes, using the $\gamma_j^v$ computed above.
+Under stable causal dynamics and i.i.d. innovations, $v_t$ is a stationary ergodic martingale difference with finite second moment. Its conditional variance average converges to $\sigma^2Q$. The martingale CLT and the ergodic LLN for $X'X/T$, followed by Slutsky's theorem, give the stated normal limit. Computing zero serial covariances alone would not establish this CLT.
 :::
 
 
@@ -604,7 +602,7 @@ The convergence in distribution of $\sqrt{T}(X'\boldsymbol\varepsilon/T)=\sqrt{T
 
 ### Monte Carlo method {#MonteCarlo}
 
-We use Monte Carlo when we need to approximate the distribution of a variable whose distribution is unknown but which is a function of another variable whose distribution is known. For instance, suppose we know the distribution of a random variable $X$, which takes values in $\mathbb{R}$, with density function $p$. Assume we want to compute the mean of $\varphi(X)$. We have:
+We use Monte Carlo when we need to approximate the distribution of a variable whose distribution is unknown but which is a function of another variable whose distribution is known. For instance, suppose we know the distribution of a random variable $X$, which takes values in $\mathbb{R}$, with density function $p$. Assume $\mathbb E|\varphi(X)|<\infty$ and that we want to compute its mean. We have:
 $$
 \mathbb{E}(\varphi(X))=\int_{-\infty}^{+\infty}\varphi(x)p(x)dx
 $$
@@ -612,72 +610,43 @@ Suppose that the above integral does not have a simple expression. We cannot com
 $$
 \mathbb{E}(\varphi(X))\approx\frac{1}{N}\sum_{i=1}^N\varphi(X^{(i)}),
 $$
-where $\{X^{(i)}\}_{i=1,...,N}$ are $N$ independent draws of $X$. More generally, the distribution of $\varphi(X)$ can be approximated by the empirical distribution of the $\varphi(X^{(i)})$'s. Typically, if 10'000 values of $\varphi(X^{(i)})$ are drawn, the $5^{th}$ percentile of the p.d.f. of $\varphi(X)$ can be approximated by the $500^{th}$ value of the 10'000 draws of $\varphi(X^{(i)})$ (after arranging these values in ascending order).
+where $\{X^{(i)}\}_{i=1,...,N}$ are $N$ independent draws of $X$. More generally, the distribution of $\varphi(X)$ can be approximated by the empirical distribution of the $\varphi(X^{(i)})$'s. Typically, if 10'000 values of $\varphi(X^{(i)})$ are drawn, the $5^{th}$ percentile of the distribution of $\varphi(X)$ can be approximated by the $500^{th}$ value of the 10'000 draws of $\varphi(X^{(i)})$ (after arranging these values in ascending order).
 
 For instance, as regards the computation of confidence intervals around IRFs, one has to think of $\{\widehat{\Phi}_j\}_{j=1,...,p}$, and of $\widehat{\Omega}$ as $X$ and $\{\widehat{\Psi}_j\}_{j=1,...}$ as $\varphi(X)$. (Proposition \@ref(prp:OLSVAR2) provides us with the asymptotic distribution of the "$X$.")
 
 To summarize, here are the steps one can implement to derive confidence intervals for the IRFs using the Monte-Carlo approach: For each iteration $k$,
 
-1. Draw $\{\widehat{\Phi}_j^{(k)}\}_{j=1,...,p}$ and $\widehat{\Omega}^{(k)}$ from their asymptotic distribution (using Proposition \@ref(prp:OLSVAR2)).
-2. Compute the matrix $B^{(k)}$ so that $\widehat{\Omega}^{(k)}=B^{(k)}B^{(k)'}$, according to your identification strategy.
+1. Draw the parameters from a plug-in normal approximation centered at the fitted estimates with covariance equal to the estimated asymptotic covariance divided by $T$ (using Proposition \@ref(prp:OLSVAR2)).
+2. Unconstrained normal draws of covariance elements can fail to be positive definite. Work with a Cholesky parameterization, or explicitly reject inadmissible draws while recognizing this changes the finite-sample approximation. Compute the matrix $B^{(k)}$ so that $\widehat{\Omega}^{(k)}=B^{(k)}B^{(k)'}$, according to your identification strategy.
 4. Compute the associated IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
 
-Perform $N$ replications and report the median impulse response (and its confidence intervals).
+Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.
 
 
 ### Delta method {#Delta}
 
-Suppose $\beta$ is a vector of parameters and $\beta$ is an estimator such that
+Suppose $\beta$ is a vector of parameters and $\hat\beta$ is an estimator such that
 $$
 \sqrt{T}(\hat\beta-\beta)\overset{d}{\rightarrow}\mathcal{N}(0,\Sigma_\beta),
 $$
 where $d$ denotes convergence in distribution, $N(0,\Sigma_\beta)$ denotes the multivariate normal distribution with mean vector 0 and covariance matrix $\Sigma_\beta$ and $T$ is the sample size used for estimation.
 
-Let $g(\beta) = (g_l(\beta),..., g_m(\beta))'$ be a continuously differentiable function with values in $\mathbb{R}^m$, and assume that $\partial g_i/\partial
-\beta' = (\partial g_i/\partial \beta_j)$ is nonzero at $\beta$ for $i = 1,\dots, m$. Then
+Let $g(\beta) = (g_1(\beta),..., g_m(\beta))' be a continuously differentiable function with values in $\mathbb{R}^m$, at the true parameter. Nonzero derivatives are needed for a nondegenerate first-order limit, not for the validity of the displayed possibly degenerate limit. Then
 $$
 \sqrt{T}(g(\hat\beta)-g(\beta))\overset{d}{\rightarrow}\mathcal{N}\left(0,\frac{\partial g}{\partial \beta'}\Sigma_\beta\frac{\partial g'}{\partial \beta}\right).
 $$
 Using this property, @Lutkepohl_1990 provides the asymptotic distributions of the $\Psi_j$'s. The following lines of code can be used to get approximate confidence intervals for IRFs.
 
 
-```{r #IRFDELTA, eval=FALSE}
-irf.function <- function(THETA){
-  c <- THETA[1]
-  phi <- THETA[2:(p+1)]
-  if(q>0){
-    theta <- c(1,THETA[(1+p+1):(1+p+q)])
-  }else{theta <- 1}
-  sigma <- THETA[1+p+q+1]
-  r <- dim(Matrix.of.Exog)[2] - 1
-  beta <- THETA[(1+p+q+1+1):(1+p+q+1+(r+1))]
-  beta.by.horizon <- numeric(max(vec.lags) + 1)
-  beta.by.horizon[vec.lags + 1] <- beta
-  
-  irf <- sim.arma(0,phi,beta.by.horizon,
-                  sigma=sd(USmonthly$BRW,na.rm=TRUE),T=60,
-                  y.0=rep(0,length(x$phi)),nb.sim=1,make.IRF=1,
-                  X=NaN,beta=NaN)
-  return(irf)}
-IRF.0 <- 100*irf.function(x$THETA)
-eps <- .00000001
-d.IRF <- NULL
-for(i in 1:length(x$THETA)){
-  THETA.i <- x$THETA
-  THETA.i[i] <- THETA.i[i] + eps
-  IRF.i <- 100*irf.function(THETA.i)
-  d.IRF <- cbind(d.IRF,
-                 (IRF.i - IRF.0)/eps)}
-mat.var.cov.IRF <- d.IRF %*% x$I %*% t(d.IRF)
-```
+For the scalar ARX multiplier example in Section \@ref(ARMAIRF), the executed code computes the Jacobian by centered finite differences and uses $G\widehat{\operatorname{Var}}(\hat\beta)G'$. The covariance already contains the sample-size scaling; it must not be divided by $T$ again. The resulting bands are pointwise, not a simultaneous band for the whole response path.
 
 
-A limit of the last two approaches (Monte Carlo and the Delta method) is that they rely on asymptotic results. Boostrapping approaches are more robust in small-sample situations.
+A limit of the last two approaches (Monte Carlo and the Delta method) is that they rely on asymptotic results. A bootstrap can improve finite-sample approximations under suitable assumptions, but is not automatically more accurate; near-unit-root dynamics, heteroskedasticity, and weak identification need special treatment.
 
 
 ### Bootstrap {#Bootstrap}
 
-IRFs' confidence intervals are intervals where 90\% (or 95\%, 75\%, ...) of the IRFs would lie, if we were to repeat the estimation a large number of times in similar conditions ($T$ observations). We obviously cannot do this, because we have only one sample: $\{y_t\}_{t=1,..,T}$. But we can try to *construct* such samples.
+A nominal 95\% confidence procedure covers the fixed true IRF at a given horizon in approximately 95\% of repeated samples under the maintained model. It is not a statement that 95\% of true IRFs vary within the observed interval. A residual bootstrap approximates the sampling distribution by generating new samples from the fitted model.
 
 Bootstrapping consists in:
 
@@ -693,12 +662,13 @@ Here is the algorithm:
 
 1. Construct a sample
 $$
-y_t^{(k)}=\widehat{\Phi}_1 y_{t-1}^{(k)} + \dots + \widehat{\Phi}_p y_{t-p}^{(k)} + \hat\varepsilon_t^{(k)},
+y_t^{(k)}=\hat c+\widehat{\Phi}_1 y_{t-1}^{(k)} + \dots + \widehat{\Phi}_p y_{t-p}^{(k)} + \hat\varepsilon_t^{(k)},
 $$
-with $\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}$, where $\{s_1^{(k)},..,s_T^{(k)}\}$ is a random set from $\{1,..,T\}^T$.
-2. Re-estimate the SVAR and compute the IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
+with $\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}$ (center the residual vectors before resampling), where $\{s_1^{(k)},..,s_T^{(k)}\}$ is a random set from $\{1,..,T\}^T$.
+Initialize each generated sample using specified presample values or a justified burn-in. Resample entire residual vectors jointly, preserving contemporaneous dependence. Independent residual resampling assumes serially independent innovations; a wild or dependent bootstrap is needed under appropriate heteroskedastic or dependent alternatives.
+2. Re-estimate the SVAR, reapply identification and column-sign normalizations, and compute the IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
 
-Perform $N$ replications and report the median impulse response (and its confidence intervals).
+Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.
 
 
 

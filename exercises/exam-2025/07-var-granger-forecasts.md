@@ -18,6 +18,8 @@ y_t=\Phi y_{t-1}+\varepsilon_t,
 $$
 where $y_t=(y_{1,t},y_{2,t})'$. Conditional moments at date $t$ use current and past information.
 
+Use causal stationary solutions for stable components and initial values independent of future innovations. Take innovation variances as positive.
+
 State whether each assertion is true or false and justify your answer.
 
 1. $y_{1,t}$ is covariance stationary.

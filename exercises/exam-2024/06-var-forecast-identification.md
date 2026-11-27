@@ -10,7 +10,7 @@ related: "VAR"
 
 Consider the three-variable VAR(3)
 $$y_t=c+\Phi_1y_{t-1}+\Phi_2y_{t-2}+\Phi_3y_{t-3}+B\eta_t,$$
-where $\eta_t\overset{i.i.d.}{\sim}\mathcal N(0,I_3)$.
+where $\eta_t\overset{i.i.d.}{\sim}\mathcal N(0,I_3)$, $B$ is nonsingular, and innovations are independent of the observed presample values. Condition on the current and past values of $y_t$.
 
 State whether each assertion is true or false and justify your answer.
 

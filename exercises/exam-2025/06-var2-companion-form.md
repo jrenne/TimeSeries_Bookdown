@@ -14,7 +14,7 @@ y_t=\Phi_1y_{t-1}+\Phi_2y_{t-2}+\varepsilon_t,
 \qquad
 \varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(\mathbf 0_{3\times1},\Omega),
 $$
-where $y_t$ is $3\times1$. Define
+where $y_t$ is $3\times1$, $\Omega$ is positive definite, and the process is the stable causal stationary solution. Define
 $$
 y_t^*=\begin{pmatrix}y_t\\y_{t-1}\end{pmatrix},
 \qquad

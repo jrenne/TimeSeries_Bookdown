@@ -16,10 +16,10 @@ VAR:& y_t &=& c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + \varepsilon_t,\\
 SVAR:& y_t &=& c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + B \eta_t,
 \end{array}(\#eq:yVAR)
 \end{eqnarray}
-with $\varepsilon_t = B\eta_t$, where $\{\eta_{t}\}$ is a white noise sequence whose components are mutually and serially independent.
+with $\varepsilon_t = B\eta_t$, where $\eta_t$ is i.i.d. over time with independent components, $\mathbb E\eta_t=0$, $\mathbb Var(\eta_t)=I_n$, and $B$ is nonsingular. Thus $\Omega=BB\prime$ is positive definite. Orthogonality suffices for the covariance formulas; independence is a stronger structural assumption.
 :::
 
-The first line of Eq. \@ref(eq:yVAR) corresponds to the **reduced-form** of the VAR model (**structural form** for the second line). While the **structural shocks** (the components of $\eta_t$) are mutually uncorrelated, this is not the case of the **innovations**, that are the components of $\varepsilon_t$. However, in boths cases, vectors $\eta_t$ and $\varepsilon_t$ are serially correlated (through time).
+The first line of Eq. \@ref(eq:yVAR) corresponds to the **reduced-form** of the VAR model (**structural form** for the second line). While the **structural shocks** (the components of $\eta_t$) are mutually uncorrelated, the **innovations** can be contemporaneously correlated; these are the components of $\varepsilon_t$. Both innovation vectors are serially independent under the maintained i.i.d. assumption; contemporaneous correlation is distinct from serial correlation.
 
 As is the case for univariate models, VARs can be extended with MA terms in $\eta_t$, giving rise to VARMA models:
 
@@ -33,7 +33,7 @@ SVARMA:& y_t &=& c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + \\
 &&& B_0 \eta_t+ B_1 \eta_{t-1} + \dots +  B_q \eta_{t-q},
 \end{array}(\#eq:yVARMA)
 \end{eqnarray}
-with $\varepsilon_t = B_0\eta_t$, and $B_j = \Theta_j B_0$, for $j \ge 0$ (with $\Theta_0 = Id$), where $\{\eta_{t}\}$ is a white noise sequence whose components are are mutually and serially independent.
+with $\varepsilon_t = B_0\eta_t$, and $B_j = \Theta_j B_0$, for $j \ge 0$ (with $\Theta_0 = Id$), where $\eta_t$ has the same zero-mean, unit-covariance i.i.d. normalization as above and $B_0$ is nonsingular.
 :::
 
 
@@ -55,13 +55,13 @@ One of the main objectives of macro-econometrics is to derive IRFs, that represe
 <!-- ``` -->
 
 
-Formally, an IRF is a difference in conditional expectations:
+Define an IRF as a path derivative holding other shocks and the past fixed:
 \begin{equation}
-\boxed{\Psi_{i,j,h} = \mathbb{E}(y_{i,t+h}|\eta_{j,t}=1) - \mathbb{E}(y_{i,t+h})}(\#eq:boxIRFs)
+\boxed{\Psi_{i,j,h} = \frac{\partial y_{i,t+h}}{\partial\eta_{j,t}}}(\#eq:boxIRFs)
 \end{equation}
 (effect on $y_{i,t+h}$ of a one-unit shock on $\eta_{j,t}$).
 
-IRFs closely relate to the Wold decomposition of $y_t$. Indeed, if the dynamics of process $y_t$ can be described as a VARMA model, and if $y_t$ is covariance stationary (see Def. \@ref(def:covstat)), then $y_t$ admits the following infinite MA representation (or Wold decomposition):
+IRFs closely relate to the Wold decomposition of $y_t$. Indeed, if the dynamics of process $y_t$ can be described as a VARMA model, and if $y_t$ is covariance stationary (see Def. \@ref(def:covstat)), and the model is causal and stable, then $y_t$ admits the following infinite MA representation. It coincides with a structural rotation of the Wold innovation representation when the MA part is also invertible:
 \begin{equation}
 y_t = \mu + \sum_{h=0}^\infty \Psi_{h} \eta_{t-h}.(\#eq:InfMA)
 \end{equation}
@@ -85,10 +85,10 @@ with $\Theta_0 = Id$ and $\Theta_h = 0$ for $h>q$.
 :::
 
 :::{.proof}
-This is obtained by applying the operator $\frac{\partial}{\partial \varepsilon_{t}}$ on both sides of Eq. \@ref(eq:yVARMA).
+This is obtained by applying the operator $\frac{\partial}{\partial \eta_{t}}$ on both sides of Eq. \@ref(eq:yVARMA).
 :::
 
-Typically, consider the VAR(2) case. The first steps of the algorithm mentioned in the last bullet point are as follows:
+For simplicity set the intercept to zero and consider the VAR(2) case. The first steps of the algorithm mentioned in the last bullet point are as follows:
 \begin{eqnarray*}
 y_t &=& \Phi_1 {\color{blue}y_{t-1}} + \Phi_2 y_{t-2} + B \eta_t  \\
 &=& \Phi_1 {\color{blue}(\Phi_1 y_{t-2} + \Phi_2 y_{t-3} + B \eta_{t-1})} + \Phi_2 y_{t-2} + B \eta_t  \\
@@ -112,7 +112,7 @@ y_{t-1} +
 \underbrace{\left[\begin{array}{cc}
 1 & 2 \\
 -1 & 1
-\end{array}\right]}_{B}\eta_t - \underbrace{\left[\begin{array}{cc}
+\end{array}\right]}_{B}\eta_t + \underbrace{\left[\begin{array}{cc}
 -0.4 & 0 \\
 1 & 0.5
 \end{array}\right]}_{\Theta_1} \underbrace{\left[\begin{array}{cc}
@@ -139,7 +139,7 @@ q <- dim(Theta)[3]
 Mu <- rep(0,n)
 C <- matrix(c(1,-1,2,1),2,2)
 Model <- list(
-  Mu = Mu,Phi = Phi,Theta = Theta,C = C,distri = distri)
+  c = Mu,Phi = Phi,Theta = Theta,B = C,distri = distri)
 Y0 <- rep(0,n)
 eta0 <- c(1,0)
 res.sim.1 <- simul.VARMA(Model,nb.sim,Y0,eta0,indic.IRF=1)
@@ -181,20 +181,20 @@ Let's come back to the infinite MA case (Eq. \@ref(eq:InfMA)):
 $$
 y_t = \mu + \sum_{h=0}^\infty \Psi_{h} \eta_{t-h}.
 $$
-For $y_t$ to be covariance-stationary (and ergodic for the mean), it has to be the case that
+With unit-covariance white-noise innovations, mean-square convergence of this series, and hence covariance stationarity, is equivalent to
 \begin{equation}
-\sum_{i=0}^\infty \|\Psi_i\| < \infty,(\#eq:condiInfiniteMA)
+\sum_{i=0}^\infty \|\Psi_i\|_F^2 < \infty,(\#eq:condiInfiniteMA)
 \end{equation}
-where $\|A\|$ denotes a norm of the matrix $A$ (e.g. $\|A\|=\sqrt{tr(AA')}$). This notably implies that if $y_t$ is stationary (and ergodic for the mean), then $\|\Psi_h\|\rightarrow 0$ when $h$ gets large.
+where $\|A\|$ denotes a norm of the matrix $A$ (e.g. $\|A\|=\sqrt{tr(AA')}$). Absolute summability is stronger and is useful for long-run effects. With i.i.d. innovations a causal stationary linear process is also ergodic. Square summability implies $\|\Psi_h\|\rightarrow 0$ when $h$ gets large.
 
 What should be satisfied by $\Phi_k$'s and $\Theta_k$'s for a VARMA-based process (Eq. \@ref(eq:yVARMA)) to be stationary? The conditions will be similar to that we have in the univariate case. Let us introduce the following notations:
 \begin{eqnarray}
 y_t &=& c + \underbrace{\Phi_1 y_{t-1} + \dots +\Phi_p y_{t-p}}_{{\color{blue}\mbox{AR component}}} +  (\#eq:VARMA2)\\
-&&\underbrace{B \eta_t - \Theta_1 B \eta_{t-1} - \dots - \Theta_q B \eta_{t-q}}_{{\color{red}\mbox{MA component}}} \nonumber\\
-&\Leftrightarrow& \underbrace{ {\color{blue}(I - \Phi_1 L - \dots - \Phi_p L^p)}}_{= {\color{blue}\Phi(L)}}y_t = c +  \underbrace{ {\color{red}(I - \Theta_1 L - \ldots - \Theta_q L^q)}}_{={\color{red}\Theta(L)}} B \eta_{t}. \nonumber
+&&\underbrace{B \eta_t + \Theta_1 B \eta_{t-1} + \dots + \Theta_q B \eta_{t-q}}_{{\color{red}\mbox{MA component}}} \nonumber\\
+&\Leftrightarrow& \underbrace{ {\color{blue}(I - \Phi_1 L - \dots - \Phi_p L^p)}}_{= {\color{blue}\Phi(L)}}y_t = c +  \underbrace{ {\color{red}(I + \Theta_1 L + \ldots + \Theta_q L^q)}}_{={\color{red}\Theta(L)}} B \eta_{t}. \nonumber
 \end{eqnarray}
 
-Process $y_t$ is stationary iff the roots of $\det(\Phi(z))=0$ are strictly outside the unit circle or, equivalently, iff the eigenvalues of 
+For a minimal VARMA representation without pole-zero cancellation, a causal stationary solution exists iff the roots of $\det(\Phi(z))=0$ are strictly outside the unit circle or, equivalently, iff the eigenvalues of
 \begin{equation}
 \Phi = \left[\begin{array}{cccc}
 \Phi_{1} & \Phi_{2} & \cdots & \Phi_{p}\\
@@ -202,7 +202,7 @@ I & 0 & \cdots & 0\\
 0 & \ddots & 0 & 0\\
 0 & 0 & I & 0\end{array}\right](\#eq:matrixPHI)
 \end{equation}
-lie strictly within the unit circle. Hence, as is the case for univariate processes, the covariance-stationarity of a VARMA model depends only on the specification of its AR part.
+lie strictly within the unit circle. Hence, as is the case for univariate processes, the covariance-stationarity of a VARMA model is governed by the poles of its reduced transfer function. Stability of the stated AR part is always sufficient, but necessity requires that its poles are not cancelled.
 
 Let's derive the first two unconditional moments of a (covariance-stationary) VARMA process.
 
@@ -210,13 +210,13 @@ Eq. \@ref(eq:VARMA2) gives $\mathbb{E}(\Phi(L)y_t)=c$, therefore $\Phi(1)\mathbb
 $$
 \mathbb{E}(y_t) = (I - \Phi_1 - \dots - \Phi_p)^{-1}c.
 $$
-The autocovariances of $y_t$ can be deduced from the infinite MA representation (Eq. \@ref(eq:InfMA)). We have:
+For $j\ge0$, the autocovariances of $y_t$ can be deduced from the infinite MA representation (Eq. \@ref(eq:InfMA)). We have:
 $$
 \gamma_j \equiv \mathbb{C}ov(y_t,y_{t-j}) = \sum_{i=j}^\infty \Psi_i \Psi_{i-j}'.
 $$
 (This infinite sum exists as soon as Eq. \@ref(eq:condiInfiniteMA) is satisfied.)
 
-Conditional means and autocovariances can also be deduced from Eq. \@ref(eq:InfMA). For $0 \le h$ and $0 \le h_1 \le h_2$:
+For negative lags, $\gamma_{-j}=\gamma_j\prime$, not generally $\gamma_j$. If past shocks are known (or recoverable from the infinite observation history through an invertible representation), conditional means and autocovariances can also be deduced from Eq. \@ref(eq:InfMA). For $0 \le h$ and $0 \le h_1 \le h_2$:
 \begin{eqnarray*}
 \mathbb{E}_t(y_{t+h}) &=& \mu + \sum_{k=0}^\infty \Psi_{k+h} \eta_{t-k} \\
 \mathbb{C}ov_t(y_{t+1+h_1},y_{t+1+h_2}) &=& \sum_{k=0}^{h_1} \Psi_{k}\Psi_{k+h_2-h_1}'.
@@ -232,10 +232,18 @@ $$
 $$
 where $\psi_{k,i}$ denotes the $i^{th}$ column of $\Psi_k$. This suggests the following decomposition of the variance of the forecast error (called  **variance decomposition**):
 $$
-\mathbb{V}ar_t(y_{t+1+h}) = \sum_{i=1}^n \underbrace{\sum_{k=0}^{h}  \psi_{k,i}\psi_{k,i}'.}_{\mbox{Contribution of $\eta_{i,t}$}}
+\mathbb{V}ar_t(y_{t+1+h}) = \sum_{i=1}^n \underbrace{\sum_{k=0}^{h}  \psi_{k,i}\psi_{k,i}'.}_{\mbox{Contribution of future shocks of type $i$}}
 $$
 
-Let us now turn to the estimation of VAR models. Note that if there is an MA component (i.e., if we consider a VARMA model), then OLS regressions yield biased estimates (even for asymptotically large samples). Assume for instance that $y_t$ follows a VARMA(1,1) model:
+For a variable $r$ and horizon $H=h+1$, the variance share of shock type $i$ is
+$$
+\operatorname{FEVD}_{r,i}(H)=
+\frac{\sum_{k=0}^{H-1}(\Psi_k)_{ri}^2}
+{\sum_{j=1}^n\sum_{k=0}^{H-1}(\Psi_k)_{rj}^2}.
+$$
+When the denominator is positive, these nonnegative shares sum to one over $i$. Off-diagonal covariance contributions are not variance shares. With unobserved noninvertible shocks, filtering uncertainty must also be accounted for.
+
+Let us now turn to the estimation of VAR models. Note that if there is an MA component (i.e., if we consider a VARMA model), then direct OLS on lagged outcomes is generally inconsistent for the VARMA autoregressive parameters. Assume for instance that $y_t$ follows a VARMA(1,1) model:
 $$
 y_{i,t} = \phi_i y_{t-1} + \varepsilon_{i,t},
 $$
@@ -279,7 +287,7 @@ y_{t}=c+\Phi(L)y_{t-1}+\varepsilon_{t},
 $$
 with $\Phi(L) = \Phi_1 + \Phi_2 L + \dots + \Phi_p L^{p-1}$.
 
-Consequently:
+For Gaussian innovations, conditioning on the available past gives:
 $$
 y_{t}\mid y_{t-1},y_{t-2},\ldots,y_{-p+1}\sim \mathcal{N}(c+\Phi_{1}y_{t-1}+\ldots\Phi_{p}y_{t-p},\Omega).
 $$
@@ -292,24 +300,24 @@ y_{t}= \Pi'x_{t} + \varepsilon_{t}. (\#eq:PIVAR)
 \end{equation}
 The previous representation is convenient to discuss the estimation of the VAR model, as parameters are gathered in two matrices only: $\Pi$ and $\Omega$.
 
-Let us start with the case where the shocks are Gaussian.
+Use $T$ usable observations $t=1,\ldots,T$ after conditioning on all $p$ initial vectors $y_{1-p},\ldots,y_0$. The design must have full column rank, and a finite covariance MLE requires a positive-definite residual cross-product matrix. This is conditional Gaussian ML; the stationary exact likelihood additionally contains the initial joint density.
 
 :::{.proposition #estimVARGaussian name="MLE of a Gaussian VAR"}
-If $y_t$ follows a VAR(p) (see Definition \@ref(def:SVAR)), and if $\varepsilon_t \sim \,i.i.d.\,\mathcal{N}(0,\Omega)$, then the ML estimate of $\Pi$, denoted by $\hat{\Pi}$ (see Eq. \@ref(eq:PIVAR)), is given by
+If $y_t$ follows a VAR(p) (see Definition \@ref(def:SVAR)), and if $\varepsilon_t \sim \,i.i.d.\,\mathcal{N}(0,\Omega)$, then the conditional ML estimate of $\Pi$, denoted by $\hat{\Pi}$ (see Eq. \@ref(eq:PIVAR)), is given by
 \begin{equation}
-\hat{\Pi}=\left[\sum_{t=1}^{T}x_{t}x'_{t}\right]^{-1}\left[\sum_{t=1}^{T}y_{t}'x_{t}\right]= (\bv{X}'\bv{X})^{-1}\bv{X}'\bv{y},(\#eq:Pi)
+\hat{\Pi}=\left[\sum_{t=1}^{T}x_{t}x'_{t}\right]^{-1}\left[\sum_{t=1}^{T}x_{t}y_{t}'\right]= (\bv{X}'\bv{X})^{-1}\bv{X}'\bv{y},(\#eq:Pi)
 \end{equation}
-where $\bv{X}$ is the $T \times (1+np)$ matrix whose $t^{th}$ row is $x_t$ and where $\bv{y}$ is the $T \times n$ matrix whose $t^{th}$ row is $y_{t}'$.
+where $\bv{X}$ is the $T \times (1+np)$ matrix whose $t^{th}$ row is $x_t'$ and where $\bv{y}$ is the $T \times n$ matrix whose $t^{th}$ row is $y_{t}'$.
 
 That is, the $i^{th}$ column of $\hat{\Pi}$ ($b_i$, say) is the OLS estimate of $\beta_i$, where:
 \begin{equation}
 y_{i,t} = \beta_i'x_t + \varepsilon_{i,t},(\#eq:betayx)
 \end{equation}
-(i.e., $\beta_i' = [c_i,\phi_{i,1}',\dots,\phi_{i,p}']'$).
+(i.e., $\beta_i' = [c_i,\phi_{i,1}',\dots,\phi_{i,p}']$).
 
-The ML estimate of $\Omega$, denoted by $\hat{\Omega}$, coincides with the sample covariance matrix of the $n$ series of the OLS residuals in Eq. \@ref(eq:betayx), i.e.:
+The ML estimate of $\Omega$, denoted by $\hat{\Omega}$, is the residual covariance with divisor $T$ (rather than the $T-1$ divisor of `cov()` or a regression degrees-of-freedom correction) for the $n$ OLS residual series in Eq. \@ref(eq:betayx), i.e.:
 \begin{equation}
-\hat{\Omega} = \frac{1}{T} \sum_{i=1}^T \hat{\varepsilon}_t\hat{\varepsilon}_t',\quad\mbox{with } \hat{\varepsilon}_t= y_t - \hat{\Pi}'x_t.
+\hat{\Omega} = \frac{1}{T} \sum_{t=1}^T \hat{\varepsilon}_t\hat{\varepsilon}_t',\quad\mbox{with } \hat{\varepsilon}_t= y_t - \hat{\Pi}'x_t.
 \end{equation}
 
 The asymptotic distributions of these estimators are the ones resulting from standard OLS formula.
@@ -318,32 +326,29 @@ The asymptotic distributions of these estimators are the ones resulting from sta
 See Appendix \@ref(AppendixProof).
 :::
 
-As stated by Proposition \@ref(prp:OLSVAR), when the shocks are not Gaussian, then the OLS regressions still provide consistent estimates of the model parameters. However, since $x_t$ correlates to $\varepsilon_s$ for $s<t$, the OLS estimator $\bv{b}_i$ of $\boldsymbol\beta_i$ is biased in small sample. (That is also the case for the ML estimator.) Indeed, denoting by $\boldsymbol\varepsilon_i$ the $T \times 1$ vector of $\varepsilon_{i,t}$'s, and using the notations of $b_i$ and $\beta_i$ introduced in Proposition \@ref(prp:estimVARGaussian), we have:
+As stated by Proposition \@ref(prp:OLSVAR), when the shocks are not Gaussian, then the OLS regressions still provide consistent estimates of the model parameters. However, since $x_t$ correlates to $\varepsilon_s$ for $s<t$, the OLS estimator $\bv{b}_i$ of $\boldsymbol\beta_i$ can be biased in small samples. (That is also the case for the ML estimator.) Indeed, denoting by $\boldsymbol\varepsilon_i$ the $T \times 1$ vector of $\varepsilon_{i,t}$'s, and using the notations of $b_i$ and $\beta_i$ introduced in Proposition \@ref(prp:estimVARGaussian), we have:
 \begin{equation}
 \bv{b}_i = \beta_i + (\bv{X}'\bv{X})^{-1}\bv{X}'\boldsymbol\varepsilon_i.(\#eq:olsvar1)
 \end{equation}
-We have non-zero correlation between $x_t$ and $\varepsilon_{i,s}$ for $s<t$ and, therefore, $\mathbb{E}[(\bv{X}'\bv{X})^{-1}\bv{X}'\boldsymbol\varepsilon_i] \ne 0$.
+Because later regressors contain earlier innovations, the random inverse design matrix is not independent of the score; finite-sample bias can result, although it need not be nonzero in every special case.
 
-However, when $y_t$ is covariance stationary, then $\frac{1}{n}\bv{X}'\bv{X}$ converges to a positive definite matrix $\bv{Q}$, and $\frac{1}{n}X'\boldsymbol\varepsilon_i$ converges to 0. Hence $\bv{b}_i \overset{p}{\rightarrow} \beta_i$. More precisely:
+For the stable causal stationary solution with i.i.d. finite-variance innovations and nonsingular regressor moments, $\frac{1}{T}\bv{X}'\bv{X}$ converges to a positive definite matrix $\bv{Q}$, and $\frac{1}{T}X'\boldsymbol\varepsilon_i$ converges to 0. Hence $\bv{b}_i \overset{p}{\rightarrow} \beta_i$. More precisely:
 
 :::{.proposition #OLSVAR name="Asymptotic distribution of the OLS estimate"}
-If $y_t$ follows a VAR model, as defined in Definition \@ref(def:SVAR), we have:
+Assume a stable causal stationary VAR with i.i.d. innovations of zero mean and positive-definite finite covariance $\Omega$. Then:
 $$
-\sqrt{T}(\bv{b}_i-\beta_i) =  \underbrace{\left[\frac{1}{T}\sum_{t=p}^T x_t x_t' \right]^{-1}}_{\overset{p}{\rightarrow} \bv{Q}^{-1}}
+\sqrt{T}(\bv{b}_i-\beta_i) =  \underbrace{\left[\frac{1}{T}\sum_{t=1}^T x_t x_t' \right]^{-1}}_{\overset{p}{\rightarrow} \bv{Q}^{-1}}
 \underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=1}^T x_t\varepsilon_{i,t} \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma_i^2\bv{Q})},
 $$
-where $\sigma_i = \mathbb{V}ar(\varepsilon_{i,t})$ and where $\bv{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p}^T x_t x_t'$ is given by:
+where $\sigma_i^2 = \mathbb{V}ar(\varepsilon_{i,t})=\Omega_{ii}$ and where $\bv{Q} = \mbox{plim }\frac{1}{T}\sum_{t=1}^T x_t x_t'$ is given by:
 \begin{equation}
-\bv{Q} = \left[
-\begin{array}{ccccc}
-1 & \mu' &\mu' & \dots & \mu' \\
-\mu & \gamma_0 + \mu\mu' & \gamma_1 + \mu\mu' & \dots & \gamma_{p-1} + \mu\mu'\\
-\mu & \gamma_1 + \mu\mu' & \gamma_0 + \mu\mu' & \dots & \gamma_{p-2} + \mu\mu'\\
-\vdots &\vdots &\vdots &\dots &\vdots \\
-\mu & \gamma_{p-1} + \mu\mu' & \gamma_{p-2} + \mu\mu' & \dots & \gamma_{0} + \mu\mu'
-\end{array}
-\right].(\#eq:QolsVAR)
+Q_{00}=1,\qquad Q_{0r}=\mu',\qquad Q_{r0}=\mu.(\#eq:QolsVAR)
 \end{equation}
+where blocks $r,s\in\{1,\ldots,p\}$ correspond to $y_{t-r}$ and $y_{t-s}$ and
+$$
+Q_{rs}=\gamma_{s-r}+\mu\mu',\qquad
+\gamma_{-j}=\gamma_j'.
+$$
 :::
 :::{.proof}
 See Appendix \@ref(AppendixProof).
@@ -352,7 +357,7 @@ See Appendix \@ref(AppendixProof).
 The following proposition extends the previous proposition and includes covariances between different $\beta_i$'s as well as the asymptotic distribution of the ML estimates of $\Omega$.
 
 :::{.proposition #OLSVAR2 name="Asymptotic distribution of the OLS estimates"}
-If $y_t$ follows a VAR model, as defined in Definition \@ref(def:SVAR), we have:
+Assume the same stable causal VAR and additionally Gaussian i.i.d. innovations. Then:
 \begin{equation}
 \sqrt{T}\left[
 \begin{array}{c}
@@ -360,7 +365,7 @@ vec(\hat\Pi - \Pi)\\
 vec(\hat\Omega - \Omega)
 \end{array}
 \right]
-\sim \mathcal{N}\left(0,
+\overset{d}{\rightarrow} \mathcal{N}\left(0,
 \left[
 \begin{array}{cc}
 \Omega \otimes \bv{Q}^{-1} & 0\\
@@ -368,15 +373,19 @@ vec(\hat\Omega - \Omega)
 \end{array}
 \right]\right),(\#eq:asymptPi)
 \end{equation}
-where the component of $\Sigma_{22}$ corresponding to the covariance between $\hat\sigma_{i,j}$ and $\hat\sigma_{k,l}$ (for $i,j,l,m \in \{1,\dots,n\}^4$) is equal to $\sigma_{i,l}\sigma_{j,m}+\sigma_{i,m}\sigma_{j,l}$.
+The entry of $\Sigma_{22}$ indexed by covariance elements $(i,j)$ and $(k,l)$ is
+$$
+(\Sigma_{22})_{(ij),(kl)}=\Omega_{ik}\Omega_{jl}+\Omega_{il}\Omega_{jk}.
+$$
+Because $\hat\Omega$ is symmetric, its full vectorization has a singular covariance. Use `vech` to retain only distinct lower-triangular entries. Non-Gaussian innovations require fourth-cumulant terms; coefficient/covariance cross blocks can also be nonzero.
 :::
 :::{.proof}
 See @Hamilton_1994, Appendix of Chapter 11.
 :::
 
-In practice, to use the previous proposition (for instance to implement Monte-Carlo simulations, see Section \@ref(MonteCarlo)), $\Omega$ is replaced with $\hat{\Omega}$, $\bv{Q}$ is replaced with $\hat{\bv{Q}} = \frac{1}{T}\sum_{t=p}^T x_t x_t'$ and $\Sigma$ with the matrix whose components are of the form $\hat\sigma_{i,l}\hat\sigma_{j,m}+\hat\sigma_{i,m}\hat\sigma_{j,l}$, where the $\hat\sigma_{i,l}$'s are the components of $\hat\Omega$.
+In applications, replace population quantities by consistent plug-in estimates and scale the displayed asymptotic covariance by $1/T$ for the covariance of the estimator itself.
 
-The simplicity of the VAR framework and the tractability of its MLE open the way to convenient econometric testing. Let's illustrate this with the likelihood ratio test.^[We implement a likelihood ratio test when we want to test whether a restricted version of a wider model is acceptable. For that, we maximize the restricted and unrestricted log-likelihood functions. Assume the respective maximum values are $\log \mathcal{L}_0$ (for the restricted model, called Model 0) and $\log \mathcal{L}_1$ (unrestricted model, Model 1). Under the null hypothesis (the restricted model is the true one), we have $2(\log \mathcal{L}_1 - \log \mathcal{L}_0) \sim \chi^2(r)$, where $r$ is the number of restrictions imposed on Model 0. (Note that we necessarily have $\log \mathcal{L}_0 < \log \mathcal{L}_1$.)] The maximum value achieved by the MLE is
+The simplicity of the VAR framework and the tractability of its MLE open the way to convenient econometric testing. Let's illustrate this with the likelihood ratio test.^[We implement a likelihood ratio test when we want to test whether a restricted version of a wider model is acceptable. For that, we maximize the restricted and unrestricted log-likelihood functions. Assume the respective maximum values are $\log \mathcal{L}_0$ (for the restricted model, called Model 0) and $\log \mathcal{L}_1$ (unrestricted model, Model 1). Under the null hypothesis (the restricted model is the true one), we have $2(\log \mathcal{L}_1 - \log \mathcal{L}_0) \overset{d}{\rightarrow}\chi^2(r)$, where $r$ is the number of restrictions imposed on Model 0. (Note that we necessarily have $\log \mathcal{L}_0 \le \log \mathcal{L}_1$.)] The maximum value achieved by the MLE is
 $$
 \log\mathcal{L}(Y_{T};\hat{\Pi},\hat{\Omega}) = -\frac{Tn}{2}\log(2\pi)+\frac{T}{2}\log\left|\hat{\Omega}^{-1}\right| -\frac{1}{2}\sum_{t=1}^{T}\left[\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\right].
 $$
@@ -390,9 +399,9 @@ Therefore, the optimized log-likelihood is simply obtained by:
 \log\mathcal{L}(Y_{T};\hat{\Pi},\hat{\Omega})=-(Tn/2)\log(2\pi)+(T/2)\log\left|\hat{\Omega}^{-1}\right|-Tn/2.(\#eq:optimzedLogL)
 \end{equation}
 
-Assume that we want to test the null hypothesis that a set of variables follows a VAR($p_{0}$) against the alternative specification of $p_{1}$ ($>p_{0}$). Let us denote by $\hat{L}_{0}$ and $\hat{L}_{1}$ the maximum log-likelihoods obtained with $p_{0}$ and $p_{1}$ lags, respectively. Under the null hypothesis ($H_0$: $p=p_0$), we have:
+Assume that we want to test the null hypothesis that a set of variables follows a VAR($p_{0}$) against the alternative specification of $p_{1}$ ($>p_{0}$). Let us denote by $\hat{L}_{0}$ and $\hat{L}_{1}$ the maximum log-likelihoods obtained with $p_{0}$ and $p_{1}$ lags, respectively. Evaluate both conditional likelihoods on the same usable observations (drop the first $p_1$ original dates for both). Under a stable, regular Gaussian null ($H_0$: $p=p_0$), we have:
 \begin{eqnarray*}
-2\left(\hat{L}_{1}-\hat{L}_{0}\right)&=&T\left(\log\left|\hat{\Omega}_{1}^{-1}\right|-\log\left|\hat{\Omega}_{0}^{-1}\right|\right)  \sim \chi^2(n^{2}(p_{1}-p_{0})).
+2\left(\hat{L}_{1}-\hat{L}_{0}\right)&=&T\left(\log\left|\hat{\Omega}_{1}^{-1}\right|-\log\left|\hat{\Omega}_{0}^{-1}\right|\right)  \overset{d}{\rightarrow}\chi^2(n^{2}(p_{1}-p_{0})).
 \end{eqnarray*}
 
 What precedes can be used to help determine the appropriate number of lags to use in the specification. In a VAR, using too many lags consumes numerous degrees of freedom: with $p$ lags, each of the $n$ equations in the VAR contains $n\times p$ coefficients plus the intercept term. Adding lags improve in-sample fit, but is likely to result in over-parameterization and affect the **out-of-sample** prediction performance.
@@ -402,7 +411,7 @@ To select appropriate lag length, **selection criteria** are often used.  In the
 AIC & = & cst + \log\left|\hat{\Omega}\right|+\frac{2}{T}N\\
 BIC & = & cst + \log\left|\hat{\Omega}\right|+\frac{\log T}{T}N,
 \end{eqnarray*}
-where $N=p \times n^{2}$.
+where the full parameter count is $N=n+n^2p+n(n+1)/2$. On a common sample the terms independent of $p$ can be absorbed into `cst`, leaving $n^2p$ as the varying penalty.
 
 ```{r varselect,message=FALSE}
 library(vars);library(IdSS)
@@ -501,7 +510,7 @@ Using, e.g., a likelihood ratio test, one can easily test for block exogeneity o
 
 ### Granger Causality
 
-@Granger_1969 developed a method to explore **causal relationships** among variables. The approach consists in determining whether the past values of $y_{1,t}$ can help explain the current $y_{2,t}$ (beyond the information already included in the past values of $y_{2,t}$).
+@Granger_1969 developed a notion of predictive causality relative to a specified information set. It does not by itself identify an economic causal intervention; omitted information and sampling frequency can change the conclusion. The approach consists in determining whether the past values of $y_{1,t}$ can help explain the current $y_{2,t}$ (beyond the information already included in the past values of $y_{2,t}$).
 
 Formally, let us denote three information sets:
 \begin{eqnarray*}
@@ -517,8 +526,8 @@ $$
 To get the intuition behind the testing procedure, consider the following
 bivariate VAR($p$) process:
 \begin{eqnarray*}
-y_{1,t} & = & c_1+\Sigma_{i=1}^{p}\Phi_i^{(11)}y_{1,t-i}+\Sigma_{i=1}^{p}\Phi_i^{(12)}y_{2,t-i}+\varepsilon_{1,t}\\
-y_{2,t} & = & c_2+\Sigma_{i=1}^{p}\Phi_i^{(21)}y_{1,t-i}+\Sigma_{i=1}^{p}\Phi_i^{(22)}y_{2,t-i}+\varepsilon_{2,t},
+y_{1,t} & = & c_1+\sum_{i=1}^{p}\Phi_i^{(11)}y_{1,t-i}+\sum_{i=1}^{p}\Phi_i^{(12)}y_{2,t-i}+\varepsilon_{1,t}\\
+y_{2,t} & = & c_2+\sum_{i=1}^{p}\Phi_i^{(21)}y_{1,t-i}+\sum_{i=1}^{p}\Phi_i^{(22)}y_{2,t-i}+\varepsilon_{2,t},
 \end{eqnarray*}
 where $\Phi_k^{(ij)}$ denotes the element $(i,j)$ of $\Phi_k$. Then, $y_{1,t}$ is said not to Granger-cause $y_{2,t}$ if
 $$
@@ -530,13 +539,13 @@ $$
 H_{0}: & \Phi_1^{(21)}=\Phi_2^{(21)}=\ldots=\Phi_p^{(21)}=0\\
 H_{1}: & \Phi_1^{(21)}\neq0\mbox{ or }\Phi_2^{(21)}\neq0\mbox{ or}\ldots\Phi_p^{(21)}\neq0.\end{cases}
 $$
-Loosely speaking, we reject $H_{0}$ if some of the coefficients on the lagged $y_{1,t}$'s are statistically significant. Formally, this can be tested using the $F$-test or asymptotic chi-square test. The $F$-statistic is
+The null concerns the joint restriction on all these lag coefficients; separate individual significance tests do not replace a joint test. Formally, this can be tested using the $F$-test or asymptotic chi-square test. The $F$-statistic is
 $$
 F=\frac{(RSS-USS)/p}{USS/(T-2p-1)},
 $$
-where RSS is the Restricted sum of squared residuals and USS is the Unrestricted sum of squared residuals. Under $H_{0}$, the $F$-statistic is distributed as $\mathcal{F}(p,T-2p-1)$ (See Table \@ref(tab:Fstat)).^[We have $pF\underset{T \rightarrow \infty}{\rightarrow}\chi^{2}(p)$.]
+where RSS is the Restricted sum of squared residuals and USS is the Unrestricted sum of squared residuals. Here $T$ is the usable regression sample. In a stable dynamic regression with i.i.d. homoskedastic errors, $\mathcal F(p,T-2p-1)$ is a conventional finite-sample reference, not generally an exact law because lagged outcomes are random predetermined regressors (See Table \@ref(tab:Fstat)).^[We have $pF\overset{d}{\rightarrow}\chi^{2}(p)$.]
 
-According to the following lines of code, the output gap Granger-causes inflation, but the reverse is not true:
+The following tests assess the two directional joint restrictions at three lags in this particular sample. Read their p-values at a chosen significance level; results are conditional on this specification and the maintained innovation assumptions:
 
 ```{r granger,message=FALSE}
 grangertest(US3var[,c("y.gdp.gap","infl")],order=3)
@@ -580,14 +589,14 @@ b_{11}^2+b_{12}^2 & {\color{red}b_{11}b_{21}+b_{12}b_{22}} \\
 \right].
 \end{eqnarray*}
 
-We then have 3 linearly independent equations but 4 unknowns. Therefore, $B$ is not identified based on second-order moments. Additional restrictions are required to identify $B$. This section covers two standard identification schemes: **short-run** and **long-run** restrictions.
+We then have 3 linearly independent equations but 4 unknowns. Therefore, $B$ is not identified based on second-order moments. Additional restrictions are required to identify $B$. Counting $n(n-1)/2$ additional restrictions is necessary in the generic case but does not alone prove identification; rank and uniqueness conditions also matter. This section covers two standard identification schemes: **short-run** and **long-run** restrictions.
 
 1. A **short-run restriction (SRR)** prevents a structural shock from affecting an endogenous variable contemporaneously.
 * It is easy to implement: the appropriate entries of $B$ are set to 0.
 * A particular (popular) case is that of the **Cholesky, or recursive approach**.
 * Examples include @BERNANKE198649, @Sims_1986, @Gali_1992, @RubioRamirez_et_al_2010.
 
-2. A **long-run restriction (LRR)** prevents a structural shock from having a cumulative impact on one of the endogenous variables. 
+2. A **long-run restriction (LRR)** prevents a structural shock from having a cumulative impact on one of the endogenous variables.
 * Additional computations are required to implement this. One needs to compute the cumulative effect of one of the structural shocks $u_{t}$ on one of the endogenous variable.
 * Examples include @Blanchard_Quah_1989, @Faust_Leeper_1997, @Gali_1999, @Erceg_et_al_2005, @NBERc11177.
 
@@ -607,7 +616,7 @@ i_{t} & = & \rho i_{t-1} + \left[ \gamma_\pi \mathbb{E}_{t}\pi_{t+1}  + \gamma_g
 \end{equation}
 where:
 \begin{equation}
-\eta_t = 
+\eta_t =
 \left[
 \begin{array}{c}
 \eta_{\pi,t}\\
@@ -624,18 +633,18 @@ Vector $\eta_t$ is assumed to be a vector of structural shocks, mutually and ser
 * $\pi_t$ is contemporaneously affected by $\eta_{\pi,t}$ and $\eta_{d,t}$;
 * $i_t$ is contemporaneously affected by $\eta_{mp,t}$, $\eta_{\pi,t}$ and $\eta_{d,t}$.
 
-System \@ref(eq:systemI) could be rewritten as follows:
+Assume a well-defined linear rational-expectations solution with the stated information timing. This existence/stability requirement is additional to the timing restrictions. System \@ref(eq:systemI) can then be written in reduced form as follows:
 \begin{equation}
 \left[\begin{array}{c}
 g_t\\
 \pi_t\\
 i_t
 \end{array}\right]
-= \Phi(L)
+= c+\Phi(L)
 \left[\begin{array}{c}
 g_{t-1}\\
 \pi_{t-1}\\
-i_{t-1} +
+i_{t-1}
 \end{array}\right] +\underbrace{\underbrace{
 \left[
 \begin{array}{ccc}
@@ -646,7 +655,7 @@ i_{t-1} +
 \right]}_{=B} \eta_t.}_{=\varepsilon_t}(\#eq:BBBB)
 \end{equation}
 
-This is the **reduced-form** of the model. This representation suggests three additional restrictions on the entries of $B$; the latter matrix is therefore identified as soon as $\Omega = BB'$ is known (up to the signs of its columns).
+This is the **reduced-form** of the model. This representation suggests three additional restrictions on the entries of $B$; this recursive pattern identifies the latter matrix when $\Omega = BB'$ is known (up to the signs of its columns).
 
 
 ### Cholesky: a specific short-run-restriction situation
@@ -664,7 +673,7 @@ This implies
 1. that column $n_1$ of $B$ has only 1 non-zero entry (this is the $n_1^{th}$ entry),
 2. that column $n_2$ of $B$ has 2 non-zero entries (the $n_1^{th}$ and the $n_2^{th}$ ones), etc.
 
-Without loss of generality, we can set $n_1=n$, $n_2=n-1$, etc. In this context, matrix $B$ is lower triangular. The Cholesky decomposition of $\Omega_{\varepsilon}$ then provides an appropriate estimate of $B$, since this matrix decomposition yields to a lower triangular matrix satisfying:
+Without loss of generality, we can set $n_1=n$, $n_2=n-1$, etc. After the corresponding ordering, matrix $B$ is lower triangular. A positive diagonal fixes its column signs and makes the factor unique when $\Omega$ is positive definite. The Cholesky decomposition of $\Omega_{\varepsilon}$ then provides an appropriate estimate of $B$, since this matrix decomposition yields to a lower triangular matrix satisfying:
 $$
 \Omega_\varepsilon = BB'.
 $$
@@ -716,13 +725,13 @@ res.svar.ordering <- svar.ordering(y,p=3,
 
 ### Long-run restrictions
 
-Let us now turn to **Long-run restrictions**. Such a restriction concerns the long-run influence of a shock on an endogenous variable. Let us consider for instance a structural shock that is assumed to have no "long-run influence" on GDP. How to express this? The long-run change in GDP can be expressed as $GDP_{t+h} - GDP_t$, with $h$ large. Note further that:
+Let us now turn to **Long-run restrictions**. Such a restriction concerns the long-run influence of a shock on an endogenous variable. Let us consider for instance a structural shock that is assumed to have no "long-run influence" on GDP. How to express this? The response relative to the pre-shock level uses $GDP_{t+h} - GDP_{t-1}$, with $h$ large. Note further that:
 $$
-GDP_{t+h} - GDP_t = \Delta GDP_{t+h} +\Delta GDP_{t+h-1} + \dots + \Delta GDP_{t+1}.
+GDP_{t+h} - GDP_{t-1} = \sum_{k=0}^h\Delta GDP_{t+k}.
 $$
 Hence, the fact that a given structural shock ($\eta_{i,t}$, say) has no long-run influence on GDP means that
 $$
-\lim_{h\rightarrow\infty}\frac{\partial GDP_{t+h}}{\partial \eta_{i,t}} = \lim_{h\rightarrow\infty} \frac{\partial}{\partial \eta_{i,t}}\left(\sum_{k=1}^h \Delta  GDP_{t+k}\right)= 0.
+\lim_{h\rightarrow\infty}\frac{\partial GDP_{t+h}}{\partial \eta_{i,t}} = \lim_{h\rightarrow\infty} \frac{\partial}{\partial \eta_{i,t}}\left(\sum_{k=0}^h \Delta GDP_{t+k}\right)= 0.
 $$
 
 This long-run effect can be formulated as a function of $B$ and of the matrices $\Phi_i$ when $y_t$ (including $\Delta GDP_t$) follows a VAR process.
@@ -749,14 +758,14 @@ y_{t-1}^{*}+
 \end{equation}
 where matrices $\Phi$ and $\Omega^* = \mathbb{V}ar(\varepsilon_t^*)$ are of dimension $np \times np$; $\Omega^*$ is filled with zeros, except the $n\times n$ upper-left block that is equal to $\Omega = \mathbb{V}ar(\varepsilon_t)$. (Matrix $\Phi$ had been introduced in Eq. \@ref(eq:matrixPHI).)
 
-Let us then focus on the VAR(1) case:
+Assume companion stability. For clarity, first consider an original $n$-dimensional VAR(1):
 \begin{eqnarray*}
 y_{t} &=& c+\Phi y_{t-1}+\varepsilon_{t}\\
 & = & c+\varepsilon_{t}+\Phi(c+\varepsilon_{t-1})+\ldots+\Phi^{k}(c+\varepsilon_{t-k})+\ldots \\
 & = & \mu +\varepsilon_{t}+\Phi\varepsilon_{t-1}+\ldots+\Phi^{k}\varepsilon_{t-k}+\ldots \\
 & = & \mu +B\eta_{t}+\Phi B\eta_{t-1}+\ldots+\Phi^{k}B\eta_{t-k}+\ldots,
 \end{eqnarray*}
-which is the Wold representation of $y_t$.
+which is a structural rotation of the Wold innovation representation of this stable VAR.
 
 The sequence of shocks $\{\eta_t\}$ determines the sequence $\{y_t\}$. What if $\{\eta_t\}$ is replaced with $\{\tilde{\eta}_t\}$, where $\tilde{\eta}_t=\eta_t$ if $t \ne s$ and $\tilde{\eta}_s=\eta_s + \gamma$? Assume $\{\tilde{y}_t\}$ is the associated "perturbated" sequence. We have $\tilde{y}_t = y_t$ if $t<s$. For $t \ge s$, the Wold decomposition of $\{\tilde{y}_t\}$ implies:
 $$
@@ -777,6 +786,13 @@ $$
 0\end{array}\right],
 $$
 that is the first column of the $n \times n$ matrix $\Theta \equiv (Id - \Phi)^{-1}B$.
+
+For an original VAR($p$), the $n\times n$ cumulative impact matrix is
+$$
+\Theta=(I-\Phi_1-\cdots-\Phi_p)^{-1}B
+=J(I-\Phi)^{-1}J'B,\qquad J=[I_n\;0\;\cdots\;0].
+$$
+The selection matrices are needed because the companion matrix is $np\times np$.
 
 In this context, consider the following long-run restriction: *"the $j^{th}$ structural shock has no cumulative impact on the $i^{th}$ endogenous variable"*. It is equivalent to
 $$
@@ -823,33 +839,32 @@ Estimate a reduced-form VAR(8) model:
 library(vars)
 y <- BQ[,2:3]
 est.VAR <- VAR(y,p=8)
-Omega <- var(residuals(est.VAR))
+U <- residuals(est.VAR)
+Omega <- crossprod(U)/nrow(U)
 ```
 
-Now, let us define a loss function (`loss`) that is equal to zero if (a) $BB'=\Omega$ and (b) the element (1,1) of $\Theta = (Id - \Phi)^{-1} B$ is equal to zero:
+Impose the zero long-run output response of the demand shock exactly. Write $S=(I-\sum_j\Phi_j)^{-1}$. A Cholesky factor of $S\Omega S'$ has a zero upper-right entry; swapping its columns puts that zero in position $(1,1)$. Recover $B$ by solving $SB=\Theta$ and normalize the shock signs:
 
 ```{r BQ3}
-# Compute (Id - Phi)^{-1}:
 Phi <- Acoef(est.VAR)
 PHI <- make.PHI(Phi)
-sum.PHI.k <- solve(diag(dim(PHI)[1]) - PHI)[1:2,1:2]
-loss <- function(param){
-  B <- matrix(param,2,2)
-  X <- Omega - B %*% t(B)
-  Theta <- sum.PHI.k[1:2,1:2] %*% B
-  loss <- 10000 * ( X[1,1]^2 + X[2,1]^2 + X[2,2]^2 + Theta[1,1]^2 )
-  return(loss)
-}
-res.opt <- optim(c(1,0,0,1),loss,method="BFGS",hessian=FALSE)
-print(res.opt$par)
+stopifnot(max(Mod(eigen(PHI)$values)) < 1)
+S <- solve(diag(2)-Reduce(`+`,Phi))
+Theta.long <- t(chol(S %*% Omega %*% t(S)))[,2:1]
+B.hat <- solve(S,Theta.long)
+# Positive impact output response for demand; positive long-run output for supply.
+if(B.hat[1,1]<0) B.hat[,1] <- -B.hat[,1]
+if((S %*% B.hat)[1,2]<0) B.hat[,2] <- -B.hat[,2]
+stopifnot(max(abs(B.hat %*% t(B.hat)-Omega)) < 1e-8,
+          abs((S %*% B.hat)[1,1]) < 1e-8)
+B.hat
 ```
 
-(Note: one can use that type of approach, based on a loss function, to mix short- and long-run restrictions.) 
+The first column is labelled demand under the maintained zero long-run output restriction; the second is labelled supply. These labels require the economic identification assumptions, not only a matrix factorization.
 
 Figure \@ref(fig:BQ4) displays the resulting IRFs. Note that, for GDP, we cumulate the GDP growth IRF, so as to have the response of the GDP in level.
 
 ```{r BQ4, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Impulse responses in the Blanchard-Quah model: (a) GDP level to a demand shock; (b) unemployment to a demand shock; (c) GDP level to a supply shock; and (d) unemployment to a supply shock. GDP responses are cumulated from the estimated growth-rate responses."}
-B.hat <- matrix(res.opt$par,2,2)
 print(cbind(Omega,B.hat %*% t(B.hat)))
 nb.sim <- 40
 par(mfrow=c(2,2));par(plt=c(.15,.95,.15,.8))

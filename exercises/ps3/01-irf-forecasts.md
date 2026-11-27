@@ -14,7 +14,7 @@ Let $\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)$ and consider:
 2. $y_t=1+0.9y_{t-1}+\varepsilon_t$;
 3. $y_t=1+0.5y_{t-1}+\varepsilon_t+0.5\varepsilon_{t-1}$.
 
-For each process:
+Use the causal stationary solution and parameters treated as known. For each process:
 
 1. Compute the impulse responses at horizons 0 through 4.
 2. State the corresponding first five Wold coefficients.

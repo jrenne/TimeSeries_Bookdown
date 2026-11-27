@@ -16,7 +16,7 @@ Process $y_t$ is a first-order moving average process if, for all $t$:
 \begin{equation}
 y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1},(\#eq:MA1111)
 \end{equation}
-where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)). 
+where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)).
 :::
 
 If $\mathbb{E}(\varepsilon_t^2)=\sigma^2$, the unconditional mean and variance are
@@ -44,11 +44,11 @@ $$
 \right.
 $$
 
-The process in Eq. \@ref(eq:MA1111), with $\mathbb{V}ar(\varepsilon_t)=\sigma^2$, has the same mean and autocovariances as
+For $\theta\ne0$, the process in Eq. \@ref(eq:MA1111), with $\mathbb{V}ar(\varepsilon_t)=\sigma^2$, has the same mean and autocovariances as
 $$
 y_t = \mu + \varepsilon^*_t +\frac{1}{\theta}\varepsilon^*_{t-1},
 $$
-where $\mathbb{V}ar(\varepsilon^*_t)=\theta^2\sigma^2$. Thus, second moments alone cannot distinguish the coefficients $\theta$ and $1/\theta$. The representation satisfying $|\theta|<1$ is the **invertible**, or **fundamental**, one: its innovations can be recovered from current and past observations of $y_t$.
+where $\mathbb{V}ar(\varepsilon^*_t)=\theta^2\sigma^2$. Thus, second moments alone cannot distinguish the coefficients $\theta$ and $1/\theta$. The representation satisfying $|\theta|<1$ has a stable, absolutely summable inverse filter. When $|\theta|=1$, neither reciprocal representation is stably invertible. Stable invertibility is stronger than recovery in the closed linear span of the past used in Wold theory.
 
 :::{.definition #MAq name="MA(q) process"}
 A $q^{th}$-order Moving Average process $\{y_t\}$ is defined through:
@@ -76,7 +76,7 @@ $$
 for $0\le j\le q$. When $j>q$, the two variables share no common innovation and $\gamma_j=0$.
 :::
 
-Figure \@ref(fig:simMA) displays simulated paths of two MA processes (an MA(1) and an MA(4)). Such simulations can also be produced by using panel "ARMA(p,q)" of [this web interface](https://jrenne.shinyapps.io/MacroEc/).
+These particular all-one MA polynomials have zeros on the unit circle: the simulations illustrate covariance stationarity, not stable invertibility. The simulator initializes presample errors at zero, so the first few observations have an initialization transient. Figure \@ref(fig:simMA) displays simulated paths of two MA processes (an MA(1) and an MA(4)). Such simulations can also be produced by using panel "ARMA(p,q)" of [this web interface](https://jrenne.shinyapps.io/MacroEc/).
 
 
 ```{r simMA, echo=TRUE, fig.cap="Simulated moving-average processes with unit innovation variance and intercept equal to one: (a) MA(1) process with $\\theta_0=\\theta_1=1$; (b) MA(4) process with $\\theta_0=\\cdots=\\theta_4=1$. The horizontal line marks the intercept.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
@@ -148,7 +148,7 @@ Process $y_t$ is an AR(1) process if its dynamics is defined by the following di
 $$
 y_t = c + \phi y_{t-1} + \varepsilon_t,
 $$
-where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)). 
+where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)).
 :::
 
 
@@ -158,7 +158,7 @@ y_t=c\sum_{i=0}^{k-1}\phi^i
 +\sum_{i=0}^{k-1}\phi^i\varepsilon_{t-i}
 +\phi^k y_{t-k}.
 $$
-If $|\phi|<1$, the final term vanishes in mean square as $k$ increases, and the causal stationary solution is
+If $|\phi|<1$ and the solution is bounded in second moment, the final term vanishes in mean square as $k$ increases. Conversely, constructing the infinite sum gives the unique causal stationary solution
 $$
 y_t=\mu+\sum_{i=0}^{+\infty}\phi^i\varepsilon_{t-i},
 \qquad \mu=\frac{c}{1-\phi}.
@@ -193,7 +193,7 @@ Process $y_t$ is a $p^{th}$-order autoregressive process (AR(p)) if its dynamics
 \begin{equation}
 y_t = c + \phi_1 y_{t-1} + \phi_2 y_{t-2} + \dots + \phi_p y_{t-p} + \varepsilon_t,(\#eq:AR)
 \end{equation}
-where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)). 
+where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)).
 :::
 
 As we will see, the covariance-stationarity of process $y_t$ hinges on the eigenvalues of matrix $F$, defined as:
@@ -209,7 +209,7 @@ F = \left[
 \right].(\#eq:F)
 \end{equation}
 
-Note that this matrix $F$ is such that if $y_t$ follows Eq. \@ref(eq:AR), then  process $\bv{y}_t$ follows: 
+Note that this matrix $F$ is such that if $y_t$ follows Eq. \@ref(eq:AR), then  process $\bv{y}_t$ follows:
 $$
 \bv{y}_t = \bv{c} + F \bv{y}_{t-1} + \boldsymbol\xi_t
 $$
@@ -315,17 +315,12 @@ iv. The roots of Eq. \@ref(eq:inside) (below) lie strictly inside the unit circl
 \end{equation}
 :::
 :::{.proof}
-We consider the case where the eigenvalues of $F$ are distinct.^[The Jordan matrix decomposition can be used in the general case.] When the eigenvalues of $F$ are distinct, $F$ admits the following spectral decomposition: $F = PDP^{-1}$, where $D$ is diagonal. Using the notations introduced in Eq. \@ref(eq:F), we have:
+If the spectral radius of $F$ is less than one, a Jordan decomposition gives constants $C<\infty$ and $r<1$ such that $\|F^j\|\le Cr^j$. Therefore
 $$
-\bv{y}_{t} = \bv{c} + F \bv{y}_{t-1} + \boldsymbol\xi_{t}.
+\bv y_t=(I-F)^{-1}\bv c+\sum_{j\ge0}F^j e_1\varepsilon_{t-j}
 $$
-Let's introduce $\bv{d} = P^{-1}\bv{c}$, $\bv{z}_t = P^{-1}\bv{y}_t$ and $\boldsymbol\eta_t = P^{-1}\boldsymbol\xi_t$. We have:
-$$
-\bv{z}_{t} = \bv{d} + D \bv{z}_{t-1} + \boldsymbol\eta_{t}.
-$$
-Because $D$ is diagonal, the components of $\bv{z}_t$, denoted by $z_{i,t}$, follow AR(1) processes. Their autoregressive parameters are the diagonal entries of $D$, which are also the eigenvalues of $F$ and are denoted by $\lambda_i$.
+converges in mean square and is the causal stationary solution. Conversely, a causal stationary AR(p) with positive innovation variance has a square-summable impulse-response sequence. The transfer function $1/(1-\phi_1z-\cdots-\phi_pz^p)$ has no numerator factors to cancel a pole; square summability requires all its poles outside the unit circle. Proposition \@ref(prp:Feigen) and reciprocal roots give the remaining equivalences.
 
-The transformation $P^{-1}$ is nonsingular, so $\bv{y}_t$ is covariance stationary if and only if every $z_{i,t}$ is covariance stationary. By Proposition \@ref(prp:statioAR1), this requires $|\lambda_i|<1$ for every $i$, proving the equivalence of (i) and (ii). Proposition \@ref(prp:Feigen) establishes the equivalence of (ii) and (iv). Finally, (iii) and (iv) are equivalent because their roots are reciprocals when $\phi_p\ne0$.
 :::
 
 
@@ -435,7 +430,7 @@ where  $\{\varepsilon_t\}_{t \in ] -\infty,+\infty[}$, of variance $\sigma^2$ (s
 
 :::{.proposition #statioARMApq name="Stationarity of an ARMA(p,q) process"}
 
-The ARMA($p$,$q$) process defined in \@ref(def:ARMApq) has a causal covariance-stationary solution if and only if the roots of
+Assume that the AR and MA polynomials have no common zero (a minimal representation). The ARMA($p$,$q$) process defined in \@ref(def:ARMApq) has a causal covariance-stationary solution if and only if the roots of
 $$
 1 - \phi_1 z - \dots - \phi_p z^p=0
 $$
@@ -448,7 +443,7 @@ lie strictly within the unit circle.
 
 
 :::{.proof}
-The proof of Proposition \@ref(prp:stability) applies directly. A finite MA polynomial is always covariance stationary, so causality and stationarity depend on the AR polynomial alone. Equivalently, every eigenvalue of the companion matrix $F$ must have modulus strictly below one.
+The transfer function $\theta(z)/\phi(z)$ has a causal square-summable expansion when every AR zero is outside the unit circle. Conversely, in a minimal representation an AR zero on or inside the unit circle is an uncancelled pole, preventing that expansion. Common factors must be cancelled first: $(1-2L)y_t=(1-2L)\varepsilon_t$ admits $y_t=\varepsilon_t$ despite the unstable unreduced AR factor. See [Bartlett, lecture 6](https://www.stat.berkeley.edu/~bartlett/courses/153-fall2010/lectures/6.pdf).
 :::
 
 We can write:
@@ -465,11 +460,11 @@ $$
 \psi(L) = \frac{1 + \theta_1 L + \dots + \theta_q L^q}{1 - \phi_1 L - \dots - \phi_p L^p} \quad and \quad \mu = \dfrac{c}{1-\phi_1 -\dots - \phi_p}.
 $$
 
-Equation \@ref(eq:ARMAwold) is a causal MA($\infty$) representation. If the MA polynomial is invertible, $\varepsilon_t$ can be recovered from current and past observations and coincides with the one-step forecast innovation. In that case, Eq. \@ref(eq:ARMAwold) is the **Wold representation** of the ARMA process. If the MA polynomial is not invertible, an observationally equivalent invertible representation delivers the Wold innovations.
+Equation \@ref(eq:ARMAwold) is a causal MA($\infty$) representation. If the MA polynomial is invertible, $\varepsilon_t$ can be recovered from current and past observations and coincides with the one-step forecast innovation. In that case, Eq. \@ref(eq:ARMAwold) is the **Wold representation** of the ARMA process. MA zeros strictly inside the unit circle can be reflected to obtain a representation with the same second moments (and the same Gaussian law when Gaussian). Unit-circle zeros cannot be removed by reflection to obtain a stable inverse.
 
 Section \@ref(IRFARMA), and in particular Proposition \@ref(prp:computPsi), shows how to compute the coefficients of $\psi(L)$ recursively.
 
-Importantly, note that the stationarity of the process depends only on the AR specification (or on the eigenvalues of matrix $F$, exactly as in Prop. \@ref(prp:stability)). When an ARMA process is stationary, the weights in $\psi(L)$ decay at a geometric rate.
+Importantly, note that for a minimal causal representation, stationarity depends on the AR specification (or on the eigenvalues of matrix $F$, exactly as in Prop. \@ref(prp:stability)). When an ARMA process is stationary, the weights in $\psi(L)$ decay at a geometric rate.
 
 
 ## PACF approach to identify AR/MA processes {#PACFapproach}
@@ -498,14 +493,14 @@ The residuals of the latter regressions ($\varepsilon_{t+h}$) are uncorrelated t
 
 Besides, it can be shown that $\phi_{p,p}=\phi_p$. Hence  $\phi_{p,p}=\phi_p$ but  $\phi_{h,h}=0$ for $h>p$. This can be used to determine the order of an AR process. By contrast (importantly) if $y_t$ follows an MA(q) process, then $\phi_{k,k}$ asymptotically approaches zero instead of cutting off abruptly.
 
-The R functions `acf` and `pacf` implement these diagnostics. Figure \@ref(fig:pacf) contrasts their characteristic patterns for simulated MA(2) and AR(1) processes.
+The R functions `acf` and `pacf` implement sample diagnostics. Population cutoffs need not be visible exactly in finite samples; default ACF bands are white-noise reference bands, not universal simultaneous confidence bands for an MA process. Figure \@ref(fig:pacf) contrasts their characteristic patterns for simulated MA(2) and AR(1) processes.
 
 ```{r pacf, echo=TRUE, fig.cap="Simulated samples and correlograms for two processes, each with 1,000 observations. Left column: (a) simulated MA(2) process, (c) its sample autocorrelation function, and (e) its sample partial autocorrelation function. Right column: (b) simulated AR(1) process, (d) its sample autocorrelation function, and (f) its sample partial autocorrelation function.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
 library(IdSS)
 set.seed(202)
 par(mfrow=c(3,2))
 par(plt=c(.2,.9,.2,.95))
-theta <- c(1,2,1);phi=0
+theta <- c(1,.6,.2);phi=0
 y.sim <- sim.arma(c=0,phi,theta,sigma=1,T=1000,y.0=0,nb.sim=1)
 par(mfg=c(1,1));plot(y.sim,type="l",lwd=2,main="(a) Simulated MA(2)")
 par(mfg=c(2,1));acf(y.sim,main="(c) ACF: MA(2)",ci.col="grey45")
@@ -529,19 +524,20 @@ $$
 By construction, $\varepsilon_t$ is uncorrelated with every variable used in the forecast. It is therefore the part of $y_t$ that could not have been inferred linearly from its past.
 
 :::{.theorem #Wold name="Wold decomposition"}
-Every covariance-stationary process can be written uniquely as
+Every covariance-stationary process has the orthogonal decomposition
 \begin{equation}
 y_t=\mu+\kappa_t+\sum_{j=0}^{+\infty}\psi_j\varepsilon_{t-j}.(\#eq:WoldRepresentation)
 \end{equation}
 where
 
 * $\mu=\mathbb{E}(y_t)$, $\psi_0=1$, and $\sum_{j=0}^{\infty}\psi_j^2<\infty$;
-* $\varepsilon_t=y_t-\widehat y_{t\mid t-1}$ is the one-step-ahead linear forecast error, and $\{\varepsilon_t\}$ is white noise;
+* $\varepsilon_t=y_t-\widehat y_{t\mid t-1}$ is the one-step-ahead linear forecast error, and $\{\varepsilon_t\}$ is white noise, possibly degenerate;
+* The two orthogonal components are unique. When innovation variance is positive, the normalized coefficients are unique; for a purely deterministic process the innovation variance is zero and the coefficients are not identified.
 * $\kappa_t$ is the mean-zero deterministic component: it is uncorrelated with the innovations and can be predicted exactly from the infinite past of the process.
 :::
 
 :::{.proof}
-See @Anderson_1971. A partial proof is also available in [L. Christiano's lecture notes](http://faculty.wcas.northwestern.edu/~lchrist/finc520/wold.pdf).
+See @Anderson_1971. See also [Bartlett's lecture notes on Wold decomposition](https://www.stat.berkeley.edu/~bartlett/courses/fall2007/lectures/17.pdf).
 :::
 
 The adjective *deterministic* does not mean that $\kappa_t$ must be a time trend. It means that this component contains no new forecast error: once the infinite past is known, its future is known. Most of the stationary ARMA processes used below are **purely nondeterministic**, so $\kappa_t=0$.
@@ -555,7 +551,7 @@ y_t=\mu+\varepsilon_t+\psi_1\varepsilon_{t-1}
 $$
 This equation gives a direct interpretation to each coefficient. The value $\psi_h$ measures how an innovation occurring today contributes to the series $h$ periods later. Large coefficients at long horizons indicate persistent effects; rapidly declining coefficients indicate transitory effects.
 
-The same representation also produces forecasts. At date $t$, future innovations have mean zero and past innovations are known from the history of the process. The best linear forecast at horizon $h$ is therefore
+The same representation also produces forecasts. Future innovations are orthogonal to the linear span of observations available at date $t$, and past innovations belong to that closed linear span. The best linear forecast at horizon $h$ is therefore
 \begin{equation}
 \widehat y_{t+h\mid t}
 =\mu+\sum_{j=h}^{+\infty}\psi_j\varepsilon_{t+h-j}.(\#eq:WoldForecast)
@@ -634,7 +630,7 @@ $$
 \frac{\partial y_{t+h}}{\partial\varepsilon_t}=\psi_h,
 \qquad h=0,1,2,\dots.
 $$
-The sequence $\{\psi_h\}_{h\ge0}$ is therefore the **impulse response function (IRF)** of $y_t$ to its innovation. The impact response is normalized to $\psi_0=1$; $\psi_1$ is the effect one period later, and so forth. An IRF is thus not an additional object imposed on the model: it is the Wold representation read as a dynamic counterfactual.
+The sequence $\{\psi_h\}_{h\ge0}$ is therefore the **impulse response function (IRF)** of $y_t$ to its innovation. The impact response is normalized to $\psi_0=1$; $\psi_1$ is the effect one period later, and so forth. This is a response within a fixed linear filter. An economically causal intervention additionally requires a structurally identified shock and invariant model equations; a reduced-form forecast innovation alone need not have that interpretation.
 
 For ARMA processes, the IRF coefficients can be computed with a simple recursive algorithm.
 
@@ -702,7 +698,7 @@ acf(growth,main="(b) Autocorrelation function",ci.col="grey45")
 pacf(growth,main="(c) Partial autocorrelation function",ci.col="grey45")
 ```
 
-The two bottom plots of Figure \@ref(fig:IRFgdp1) suggest that either an MA(2)^[Indeed, the sample autocorrelation coefficients, ($\rho_j$), are statistically significant for $j \leq 2$ where $\rho_2$ is barely significant] or an AR(1)^[Indeed, the sample partial autocorrelation coefficients, $\rho_{j,j}$, are statistically significant for $j=1$ only]could be used to model the GDP growth rate series. Figure \@ref(fig:IRFgdp2) shows the IRFs based on these two respective specifications.
+The two bottom plots of Figure \@ref(fig:IRFgdp1) suggest an MA(2) or an AR(1) as candidate models for GDP growth. Sample ACF/PACF reference bands are approximate diagnostic guides; these plots alone neither select the true order nor establish the model assumptions. Compare fitted residuals, information criteria and out-of-sample performance. Figure \@ref(fig:IRFgdp2) shows the IRFs from these two specifications.
 
 ```{r IRFgdp2, echo=TRUE, fig.cap="Dynamic response of Swiss annual growth to a shock on the innovation $\\varepsilon_t$ at date $t=0$. The solid line corresponds to an AR(1) specification; the dashed line corresponds to a MA(2) specification.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
 # Fit an AR process:
@@ -777,7 +773,7 @@ The process $\{y_t\}$ is an ARMA-X(p,q,r) if it follows a difference equation of
 y_t &=& \underbrace{c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p}}_{\mbox{AR(p) part}} + \underbrace{\beta_0 x_t + \dots + \beta_{r} x_{t-r}}_{\mbox{X(r) part}} + \nonumber \\
 &&\underbrace{\varepsilon_t + \theta_1\varepsilon_{t-1}+\dots +\theta_{q}\varepsilon_{t-q},}_{\mbox{MA(q) part}} (\#eq:DLM)
 \end{eqnarray}
-where $\{\varepsilon_t\}$ is an i.i.d. white noise sequence and $\{x_t\}$ is exogenous to $y_t$.
+where $\{\varepsilon_t\}$ is an i.i.d. white noise sequence and $\{x_t\}$ is strictly mean-exogenous to these errors. For the conditional Gaussian likelihood examples we maintain the stronger assumption that the entire $x$ process is independent of the innovation process and that each innovation is independent of initial conditions.
 :::
 
 <!-- The Autoregressive Distributed Lag (ADL) Model ADL(p,r) is an ARMA-X(p,0,r) model (see @Stock_Watson_2003, Chapter 16). -->
@@ -786,26 +782,23 @@ where $\{\varepsilon_t\}$ is an i.i.d. white noise sequence and $\{x_t\}$ is exo
 
 What is the effect of a one-unit increase in $x_t$ on $y_t$? To address this question, this notion of "effect" has to be formalized. Let us introduce two related sequences of values for $\{x\}$. Denote the first by $\{a\}$ and the second by $\{\tilde{a}^t\}$. Further, we posit $a_s = \tilde{a}_s^t$ for all $s \ne t$, and $\tilde{a}_t^t = a_t+1$.
 
-With these notations, we define $\frac{\partial y_{t+h}}{\partial x_t}$ as follows:
+Holding all innovations and initial conditions fixed, define the dynamic multiplier as the path difference
 \begin{equation}
-\frac{\partial y_{t+h}}{\partial x_t} := \mathbb{E}_{t-1}(y_{t+h}|\{x\} = \{\tilde{a}^t\}) - \mathbb{E}_{t-1}(y_{t+h}|\{x\} = \{a\}).(\#eq:dynmultX)
+\frac{\partial y_{t+h}}{\partial x_t}:=
+ y_{t+h}(\tilde a^t,\varepsilon)-y_{t+h}(a,\varepsilon).(\#eq:dynmultX)
 \end{equation}
-Under the exogeneity assumption, it is easily seen that
-<!-- \begin{eqnarray*} -->
-<!-- y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \\ -->
-<!-- &&\beta_0 x_t + \dots + \beta_{r} x_{t-r} +\\ -->
-<!-- &&\varepsilon_t + \theta_1\varepsilon_{t-1}+\dots +\theta_{q}\varepsilon_{t-q}. -->
-<!-- \end{eqnarray*} -->
+Linearity makes this difference independent of the baseline paths. In particular,
+$$
+\frac{\partial y_t}{\partial x_t}=\beta_0.
+$$
+It also equals a difference of conditional means if innovations remain mean-zero after conditioning jointly on past information and the entire $x$ path, as under the stronger independence assumption above. Strict mean exogeneity with respect to $x$ alone does not ensure this joint conditioning property. A causal economic interpretation requires invariant structural equations and a credible exogeneity assumption.
 
-$$
-\frac{\partial y_t}{\partial x_t} = \beta_0.
-$$
 Now, since
 \begin{eqnarray*}
 y_{t+1} &=& c + \phi_1 y_{t} + \dots + \phi_p y_{t+1-p} + \beta_0 x_{t+1} + \dots + \beta_{r} x_{t+1-r} +\\
 &&\varepsilon_{t+1} + \theta_1\varepsilon_{t}+\dots +\theta_{q}\varepsilon_{t+1-q},
 \end{eqnarray*}
-and using the exogeneity assumption, we obtain:
+holding the innovations fixed, we obtain:
 $$
 \frac{\partial y_{t+1}}{\partial x_t} := \phi_1 \frac{\partial y_{t}}{\partial x_t} + \beta_1 = \phi_1\beta_0 + \beta_1.
 $$
@@ -828,11 +821,11 @@ The recursion is the same as for the ARMA impulse responses in Proposition \@ref
 
 These dynamic multipliers compare paths that differ only in $x_t$ at one date. They do not incorporate any persistence of $x_t$ itself. Doing so requires a model for the joint dynamics of $x_t$ and $y_t$, such as a VAR model.
 
-:::{.example #OrangeJuice name="Influence of the number of freezing days on the price of orange juice"}
+:::{.example #OrangeJuice name="Freezing-degree-days and the price of orange juice"}
 
-This example uses the data in @Stock_Watson_2003 (Chapter 16) to study how freezing weather affects orange-juice prices. We first estimate an ARMA-X(0,0,3) model.
+This example uses the data in @Stock_Watson_2003 (Chapter 16). The variable `fdd` sums $\max(0,32-\text{daily minimum temperature in degrees Fahrenheit})$ within a month: it measures freezing-degree-days, not a count of freezing days; see the [AER documentation](https://search.r-project.org/CRAN/refmans/AER/html/FrozenJuice.html). Weather exogeneity and stable dynamics are maintained modeling assumptions; the simplified specifications do not establish a causal effect by themselves. We first estimate an ARMA-X(0,0,3) model.
 
-```{r freez, warning=FALSE, message=FALSE, fig.cap="Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) number of freezing-degree days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)."}
+```{r freez, warning=FALSE, message=FALSE, fig.cap="Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) freezing-degree-days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)."}
 library(IdSS);library(AER)
 data("FrozenJuice")
 FJ <- as.data.frame(FrozenJuice)
@@ -849,7 +842,7 @@ plot(date,price,type="l",xlab="",ylab="",
 plot(date,c(NaN,dprice),type="l",xlab="",ylab="",
      main="(b) Monthly pct Change (y)")
 plot(date,FJ$fdd,type="l",xlab="",ylab="",
-     main="(c) Number of freezing days (x)")
+     main="(c) Freezing-degree-days (x)")
 ```
 ```{r freez2, warning=FALSE, message=FALSE}
 nb.lags <- 3
@@ -886,7 +879,7 @@ res.armax <- estim.armax(Y = dprice,p=3,q=0,X=FDD,
 
 Figure \@ref(fig:freez4) shows the IRF associated with each of the two models.
 
-```{r freez4, echo=TRUE, fig.cap="Response of changes in orange juice price (in percent) to the number of freezing days. The solid (respectively dashed) line corresponds to the ARMAX(0,0,3) (resp. ARMAX(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r freez4, echo=TRUE, fig.cap="Response of changes in orange juice price (in percent) to a one-unit increase in freezing-degree-days. The solid (respectively dashed) line corresponds to the ARMAX(0,0,3) (resp. ARMAX(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
 nb.periods <- 20
 IRF1 <- sim.arma(c=0,phi=c(0),theta=eq$coefficients[-1],sigma=1,
                  T=nb.periods,y.0=c(0),nb.sim=1,make.IRF=1)
@@ -972,7 +965,7 @@ plot(USmonthly$DATES[indic.good.dates],100*USmonthly$growth[indic.good.dates],ty
 abline(h=0,col="grey")
 lines(USmonthly$DATES[indic.good.dates],40*USmonthly$BRW[indic.good.dates],
       col="grey45",lwd=2,lty=2)
-legend("bottomleft", # places a legend at the appropriate place c("Health","Defense"), # puts text in the legend 
+legend("bottomleft", # places a legend at the appropriate place c("Health","Defense"), # puts text in the legend
        c("12-month growth rate of IP","BRW shock (x 40)"),
        lty=c(1,2), # gives the legend appropriate symbols (lines)
        lwd=c(2), # line width
@@ -987,63 +980,51 @@ legend("bottomleft", # places a legend at the appropriate place c("Health","Defe
 
 
 ```{r Ramey2}
-# Estimate an AR(1) with distributed shock lags 6 to 12:
-p <- 1; q <- 0
-x <- estim.armax(USmonthly$growth[indic.good.dates],p,q,
-                 X=Matrix.of.Exog[indic.good.dates,], x_lags=vec.lags)
-# Place each estimated coefficient at its actual horizon before computing the
-# dynamic multiplier. Horizons 0 to 5 therefore have no direct shock effect.
-beta.by.horizon <- numeric(max(x$x.lags) + 1)
-beta.by.horizon[x$x.lags + 1] <- x$beta
-irf <- sim.arma(0,x$phi,beta.by.horizon,x$sigma,T=60,
-                y.0=rep(0,length(x$phi)),
-                nb.sim=1,make.IRF=1,X=NaN,beta=NaN)
+# Conditional ARX fit on explicitly aligned dates; q=0 gives OLS.
+y.arx <- USmonthly$growth[indic.good.dates]
+X.arx <- Matrix.of.Exog[indic.good.dates,,drop=FALSE]
+lag.y <- c(NA_real_,head(y.arx,-1))
+fit.arx <- lm(y.arx ~ lag.y + X.arx)
+stopifnot(all(is.finite(coef(fit.arx))))
+V.arx <- sandwich::NeweyWest(fit.arx,lag=12,prewhite=FALSE,adjust=TRUE)
+shock.size <- sd(USmonthly$BRW[indic.good.dates])
+# A one-sample-standard-deviation BRW shock, holding later shocks fixed.
+irf.function <- function(b){
+  response <- numeric(60)
+  distributed <- numeric(60)
+  distributed[vec.lags+1] <- tail(b,length(vec.lags))
+  for(h in seq_along(response)){
+    response[h] <- distributed[h] + if(h>1) b[2]*response[h-1] else 0
+  }
+  100*shock.size*response
+}
+IRF.0 <- irf.function(coef(fit.arx))
+
 ```
 
-The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not something inferred by `estim.armax` from the order of the columns in `Matrix.of.Exog`.
+The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.
 
-Figure \@ref(fig:Ramey3) displays the resulting dynamic multiplier, with a 95\% confidence band. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix \@ref(Delta)).^[This method consists in approximating $\mathbb{V}ar(f(\theta))$ with $\frac{\partial f(\theta)}{\partial \theta}' \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}$.]
+Figure \@ref(fig:Ramey3) displays the resulting dynamic multiplier, with nominal 95\% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix \@ref(Delta)).^[This method consists in approximating $\mathbb{V}ar(f(\theta))$ with $\frac{\partial f(\theta)}{\partial \theta}' \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}$.]
 
 
-```{r Ramey3, echo=FALSE, fig.cap="Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are pointwise bands equal to the estimate plus or minus two standard errors, computed with the delta method.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
-irf.function <- function(THETA){
-  c <- THETA[1]
-  phi <- THETA[2:(p+1)]
-  if(q>0){
-    theta <- c(1,THETA[(1+p+1):(1+p+q)])
-  }else{theta <- 1}
-  sigma <- THETA[1+p+q+1]
-  r <- dim(Matrix.of.Exog)[2] - 1
-  beta <- THETA[(1+p+q+1+1):(1+p+q+1+(r+1))]
-  beta.by.horizon <- numeric(max(vec.lags) + 1)
-  beta.by.horizon[vec.lags + 1] <- beta
-  
-  irf <- sim.arma(0,phi,beta.by.horizon,
-                  #sigma=sd(USmonthly$BRW,na.rm=TRUE),
-                  sigma=1,
-                  T=60,y.0=rep(0,length(x$phi)),nb.sim=1,make.IRF=1,
-                  X=NaN,beta=NaN)
-  return(irf)}
-
-IRF.0 <- 100*irf.function(x$THETA)
-eps <- .00000001
-d.IRF <- NULL
-for(i in 1:length(x$THETA)){
-  THETA.i <- x$THETA
-  THETA.i[i] <- THETA.i[i] + eps
-  IRF.i <- 100*irf.function(THETA.i)
-  d.IRF <- cbind(d.IRF,
-                 (IRF.i - IRF.0)/eps)}
-mat.var.cov.IRF <- d.IRF %*% x$I %*% t(d.IRF)
-
+```{r Ramey3, echo=FALSE, fig.cap="Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are nominal 95 percent pointwise bands using a HAC covariance and the delta method, for a one-sample-standard-deviation BRW shock.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+b <- coef(fit.arx)
+d.IRF <- vapply(seq_along(b),function(j){
+  step <- 1e-5*max(1,abs(b[j]))
+  plus <- minus <- b
+  plus[j] <- plus[j]+step; minus[j] <- minus[j]-step
+  (irf.function(plus)-irf.function(minus))/(2*step)
+},numeric(length(IRF.0)))
+mat.var.cov.IRF <- d.IRF %*% V.arx %*% t(d.IRF)
+critical <- qnorm(.975)
 horizons <- 0:(length(IRF.0)-1)
 par(mfrow=c(1,1),plt=c(.15,.95,.2,.95))
 plot(horizons,IRF.0,type="l",
-     ylim=c(min(IRF.0-2*sqrt(diag(mat.var.cov.IRF))),max(IRF.0+2*sqrt(diag(mat.var.cov.IRF)))),
+     ylim=c(min(IRF.0-critical*sqrt(diag(mat.var.cov.IRF))),max(IRF.0+critical*sqrt(diag(mat.var.cov.IRF)))),
      xlab="Number of months after shock",lwd=2,ylab="in percent")
 abline(h=0,col="black",lty=3,lwd=2)
-lines(horizons,IRF.0+2*sqrt(diag(mat.var.cov.IRF)),col="grey45",lty=2,lwd=2)
-lines(horizons,IRF.0-2*sqrt(diag(mat.var.cov.IRF)),col="grey45",lty=2,lwd=2)
+lines(horizons,IRF.0+critical*sqrt(diag(mat.var.cov.IRF)),col="grey45",lty=2,lwd=2)
+lines(horizons,IRF.0-critical*sqrt(diag(mat.var.cov.IRF)),col="grey45",lty=2,lwd=2)
 ```
 :::
 
@@ -1055,9 +1036,9 @@ Consider the general case (of any time series); assume we observe a sample $\bv{
 $$
 \boxed{\boldsymbol\theta_{MLE} = \arg \max_{\boldsymbol\theta} \mathcal{L}(\boldsymbol\theta;\bv{y})  = \arg \max_{\boldsymbol\theta} \log \mathcal{L}(\boldsymbol\theta;\bv{y}).}
 $$
-It is useful to remember Bayes' formula:
+The product rule for joint and conditional densities gives:
 $$
-\mathbb{P}(X_2=x,X_1=y) = \mathbb{P}(X_2=x|X_1=y)\mathbb{P}(X_1=y).
+f_{X_2,X_1}(x,y)=f_{X_2\mid X_1}(x\mid y)f_{X_1}(y).
 $$
 Using it leads to the following decomposition of our likelihood function (by considering that $X_2=Y_T$ and $X_1=(Y_{T-1},Y_{T-2},\dots,Y_1)$):
 \begin{eqnarray*}
@@ -1105,8 +1086,8 @@ f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\the
 $$
 But what about $f_{Y_1}(y_1;\boldsymbol\theta)$? There exist two possibilities:
 
-1. **Case 1**: We use the marginal distribution: $y_1 \sim \mathcal{N}\left(\dfrac{c}{1-\phi_1},\dfrac{\sigma^2}{1-\phi_1^2}\right)$.
-2. **Case 2**: $y_1$ is considered to be deterministic. In a way, that means that the first observation is "sacrificed".
+1. **Case 1**: Under stability and a stationary Gaussian initialization, we use the marginal distribution: $y_1 \sim \mathcal{N}\left(\dfrac{c}{1-\phi_1},\dfrac{\sigma^2}{1-\phi_1^2}\right)$.
+2. **Case 2**: We condition on the observed $y_1$; this does not assert that it is a nonrandom variable. In a way, that means that the first observation is "sacrificed".
 
 For a Gaussian AR(1) process, we have:
 
@@ -1125,7 +1106,7 @@ The Maximum Likelihood Estimator of $\boldsymbol\theta= [c,\phi_1,\sigma^2]$ is 
 
 Exact MLE and conditional MLE have the same asymptotic (i.e. large-sample) distribution. Indeed, when the process is stationary, $f_{Y_1}(y_1;\boldsymbol\theta)$ makes a relatively negligible contribution to $\log \mathcal{L}(\boldsymbol\theta;\bv{y})$.
 
-The conditional MLE has a substantial advantage: in the Gaussian case, the conditional MLE is simply obtained by OLS. Indeed, let us introduce the notations:
+When the OLS solution is in the permitted parameter space and the design has full column rank, the conditional MLE has a substantial advantage: in the Gaussian case, the conditional MLE is simply obtained by OLS. Indeed, let us introduce the notations:
 $$
 Y = \left[\begin{array}{c}
 y_2\\
@@ -1152,7 +1133,7 @@ which is maximised for^[Writing $\beta=[c,\phi_1]'$, the residual sum of squares
 
 #### Maximum Likelihood Estimation of an AR(p) process {#estimARp}
 
-Let us turn to the case of an AR(p) process which is Markovian of order $p$. We have:
+Let us turn to a stable Gaussian AR(p), initialized in its stationary distribution, which is Markovian of order $p$. We have:
 \begin{eqnarray*}
 \log \mathcal{L}(\boldsymbol\theta;\bv{y}) &=& \log f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta) +\\
 && \underbrace{\sum_{t=p+1}^{T} \log f_{Y_t|Y_{t-1},\dots,Y_{t-p}}(y_t,\dots,y_{t-p};\boldsymbol\theta)}_{\log \mathcal{L}^*(\boldsymbol\theta;\bv{y})}.
@@ -1167,7 +1148,7 @@ where $f_{Y_p,\dots,Y_{1}}(y_p,\dots,y_{1};\boldsymbol\theta)$ is the marginal d
 \gamma_{p-1} & \gamma_{p-2} & \dots & \gamma_{0} \\
 \end{array}\right],
 \end{eqnarray*}
-where the $\gamma_i$'s are computed using the Yule-Walker equations (Eq. \@ref(eq:gammas)). Note that they depend, in a non-linear way, on the model parameters. Hence, the maximization of the exact log-likelihood necessitates numerical optimization procedures. By contrast, the maximization of the conditional log-likelihood $\log \mathcal{L}^*(\boldsymbol\theta;\bv{y})$ only requires OLS, using Eqs. \@ref(eq:AROLSmean) and  \@ref(eq:AROLSsigma), with:
+where the $\gamma_i$'s are computed using the Yule-Walker equations (Eq. \@ref(eq:gammas)). Note that they depend, in a non-linear way, on the model parameters. Hence, the maximization of the exact log-likelihood necessitates numerical optimization procedures. By contrast, the maximization of the conditional log-likelihood $\log \mathcal{L}^*(\boldsymbol\theta;\bv{y})$ only requires OLS, using Eq. \@ref(eq:AROLSmean) for the coefficient vector and $\hat\sigma^2=\sum_{t=p+1}^T\hat\varepsilon_t^2/(T-p)$ for the variance. The divisor is the number of conditional observations, not $T-1$; the regression degrees-of-freedom correction is a different convention. Here:
 $$
 Y = \left[\begin{array}{c}
 y_{p+1}\\
@@ -1183,28 +1164,27 @@ $$
 
 Again, for stationary processes, conditional and exact MLE have the same asymptotic  (large-sample) distribution. In small samples, the OLS formula is however biased. Indeed, consider the regression (where $y_t$ follows an AR(p) process):
 \begin{equation}
-y_t = \bv{x}_t \boldsymbol\beta+ \varepsilon_t,(\#eq:OLSregARp)
+y_t = \bv{x}_t' \boldsymbol\beta+ \varepsilon_t,(\#eq:OLSregARp)
 \end{equation}
-with $\bv{x}_t = [1,y_{t-1},\dots,y_{t-p}]$ of dimensions $1\times (p+1)$ and $\boldsymbol\beta = [c,\phi_1,\dots,\phi_p]'$ of dimensions $(p+1)\times 1$. 
+with $\bv{x}_t = [1,y_{t-1},\dots,y_{t-p}]'$ of dimensions $(p+1)\times1$ and $\boldsymbol\beta = [c,\phi_1,\dots,\phi_p]'$ of dimensions $(p+1)\times 1$.
 
-The bias results from the fact that $\bv{x}_t$ correlates to the $\varepsilon_s$'s for $s<t$. To be sure:
+Lagged dependent variables are predetermined: $\mathbb E(x_t\varepsilon_t)=0$, but later rows of the full design depend on earlier innovations. Thus full-design strict exogeneity generally fails. Indeed,
 \begin{equation}
-\bv{b} = \boldsymbol{\beta} + (X'X)^{-1}X'\boldsymbol\varepsilon,(\#eq:olsar1)
+\bv b=\boldsymbol\beta+(X'X)^{-1}X'\boldsymbol\varepsilon.(\#eq:olsar1)
 \end{equation}
-and because of the specific form of $X$, we have non-zero correlation^[The Gauss-Markov theorem's strict exogeneity assumption is therefore not satisfied.] between $\bv{x}_t$ and $\varepsilon_s$ for $s<t$, therefore $\mathbb{E}[(X'X)^{-1}X'\boldsymbol\varepsilon] \ne 0$. Again, asymptotically, the previous expectation goes to zero, and we have:
-
+The random inverse is not independent of the score, and finite-sample bias can result. Correlation with earlier errors alone is not a proof that the bias is always nonzero. Consistency below does not, without uniform integrability, imply convergence of expectations.
 
 :::{.proposition #cgceOLSARp name="Large-sample properties of the OLS estimator of AR(p) models"}
 Assume $\{y_t\}$ follows the AR(p) process:
 $$
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t
 $$
-where $\{\varepsilon_{t}\}$ is an i.i.d. white noise process. If $\bv{b}$ is the OLS estimator of $\boldsymbol\beta$ (Eq. \@ref(eq:OLSregARp)), we have:
+where $\{\varepsilon_t\}$ is i.i.d. with mean zero and finite variance $\sigma^2>0$. Assume the causal stationary solution of a stable AR polynomial; it is ergodic, and $Q=\mathbb E(x_tx_t\prime)$ is positive definite. If $\bv{b}$ is the OLS estimator of $\boldsymbol\beta$ (Eq. \@ref(eq:OLSregARp)), we have:
 $$
-\sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  \underbrace{\left[\frac{1}{T}\sum_{t=p}^T \bv{x}_t\bv{x}_t' \right]^{-1}}_{\overset{p}{\rightarrow} \bv{Q}^{-1}}
-\underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=1}^T \bv{x}_t\varepsilon_t \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2\bv{Q})},
+\sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  \underbrace{\left[\frac{1}{T}\sum_{t=p+1}^T \bv{x}_t\bv{x}_t' \right]^{-1}}_{\overset{p}{\rightarrow} \bv{Q}^{-1}}
+\underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=p+1}^T \bv{x}_t\varepsilon_t \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2\bv{Q})},
 $$
-where $\bv{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p}^T \bv{x}_t\bv{x}_t'= \mbox{plim }\frac{1}{T}\sum_{t=1}^T \bv{x}_t\bv{x}_t'$ is given by:
+where $\bv{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \bv{x}_t\bv{x}_t'= \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \bv{x}_t\bv{x}_t'$ is given by:
 \begin{equation}
 \bv{Q} = \left[
 \begin{array}{ccccc}
@@ -1243,7 +1223,7 @@ Note that, for $j>0$, we have $\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},\bv{x}
 $$
 \gamma^v_0 = \mathbb{E}(\varepsilon_t^2\bv{x}_t\bv{x}_{t}')= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(\bv{x}_t\bv{x}_{t}')=\sigma^2\bv{Q}.
 $$
-The convergence in distribution of $\sqrt{T}(X'\boldsymbol\varepsilon/T)=\sqrt{T}\frac{1}{T}\sum_{t=1}^Tv_t$ results from Theorem \@ref(thm:CLTcovstat) (applied on $\bv{v}_t=\bv{x}_t\varepsilon_t$), using the $\gamma_j^v$ computed above.
+The stationary ergodic martingale-difference CLT, applied to $x_t\varepsilon_t$ with conditional variance average converging to $\sigma^2Q$, establishes the convergence in distribution of $\sqrt{T}(X'\boldsymbol\varepsilon/T)=\sqrt{T}\frac{1}{T}\sum_{t=p+1}^Tv_t$ stated above. Zero autocovariances alone would not establish a CLT.
 :::
 
 These two cases (exact or conditional log-likelihoods) can be implemented when asking R to fit an AR process by means of function `arima`. Let us for instance use the output gap of the `US3var` dataset (US quarterly data, covering the period 1959:2 to 2015:1, used in @Gourieroux_Monfort_Renne_2017).
@@ -1256,7 +1236,7 @@ ar3.Case2 <- arima(y,order = c(3,0,0),method="CSS")
 rbind(ar3.Case1$coef,ar3.Case2$coef)
 ```
 
-The two sets of estimated coefficients appear to be very close to each other.
+The two sets of estimated coefficients can be compared directly. In `stats::arima`, the coefficient named `intercept` is the unconditional mean $\mu$, not the recursion constant $c$; convert with $c=\mu(1-\sum_i\phi_i)$.
 
 ### Maximum Likelihood Estimation of MA processes {#estimMA}
 
@@ -1276,22 +1256,19 @@ $$
 $$
 Clearly, if $|\theta_1|<1$, then the error becomes small for large $t$. Formally, when $|\theta_1|<1$, we have:
 $$
-\hat\varepsilon_t \overset{p}{\rightarrow} \varepsilon_t.
+\hat\varepsilon_t-\varepsilon_t \overset{p}{\rightarrow}0\quad(t\to\infty).
 $$
-Hence, when $|\theta_1|<1$, a consistent estimate of the conditional log-likelihood is given by:
+Hence, when $|\theta_1|<1$, an initialized conditional-sum-of-squares (CSS) Gaussian objective is given by:
 \begin{equation}
 \log \hat{\mathcal{L}}^*(\boldsymbol\theta;\bv{y}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^T \frac{\hat\varepsilon_t^2}{2\sigma^2}.(\#eq:MALstar)
 \end{equation}
-Loosely speaking, if $|\theta_1|<1$ and if $T$ is sufficiently large:
-$$
-\mbox{approximate conditional MLE $\approx$ exact MLE.}
-$$
+This objective fixes unobserved presample errors to zero; it is not the exact likelihood conditional only on observed data. Under stable invertibility, the total initialization effect is generally $O_p(1)$, so the difference divided by $T$ vanishes. Under the usual identification and interior regularity conditions, CSS and exact Gaussian ML have the same first-order asymptotic distribution; this does not make their unnormalized log-likelihoods equal.
 
 Note that $\hat{\mathcal{L}}^*(\boldsymbol\theta;\bv{y})$ is a complicated nonlinear function of $\mu$ and $\theta$. Its maximization therefore has to be based on numerical optimization procedures.
 
 #### Maximum Likelihood Estimation of MA(q) processes {#estimMAq}
 
-Let us not consider the case of a Gaussian MA($q$) process:
+Let us now consider the case of a Gaussian MA($q$) process:
 \begin{equation}
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q} , \quad \varepsilon_t \sim i.i.d.\mathcal{N}(0,\sigma^2). (\#eq:estimMAq)
 \end{equation}
@@ -1313,25 +1290,17 @@ with
 \hat\varepsilon_{0}=\dots=\hat\varepsilon_{-q+1}=0.(\#eq:condiVarepsiMA)
 \end{equation}
 
-In this context, a consistent estimate of the conditional log-likelihood is still given by Eq. \@ref(eq:MALstar), using Eqs. \@ref(eq:condiVarepsiMABB) and \@ref(eq:condiVarepsiMA) to recursively compute the $\hat\varepsilon_t$'s.
+In this context, the initialized CSS objective is still given by Eq. \@ref(eq:MALstar), using Eqs. \@ref(eq:condiVarepsiMABB) and \@ref(eq:condiVarepsiMA) to recursively compute the $\hat\varepsilon_t$'s.
 
 Note that we could determine the exact likelihood of an MA process. Indeed, vector $\bv{y} = [y_1,\dots,y_T]'$ is a Gaussian-distributed vector of mean $\boldsymbol\mu = [\mu,\dots,\mu]'$ and of variance:
 $$
-\boldsymbol\Omega = \left[\begin{array}{ccccccc}
-\gamma_0 & \gamma_1&\dots&\gamma_q&0&\dots&0\\
-\gamma_1 & \gamma_0&\gamma_1&&\ddots&\ddots&\vdots\\
-\vdots & \gamma_1&\ddots&\ddots&&\ddots&0\\
-\gamma_q &&\ddots&&&&\gamma_q\\
-0 &&&\ddots&\ddots&\ddots&\vdots\\
-\vdots&\ddots&\ddots&&\gamma_1&\gamma_0&\gamma_1\\
-0&\dots&0&\gamma_q&\dots&\gamma_1&\gamma_0
-\end{array}\right],
+\Omega_{ij}=\gamma_{|i-j|},\qquad 1\le i,j\le T,
 $$
 where the $\gamma_j$'s are given by Eq. \@ref(eq:autocovMA). The p.d.f. of $\bv{y}$ is then given by (see Prop. \@ref(prp:pdfMultivarGaussian)):
 $$
 (2\pi)^{-T/2}|\boldsymbol\Omega|^{-1/2}\exp\left( -\frac{1}{2} (\bv{y}-\boldsymbol\mu)' \boldsymbol\Omega^{-1} (\bv{y}-\boldsymbol\mu)\right).
 $$
-For large samples, the computation of this likelihood however becomes numerically demanding. 
+A dense covariance calculation can be expensive; innovations or Kalman-filter algorithms compute the exact Gaussian likelihood efficiently without a dense matrix inverse.
 
 ### Maximum Likelihood Estimation of an ARMA(p,q) process {#estimARMApq}
 
@@ -1340,7 +1309,7 @@ $$
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} +
 \dots + \theta_q \varepsilon_{t-q} , \; \varepsilon_t \sim i.i.d.\,\mathcal{N}(0,\sigma^2).
 $$
-If the MA part of this process is invertible, the log-likelihood function can be consistently approximated by its conditional counterpart (of the form of Eq. \@ref(eq:MALstar)), using consistent estimates $\hat\varepsilon_t$ of the $\varepsilon_t$. The $\hat\varepsilon_t$'s are computed recursively as:
+If the MA part of this process is invertible, the normalized log-likelihood can be approximated by its initialized CSS counterpart under stability, invertibility and regular identifiable interior parameters (of the form of Eq. \@ref(eq:MALstar)), using consistent estimates $\hat\varepsilon_t$ of the $\varepsilon_t$. The $\hat\varepsilon_t$'s are computed recursively as:
 \begin{equation}
 \hat\varepsilon_t = y_t - c - \phi_1 y_{t-1} - \dots - \phi_p y_{t-p} - \theta_1 \hat\varepsilon_{t-1} - \dots - \theta_q \hat\varepsilon_{t-q},(\#eq:recvareps)
 \end{equation}
@@ -1358,12 +1327,12 @@ In general, when choosing a specification, one faces the following dilemma:
 a. Too rich a specification may lead to "overfitting"/misspecification, implying additional estimation errors (in out-of-sample forecasts).
 b. Too simple a specification may lead to potential omission of valuable information (e.g., contained in older lags).
 
-The lag selection approach based on the so-called **information criteria** consists in maximizing the fit of the data, but adding a penalty for the "richness" of the model. More precisely, using this approach amounts to minimizing a loss function that (a) negatively depends on the fitting errors and (b) positively depends on the number of parameters in the model. 
+The lag selection approach based on the so-called **information criteria** consists in maximizing the fit of the data, but adding a penalty for the "richness" of the model. More precisely, using this approach amounts to minimizing a loss function that (a) increases with fitting errors and (b) positively depends on the number of parameters in the model.
 
 :::{.definition #infocriteria name="Information Criteria"}
 The Akaike (AIC), Hannan-Quinn (HQ) and Schwarz information (BIC) criteria are of the form
 $$
-c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})}{T}}_{\mbox{decreases w.r.t. $k$}} \quad +
+c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})}{T}}_{\mbox{nonincreasing for nested models}} \quad +
 \underbrace{
 \frac{k\phi^{(i)}(T)}{T},}_{\mbox{increases w.r.t. $k$}}
 $$
@@ -1384,63 +1353,32 @@ $$
 $$
 :::
 
-In the case of an ARMA(p,q) process, $k=2+p+q$.
+For a minimal ARMA(p,q) with estimated mean and innovation variance, $k=2+p+q$; fixed or omitted parameters change this count. Model order and parameter dimension are different notions.
 
 
-:::{.proposition #infocriteria name="Consistency of the criteria-based lag selection"}
-The lag selection procedure is consistent if
+:::{.proposition #infocriteria name="Consistency of finite-family order selection"}
+Consider a fixed finite nested family of stable identifiable Gaussian AR models, containing the true finite order, with all likelihoods evaluated on the same usable observations. Suppose each underfitted model has a strictly smaller limiting expected log-likelihood, and each overfitted model has a likelihood-ratio gain $O_p(1)$ under the usual interior regularity conditions. The selected order converges in probability to the true order if
 $$
-\lim_{T \rightarrow \infty} \phi(T) = \infty \quad and \quad \lim_{T \rightarrow \infty} \phi(T)/T = 0.
+\phi(T)\to\infty,\qquad \phi(T)/T\to0.
 $$
-This is notably the case of the HQ and the BIC criteria.
+BIC and HQ satisfy these conditions. AIC generally does not consistently recover a true finite order. This proposition is not a blanket result for every overparameterized ARMA family, where common-factor nonidentification can invalidate regular likelihood theory.
 :::
-
 :::{.proof}
-The true number of lags is denoted by $k_0$. We will show that  $\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}_T \ne k_0)=0$.
-
-* Case $k < k_0$:  The model with $k$ parameter is misspecified, therefore:
-$$
-\mbox{plim}_{T \rightarrow \infty}  \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})/T < \mbox{plim}_{T \rightarrow \infty}  \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\bv{y})/T.
-$$
-Hence, if $\lim_{T \rightarrow \infty} \phi(T)/T = 0$, we have: $\lim_{T \rightarrow \infty} \mathbb{P}(c(k_0) \ge c(k)) \rightarrow 0$ and
-$$
-\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}<k_0) \le \lim_{T \rightarrow \infty} \mathbb{P}\left\{c(k_0) \ge c(k) \mbox{ for some $k < k_0$}\right\} = 0.
-$$
-* Case $k > k_0$: under the null hypothesis, the likelihood ratio (LR) test statistic satisfies:
-$$
-2 \left(\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})-\log \mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\bv{y})\right) \sim \chi^2(k-k_0).
-$$
-If $\lim_{T \rightarrow \infty} \phi(T) = \infty$, we have
-$$
-\underset{T\to\infty}{\operatorname{plim}}\,
-\frac{-2\bigl(\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv y)
--\log\mathcal{L}(\hat{\boldsymbol\theta}_T(k_0);\bv y)\bigr)}{\phi(T)}=0.
-$$
-Hence $\operatorname{plim}_{T\to\infty}T[c(k_0)-c(k)]/\phi(T)\le-1$, so
-$$
-\mathbb P\bigl(c(k_0)\ge c(k)\bigr)\longrightarrow0.
-$$
-As in the preceding case, this implies
-$\lim_{T\to\infty}\mathbb P(\hat k>k_0)=0$.
-
-Therefore, $\lim_{T \rightarrow \infty} \mathbb{P}(\hat{k}=k_0) = 1$.
+An underfitted model loses an order-$T$ amount of log-likelihood, which dominates its $o(T)$ penalty advantage. An overfitted model gains only $O_p(1)$ log-likelihood, which is dominated by its diverging penalty. Taking a union over the fixed finite candidate set proves that the probability of selecting any wrong order tends to zero. In regular nested models the likelihood-ratio statistic converges in distribution to a chi-square law; this is an asymptotic statement, not a finite-sample equality.
 :::
 
 :::{.example #ICOLS name="Linear regression"}
-Consider a linear regression with normal disturbances:
+Consider a linear regression with Gaussian disturbances independent of the full regressor design (or with a fixed design):
 $$
 y_t = \bv{x}_t' \boldsymbol\beta + \varepsilon_t, \quad \varepsilon_t \sim i.i.d. \mathcal{N}(0,\sigma^2).
 $$
-The associated log-likelihood is of the form of Eq. \@ref(eq:MALstar). In that case, we have:
-\begin{eqnarray*}
-c^{(i)}(k) &=& \frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})}{T} + \frac{k\phi^{(i)}(T)}{T}\\
-&\approx& \log(2\pi) + \log(\widehat{\sigma^2}) + \frac{1}{T}\sum_{t=1}^T \frac{\varepsilon_t^2}{\widehat{\sigma^2}} + \frac{k\phi^{(i)}(T)}{T}.
-\end{eqnarray*}
-For a large $T$, for all consistent estimation scheme, we have:
+The maximized Gaussian likelihood uses fitted residuals $\hat\varepsilon_t$ and $SSR=\sum_t\hat\varepsilon_t^2$, with $\hat\sigma^2=SSR/T$. Exactly,
 $$
-\widehat{\sigma^2} \approx \frac{1}{T}\sum_{t=1}^T \varepsilon_t^2 = SSR/T.
+-2\log\mathcal L(\hat\theta)/T
+=\log(2\pi)+1+\log(SSR/T).
 $$
-Hence $\hat{k}^{(i)} \approx \underset{k}{\mbox{argmin}} \quad  \log(SSR/T) + \dfrac{k\phi^{(i)}(T)}{T}$.
+Thus one minimizes $\log(SSR/T)+k\phi(T)/T$ over models evaluated on the same observations, counting all estimated parameters. This equality concerns the conditional Gaussian likelihood; a stationary exact likelihood can include additional initial-density terms.
+
 :::
 
 
@@ -1455,16 +1393,22 @@ T <- dim(data)[1]
 y <- c(NaN,log(data$gdp[2:T]/data$gdp[1:(T-1)]))
 # Use AIC criteria to look for appropriate specif:
 max.p <- 3;max.q <- 3;
-all.AIC <- NULL
+all.AIC <- matrix(NA_real_,max.p+1,max.q+1)
 for(p in 0:max.p){
   for(q in 0:max.q){
-    res <- arima(y,order=c(p,0,q))
-    if(res$aic<min(all.AIC)){best.p<-p;best.q<-q}
-    all.AIC <- c(all.AIC,res$aic)}}
+    res <- arima(y[-1],order=c(p,0,q),method="ML",
+                 optim.control=list(maxit=2000))
+    stopifnot(res$code == 0L)
+    all.AIC[p+1,q+1] <- res$aic
+  }
+}
+best <- which(all.AIC==min(all.AIC),arr.ind=TRUE)[1,]-1L
+best.p <- best[1]; best.q <- best[2]
+
 print(c(best.p,best.q))
 ```
 
-The selected specification is therefore an AR(1). Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.
+The selected specification is ARMA(`r best.p`,`r best.q`) in this candidate grid. Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.
 :::
 
 ## Chapter summary

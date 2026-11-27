@@ -17,8 +17,8 @@ For samples of 100 observations, ADF and Phillips–Perron tests are computed wi
 | $ADF_\rho$ | -0.96 | -18.4 | -15.3 |
 | $Z_\rho$ | -1.12 | -20.2 | -11.2 |
 
-At the 5% level for this specification and sample size, use the approximate critical values $-2.89$ for the $t$-type statistics and $-14.1$ for the normalized-coefficient statistics.
+At the 5% level for this specification and sample size, use the approximate critical values $-2.89$ for the $t$-type statistics and $-14.1$ for the normalized-coefficient statistics. Treat the reported ADF coefficient statistic as already adjusted for its estimated short-run dynamics.
 
 1. State the conclusion of each of the twelve tests.
 2. Summarize the evidence for the integration order of each series, noting any disagreement between tests.
-3. For which pairs is a conventional cointegration analysis potentially meaningful? Explain why equal integration orders are required.
+3. For which pairs is a conventional cointegration analysis potentially meaningful? Explain the maintained $I(1)$ assumption for both variables in a conventional bivariate $I(1)$ cointegration analysis, and why these tests alone do not prove the integration order.

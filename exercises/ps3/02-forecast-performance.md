@@ -20,7 +20,7 @@ Three one-step forecasting models are compared on 200 observations: A, a random 
 | $\hat\gamma_2$ | — | 0.020 | 0.047 |
 | $\hat\gamma_3$ | — | 0.003 | 0.011 |
 
-Here $d_t=e_{j,t}^2-e_{A,t}^2$, for $j=B,C$.
+Here $d_t=e_{j,t}^2-e_{A,t}^2$, for $j=B,C$. There are 100 forecast errors, not 200. For the numerical tests, maintain a CLT for each loss differential and a consistently estimated positive long-run variance. State why nested estimated models can require additional care beyond the conventional DM calculation.
 
 1. Discuss the in-sample and out-of-sample rankings.
 

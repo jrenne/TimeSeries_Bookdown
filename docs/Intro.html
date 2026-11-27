@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-26" />
+<meta name="date" content="2026-11-27" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -316,50 +316,53 @@ div.csl-indent {
 <div id="shocks-and-lag-operator" class="section level2 hasAnchor" number="1.1">
 <h2><span class="header-section-number">1.1</span> Shocks and lag operator<a href="Intro.html#shocks-and-lag-operator" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>A time series is a sequence of random variables indexed by time, <span class="math inline">\(\{y_t\}_{t\in\mathbb{Z}}\)</span>. The process may be scalar or vector-valued; in this chapter, <span class="math inline">\(y_t\)</span> is scalar. In applications, we observe only a finite sample, typically <span class="math inline">\(\{y_1,\dots,y_T\}\)</span>.</p>
-<p>Let <span class="math inline">\(\mathcal{I}_t\)</span> denote the information available at date <span class="math inline">\(t\)</span>, including observations dated <span class="math inline">\(t\)</span> and earlier, and write <span class="math inline">\(\mathbb{E}_t(\cdot)=\mathbb{E}(\cdot\mid\mathcal{I}_t)\)</span>. Time-series models are commonly expressed in terms of <strong>shocks</strong>, denoted by <span class="math inline">\(\varepsilon_t\)</span>. These disturbances are usually centered at zero. The restrictions imposed on them determine whether they are merely serially uncorrelated or genuinely unpredictable from past information.</p>
+<p>Let <span class="math inline">\(\mathcal{I}_t\)</span> denote the information available at date <span class="math inline">\(t\)</span>, including observations dated <span class="math inline">\(t\)</span> and earlier, with <span class="math inline">\(\mathcal I_{t-1}\subseteq\mathcal I_t\)</span>, and write <span class="math inline">\(\mathbb{E}_t(\cdot)=\mathbb{E}(\cdot\mid\mathcal{I}_t)\)</span>. Time-series models are commonly expressed in terms of <strong>shocks</strong>, denoted by <span class="math inline">\(\varepsilon_t\)</span>. These disturbances are usually centered at zero. The restrictions imposed on them determine whether they are merely serially uncorrelated or genuinely unpredictable from past information.</p>
 <div class="definition">
 <p><span id="def:whitenoise" class="definition"><strong>Definition 1.1  (White noise) </strong></span>The process <span class="math inline">\(\{\varepsilon_t\}_{t\in\mathbb{Z}}\)</span> is a white noise if, for every <span class="math inline">\(t\)</span>:</p>
 <ol style="list-style-type: lower-alpha">
 <li><span class="math inline">\(\mathbb{E}(\varepsilon_t)=0\)</span>,</li>
-<li><span class="math inline">\(\mathbb{E}(\varepsilon_t^2)=\sigma^2&lt;\infty\)</span>,</li>
+<li><span class="math inline">\(\mathbb{E}(\varepsilon_t^2)=\sigma^2\in(0,\infty)\)</span> (except when a degenerate innovation is explicitly allowed),</li>
 <li>for all <span class="math inline">\(s\ne t\)</span>, <span class="math inline">\(\mathbb{E}(\varepsilon_t \varepsilon_s)=0\)</span>.</li>
 </ol>
 </div>
 <p>White noise imposes zero serial correlation, but not necessarily serial independence. A different and important notion is that of a martingale difference sequence.</p>
 <div class="definition">
-<p><span id="def:MDS" class="definition"><strong>Definition 1.2  (Martingale Difference Sequence) </strong></span>The process <span class="math inline">\(\{\varepsilon_t\}_{t\in\mathbb{Z}}\)</span> is a martingale difference sequence (MDS) with respect to <span class="math inline">\(\{\mathcal{I}_t\}\)</span> if <span class="math inline">\(\mathbb{E}(|\varepsilon_t|)&lt;\infty\)</span> and, for every <span class="math inline">\(t\)</span>,
+<p><span id="def:MDS" class="definition"><strong>Definition 1.2  (Martingale Difference Sequence) </strong></span>The process <span class="math inline">\(\{\varepsilon_t\}_{t\in\mathbb{Z}}\)</span> is a martingale difference sequence (MDS) with respect to <span class="math inline">\(\{\mathcal{I}_t\}\)</span> if it is adapted (<span class="math inline">\(\varepsilon_t\)</span> is <span class="math inline">\(\mathcal I_t\)</span>-measurable), <span class="math inline">\(\mathbb{E}(|\varepsilon_t|)&lt;\infty\)</span>, and, for every <span class="math inline">\(t\)</span>,
 <span class="math display">\[
 \mathbb{E}_{t-1}(\varepsilon_t)=0.
 \]</span></p>
 </div>
 <p>Thus, an MDS is unpredictable from past information. In particular, if <span class="math inline">\(y_t\)</span> is a martingale, then <span class="math inline">\(y_t-y_{t-1}\)</span> is an MDS.</p>
 <div class="example">
-<p><span id="exm:ARCH" class="example"><strong>Example 1.1  (ARCH process) </strong></span>The ARCH process studied in Section <a href="ARCHGARCH.html#ARCHGARCH">7</a> has innovations that are both white noise and an MDS, but are not i.i.d.:
+<p><span id="exm:ARCH" class="example"><strong>Example 1.1  (ARCH process) </strong></span>The strictly stationary ARCH process studied in Section <a href="ARCHGARCH.html#ARCHGARCH">7</a> has innovations that are both white noise and an MDS, but are not i.i.d.:
 <span class="math display">\[
 \varepsilon_{t} = \sigma_t \times z_{t},
 \]</span>
-where <span class="math inline">\(z_t \sim i.i.d.\,\mathcal{N}(0,1)\)</span> and <span class="math inline">\(\sigma_t^2 = w + \alpha \varepsilon_{t-1}^2\)</span> (with <span class="math inline">\(w&gt;0\)</span> and <span class="math inline">\(0 \leq \alpha &lt;1\)</span>).</p>
+where <span class="math inline">\(z_t \sim i.i.d.\,\mathcal{N}(0,1)\)</span> and <span class="math inline">\(\sigma_t^2 = w + \alpha \varepsilon_{t-1}^2\)</span> (with <span class="math inline">\(w&gt;0\)</span> and <span class="math inline">\(0 &lt; \alpha &lt;1\)</span>).</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="Intro.html#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
 <span id="cb2-2"><a href="Intro.html#cb2-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="dv">500</span></span>
-<span id="cb2-3"><a href="Intro.html#cb2-3" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="dv">1</span>; alpha <span class="ot">&lt;-</span> .<span class="dv">98</span></span>
-<span id="cb2-4"><a href="Intro.html#cb2-4" tabindex="-1"></a>all_epsilon <span class="ot">&lt;-</span> <span class="cn">NULL</span>; epsilon_1 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb2-5"><a href="Intro.html#cb2-5" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>T){</span>
-<span id="cb2-6"><a href="Intro.html#cb2-6" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(w <span class="sc">+</span> alpha <span class="sc">*</span> epsilon_1<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb2-7"><a href="Intro.html#cb2-7" tabindex="-1"></a>  epsilon <span class="ot">&lt;-</span> sigma <span class="sc">*</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
-<span id="cb2-8"><a href="Intro.html#cb2-8" tabindex="-1"></a>  all_epsilon <span class="ot">&lt;-</span> <span class="fu">c</span>(all_epsilon,epsilon)</span>
-<span id="cb2-9"><a href="Intro.html#cb2-9" tabindex="-1"></a>  epsilon_1 <span class="ot">&lt;-</span> epsilon</span>
-<span id="cb2-10"><a href="Intro.html#cb2-10" tabindex="-1"></a>}</span>
-<span id="cb2-11"><a href="Intro.html#cb2-11" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
-<span id="cb2-12"><a href="Intro.html#cb2-12" tabindex="-1"></a><span class="fu">plot</span>(all_epsilon,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
-<span id="cb2-13"><a href="Intro.html#cb2-13" tabindex="-1"></a>     <span class="at">ylab=</span><span class="fu">expression</span>(epsilon[t]),<span class="at">xlab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<span id="cb2-3"><a href="Intro.html#cb2-3" tabindex="-1"></a>burn.in <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb2-4"><a href="Intro.html#cb2-4" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="dv">1</span>; alpha <span class="ot">&lt;-</span> .<span class="dv">98</span></span>
+<span id="cb2-5"><a href="Intro.html#cb2-5" tabindex="-1"></a>all_epsilon <span class="ot">&lt;-</span> <span class="cn">NULL</span>; epsilon_1 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-6"><a href="Intro.html#cb2-6" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(T <span class="sc">+</span> burn.in)){</span>
+<span id="cb2-7"><a href="Intro.html#cb2-7" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(w <span class="sc">+</span> alpha <span class="sc">*</span> epsilon_1<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb2-8"><a href="Intro.html#cb2-8" tabindex="-1"></a>  epsilon <span class="ot">&lt;-</span> sigma <span class="sc">*</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
+<span id="cb2-9"><a href="Intro.html#cb2-9" tabindex="-1"></a>  all_epsilon <span class="ot">&lt;-</span> <span class="fu">c</span>(all_epsilon,epsilon)</span>
+<span id="cb2-10"><a href="Intro.html#cb2-10" tabindex="-1"></a>  epsilon_1 <span class="ot">&lt;-</span> epsilon</span>
+<span id="cb2-11"><a href="Intro.html#cb2-11" tabindex="-1"></a>}</span>
+<span id="cb2-12"><a href="Intro.html#cb2-12" tabindex="-1"></a>all_epsilon <span class="ot">&lt;-</span> <span class="fu">tail</span>(all_epsilon,T)</span>
+<span id="cb2-13"><a href="Intro.html#cb2-13" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb2-14"><a href="Intro.html#cb2-14" tabindex="-1"></a><span class="fu">plot</span>(all_epsilon,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
+<span id="cb2-15"><a href="Intro.html#cb2-15" tabindex="-1"></a>     <span class="at">ylab=</span><span class="fu">expression</span>(epsilon[t]),<span class="at">xlab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:simulGARCHointro"></span>
-<img src="TimeSeries_files/figure-html/simulGARCHointro-1.png" alt="Simulated ARCH(1) innovation $\varepsilon_t=\sigma_tz_t$ with $z_t\sim i.i.d.\,\mathcal{N}(0,1)$ and $\sigma_t^2=1+0.98\varepsilon_{t-1}^2$. The sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels." width="95%" />
+<img src="TimeSeries_files/figure-html/simulGARCHointro-1.png" alt="Simulated ARCH(1) innovation $\varepsilon_t=\sigma_tz_t$ with $z_t\sim i.i.d.\,\mathcal{N}(0,1)$ and $\sigma_t^2=1+0.98\varepsilon_{t-1}^2$. After discarding 5,000 initialization observations, the sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels." width="95%" />
 <p class="caption">
-Figure 1.1: Simulated ARCH(1) innovation <span class="math inline">\(\varepsilon_t=\sigma_tz_t\)</span> with <span class="math inline">\(z_t\sim i.i.d.\,\mathcal{N}(0,1)\)</span> and <span class="math inline">\(\sigma_t^2=1+0.98\varepsilon_{t-1}^2\)</span>. The sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels.
+Figure 1.1: Simulated ARCH(1) innovation <span class="math inline">\(\varepsilon_t=\sigma_tz_t\)</span> with <span class="math inline">\(z_t\sim i.i.d.\,\mathcal{N}(0,1)\)</span> and <span class="math inline">\(\sigma_t^2=1+0.98\varepsilon_{t-1}^2\)</span>. After discarding 5,000 initialization observations, the sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels.
 </p>
 </div>
+<p>The stationary solution has <span class="math inline">\(\mathbb E(\varepsilon_t^2)=w/(1-\alpha)\)</span>. At <span class="math inline">\(\alpha=0\)</span> it is i.i.d.; for Gaussian shocks its fourth moment is finite only if <span class="math inline">\(3\alpha^2&lt;1\)</span>. The simulation uses a burn-in to approximate the stationary law.</p>
 </div>
 <div class="example">
 <p><span id="exm:whiteNotMDS" class="example"><strong>Example 1.2  </strong></span>A white noise process need not be an MDS. For example, let
@@ -373,7 +376,7 @@ where <span class="math inline">\(z_t \sim i.i.d.\,\mathcal{N}(0,1)\)</span>, an
 \]</span>
 Hence, <span class="math inline">\(\varepsilon_t\)</span> is white noise but not an MDS with respect to <span class="math inline">\(\{\mathcal{I}_t\}\)</span>.</p>
 </div>
-<p>Unless stated otherwise, the shocks used below will be <strong>strong white noise</strong>: they are white noise and serially independent. Independence implies
+<p>Unless stated otherwise, the shocks used below will be <strong>strong white noise</strong>: they are i.i.d. with zero mean and finite positive variance. Independence implies
 <span class="math display">\[
 \mathbb{E}(\varepsilon_t\mid\varepsilon_{t-1},\varepsilon_{t-2},\dots)
 =\mathbb{E}(\varepsilon_t)=0,
@@ -430,7 +433,7 @@ Ly_t:=y_{t-1}.\tag{1.1}
 y_{t+1}=(1-\phi)m+\phi y_t+\varepsilon_{t+1},
 \qquad |\phi|&lt;1,
 \]</span>
-where <span class="math inline">\(\varepsilon_{t+1}\)</span> has mean zero and variance <span class="math inline">\(\sigma^2\)</span>. Its unconditional moments are
+where the innovations are i.i.d. with mean zero and variance <span class="math inline">\(\sigma^2\)</span>, independent of <span class="math inline">\(\mathcal I_t\)</span>, and the causal solution is initialized in its stationary distribution. Its unconditional moments are
 <span class="math display">\[
 \mathbb{E}(y_t)=m
 \qquad\mbox{and}\qquad
@@ -453,7 +456,7 @@ A positive value means that observations <span class="math inline">\(j\)</span> 
 </div>
 <p>In particular, note that <span class="math inline">\(\gamma_{0,t} = \mathbb{V}ar(y_t)\)</span>.</p>
 <div class="definition">
-<p><span id="def:covstat" class="definition"><strong>Definition 1.4  (Covariance stationarity) </strong></span>The process <span class="math inline">\(y_t\)</span> is covariance stationary —or weakly stationary— if its mean is finite and constant and if its autocovariances depend on the lag <span class="math inline">\(j\)</span>, but not on the calendar date <span class="math inline">\(t\)</span>. That is, for all <span class="math inline">\(t\)</span> and <span class="math inline">\(j\)</span>,
+<p><span id="def:covstat" class="definition"><strong>Definition 1.4  (Covariance stationarity) </strong></span>The process <span class="math inline">\(y_t\)</span> is covariance stationary —or weakly stationary— if its second moments are finite, its mean is constant, and its autocovariances depend on the lag <span class="math inline">\(j\)</span>, but not on the calendar date <span class="math inline">\(t\)</span>. That is, for all <span class="math inline">\(t\)</span> and <span class="math inline">\(j\)</span>,
 <span class="math display">\[
 \mathbb{E}(y_t) = \mu \quad \mbox{and} \quad \mathbb{E}\{(y_t - \mu)(y_{t-j} - \mu)\} = \gamma_j.
 \]</span></p>
@@ -487,7 +490,7 @@ Figure 1.2: Simulated nonstationary process <span class="math inline">\(y_t=0.1t
 \]</span></p>
 </div>
 <div class="definition">
-<p><span id="def:autocor" class="definition"><strong>Definition 1.5  (Autocorrelation) </strong></span>The <span class="math inline">\(j^{th}\)</span> autocorrelation of a covariance-stationary process is
+<p><span id="def:autocor" class="definition"><strong>Definition 1.5  (Autocorrelation) </strong></span>For <span class="math inline">\(\gamma_0&gt;0\)</span>, the <span class="math inline">\(j^{th}\)</span> autocorrelation of a covariance-stationary process is
 <span class="math display">\[
 \rho_j = \frac{\gamma_j}{\gamma_0}.
 \]</span></p>
@@ -508,7 +511,7 @@ Figure 1.2: Simulated nonstationary process <span class="math inline">\(y_t=0.1t
 Figure 1.3: Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.
 </p>
 </div>
-<p>Figure <a href="Intro.html#fig:autocov2">1.4</a> relates current GDP growth to its own lagged values. In panel (a), each point has coordinates <span class="math inline">\((y_{t-1},y_t)\)</span>. The slope of the OLS line is <span class="math inline">\(\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})\)</span>. Under covariance stationarity, it estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation.</p>
+<p>Figure <a href="Intro.html#fig:autocov2">1.4</a> relates current GDP growth to its own lagged values. In panel (a), each point has coordinates <span class="math inline">\((y_{t-1},y_t)\)</span>. The slope of the OLS line is <span class="math inline">\(\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})\)</span>. Under covariance stationarity and ergodicity for the required sample moments, it consistently estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation. These plots do not establish that the historical series is stationary.</p>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:autocov2"></span>
 <img src="TimeSeries_files/figure-html/autocov2-1.png" alt="Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\hat{\gamma}_j/\widehat{\mathbb{V}ar}(y_t)$, where hats denote sample moments." width="95%" />
 <p class="caption">
@@ -524,7 +527,7 @@ Figure 1.4: Swiss real-GDP growth plotted against its own lags: (a) first lag an
 <span class="math display">\[
 \sum_{j=-\infty}^{+\infty}|\gamma_j|&lt;\infty,
 \]</span>
-and the process satisfies regularity conditions ensuring a CLT, such as appropriate mixing and moment conditions. Then
+Then the first two conclusions below hold. For the distributional conclusion, assume additionally strict stationarity and a dependence condition implying a CLT. One concrete sufficient condition is: for some <span class="math inline">\(\delta&gt;0\)</span>, <span class="math inline">\(\mathbb E|y_t|^{2+\delta}&lt;\infty\)</span> and the strong-mixing coefficients <span class="math inline">\(\alpha(j)\)</span> satisfy <span class="math inline">\(\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}&lt;\infty\)</span>; see <a href="https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf">Shalizi, Theorem 355</a>. Under these additional conditions,
 <span class="math display" id="eq:TCL4ts" id="eq:TCL2" id="eq:TCL20">\[\begin{eqnarray}
 \bar{y}_T \overset{m.s.}{\rightarrow} \mu &amp;=&amp; \mathbb{E}(y_t) \tag{1.2}\\
 \mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] &amp;=&amp; \sum_{j=-\infty}^{+\infty} \gamma_j \tag{1.3}\\
@@ -557,7 +560,7 @@ A truncated estimator of <span class="math inline">\(S\)</span> is then
 <span class="math display" id="eq:covSmplMean">\[\begin{equation}
 \hat\gamma_0 + 2 \sum_{\nu=1}^{q} \hat\gamma_\nu, \tag{1.5}
 \end{equation}\]</span>
-where the truncation lag <span class="math inline">\(q\)</span> may increase slowly with the sample size.</p>
+where the truncation lag <span class="math inline">\(q\)</span> may increase slowly with the sample size. A fixed <span class="math inline">\(q\)</span> estimates only a truncated covariance sum. Consistency for the full long-run variance requires suitable moment and dependence conditions as well as bandwidth restrictions (typically <span class="math inline">\(q_T\to\infty\)</span> and <span class="math inline">\(q_T/T\to0\)</span>); bandwidth growth alone is insufficient.</p>
 <p>In finite samples, however, the estimate in Eq. <a href="Intro.html#eq:covSmplMean">(1.5)</a> can be negative. The <span class="citation">Newey and West (<a href="#ref-Newey_West_1987">1987</a>)</span> estimator avoids this problem by applying Bartlett weights:
 <span class="math display" id="eq:NWest">\[\begin{equation}
 S^{NW}=\hat\gamma_0 + 2 \sum_{\nu=1}^{q}\left(1-\frac{\nu}{q+1}\right) \hat\gamma_\nu.\tag{1.6}
@@ -581,6 +584,7 @@ Figure 1.5: Simulated AR(1) processes <span class="math inline">\(x_t = \mu + \r
 <p><span id="exr:ex-exam2024-long-run-variance" class="exercise"><strong>Exercise 1.1  (Autocovariances and the long-run variance) </strong></span><strong>EXAM-2024 | Exam | True/false</strong><br />
 Review Section <a href="Intro.html#Intro">1</a>.</p>
 <p>A covariance-stationary process has <span class="math inline">\(\gamma_0=4\)</span>, <span class="math inline">\(\gamma_1=3\)</span>, <span class="math inline">\(\gamma_2=1\)</span>, and <span class="math inline">\(\sum_{h=3}^{\infty}\gamma_h=2\)</span>. Let <span class="math inline">\(\bar y_T=T^{-1}\sum_{t=1}^T y_t\)</span> and <span class="math inline">\(\mathbb E(y_t)=\mu\)</span>.</p>
+<p>For the Gaussian approximation and confidence interval, additionally assume a CLT with the stated long-run variance; covariance stationarity alone is insufficient. Assume the autocovariances are absolutely summable.</p>
 <p>State whether each assertion is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li><span class="math inline">\(\mathbb{V}ar(y_t+y_{t-1})=14\)</span>.</li>
@@ -604,6 +608,7 @@ Review Section <a href="Intro.html#Intro">1</a>.</p>
 \quad\text{and}\quad \gamma_h=0\ \text{for }h\ge4.
 \]</span>
 Let <span class="math inline">\(\bar y_T=T^{-1}\sum_{t=1}^T y_t\)</span>, where <span class="math inline">\(T\)</span> is large.</p>
+<p>For the Gaussian approximation and confidence interval, additionally assume a CLT with the stated long-run variance; covariance stationarity alone is insufficient. Assume the autocovariances are absolutely summable.</p>
 <p>State whether each assertion is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li>The process can be a nondegenerate AR(4).</li>
