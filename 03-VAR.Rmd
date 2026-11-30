@@ -1,8 +1,8 @@
 # Multivariate models {#VAR}
 
-This section presents vector autoregressive (VAR) models and their moving-average extensions (VARMA). Their structural versions are denoted SVAR and SVARMA. VAR models are widely used in macroeconomic analysis: their reduced forms are simple to estimate and conveniently capture the dynamics of multivariate systems. General VARMA estimation requires additional care. VAR popularity is notably due to @Sims_1980's influential work. A comprehensive survey is proposed by @Stock_Watson_2016.
+This chapter presents vector autoregressive (VAR) models and their moving-average extensions (VARMA). Their structural versions are denoted SVAR and SVARMA. VAR models are widely used in macroeconomic analysis: their reduced forms are simple to estimate and conveniently capture the dynamics of multivariate systems. General VARMA estimation requires additional care. VAR popularity is notably due to @Sims_1980's influential work. A comprehensive survey is proposed by @Stock_Watson_2016.
 
-In economics, VAR models are often employed in order to identify *structural* shocks, that are independent primitive exogenous forces that drive economic variables (@Ramey_2016_NBER). They are often given a specific economic meaning (e.g., demand and supply shocks). Once structural shocks have been identified, researchers use the resulting Structural VAR model to produce Impulse Response Functions that describe the dynamic reactions of endogenous variables to the shocks.
+In economics, VAR models are often employed in order to identify *structural* shocks, that are independent primitive exogenous forces that drive economic variables (@Ramey_2016_NBER). They are often given a specific economic meaning (e.g., demand and supply shocks). Once structural shocks have been identified, researchers use the resulting structural VAR model to produce impulse response functions that describe the dynamic reactions of endogenous variables to the shocks.
 
 Working with these models (VAR and VARMA models) often involves two steps: in a first step, the **reduced-form** version of the model is estimated; in a second step,  **structural shocks** are identified and IRFs are produced.
 
@@ -33,7 +33,7 @@ SVARMA:& y_t &=& c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + \\
 &&& B_0 \eta_t+ B_1 \eta_{t-1} + \dots +  B_q \eta_{t-q},
 \end{array}(\#eq:yVARMA)
 \end{eqnarray}
-with $\varepsilon_t = B_0\eta_t$, and $B_j = \Theta_j B_0$, for $j \ge 0$ (with $\Theta_0 = Id$), where $\eta_t$ has the same zero-mean, unit-covariance i.i.d. normalization as above and $B_0$ is nonsingular.
+with $\varepsilon_t = B_0\eta_t$, and $B_j = \Theta_j B_0$, for $j \ge 0$ (with $\Theta_0 = I$), where $\eta_t$ has the same zero-mean, unit-covariance i.i.d. normalization as above and $B_0$ is nonsingular.
 :::
 
 
@@ -81,7 +81,7 @@ If $y_t$ follows the VARMA model described in Definition \@ref(def:SVARMA), then
 $$
 \Psi_h = \Phi_1 \Psi_{h-1} + \dots + \Phi_p \Psi_{h-p} + \Theta_h B_0,
 $$
-with $\Theta_0 = Id$ and $\Theta_h = 0$ for $h>q$.
+with $\Theta_0 = I$ and $\Theta_h = 0$ for $h>q$.
 :::
 
 :::{.proof}
@@ -187,7 +187,7 @@ With unit-covariance white-noise innovations, mean-square convergence of this se
 \begin{equation}
 \sum_{i=0}^\infty \|\Psi_i\|_F^2 < \infty,(\#eq:condiInfiniteMA)
 \end{equation}
-where $\|A\|$ denotes a norm of the matrix $A$ (e.g. $\|A\|=\sqrt{tr(AA')}$). Absolute summability is stronger and is useful for long-run effects. With i.i.d. innovations a causal stationary linear process is also ergodic. Square summability implies $\|\Psi_h\|\rightarrow 0$ when $h$ gets large.
+where $\|A\|$ denotes a norm of the matrix $A$ (e.g. $\|A\|=\sqrt{\operatorname{tr}(AA')}$). Absolute summability is stronger and is useful for long-run effects. With i.i.d. innovations a causal stationary linear process is also ergodic. Square summability implies $\|\Psi_h\|\rightarrow 0$ when $h$ gets large.
 
 What should be satisfied by $\Phi_k$'s and $\Theta_k$'s for a VARMA-based process (Equation \@ref(eq:yVARMA)) to be stationary? The conditions will be similar to that we have in the univariate case. Let us introduce the following notations:
 \begin{eqnarray}
@@ -285,13 +285,13 @@ for(theta in c(0,-0.4)){
 
 This section discusses the estimation of VAR models. Equation \@ref(eq:yVAR) can be written:
 $$
-y_{t}=c+\Phi(L)y_{t-1}+\varepsilon_{t},
+y_{t}=c+A(L)y_{t-1}+\varepsilon_{t},
 $$
-with $\Phi(L) = \Phi_1 + \Phi_2 L + \dots + \Phi_p L^{p-1}$.
+with $A(L) = \Phi_1 + \Phi_2 L + \dots + \Phi_p L^{p-1}$. The AR polynomial defined above remains $\Phi(L)=I-LA(L)$.
 
 For Gaussian innovations, conditioning on the available past gives:
 $$
-y_{t}\mid y_{t-1},y_{t-2},\ldots,y_{-p+1}\sim \mathcal{N}(c+\Phi_{1}y_{t-1}+\ldots\Phi_{p}y_{t-p},\Omega).
+y_{t}\mid y_{t-1},y_{t-2},\ldots,y_{-p+1}\sim \mathcal{N}(c+\Phi_{1}y_{t-1}+\ldots+\Phi_{p}y_{t-p},\Omega).
 $$
 
 Using @Hamilton_1994's notations, denote with $\Pi$ the matrix $\left[\begin{array}{ccccc}
@@ -322,7 +322,7 @@ The ML estimate of $\Omega$, denoted by $\hat{\Omega}$, is the residual covarian
 \hat{\Omega} = \frac{1}{T} \sum_{t=1}^T \hat{\varepsilon}_t\hat{\varepsilon}_t',\quad\mbox{with } \hat{\varepsilon}_t= y_t - \hat{\Pi}'x_t.
 \end{equation}
 
-The asymptotic distributions of these estimators are the ones resulting from standard OLS formula.
+The asymptotic distributions of these estimators are the ones resulting from standard OLS formulas under the conditions stated below.
 :::
 :::{.proof}
 See Appendix \@ref(AppendixProof).
@@ -393,8 +393,8 @@ $$
 $$
 The last term is:
 \begin{eqnarray*}
-\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t} &=& \mbox{Tr}\left[\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\right] = \mbox{Tr}\left[\sum_{t=1}^{T}\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right]\\
-&=&\mbox{Tr}\left[\hat{\Omega}^{-1}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right] = \mbox{Tr}\left[\hat{\Omega}^{-1}\left(T\hat{\Omega}\right)\right]=Tn.
+\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t} &=& \operatorname{tr}\left[\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\right] = \operatorname{tr}\left[\sum_{t=1}^{T}\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right]\\
+&=&\operatorname{tr}\left[\hat{\Omega}^{-1}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right] = \operatorname{tr}\left[\hat{\Omega}^{-1}\left(T\hat{\Omega}\right)\right]=Tn.
 \end{eqnarray*}
 Therefore, the optimized log-likelihood is simply obtained by:
 \begin{equation}
@@ -406,7 +406,7 @@ Assume that we want to test the null hypothesis that a set of variables follows 
 2\left(\hat{L}_{1}-\hat{L}_{0}\right)&=&T\left(\log\left|\hat{\Omega}_{1}^{-1}\right|-\log\left|\hat{\Omega}_{0}^{-1}\right|\right)  \overset{d}{\rightarrow}\chi^2(n^{2}(p_{1}-p_{0})).
 \end{eqnarray*}
 
-What precedes can be used to help determine the appropriate number of lags to use in the specification. In a VAR, using too many lags consumes numerous degrees of freedom: with $p$ lags, each of the $n$ equations in the VAR contains $n\times p$ coefficients plus the intercept term. Adding lags improve in-sample fit, but is likely to result in over-parameterization and affect the **out-of-sample** prediction performance.
+What precedes can be used to help determine the appropriate number of lags to use in the specification. In a VAR, using too many lags consumes numerous degrees of freedom: with $p$ lags, each of the $n$ equations in the VAR contains $n\times p$ coefficients plus the intercept term. Adding lags improves in-sample fit, but is likely to result in over-parameterization and affect the **out-of-sample** prediction performance.
 
 To select appropriate lag length, **selection criteria** are often used.  In the context of VAR models, using Equation \@ref(eq:optimzedLogL) (Gaussian case), we have for instance:
 \begin{eqnarray*}
@@ -556,11 +556,29 @@ grangertest(US3var[,c("infl","y.gdp.gap")],order=3)
 
 
 
+:::: {.practicebox #practice-var-granger data-latex=""}
+
+**In practice 3.1 — Does Granger causality mean economic causality?**
+
+**Context.** An analyst finds no predictive contribution from one variable's lags and concludes that the variable cannot affect the other series.
+
+**Data.** [Download two simulated series](practice/multivariate/data/granger-system.csv), `y1` and `y2`, with 600 observations. The [data notes](practice/multivariate/data/SOURCES.txt) describe their generation; the structural system will be revealed with the later analysis.
+
+**Question.** Does an absence of predictive content in the lags rule out a contemporaneous response to a shared shock?
+
+**Before running the code.** State what the null hypothesis of a directional Granger test says, and what it does not say.
+
+**Explore.** Fit a VAR(2), test both directions jointly over the two lags, and inspect residual correlation. Distinguish a non-rejection in this sample from a known population restriction. What additional assumptions would identify economic shocks?
+
+**Starter code.** Use `01-granger.R` in the [Chapter 3 starter archive](practice/multivariate-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
+
 ## Standard identification techniques {#identifStruct}
 
 ### The identification problem {#IdentifPbm}
 
-In Section \@ref(estimVAR), we have seen how to estimate $\operatorname{Var}(\varepsilon_t) =\Omega$ and the $\Phi_k$ matrices in the context of a VAR model. But the IRFs are functions of $B$ and of the $\Phi_k$'s, not of $\Omega$ the $\Phi_k$'s (see Section \@ref(IRFSVARMA)). We have $\Omega = BB'$, which provides some restrictions on the components of $B$, but this is not sufficient to fully identify $B$. Indeed, seen a system of equations whose unknowns are the $b_{i,j}$'s (components of $B$), the system  $\Omega = BB'$ contains only $n(n+1)/2$ linearly independent equations. For instance, for $n=2$:
+In Section \@ref(estimVAR), we have seen how to estimate $\operatorname{Var}(\varepsilon_t) =\Omega$ and the $\Phi_k$ matrices in the context of a VAR model. But the IRFs are functions of $B$ and of the $\Phi_k$'s, not of $\Omega$ and the $\Phi_k$'s alone (see Section \@ref(IRFSVARMA)). We have $\Omega = BB'$, which provides some restrictions on the components of $B$, but this is not sufficient to fully identify $B$. Indeed, seen a system of equations whose unknowns are the $b_{i,j}$'s (components of $B$), the system  $\Omega = BB'$ contains only $n(n+1)/2$ linearly independent equations. For instance, for $n=2$:
 \begin{eqnarray*}
 &&\left[
 \begin{array}{cc}
@@ -599,7 +617,7 @@ We then have 3 linearly independent equations but 4 unknowns. Therefore, $B$ is 
 * Examples include @BERNANKE198649, @Sims_1986, @Gali_1992, @RubioRamirez_et_al_2010.
 
 2. A **long-run restriction (LRR)** prevents a structural shock from having a cumulative impact on one of the endogenous variables.
-* Additional computations are required to implement this. One needs to compute the cumulative effect of one of the structural shocks $u_{t}$ on one of the endogenous variable.
+* Additional computations are required to implement this. One needs to compute the cumulative effect of one of the structural shocks $\eta_{t}$ on one of the endogenous variables.
 * Examples include @Blanchard_Quah_1989, @Faust_Leeper_1997, @Gali_1999, @Erceg_et_al_2005, @NBERc11177.
 
 The two approaches can be combined (see, e.g., @Gerlach_Smets_1995).
@@ -642,7 +660,7 @@ g_t\\
 \pi_t\\
 i_t
 \end{array}\right]
-= c+\Phi(L)
+= c+A(L)
 \left[\begin{array}{c}
 g_{t-1}\\
 \pi_{t-1}\\
@@ -680,7 +698,7 @@ $$
 \Omega_\varepsilon = BB'.
 $$
 
-For instance, @DEDOLA20051543 estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyse the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: the industrial production, the consumer price index, a commodity price index, the short-term rate, monetary aggregate and the effective exchange rate (except for the US). This ordering implies that monetary policy reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks with a one-period lag only.
+For instance, @DEDOLA20051543 estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyze the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: the industrial production, the consumer price index, a commodity price index, the short-term rate, monetary aggregate and the effective exchange rate (except for the US). This ordering implies that monetary policy reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks with a one-period lag only.
 
 The confidence bands in the following application use the residual bootstrap developed in Section \@ref(irf-bootstrap).
 
@@ -727,6 +745,24 @@ res.svar.ordering <- svar.ordering(y,p=3,
 ```
 
 
+:::: {.practicebox #practice-var-ordering data-latex=""}
+
+**In practice 3.2 — Can changing the ordering change the economic story?**
+
+**Context.** Two analysts agree on the estimated VAR but use different recursive restrictions to identify a monetary-policy shock.
+
+**Data.** [Download the quarterly US extract](practice/multivariate/data/us-three-variable.csv), 1959 Q2–2015 Q1, exported from `US3var` in IdSS. It contains an output gap, annualized GDP-deflator inflation and the federal funds rate. The rate is the first-month observation of each quarter. See the [data notes](practice/multivariate/data/SOURCES.txt) for definitions and units.
+
+**Question.** Why can the responses differ when the reduced-form model has not changed?
+
+**Before running the code.** Explain the contemporaneous restrictions when the policy rate is ordered last, and when it is ordered first.
+
+**Explore.** Keep the variables, sample and three lags fixed. Change only the recursive ordering, and normalize each event to a 25-basis-point rate increase on impact. Does this normalization make the two identified events economically identical?
+
+**Starter code.** Use `02-ordering.R` in the [Chapter 3 starter archive](practice/multivariate-starter.zip). Estimation and response calculations are supplied.
+
+::::
+
 ### Long-run restrictions
 
 Let us now turn to **Long-run restrictions**. Such a restriction concerns the long-run influence of a shock on an endogenous variable. Let us consider for instance a structural shock that is assumed to have no "long-run influence" on GDP. How to express this? The response relative to the pre-shock level uses $GDP_{t+h} - GDP_{t-1}$, with $h$ large. Note further that:
@@ -771,25 +807,25 @@ y_{t} &=& c+\Phi y_{t-1}+\varepsilon_{t}\\
 \end{eqnarray*}
 which is a structural rotation of the Wold innovation representation of this stable VAR.
 
-The sequence of shocks $\{\eta_t\}$ determines the sequence $\{y_t\}$. What if $\{\eta_t\}$ is replaced with $\{\tilde{\eta}_t\}$, where $\tilde{\eta}_t=\eta_t$ if $t \ne s$ and $\tilde{\eta}_s=\eta_s + \gamma$? Assume $\{\tilde{y}_t\}$ is the associated "perturbated" sequence. We have $\tilde{y}_t = y_t$ if $t<s$. For $t \ge s$, the Wold decomposition of $\{\tilde{y}_t\}$ implies:
+The sequence of shocks $\{\eta_t\}$ determines the sequence $\{y_t\}$. What if $\{\eta_t\}$ is replaced with $\{\tilde{\eta}_t\}$, where $\tilde{\eta}_t=\eta_t$ if $t \ne s$ and $\tilde{\eta}_s=\eta_s + \gamma$? Assume $\{\tilde{y}_t\}$ is the associated perturbed sequence. We have $\tilde{y}_t = y_t$ if $t<s$. For $t \ge s$, the Wold decomposition of $\{\tilde{y}_t\}$ implies:
 $$
 \tilde{y}_t = y_t + \Phi^{t-s} B \gamma.
 $$
 Therefore, the cumulative impact of $\gamma$ on $\tilde{y}_t$ will be (for $t \ge s$):
 \begin{eqnarray}
 (\tilde{y}_t - y_t) +  (\tilde{y}_{t-1} - y_{t-1}) + \dots +  (\tilde{y}_s - y_s) &=& \nonumber \\
-(Id + \Phi + \Phi^2 + \dots + \Phi^{t-s}) B \gamma.&& (\#eq:cumul)
+(I + \Phi + \Phi^2 + \dots + \Phi^{t-s}) B \gamma.&& (\#eq:cumul)
 \end{eqnarray}
 
 Consider a shock on $\eta_{1,t}$, with a magnitude of $1$. This shock corresponds to $\gamma = [1,0,\dots,0]'$. Given Equation \@ref(eq:cumul), the long-run cumulative effect of this shock on the endogenous variables is given by:
 $$
-\underbrace{(Id+\Phi+\ldots+\Phi^{k}+\ldots)}_{=(Id - \Phi)^{-1}}B\left[\begin{array}{c}
+\underbrace{(I+\Phi+\ldots+\Phi^{k}+\ldots)}_{=(I - \Phi)^{-1}}B\left[\begin{array}{c}
 1\\
 0\\
 \vdots\\
 0\end{array}\right],
 $$
-that is the first column of the $n \times n$ matrix $\Theta \equiv (Id - \Phi)^{-1}B$.
+that is the first column of the $n \times n$ matrix $\Theta \equiv (I - \Phi)^{-1}B$.
 
 For an original VAR($p$), the $n\times n$ cumulative impact matrix is
 $$
@@ -864,7 +900,7 @@ stopifnot(max(abs(B.hat %*% t(B.hat)-Omega)) < 1e-8,
 B.hat
 ```
 
-The first column is labelled demand under the maintained zero long-run output restriction; the second is labelled supply. These labels require the economic identification assumptions, not only a matrix factorization.
+The first column is labeled demand under the maintained zero long-run output restriction; the second is labeled supply. These labels require the economic identification assumptions, not only a matrix factorization.
 
 Figure \@ref(fig:BQ4) displays the resulting IRFs. The input growth series is $100\Delta\log(GNP_t)$. Cumulating its response therefore gives $100$ times the response of the **log level of real GNP**, approximately a percentage response, rather than a change in the raw GNP level. Unemployment responses are in percentage points. Horizon zero is the impact date.
 
@@ -885,6 +921,24 @@ plot(horizons,cumsum(Y[,1]),type="l",lwd=2,xlab="Quarters",ylab="100 x log respo
 plot(horizons,Y[,2],type="l",lwd=2,xlab="Quarters",ylab="Percentage points",main="(d) Supply shock: unemployment")
 ```
 
+
+:::: {.practicebox #practice-var-long-run data-latex=""}
+
+**In practice 3.3 — Did we discover that demand has no long-run effect?**
+
+**Context.** A report presents a zero long-run output response to a demand shock as a finding from the data.
+
+**Data.** [Download the BQ teaching reconstruction](practice/multivariate/data/bq-reconstruction.csv), 1948 Q2–1987 Q4, from IdSS. It contains adjusted real-GNP log growth and detrended unemployment. This is an open reconstruction, not the authors' original vintage. Transformations are recorded in the [data notes](practice/multivariate/data/SOURCES.txt).
+
+**Question.** Which parts of the reported response are imposed by identification, and which remain estimated?
+
+**Before running the code.** Explain why a zero infinite-horizon restriction need not imply a zero cumulative response after ten quarters.
+
+**Explore.** Compare VAR(4) and VAR(8) on identical response dates. Impose the same long-run restriction and sign conventions. Examine the exact long-run impact matrix and the short-run paths separately. Does changing the lag order alter the meaning of an estimated structural shock?
+
+**Starter code.** Use `03-long-run.R` in the [Chapter 3 starter archive](practice/multivariate-starter.zip). Both fits condition on the first eight observations.
+
+::::
 
 ## Inference for impulse responses {#irf-inference}
 
@@ -967,6 +1021,32 @@ Initialize each generated sample using specified presample values or a justified
 Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.
 
 All intervals described here are **pointwise**: nominal coverage applies separately to each preselected response and horizon, not to the entire set of plotted curves. Simultaneous bands require a procedure calibrated jointly over the selected responses and horizons. The delta method and parameter-draw Monte Carlo rely on asymptotic parameter approximations. A bootstrap may improve finite-sample inference under suitable assumptions, but near-unit-root dynamics, heteroskedasticity, and weak identification need special treatment.
+
+:::: {.practicebox #practice-var-uncertainty data-latex=""}
+
+**In practice 3.4 — How much should we trust this impulse response?**
+
+**Context.** A smooth estimated output response is used to claim that a monetary-policy shock reduces activity.
+
+**Data.** Use the [US three-variable extract](practice/multivariate/data/us-three-variable.csv), 1959 Q2–2015 Q1, from IdSS. Variables and units are described in the [data notes](practice/multivariate/data/SOURCES.txt).
+
+**Question.** What can you say about the sign at a preselected horizon, and what can you say about the whole response path?
+
+**Before running the code.** Comment on the point estimate alone. Identify which uncertainties a confidence band would need to include.
+
+**Explore.** Add 95% pointwise residual-bootstrap intervals, re-estimating the VAR and recursive identification in every draw. Inspect horizons four and eight. Then compare three and four lags on the same dates, retaining the same identification and 25-basis-point normalization. Separate sampling uncertainty, specification sensitivity and identification assumptions.
+
+**Starter code.** Use `04-irf-uncertainty.R` in the [Chapter 3 starter archive](practice/multivariate-starter.zip). The script supplies 399 draws per model and reports unstable bootstrap estimates rather than silently discarding them.
+
+::::
+
+## Chapter summary
+
+- VAR models describe joint dynamics; their reduced-form innovations can be contemporaneously correlated.
+- Under the stated innovation and stability assumptions, equation-by-equation OLS estimates the reduced form. Lag selection and residual diagnostics remain necessary.
+- Granger causality concerns predictive information in a specified information set; it does not by itself identify an economic causal effect.
+- Structural impulse responses require an impact matrix and identifying restrictions beyond the reduced-form covariance. Recursive ordering and long-run restrictions impose different assumptions.
+- Confidence bands describe sampling uncertainty conditional on the model and identification. They do not validate those identifying assumptions.
 
 ```{=latex}
 \clearpage

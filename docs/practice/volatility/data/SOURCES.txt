@@ -1,0 +1,93 @@
+Data supplied with In practice — Chapter 7
+
+eurusd-returns.csv
+6,769 daily percentage log returns, 5 January 1999-31 December 2025, calculated
+as 100*(log(USD_per_EUR[t])-log(USD_per_EUR[t-1])). Levels are U.S. dollars per
+euro; a positive return denotes euro appreciation against the dollar. Each row
+includes the previous observation date/rate so the return can be reconstructed.
+The 6,770 underlying quotes run from 4 January 1999 through 31 December 2025.
+Dates with missing quotes were omitted in the saved IdSS eurusd dataset.
+Adjacent rows are adjacent available observations, not necessarily adjacent
+calendar days. ACF lags are observation lags, not guaranteed calendar-day lags.
+Exported without modification from IdSS 0.3.0, as used by the chapter.
+Underlying source: Board of Governors, H.10, DEXUSEU via FRED.
+FRED labels the underlying series 'Public Domain: Citation Requested'.
+https://fred.stlouisfed.org/series/DEXUSEU
+No new retrieval is performed. The saved file is independent of previous labs.
+
+ARCH LM in the starter
+The zero conditional mean is maintained, as in the chapter's return example;
+returns are not demeaned. For m=2,5,10, regress u[t]^2 on an intercept and its
+m lags. LM=(T-m)*centered R-squared. The chi-square(m) null reference requires
+correct conditional-mean specification, an iid null, finite fourth moments and
+nondegenerate squared innovations, with standard regularity conditions.
+The statistic tests no-ARCH restrictions, not every feature of independence.
+Very small p-values can underflow numerically to zero; zero is not an exact
+probability claim. ACFs are descriptive and do not use iid confidence bands. ACF plots omit lag
+zero and use a common vertical scale within each comparison figure.
+
+arch-simulation.csv
+2,000 synthetic observations after a 1,000-observation burn-in, seed 7702.
+The underlying Gaussian ARCH mechanism is revealed with the instructor analysis.
+Columns: time (index), u (return, arbitrary units), h (known conditional variance,
+return-units squared), u_squared (realized squared return). h[t] is measurable
+from information through t-1. u[t]^2 is observed at t and enters later variance
+updates. It must not be used as if it were available before u[t] occurs.
+E[u[t]^2 | past]=h[t] does not imply equality for individual observations.
+Plots show the first 300 observations and a full-sample log-log scatter.
+
+persistence-parameters.csv / persistence-paths.csv
+Two known GARCH(1,1) scenarios, six parameter fields per model and horizons 0-80.
+Standard recursion: h[t]=kappa+alpha*u[t-1]^2+delta*h[t-1].
+Lower persistence: alpha=.1, delta=.6, kappa=.3.
+Higher persistence: alpha=.1, delta=.88, kappa=.02.
+Both have stationary unconditional variance kappa/(1-alpha-delta)=1.
+The book and IdSS compute.garch use kappa=(1-delta)*zeta, so zeta is .75 and
+1/6 respectively. zeta alone is neither the standard recursion intercept nor
+the unconditional variance in these GARCH examples.
+Both models satisfy positivity, finite second moments, and the Gaussian fourth-
+moment condition 3*alpha^2+2*alpha*delta+delta^2<1.
+At the forecast origin, the current h is known to be 4. Horizon zero denotes
+that known conditional variance; horizon j>0 is the forecast of h j observations
+later, integrating over all intervening innovations. The forecast is
+1+(alpha+delta)^j*(4-1), not a recursion setting future squared innovations to 0.
+Half-life concerns the initial excess variance, not return shocks or volatility
+standard deviations. These are model calculations, not realized data paths.
+
+fitted-variances.csv / fit-parameters.csv
+The full EUR/USD return sample is fitted by zero-mean Gaussian quasi-likelihood
+using R/volatility-fit.R and IdSS::compute.garch in the course environment.
+ARCH2 denotes ARCH(2), GARCH11 denotes GARCH(1,1), using the book convention.
+Fit parameters include zeta, alpha1, alpha2, delta1, kappa=(1-delta1)*zeta,
+persistence=sum(alpha)+delta1, implied unconditional variance, convergence,
+negative Gaussian log likelihood and usable observations. Structurally absent
+alpha2 or delta1 is recorded as zero, not estimated.
+The optimizer constrains positivity and persistence below one; both fits must
+converge. Presample variance is initialized at the model-implied unconditional
+variance in compute.garch. ARCH(2) conditions on the first two return observations;
+GARCH(1,1) conditions on the first one. Initial h values are missing accordingly.
+The diagnostic comparison uses the COMMON 6,767 dates, 7 January 1999-31 December
+2025, excluding the first two returns for both models. The two model likelihoods
+condition on different initial observations and are not ranked in the starter.
+
+For a fixed parameter vector, h[t] uses returns only through t-1. However,
+parameters are estimated using the ENTIRE 1999-2025 sample: these are IN-SAMPLE
+fitted diagnostics, not a real-time forecast exercise. A pseudo-out-of-sample or
+real-time evaluation would require estimation at successive historical origins.
+A 2007-2009 excerpt makes the return bands legible; pooled coverage uses all
+common dates, without selecting the excerpt to optimize a score.
+Standardized residual z[t]=return[t]/sqrt(h_hat[t]) uses the maintained zero mean.
+The reference bands +/-qnorm(.975)*sqrt(h_hat[t]) are nominal Gaussian conditional
+RETURN prediction bands. They are not confidence intervals for h or sqrt(h),
+exclude parameter uncertainty and need not have 95% coverage under non-Gaussian
+innovations. The QQ reference is the N(0,1) identity line. Sample kurtosis is a
+descriptive centered fourth/second moment ratio, not a formal normality test.
+Removing sample autocorrelation in squares alone establishes neither Gaussianity
+nor independence. No unadjusted post-estimation LM/Ljung-Box p-values are supplied.
+
+All four default scripts use base R only. No installation or model fitting is
+required. The private data-preparation script records estimation and simulation
+steps; it is not included in the student archive. Prepared on 30 November 2026;
+this is not a new retrieval date for the exchange-rate observations.
+Model reference: Bollerslev (1986), Journal of Econometrics 31, 307-327.
+https://public.econ.duke.edu/~boller/Published_Papers/joe_86.pdf

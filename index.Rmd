@@ -15,7 +15,7 @@ bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
 github-repo: jrenne/TimeSeries_Bookdown
-description: "An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing."
+description: "An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, nonstationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing."
 css: "my-style.css"
 ---
 
@@ -35,6 +35,18 @@ configure_code_display(params$show_code_in_pdf)
 <!-- # Before starting {#intro .unlisted .unnumbered} -->
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by [Jean-Paul Renne](https://www.jprenne.com) and [Alain Monfort](https://faculty.crest.fr/amonfort/).
+
+## Using the In practice activities {#using-in-practice}
+
+The nine chapters contain 35 short activities connecting a model to a question about data. Each box gives a context, a dataset, a question and starter code. Work in pairs: first make a prediction without running the code, then explore the supplied evidence and discuss your interpretation. A useful conclusion states a finding, the evidence supporting it and one limitation. A possible analysis can be discussed in a later class.
+
+You may use AI to help understand or adapt code. Be ready to explain the quantities being computed, verify their units and information dates, and defend the assumptions behind your conclusion. A numerical result is a starting point for discussion.
+
+Each chapter has a downloadable **starter archive** containing its scripts, CSV files and data notes. Extract it, open the resulting folder in R or RStudio, and set the working directory to the folder containing `practice`. Run the named script from there. The default activities use **base R only**; optional recomputation requiring another package is identified explicitly. Every activity links to its own inputs and source notes, so no earlier lab files are needed.
+
+Read the data notes before comparing results. A growth rate in these activities is generally $100\Delta\log$ of a level, with frequency and any annualization stated explicitly. A change in a rate measured in percent is expressed in percentage points. Forecast errors, impulse responses and uncertainty intervals must retain the corresponding units and information cutoff.
+
+## Running the computational examples {#running-examples}
 
 The computational examples use **IdSS 0.3.0**. The checked source
 archive is supplied in this course's `packages/` directory. From the complete

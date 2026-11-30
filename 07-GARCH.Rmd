@@ -42,11 +42,29 @@ pvalue <- 1 - pchisq(q = test.stat,df=2)
 The p-value is extremely close to zero. This rejects the no-ARCH restriction in this auxiliary regression. It is evidence of dependence in squared returns, not a test of every feature of an i.i.d. distribution.
 
 
+:::: {.practicebox #practice-volatility-predictability data-latex=""}
+
+**In practice 7.1 — Can volatility be predictable when returns are not?**
+
+**Context.** Daily returns show little linear persistence, yet large absolute movements seem to arrive in clusters.
+
+**Data.** [Download EUR/USD log returns](practice/volatility/data/eurusd-returns.csv), January 1999–December 2025, from IdSS. Units, dates and the zero-mean assumption are described in the [data notes](practice/volatility/data/SOURCES.txt).
+
+**Question.** Does weak autocorrelation of returns imply independence or an unpredictable conditional variance?
+
+**Before running the code.** Predict which will show more persistence: returns, absolute returns or squared returns.
+
+**Explore.** Compare their autocorrelations and the ARCH LM results. Distinguish forecasting the sign of a return from forecasting its conditional variance. Explain what rejection of the no-ARCH restriction establishes, and what it leaves open.
+
+**Starter code.** Use `01-predictable-volatility.R` in the [Chapter 7 starter archive](practice/volatility-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
+
 ## The ARCH model {#ARCH}
 
 ### The two ARCH specifications
 
-Consider the auto-regressive process following:
+Consider the following autoregressive process:
 \begin{equation}
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + u_t,(\#eq:linearreg)
 \end{equation}
@@ -80,6 +98,24 @@ Here $w_t$ is an integrable MDS; it need not have finite variance. In particular
 
 Finite variance of $u_t$ must be distinguished from covariance stationarity of $u_t^2$, which requires a finite fourth moment. For Gaussian ARCH(1), the additional condition is $3\alpha_1^2<1$. Thus $\alpha_1<1$ alone is insufficient for the squared process. When $w_t$ has finite variance, the displayed squared recursion can be treated as a weak AR model. Its polynomial has no roots in $|z|\le1$ when $\sum_j\alpha_j<1$, since $|\sum_j\alpha_jz^j|\le\sum_j\alpha_j<1$; that argument alone does not establish the missing fourth moment.
 
+:::: {.practicebox #practice-volatility-proxy data-latex=""}
+
+**In practice 7.2 — Does a large return reveal the day's volatility?**
+
+**Context.** An analyst treats the squared return observed today as if it were today's conditional variance.
+
+**Data.** [Download simulated ARCH returns and their known conditional variance](practice/volatility/data/arch-simulation.csv), with 2,000 observations and arbitrary units. The [data notes](practice/volatility/data/SOURCES.txt) specify when each quantity is known.
+
+**Question.** Does $\mathbb E(u_t^2\mid\mathcal I_{t-1})=h_t$ mean that $u_t^2=h_t$ for an individual observation?
+
+**Before running the code.** Distinguish the variance known from past information from the squared innovation realized at date $t$.
+
+**Explore.** Compare $u_t^2$ and $h_t$ in time plots and across observations. Can a large innovation occur with moderate conditional variance, or a small innovation with high variance? Explain when today's squared return becomes available to update the next variance.
+
+**Starter code.** Use `02-squared-return-and-variance.R` in the [Chapter 7 starter archive](practice/volatility-starter.zip). Interpret the squared return as a noisy proxy, keeping the forecast's information date explicit.
+
+::::
+
 ### Maximum likelihood estimation of an ARCH process
 
 Assume the complete model is:
@@ -106,7 +142,7 @@ The log likelihood function is given by:
 $$
 \log \mathcal{L}(\theta) = \sum_{t=1}^T \log(f(y_t|\bv{x_t},\mathcal{I}_{t-1})),
 $$
-where $\theta$, the vector of unknown parameters, is $[\boldsymbol\beta',\zeta,\boldsymbol\alpha']'$, where $\boldsymbol\alpha=[\alpha_1,\dots,\alpha_m]'$. The maximisation of the log likelihood is performed numerically.
+where $\theta$, the vector of unknown parameters, is $[\boldsymbol\beta',\zeta,\boldsymbol\alpha']'$, where $\boldsymbol\alpha=[\alpha_1,\dots,\alpha_m]'$. The maximization of the log likelihood is performed numerically.
 
 Note that one can also use non-Gaussian distributions for $v_t$. (For that, one has to replace the normal distribution in Equation \@ref(eq:densityN).)
 
@@ -191,7 +227,25 @@ $$
 $$
 A finite variance of returns alone does not imply a finite variance of squared returns.
 
-GARCH models can also be estimated by the ML approach.Table \@ref(tab:estimGARCH2X) reports the estimated parameters when fitting a GARCH(1,1) model on the EUR/USD return dataset.
+:::: {.practicebox #practice-volatility-persistence data-latex=""}
+
+**In practice 7.3 — Same unconditional variance, same volatility dynamics?**
+
+**Context.** Two GARCH(1,1) models have the same long-run variance but different persistence.
+
+**Data.** [Download the model parameters](practice/volatility/data/persistence-parameters.csv) and [variance forecast paths](practice/volatility/data/persistence-paths.csv). Both start with conditional variance four and have long-run variance one. The [data notes](practice/volatility/data/SOURCES.txt) translate the intercept into the chapter's parameterization.
+
+**Question.** Does the same unconditional variance imply the same recovery from an episode of high volatility?
+
+**Before running the code.** Predict which model will remain above its long-run variance for longer.
+
+**Explore.** Trace the expected conditional variances and compare the time taken to halve their initial excess. Explain why persistence involves both the ARCH and GARCH coefficients. Future innovations are integrated over, rather than set to zero.
+
+**Starter code.** Use `03-same-variance-different-persistence.R` in the [Chapter 7 starter archive](practice/volatility-starter.zip). Change persistence while keeping the unconditional variance fixed.
+
+::::
+
+GARCH models can also be estimated by the ML approach. Table \@ref(tab:estimGARCH2X) reports the estimated parameters when fitting a GARCH(1,1) model on the EUR/USD return dataset.
 
 Figure \@ref(fig:estimGARCH3X) compares the conditional standard deviations ($\sqrt{h_t}$) resulting from the ARCH(2) and the GARCH(1,1) specifications.
 
@@ -215,13 +269,39 @@ lines(fx$Date,sqrt(estim.garch$h),type="l",col="grey45",lty=2)
 ```
 
 
+:::: {.practicebox #practice-volatility-diagnostics data-latex=""}
+
+**In practice 7.4 — Has the fitted model explained the volatility?**
+
+**Context.** A fitted model produces a plausible variance path. An analyst concludes that its standardized innovations must therefore be independent and Gaussian.
+
+**Data.** [Download EUR/USD returns and fitted ARCH/GARCH variances](practice/volatility/data/fitted-variances.csv), with the [estimated parameters](practice/volatility/data/fit-parameters.csv). The [data notes](practice/volatility/data/SOURCES.txt) describe the common comparison sample and full-sample estimation.
+
+**Question.** Does removing dependence in squared standardized residuals validate the entire conditional distribution?
+
+**Before running the code.** State what you would examine in $u_t/\sqrt{\hat h_t}$ beyond the persistence of its square.
+
+**Explore.** Compare standardized-residual autocorrelations, Gaussian quantile plots and exceedances of $\pm1.96\sqrt{\hat h_t}$. Are these bands for returns or confidence intervals for volatility? Distinguish in-sample diagnostics from out-of-sample calibration.
+
+**Starter code.** Use `04-model-diagnostics.R` in the [Chapter 7 starter archive](practice/volatility-starter.zip). No model fitting is required. Give one remaining concern and a diagnostic that addresses it.
+
+::::
+
 ## ARCH-in-mean
 
-Another extension of the ARCH model is the **ARCH-in-Mean**, or ARCH-M model. That model is close to that specified by Equations \@ref(eq:linearreg), \@ref(eq:uhv) and \@ref(eq:hARCH), but it also allows for a potential effect of $h_t$ on $\mathbb{E}_{t-1}(y_{t})$:
+Another extension of the ARCH model is the **ARCH-in-mean**, or ARCH-M model. That model is close to that specified by Equations \@ref(eq:linearreg), \@ref(eq:uhv) and \@ref(eq:hARCH), but it also allows for a potential effect of $h_t$ on $\mathbb{E}_{t-1}(y_{t})$:
 \begin{eqnarray*}
 y_t &=& c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + {\color{blue}\delta h_t}+ u_t \\
 u_t &=& \sqrt{h_t} v_t \\
 h_t &=& \zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2,
 \end{eqnarray*}
 where $v_t$ is a zero-mean unit-variance i.i.d. sequence independent of past information. The additional conditional-mean term requires separate stability and moment conditions; stability of the AR polynomial alone does not establish covariance stationarity of this nonlinear mean model.
+
+## Chapter summary
+
+- Returns can be serially uncorrelated while their conditional variance is predictable. The ARCH LM test examines dependence in squared innovations.
+- ARCH and GARCH specify a conditional variance using past squared innovations and, for GARCH, past variances. A realized square is a noisy proxy for that variance.
+- Finite unconditional variance and finite fourth moments are distinct requirements. A weak ARMA representation of squares needs the latter.
+- GARCH persistence depends on both ARCH and GARCH coefficients. Equal long-run variances need not imply equal adjustment speeds.
+- Standardized-residual diagnostics examine dependence and distributional fit. Gaussian return prediction bands are not confidence intervals for volatility, and fitted diagnostics do not establish out-of-sample calibration.
 

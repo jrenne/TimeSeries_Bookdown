@@ -6,11 +6,11 @@ Forecasting has always been an important part of the time series field (@DEGOOIJ
 
 Forecasts produced by professional forecasters are available on these web pages:
 
-* [Philly Fed Survey of Professional Forecasters](https://www.philadelphiafed.org/research-and-data/real-time-center/survey-of-professional-forecasters/).
-* [ECB Survey of Professional Forecasters](http://www.ecb.europa.eu/stats/prices/indic/forecast/html/index.en.html).
-* [IMF World Economic Outlook](https://www.imf.org/external/pubs/ft/weo/2016/update/01/).
-* [OECD Global Economic Outlook](http://www.oecd.org/eco/economicoutlook.htm).
-* [European Commission Economic Forecasts](http://ec.europa.eu/economy_finance/eu/forecasts/index_en.htm).
+* [Philly Fed Survey of Professional Forecasters](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters).
+* [ECB Survey of Professional Forecasters](https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html).
+* [IMF World Economic Outlook](https://www.imf.org/en/publications/weo).
+* [OECD Global Economic Outlook](https://www.oecd.org/en/topics/economic-outlook.html).
+* [European Commission Economic Forecasts](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/economic-forecasts_en).
 
 ## Optimal point forecasts {#forecast-optimal}
 
@@ -18,7 +18,7 @@ How to formalize the forecasting problem? Assume the current date is $t$. We wan
 
 The forecaster aims at minimizing (a function of) the forecast error. It is usual to consider the following (quadratic) loss function:
 $$
-\underbrace{\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)}_{\mbox{Mean square error (MSE)}}
+\underbrace{\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)}_{\mbox{Mean squared error (MSE)}}
 $$
 where $y^*_{t+1}$ is the forecast of $y_{t+1}$ (function of $x_t$).
 
@@ -41,7 +41,7 @@ Consider the function $f:$ $\boldsymbol\alpha \rightarrow \mathbb{E}\left( [y_{t
 $$
 f(\boldsymbol\alpha) = \mathbb{E}\left( y_{t+1}^2 - 2 y_{t+1} x_t'\boldsymbol\alpha + \boldsymbol\alpha'x_t x_t'\boldsymbol\alpha \right).
 $$
-We have $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha = \mathbb{E}(-2 y_{t+1} x_t + 2 x_t x_t'\boldsymbol\alpha)$. The function is minimised for $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha =0$.
+We have $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha = \mathbb{E}(-2 y_{t+1} x_t + 2 x_t x_t'\boldsymbol\alpha)$. The function is minimized for $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha =0$.
 :::
 
 Equation \@ref(eq:proj) implies that $\mathbb{E}\left( y_{t+1}x_t \right)=\mathbb{E}\left(x_tx_t' \right)\boldsymbol\alpha$. (Note that $x_t x_t'\boldsymbol\alpha=x_t (x_t'\boldsymbol\alpha)=(\boldsymbol\alpha'x_t) x_t$.)
@@ -61,6 +61,24 @@ $$
 \bv{b} = \left[ \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t\bv{x}_t'}_{\bv{m}_1} \right]^{-1}\left[  \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t y_{t+1}}_{\bv{m}_2} \right].
 $$
 If $\{x_t,y_t\}$ is covariance-stationary and ergodic for the second moments then the sample moments ($\bv{m}_1$ and $\bv{m}_2$) converge in probability to the associated population moments and $\bv{b} \overset{p}{\rightarrow} \boldsymbol\alpha$ (where $\boldsymbol\alpha$ is defined in Equation \@ref(eq:linproj)).
+
+:::: {.practicebox #practice-forecast-optimal data-latex=""}
+
+**In practice 4.1 — What makes a forecast optimal?**
+
+**Context.** Two analysts receive the same distribution of possible future GDP growth but recommend different point forecasts.
+
+**Data.** [Download 5,000 simulated growth scenarios](practice/forecasting/data/growth-scenarios.csv), in annual percent log growth. These represent one hypothetical predictive distribution with recession risk, not a historical series. See the [data notes](practice/forecasting/data/SOURCES.txt).
+
+**Question.** Can both recommendations be optimal if the analysts face different losses?
+
+**Before running the code.** Explain why a left tail could separate the mean, median and most likely outcome.
+
+**Explore.** Compare the mean and median forecasts under squared-error and absolute-error loss. Explain the role of the recession scenarios. Which decision objective would support each recommendation?
+
+**Starter code.** Use `01-optimal-forecast.R` in the [Chapter 4 starter archive](practice/forecasting-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
 
 ## Forecasts in ARMA models {#forecast-arma}
 
@@ -249,14 +267,50 @@ b. Box-Jenkins approach.
 <!-- $$ -->
 <!-- Besides, for $i,j>p$, $\hat\phi_{i,i}$ and $\hat\phi_{j,j}$ are asymptotically independent. -->
 
+:::: {.practicebox #practice-forecast-interval data-latex=""}
+
+**In practice 4.2 — What does this forecast interval tell us?**
+
+**Context.** A report places a narrow confidence interval for average growth next to a forecast of next year's growth.
+
+**Data.** [Download Swiss growth and inflation](practice/forecasting/data/swiss-growth-inflation.csv), 1871–2020, from JST in IdSS. Use `growth`, defined as $100\Delta\log(\text{real GDP})$. The forecast origin is 2010; observations from 2011 onward are held back. See the [data notes](practice/forecasting/data/SOURCES.txt).
+
+**Question.** Do an interval for a constant population mean and a prediction interval for one future observation answer the same question?
+
+**Before running the code.** List the sources of uncertainty in the future observation and identify those included in an interval for the historical mean.
+
+**Explore.** Fit AR(1) through 2010, forecast the next five annual observations and inspect plug-in prediction intervals. Then reveal the realizations. Does one missed 95% interval establish that the procedure is invalid? What parameter uncertainty has been omitted?
+
+**Starter code.** Use `02-forecast-interval.R` in the [Chapter 4 starter archive](practice/forecasting-starter.zip). The separate mean interval uses a supplied Newey–West calculation.
+
+::::
+
 ## Forecast evaluation {#forecast-evaluation}
 
 Once one has fitted a model on a given dataset (of length $T$, say), one computes MSE (mean square errors) to evaluate the performance of the model. But this MSE is the **in-sample** one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary $R^2$ cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.
 
-Therefore, it is important to analyse **out-of-sample** performances of the forecasting model:
+Therefore, it is important to analyze **out-of-sample** performances of the forecasting model:
 
 a. Estimate a model on a sample of reduced size ($1,\dots,T^*$, with $T^*<T$)
 b. Use the remaining available periods ($T^*+1,\dots,T$) to compute **out-of-sample** forecasting errors (and compute their MSE). In an out-of-sample exercise, it is important to make sure that the data used to produce a forecast (as of date $T^*$) were indeed available on date $T^*$.
+
+:::: {.practicebox #practice-forecast-protocol data-latex=""}
+
+**In practice 4.3 — Are these forecasts really out of sample?**
+
+**Context.** Two reports compare the same forecasting models and target years, but estimate their parameters using different date cutoffs.
+
+**Data.** [Download the recorded forecasts](practice/forecasting/data/backtest-records.csv) and the [Swiss input series](practice/forecasting/data/swiss-growth-inflation.csv). Records contain origin, target, horizon, parameter-estimation cutoff, forecast and realization. The [data notes](practice/forecasting/data/SOURCES.txt) define both protocols.
+
+**Question.** Which reported scores describe a forecasting rule that could have been implemented at the stated origin?
+
+**Before running the code.** Identify what must be known before a forecast can legitimately be issued at date $t$.
+
+**Explore.** Audit the two protocols for the historical mean, AR(1), ARMA(2,2) and VAR(1). Compare their errors for common target years, 1971–2020, at horizons one and two. Distinguish future information in parameter estimation from the use of revised data: even the protocol respecting origin cutoffs remains a pseudo-out-of-sample exercise.
+
+**Starter code.** Use `03-out-of-sample.R` in the [Chapter 4 starter archive](practice/forecasting-starter.zip). Complete forecast regeneration is supplied as an optional step.
+
+::::
 
 ### Diebold-Mariano test {#forecast-dm}
 
@@ -266,7 +320,7 @@ How to compare different forecasting approaches? @Diebold_Mariano_1995 have prop
 
 Assume that you want to compare approaches A and B. You have historical data sets and you have implemented both approaches in the past, providing you with two sets of forecasting errors: $\{e^{A}_t\}_{t=1,\dots,T}$ and $\{e^{B}_t\}_{t=1,\dots,T}$.
 
-It may be the case that your forecasts serve a specific purpose and that, for instance, you dislike positive forecasting errors and you care less about negative errors. We assume you are able to formalise this by means of a **loss function $L(e)$**. For instance:
+It may be the case that your forecasts serve a specific purpose and that, for instance, you dislike positive forecasting errors and you care less about negative errors. We assume you are able to formalize this by means of a **loss function $L(e)$**. For instance:
 
 * If you dislike large positive errors, you may set $L(e)=\exp(ae)-ae-1$ with $a>0$ (LINEX loss, provided the required moments exist).
 * If you are concerned about both positive and negative errors (indifferently), you may set $L(e)=e^2$ (standard approach).
@@ -295,7 +349,7 @@ where $\Phi$ is the c.d.f. of the standard normal distribution.
 
 We use a long historical time series of the Swiss GDP growth taken from the @JST_2017 dataset (see Figure \@ref(fig:autocov), and Example \@ref(exm:SwissGrowthAIC)).
 
-We want to forecast this GDP growth. We envision two specifications : an AR(1) specification and an ARMA(2,2) specification, fixed in advance for this illustration. Selecting these models from the full evaluation sample would contaminate the exercise. We are interested in 2-year-ahead forecasts (i.e., $h=2$ since the data are yearly). This is a pseudo-out-of-sample exercise with revised historical data, rather than a real-time evaluation using data vintages available at each forecast origin.
+We want to forecast this GDP growth. We envision two specifications: an AR(1) specification and an ARMA(2,2) specification, fixed in advance for this illustration. Selecting these models from the full evaluation sample would contaminate the exercise. We evaluate 2-year-ahead forecasts ($h=2$) for the 50 target years 1971–2020, using origins 1969–2018, as in the In practice comparison. This is a pseudo-out-of-sample exercise with revised historical data, rather than a real-time evaluation using data vintages available at each forecast origin.
 
 ```{r fcstARMA, warning=FALSE}
 library(IdSS)
@@ -303,12 +357,12 @@ library(forecast)
 data <- subset(JST,iso=="CHE")
 data$real.gdp <- data$rgdpmad * data$pop
 T <- dim(data)[1]
-y <- c(NaN,log(data$real.gdp[2:T]/data$real.gdp[1:(T-1)]))
-first.date <- T-50
+y <- c(NA_real_,100*diff(log(data$real.gdp)))
+first.date <- which(data$year == 1969L) # First origin; first target is 1971.
 e1 <- NULL; e2 <- NULL;h<-2
 for(T.star in first.date:(T-h)){
-  estim.model.1 <- arima(y[1:T.star],order=c(1,0,0),method="ML",optim.control=list(maxit=2000))
-  estim.model.2 <- arima(y[1:T.star],order=c(2,0,2),method="ML",optim.control=list(maxit=2000))
+  estim.model.1 <- arima(y[2:T.star],order=c(1,0,0),method="ML",optim.control=list(maxit=2000))
+  estim.model.2 <- arima(y[2:T.star],order=c(2,0,2),method="ML",optim.control=list(maxit=2000))
   stopifnot(estim.model.1$code == 0L, estim.model.2$code == 0L)
   e1 <- c(e1,y[T.star+h] - predict(estim.model.1,n.ahead=h)$pred[h])
   e2 <- c(e2,y[T.star+h] - predict(estim.model.2,n.ahead=h)$pred[h])
@@ -316,13 +370,13 @@ for(T.star in first.date:(T-h)){
 res.DM <- dm.test(e1,e2,h = h,alternative = "greater")
 res.DM
 ```
-With `alternative = "greater"` The alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is `r round(res.DM$p.value,3)`. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.
+With `alternative = "greater"`, the alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is `r round(res.DM$p.value,3)`. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.
 
-Assume now that we want to compare the AR(1) process to a VAR model (see Definition \@ref(def:SVAR)). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation rate.
+Assume now that we want to compare the AR(1) process to a VAR model (see Definition \@ref(def:SVAR)). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation. Both variables are measured as 100 times annual log differences, in percent.
 
 ```{r fcstVAR, warning=FALSE,message=FALSE}
 library(vars)
-infl <- c(NaN,log(data$cpi[2:T]/data$cpi[1:(T-1)]))
+infl <- c(NA_real_,100*diff(log(data$cpi)))
 y_var <- cbind(y,infl)
 e3 <- NULL
 for(T.star in first.date:(T-h)){
@@ -332,9 +386,35 @@ for(T.star in first.date:(T-h)){
 res.DM <- dm.test(e1,e3,h = h,alternative = "greater")
 res.DM
 ```
-The VAR comparison also involves nested forecasting restrictions, so the conventional DM p-value has the same qualification. The sample MSEs are `r signif(mean(e1^2),4)` (AR), `r signif(mean(e2^2),4)` (ARMA), and `r signif(mean(e3^2),4)` (VAR); these are realized scores on this evaluation sample, not proofs of population dominance.
+The VAR comparison also involves nested forecasting restrictions, so the conventional DM p-value has the same qualification. The sample MSEs are `r signif(mean(e1^2),4)` (AR), `r signif(mean(e2^2),4)` (ARMA), and `r signif(mean(e3^2),4)` (VAR); these are mean squared errors in squared percentage points on the 50 common target years, 1971–2020, not proofs of population dominance.
 :::
 
+
+:::: {.practicebox #practice-forecast-winner data-latex=""}
+
+**In practice 4.4 — Can we declare a winner?**
+
+**Context.** The model with the smallest reported RMSE is presented as the best forecasting method.
+
+**Data.** Use protocol B in the [recorded forecast file](practice/forecasting/data/backtest-records.csv), with common targets from 1971 to 2020. Definitions and units are in the [data notes](practice/forecasting/data/SOURCES.txt).
+
+**Question.** Does a ranking on this evaluation sample establish general predictive superiority?
+
+**Before running the code.** Explain how the horizon, evaluation period and loss function could affect your recommendation.
+
+**Explore.** Compare RMSE and MAE at horizons one and two, overall and in two fixed subperiods. Examine the loss-difference series for AR(1) versus ARMA(2,2). Discuss dependence, sample size and model nesting before interpreting the supplied DM calculation. Does a HAC correction resolve every calibration issue?
+
+**Starter code.** Use `04-forecast-winner.R` in the [Chapter 4 starter archive](practice/forecasting-starter.zip). Normal-reference p-values are labeled illustrative: these fitted models are nested, so ordinary DM calibration is not established here.
+
+::::
+
+## Chapter summary
+
+- An optimal point forecast depends on the loss function: the conditional mean minimizes squared error, while a conditional median minimizes absolute error.
+- ARMA forecasts propagate dynamics and future innovations. Plug-in prediction intervals generally omit parameter-estimation uncertainty.
+- A confidence interval for a population mean differs from a prediction interval for a future observation.
+- Forecast evaluation must respect the information available at each origin and compare common targets. Revised-data backtests remain pseudo-out-of-sample exercises.
+- Loss rankings depend on the horizon and evaluation period. Conventional Diebold–Mariano calibration is not automatic for nested estimated models.
 
 ```{=latex}
 \clearpage

@@ -1,0 +1,5 @@
+"model","state","p_to1","p_to2"
+"Persistent",1,0.88,0.12
+"Persistent",2,0.04,0.96
+"Independent",1,0.25,0.75
+"Independent",2,0.25,0.75

@@ -8,7 +8,7 @@ related: "forecasting"
 
 ## Statement
 
-Let $y_t=\log(GDP_t/GDP_{t-1})$ and suppose
+Let $y_t=\log(GDP_t/GDP_{t-1})$ (growth in decimal log units) and suppose
 $$
 y_t=\mu+\varepsilon_t+0.5\varepsilon_{t-1}+0.2\varepsilon_{t-2},
 \qquad

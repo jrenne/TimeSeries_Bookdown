@@ -1,6 +1,6 @@
 ---
 id: ex-exam2025-armax-effects-and-forecasts
-title: "Effects and forecasts in an ARMAX model"
+title: "Effects and forecasts in an ARMA-X model"
 difficulty: "Exam"
 type: "True/false"
 related: "ARMAXDynamic"

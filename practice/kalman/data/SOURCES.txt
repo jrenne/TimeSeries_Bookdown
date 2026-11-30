@@ -1,0 +1,96 @@
+Data supplied with In practice — Chapter 9
+
+General conventions
+A state transition occurs before the first measurement. a0/P0 describe alpha[0],
+not the predicted state at observation 1. For time-varying regression the loading
+at t is the observed exogenous x[t]. Scalar noise symbols q/r denote VARIANCES,
+not standard deviations. Filtered uses measurements through t; smoothed uses the
+whole supplied sample. Parameters/settings are fixed, so state uncertainty does
+not include parameter-estimation or model-specification uncertainty.
+The included base-R helper covers one measurement and constant transition/noise
+matrices, with possibly time-varying loadings. It uses a Joseph covariance update
+and a backward RTS smoother with nonsingular predicted state covariances in these
+examples. It does not claim to handle general diffuse or degenerate state models.
+
+update-scenarios.csv
+Six independent hypothetical scalar updates, arbitrary signal units. Columns
+specify the predicted mean a and variance V of alpha[t] before observing y[t],
+measurement variance r, and observed value y. V is already the POST-TRANSITION
+prediction variance; do not add q again. The unit measurement loading is one.
+Gaussian independent measurement noise and known variances are maintained.
+Compare measurement weights separately from the absolute size of a mean revision.
+
+missing-parameters.csv / missing-observations.csv / missing-estimates.csv
+Two 100-observation Gaussian signal-plus-noise models: phi=.9 (stationary AR)
+or phi=1 (random walk), state variance q=.08 and measurement variance r=.5.
+Both begin with alpha[0]~N(0,.08/(1-.9^2)), an exact stationary prior for the AR
+and a proper finite initial prior for the nonstationary random walk. The paired
+paths share the initial state, state innovations and measurement disturbances
+(seed 9902) to isolate different propagation. They are not independent replications.
+Observations 41-60 are missing in BOTH models by a fixed, state-independent design.
+All time indices and units are illustrative. The latent truth is instructor-only.
+The default comparison skips updates for NA and still propagates the state.
+The deliberately incorrect comparison instead inserts zero-valued measurements
+with the same r, falsely treating invented observations as information.
+Saved rows record predicted/filtered/smoothed means and variances, plus the false
+zero-filled filter. Estimates are reproducible in base R from the first two files.
+Smoothing uses measurements after the gap and is not available at each historical
+date. Conditional variance comparisons do not guarantee smaller realized errors
+at every individual observation.
+
+us-real-gdp.csv / gdp-settings.csv / gdp-estimates.csv
+314 quarterly observations, 1947 Q1-2025 Q2, exported without a new extraction from
+QuarterlyUS$GDPC1 in IdSS 0.3.0. Original source: BEA Real Gross Domestic Product,
+GDPC1 via FRED, a public-domain U.S. government series. real_gdp preserves the
+archived seasonally adjusted annual-rate real level; only dimensionless level
+ratios enter the exercise. date is a quarter label, not a release timestamp.
+https://fred.stlouisfed.org/series/GDPC1
+The archived historical data have been revised; this is not a real-time vintage
+panel. log_index=100*log(real_gdp/first_real_gdp); the first index value is zero.
+
+The model measures y[t]=mu[t]+epsilon[t], with transition
+(mu[t],b[t])' = ((1,1),(0,1))*(mu[t-1],b[t-1])' + (0,zeta[t])'.
+The previous slope moves the level; the new slope shock affects subsequent levels.
+Q=diag(0,q_slope), not a covariance matrix for simultaneous level/slope shocks.
+Both settings use measurement variance r=1. Flexible slope q=.01; smooth slope
+q=.0001. These are sensitivity settings, not likelihood estimates or validated
+calibrations. The prior at the first GDP/index date is a0=(0,.7) and
+P0=diag(4,.25). Condition on the first observation used as index base; apply the
+first transition/filter update to the SECOND GDP observation. There are 313
+estimated dates per setting, hence 626 rows in gdp-estimates.csv.
+The saved decomposition includes full-sample smoothed levels and slopes, filtered
+counterparts, smoothed level variance and observed-minus-smoothed-level deviation.
+Log-index differences are in approximate percentage points; slopes are log-index
+points per quarter, not annual growth rates. All plotted trends are retrospective.
+Fixed comparison dates: 2009 Q1, 2020 Q2 and the final quarter 2025 Q2. No date or
+parameter setting is selected by an optimized fit or forecast score.
+The statistical residual is measurement noise in this model, not an independently
+specified persistent cycle. Neither a smooth trend nor its residual automatically
+identifies potential output or an economic output gap.
+
+beta-parameters.csv / beta-observations.csv / beta-estimates.csv
+160 observations with y[t]=beta[t]*x[t]+epsilon[t], beta[t]=beta[t-1]+eta[t].
+Known q=.04^2=.0016, r=.5^2=.25 and beta[0]~N(1,.1). Seed 9904.
+x is drawn independently of all state/measurement disturbances, then fixed design
+values are inserted: x[21:25]=(0,.1,-.1,2,-2), x[41:50]=x[121:130]=0. This is a
+conditional-on-exogenous-regressors simulation, not an empirical asset-pricing test.
+x/y have common arbitrary return units, so beta is a dimensionless slope, not a
+correlation. true beta is instructor-only. Saved gain and variance columns use the
+loading x at the SAME measurement date. During x=0, the measurement supplies no
+information about beta, while transition variance q still increases uncertainty
+relative to the previous filtered date. Smoothing is retrospective.
+
+beta-update-cases.csv
+Five separate one-step hypothetical cases, not consecutive filter observations.
+Every case holds predicted beta=1, predicted variance=.2, measurement variance=.25
+and innovation=.5 fixed, varying only x=0,+/-.1,+/-2. An implied observation is
+x*predicted_beta+innovation. Gain=V*x/(x^2*V+r); posterior precision=1/V+x^2/r.
+Positive/negative x of the same magnitude therefore give the same precision and
+opposite gains. They do not imply opposite information quality. Comparisons in a
+running filter need to account for differing predicted variances across dates.
+
+All inputs and saved estimates are included. Default activities require base R
+only. The preparation/validation record additionally checks IdSS routines from
+the course environment. No packages are installed automatically. Prepared on
+30 November 2026; this is not a new retrieval date for GDP. Private generators,
+latent-truth CSVs and instructor analyses are excluded from the student archive.

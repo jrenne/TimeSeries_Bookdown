@@ -1,0 +1,53 @@
+Data supplied with In practice -- Chapter 4
+
+growth-scenarios.csv
+5000 Monte Carlo draws from one hypothetical predictive distribution for annual
+GDP log growth, expressed in percent. These are NOT chronological observations
+or measured GDP forecasts. scenario is an index, not a date.
+The reproducible simulation uses seed 4401. Its construction is released with
+the later instructor analysis. The left tail represents recession scenarios.
+
+swiss-growth-inflation.csv
+150 annual observations, 1871-2020; year, growth and inflation.
+Source: JST in the checked IdSS 0.3.0 archive, Jorda-Schularick-Taylor
+Macrohistory Database release 6. https://www.macrohistory.net/database/
+Select iso == CHE and sort by year. Aggregate real GDP = rgdpmad * pop
+(real GDP per capita times population). growth = 100 * diff(log(real GDP)).
+inflation = 100 * diff(log(cpi)). Both are annual percentage log changes.
+The GDP construction is the same as in the previous chapters; neither series
+is annualized from a shorter frequency. No additional smoothing is applied.
+These revised historical data are not a release-vintage panel.
+
+backtest-records.csv
+800 recorded forecasts: two protocols, four models, two horizons and 50 common
+target years (1971-2020). Models are fixed in advance for this illustration:
+historical mean, AR(1), ARMA(2,2), and VAR(1) for growth and inflation.
+ARMA models use Gaussian ML with a fitted mean; VAR uses equation-by-equation
+OLS with intercepts. Failed convergence stops record generation, rather than
+silently deleting a model's difficult target years. fit_notes records warnings.
+protocol A: parameters are estimated on the complete 1871-2020 saved file.
+protocol B: parameters are re-estimated through each forecast origin only,
+using an expanding window beginning in 1871.
+In A, ARMA states are filtered on the observed prefix using fixed full-sample
+coefficients; future observations are not passed to that prefix state filter.
+In both protocols VAR recursions begin from observations at the origin.
+origin_year: final observed year used to initialize/condition the forecast.
+target_year = origin_year + horizon; horizons are one and two YEARS.
+parameter_end_year: latest observation used to estimate the point-forecast
+parameters. This is a separate date from origin_year.
+actual: realized target-year growth in the saved revised data.
+forecast: predicted target-year growth, not cumulative growth over the horizon.
+error = actual - forecast. Values are annual percentage log points.
+All comparisons use the same target years for every model, protocol and horizon.
+The record table can be regenerated with make_backtest() in the supplied helper.
+
+The interval activity uses only growth observations through 2010 to fit AR(1),
+then forecasts 2011-2015. Its prediction intervals are Gaussian plug-in intervals
+conditional on estimated parameters. Its separate NW confidence interval is for
+a constant unconditional population mean, with illustrative truncation lag 4.
+The DM illustration uses protocol B squared losses at horizon two. AR(1) is
+nested in ARMA(2,2); displayed normal-reference p-values are NOT established
+as calibrated model-selection tests. HAC does not remove this nesting issue.
+
+Files are saved with the chapter; no prior lab or starter folder is needed.
+Prepared on 30 November 2026, not a new retrieval of real-time data vintages.

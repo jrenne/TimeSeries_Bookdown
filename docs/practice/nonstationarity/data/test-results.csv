@@ -1,0 +1,37 @@
+"series","test","deterministic","null","tuning_kind","tuning","usable_observations","statistic","critical_5pct","rejection_tail","decision_5pct","ADF_residual_acf1"
+"inflation","ADF","constant","Unit root","Lagged differences",0,223,-3.50078327417468,-2.88,"Left","Reject H0",-0.225872915977243
+"inflation","PP","constant","Unit root","HAC truncation",0,223,-2.67195979220236,-2.87454613806833,"Left","Do not reject H0",
+"inflation","KPSS","constant","Level stationarity","HAC truncation",0,224,5.19841131465088,0.463,"Right","Reject H0",
+"inflation","ADF","constant","Unit root","Lagged differences",4,219,-2.17294420662688,-2.88,"Left","Do not reject H0",0.000709777764350849
+"inflation","PP","constant","Unit root","HAC truncation",4,223,-2.99380049878686,-2.87454613806833,"Left","Reject H0",
+"inflation","KPSS","constant","Level stationarity","HAC truncation",4,224,1.18524637790944,0.463,"Right","Reject H0",
+"inflation","ADF","constant","Unit root","Lagged differences",8,215,-1.96059485207436,-2.88,"Left","Do not reject H0",-0.00129144210928447
+"inflation","PP","constant","Unit root","HAC truncation",8,223,-3.15820888798536,-2.87454613806833,"Left","Reject H0",
+"inflation","KPSS","constant","Level stationarity","HAC truncation",8,224,0.706184194319535,0.463,"Right","Reject H0",
+"inflation","ADF","trend","Unit root","Lagged differences",0,223,-3.9434501646619,-3.43,"Left","Reject H0",-0.220303538341791
+"inflation","PP","trend","Unit root","HAC truncation",0,223,-3.17809637423258,-3.43107065092803,"Left","Do not reject H0",
+"inflation","KPSS","trend","Trend stationarity","HAC truncation",0,224,2.20110018647787,0.146,"Right","Reject H0",
+"inflation","ADF","trend","Unit root","Lagged differences",4,219,-2.67556855635286,-3.43,"Left","Do not reject H0",-0.000590010609511653
+"inflation","PP","trend","Unit root","HAC truncation",4,223,-3.48490748236399,-3.43107065092803,"Left","Reject H0",
+"inflation","KPSS","trend","Trend stationarity","HAC truncation",4,224,0.511395229723228,0.146,"Right","Reject H0",
+"inflation","ADF","trend","Unit root","Lagged differences",8,215,-2.60658888525119,-3.43,"Left","Do not reject H0",-0.00215753444068824
+"inflation","PP","trend","Unit root","HAC truncation",8,223,-3.64328662101202,-3.43107065092803,"Left","Reject H0",
+"inflation","KPSS","trend","Trend stationarity","HAC truncation",8,224,0.308833914742002,0.146,"Right","Reject H0",
+"rate","ADF","constant","Unit root","Lagged differences",0,223,-2.28295362052917,-2.88,"Left","Do not reject H0",-0.0793545040351665
+"rate","PP","constant","Unit root","HAC truncation",0,223,-2.07429630885507,-2.87454613806833,"Left","Do not reject H0",
+"rate","KPSS","constant","Level stationarity","HAC truncation",0,224,5.88856881443509,0.463,"Right","Reject H0",
+"rate","ADF","constant","Unit root","Lagged differences",4,219,-2.02129516935593,-2.88,"Left","Do not reject H0",0.0190496443517356
+"rate","PP","constant","Unit root","HAC truncation",4,223,-2.2164892771346,-2.87454613806833,"Left","Do not reject H0",
+"rate","KPSS","constant","Level stationarity","HAC truncation",4,224,1.28461608315604,0.463,"Right","Reject H0",
+"rate","ADF","constant","Unit root","Lagged differences",8,215,-1.94049790175043,-2.88,"Left","Do not reject H0",0.00805971468002721
+"rate","PP","constant","Unit root","HAC truncation",8,223,-2.35405122122288,-2.87454613806833,"Left","Do not reject H0",
+"rate","KPSS","constant","Level stationarity","HAC truncation",8,224,0.772567225213251,0.463,"Right","Reject H0",
+"rate","ADF","trend","Unit root","Lagged differences",0,223,-2.7145506688271,-3.43,"Left","Do not reject H0",-0.0780590075199846
+"rate","PP","trend","Unit root","HAC truncation",0,223,-2.52125650250517,-3.43107065092803,"Left","Do not reject H0",
+"rate","KPSS","trend","Trend stationarity","HAC truncation",0,224,3.1798441394878,0.146,"Right","Reject H0",
+"rate","ADF","trend","Unit root","Lagged differences",4,219,-2.4577600306149,-3.43,"Left","Do not reject H0",0.0178563283537622
+"rate","PP","trend","Unit root","HAC truncation",4,223,-2.65531444760962,-3.43107065092803,"Left","Do not reject H0",
+"rate","KPSS","trend","Trend stationarity","HAC truncation",4,224,0.701586250004077,0.146,"Right","Reject H0",
+"rate","ADF","trend","Unit root","Lagged differences",8,215,-2.60473146931934,-3.43,"Left","Do not reject H0",0.00704750049895732
+"rate","PP","trend","Unit root","HAC truncation",8,223,-2.77749931489506,-3.43107065092803,"Left","Do not reject H0",
+"rate","KPSS","trend","Trend stationarity","HAC truncation",8,224,0.426511370765899,0.146,"Right","Reject H0",

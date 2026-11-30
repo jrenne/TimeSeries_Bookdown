@@ -141,6 +141,24 @@ knitr::kable(data.frame(Date=1:2,Predicted=one.kf$predicted[,1],
   caption="Two observations: prediction, filtering and full-sample smoothing.")
 ```
 
+:::: {.practicebox #practice-kalman-weight data-latex=""}
+
+**In practice 9.1 — How much should this new observation change our estimate?**
+
+**Context.** A new measurement differs substantially from the predicted signal. An analyst proposes giving it more weight because it is surprising.
+
+**Data.** [Download scalar update scenarios](practice/kalman/data/update-scenarios.csv), with predicted means, predicted variances and measurement variances. The [data notes](practice/kalman/data/SOURCES.txt) distinguish prediction from measurement timing.
+
+**Question.** Does a larger surprise necessarily deserve a larger Kalman gain or imply a different posterior variance?
+
+**Before running the code.** Rank the measurement weights when the prediction or the measurement becomes less precise.
+
+**Explore.** Compare mean revisions and posterior variances across scenarios. Hold the predicted variance and measurement noise fixed while changing the observed value. Explain which parts of the Gaussian update depend on that value and which do not.
+
+**Starter code.** Use `01-weight-of-new-information.R` in the [Chapter 9 starter archive](practice/kalman-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
+
 ## Missing observations and information arrivals {#kf-missing}
 
 Let $M_t$ select the components observed at $t$. Apply the same update to
@@ -200,6 +218,24 @@ legend("topright",c("Smoothed","Filtered"),lty=c(1,2),col=c("black","grey40"),
 ```
 
 During a run without measurements the covariance need not increase without bound: in this stable AR(1) it approaches its unconditional variance. In a random-walk signal it grows with the gap length. This distinction follows from the transition equation, rather than from a universal property of missing data.
+
+:::: {.practicebox #practice-kalman-missing data-latex=""}
+
+**In practice 9.2 — No observations, no change?**
+
+**Context.** An indicator is unavailable for twenty observations. A report assumes that no new data means no change in either the state estimate or its uncertainty.
+
+**Data.** [Download two simulated measurement series](practice/kalman/data/missing-observations.csv), their [known parameters](practice/kalman/data/missing-parameters.csv) and [saved estimates](practice/kalman/data/missing-estimates.csv). The [data notes](practice/kalman/data/SOURCES.txt) specify the fixed missing block and initialization.
+
+**Question.** How do the estimate and its uncertainty evolve without measurements in a stationary AR(1) signal versus a random walk?
+
+**Before running the code.** Predict the mean and variance dynamics during the gap, keeping state prediction distinct from measurement updating.
+
+**Explore.** Compare the two models and the deliberately incorrect zero-filled calculation. Why does uncertainty remain bounded in one model and accumulate in the other? What false information does a zero replacement introduce?
+
+**Starter code.** Use `02-no-observations.R` in the [Chapter 9 starter archive](practice/kalman-starter.zip). Missing values skip measurement updates, not the state transition.
+
+::::
 
 ## Backward smoothing and state uncertainty {#kf-smoothing}
 
@@ -321,6 +357,24 @@ legend("bottomleft",c("q(b) = 0.01","q(b) = 0.0001"),lty=2:3,
 A smooth statistical component is not automatically **potential GDP**, and its residual is not automatically an economically identified output gap. In this model the residual is the measurement disturbance, not an independently specified persistent business-cycle state. A persistent cycle needs its own dynamics and identification restrictions.
 
 Filtering uses observations through $t$, while smoothing uses the whole sample. Even filtered estimates cease to be real-time estimates if their parameters, transformations or revised data use future information. Here the hyperparameters are fixed, but the supplied GDP vintage is revised; this remains a historical illustration.
+
+:::: {.practicebox #practice-kalman-potential data-latex=""}
+
+**In practice 9.3 — Have we estimated potential GDP?**
+
+**Context.** A smooth component extracted from real GDP is labeled potential output, and its residual is interpreted as an economic output gap.
+
+**Data.** [Download the US real-GDP snapshot](practice/kalman/data/us-real-gdp.csv), [two variance settings](practice/kalman/data/gdp-settings.csv) and [saved decompositions](practice/kalman/data/gdp-estimates.csv). Sources, units and initialization are in the [data notes](practice/kalman/data/SOURCES.txt).
+
+**Question.** Which features of the economic diagnosis are identified by the data, and which depend on the model and smoothing choices?
+
+**Before running the code.** Predict how reducing slope-innovation variance relative to measurement variance will change the trend.
+
+**Explore.** Compare both trends and residuals, including 2009 Q1 and 2020 Q2. Explain why a smooth statistical trend alone does not identify potential GDP. What additional economic restrictions or evidence would support that interpretation?
+
+**Starter code.** Use `03-statistical-trend-or-potential.R` in the [Chapter 9 starter archive](practice/kalman-starter.zip). The settings are sensitivity choices, not estimated or validated parameters; the GDP vintage and smoothing are retrospective.
+
+::::
 
 ### Forecasts from a genuine sample cutoff
 
@@ -455,6 +509,24 @@ plot(1:beta.n,sqrt(beta.fit$filt_cov[1,1,]),type="l",xlab="Time",
   ylab="Filtered beta sd",main="(c) State uncertainty")
 ```
 
+:::: {.practicebox #practice-kalman-beta data-latex=""}
+
+**In practice 9.4 — When does an observation teach us about beta?**
+
+**Context.** A time-varying regression updates its latent slope whenever a new dependent-variable observation arrives. The regressor sometimes equals zero or takes a large negative value.
+
+**Data.** [Download the simulated regression](practice/kalman/data/beta-observations.csv), [known parameters](practice/kalman/data/beta-parameters.csv), [saved estimates](practice/kalman/data/beta-estimates.csv) and [controlled update cases](practice/kalman/data/beta-update-cases.csv). See the [data notes](practice/kalman/data/SOURCES.txt) for the exogenous regressor design.
+
+**Question.** Does every new observation supply information about the slope? Can a negative gain be correct?
+
+**Before running the code.** Compare zero, small, large positive and large negative regressors, holding predicted uncertainty and the innovation fixed.
+
+**Explore.** Compare gains, coefficient revisions and posterior variances. Explain why opposite regressor signs can give the same precision but opposite revisions. During a zero-regressor block, distinguish an uninformative measurement from accumulating state uncertainty.
+
+**Starter code.** Use `04-learning-about-beta.R` in the [Chapter 9 starter archive](practice/kalman-starter.zip). Exogeneity holds by construction here; an observed empirical regressor does not automatically satisfy it.
+
+::::
+
 ## Economic identification and extensions {#kf-extensions}
 
 **Unemployment and the NAIRU.** A statistical unemployment trend alone does not identify the non-accelerating inflation rate of unemployment. One can add economic restrictions through an expectations-augmented Phillips relation. For example, let $u_t=n_t+g_t$, where $n_t$ is a slowly moving component and $g_t$ is a stationary unemployment gap. Specify
@@ -474,7 +546,11 @@ The inflation equation assumes adaptive expectations and omits supply controls f
 
 ## Chapter summary
 
-The transition equation predicts a latent continuous state. The measurement innovation updates that prediction, with a gain determined by covariance and measurement quality. Missing coordinates are omitted from the update, while state uncertainty propagates through the transition. Backward smoothing uses later observations and reduces conditional covariance under the Gaussian model. The same innovations produce the observed-data likelihood and forecasts, provided initialization, noise timing and covariance conventions are aligned. Economic interpretations of trends, gaps and changing coefficients require assumptions beyond the algorithm.
+- The transition equation predicts a latent continuous state; the measurement innovation updates it. The gain depends on covariance and measurement quality.
+- Missing coordinates are omitted from the measurement update, while the transition continues to propagate the state and its uncertainty.
+- Backward smoothing uses later observations and reduces conditional covariance under the fixed-parameter Gaussian model. State intervals differ from parameter confidence intervals.
+- The same innovations yield the observed-data likelihood and forecasts, with consistent initialization, disturbance timing and covariance conventions.
+- Statistical trends, gaps and changing coefficients require additional economic restrictions for structural interpretation. The filtering algorithm alone does not identify potential output or a NAIRU.
 
 ```{=latex}
 \clearpage

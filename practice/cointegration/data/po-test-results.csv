@@ -1,0 +1,7 @@
+"dataset","dependent","regressor","deterministic","test","null","bandwidth_rule","truncation_lag","statistic","critical_5pct","rejection_tail","p_value_display","p_value_note","decision_5pct","warning"
+"A","y","x","Intercept; no trend","Phillips-Ouliaris Z-alpha","No cointegration","short",3,-165.64124524471,-20.49,"Left","< 0.01","Below lower tabulation bound","Reject H0","p-value smaller than printed p-value"
+"A","y","x","Intercept; no trend","Phillips-Ouliaris Z-alpha","No cointegration","long",10,-162.309526339261,-20.49,"Left","< 0.01","Below lower tabulation bound","Reject H0","p-value smaller than printed p-value"
+"B","y","x","Intercept; no trend","Phillips-Ouliaris Z-alpha","No cointegration","short",3,-11.9741563628021,-20.49,"Left","> 0.15","Above upper tabulation bound","Do not reject H0","p-value greater than printed p-value"
+"B","y","x","Intercept; no trend","Phillips-Ouliaris Z-alpha","No cointegration","long",10,-12.1610622720028,-20.49,"Left","> 0.15","Above upper tabulation bound","Do not reject H0","p-value greater than printed p-value"
+"US","y","x","Intercept; no trend","Phillips-Ouliaris Z-alpha","No cointegration","short",2,-29.4835390926643,-20.49,"Left","< 0.01","Below lower tabulation bound","Reject H0","p-value smaller than printed p-value"
+"US","y","x","Intercept; no trend","Phillips-Ouliaris Z-alpha","No cointegration","long",7,-35.140457202168,-20.49,"Left","< 0.01","Below lower tabulation bound","Reject H0","p-value smaller than printed p-value"

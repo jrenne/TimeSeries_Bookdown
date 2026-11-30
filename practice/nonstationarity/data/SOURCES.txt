@@ -1,0 +1,74 @@
+Data supplied with In practice -- Chapter 5
+
+trend-paths.csv
+240 observations of synthetic trending series A/B. time is an index, not a date;
+units are arbitrary. Generated with seed 5501 and Gaussian innovations.
+The mechanisms and their one-innovation responses are released with the later
+analysis. Detrending removes an estimated intercept and linear trend; first
+differences use adjacent observations. A zero sample residual mean is a fitted
+regression property, not evidence of stationarity.
+
+independent-walks.csv / spurious-simulations.csv
+The displayed pair is the first T=320 replication of the Monte Carlo below:
+320 observations of independent driftless Gaussian random walks, seed 5512.
+It is not selected by its slope, p-value or fit. The walks start at zero. The initial zero is not a recorded
+observation. x and y have independent unit-variance innovations.
+The Monte Carlo file contains 1000 independent replications at each of T=80/320,
+seed 5512. Each smaller sample is a prefix of the corresponding larger sample.
+Within a replication the two walks remain independent; the two sample lengths
+are paired, not independent replications of one another.
+Level regressions use T observations and an intercept. Difference regressions
+use T-1 observations. Conventional p-values in levels are intentionally invalid
+stationary-OLS reference values in this I(1) setting. Difference-regression
+inference is appropriate for the known independent Gaussian increments here.
+
+rw-coefficient-simulations.csv / rw-first-path.csv
+1000 Gaussian driftless random-walk replications at T=80/320, initialized at
+y0=0, seed 5503. The coefficient file fits y_t = c + phi*y_(t-1) + error,
+with intercept, using T regression observations and the initial value.
+All true phi values equal one. se_phi is the conventional OLS standard error;
+df_statistic = (phi_hat-1)/se_phi. invalid_student_left_p applies an ordinary
+left-tailed Student reference, which is NOT calibrated under the unit-root null.
+It is supplied to illustrate the error, not to recommend a unit-root test.
+rw-first-path.csv contains time 0-80 from the first replication, with no
+selection based on the estimated coefficient. A fitted forecast includes its
+estimated intercept; the known driftless-random-walk forecast is its last value.
+
+us-inflation-rate.csv
+224 quarterly observations, 1959 Q2-2015 Q1, exported from US3var in the checked
+IdSS 0.3.0 archive. No new data retrieval, smoothing or adjustment is applied.
+inflation = 400 * diff(log(GDPDEF)), annualized quarterly log inflation, percent.
+Original source: BEA GDP deflator via FRED.
+rate = FEDFUNDS observation in the first month of the quarter (Jan/Apr/Jul/Oct),
+percent per annum; NOT a quarterly mean. Source: Board of Governors via FRED.
+https://fred.stlouisfed.org/series/GDPDEF
+https://fred.stlouisfed.org/series/FEDFUNDS
+date labels the first day of quarter. This is a saved historical extract,
+not a real-time data-vintage panel.
+
+test-results.csv
+36 saved test results from urca 1.3-4: two series, two deterministic
+specifications, three tuning values (0/4/8), and ADF/PP/KPSS.
+ADF: ur.df, drift or trend, fixed lag count; reported tau2 or tau3 statistic.
+PP: ur.pp, Z-tau, constant or trend, use.lag equal to the listed tuning.
+KPSS: ur.kpss, mu or tau, use.lag equal to the listed tuning.
+ADF/PP H0: unit root, left-tail rejection. KPSS H0: level or trend
+stationarity, right-tail rejection. Constant and constant-plus-trend
+specifications have different maintained models and critical values.
+critical_5pct contains the matching approximate/tabulated critical value.
+No exact p-value is inferred from tabulation bounds. decision_5pct is only
+'Reject H0' or 'Do not reject H0', not 'accept H0' or an integration-order label.
+usable_observations records the residual sample after each routine's trimming.
+ADF_residual_acf1 is a descriptive residual diagnostic; it is not recorded for
+PP/KPSS. ADF tuning counts lagged differences, while PP/KPSS tuning is Bartlett
+HAC truncation. A zero truncation does not correct serial dependence.
+The complete original series is passed to every routine. ADF's effective
+sample changes with its lag count; comparisons do not fix that sample.
+https://search.r-project.org/CRAN/refmans/urca/html/ur.df.html
+https://search.r-project.org/CRAN/refmans/urca/html/ur.pp.html
+https://search.r-project.org/CRAN/refmans/urca/html/ur.kpss.html
+
+Saved CSVs require no previous lab or starter folder. First three activities
+and reading the fourth activity's saved results need base R only. Recomputing
+the formal tests requires urca, already recorded in the full course environment.
+Prepared on 30 November 2026; this is not a new retrieval date for FRED data.

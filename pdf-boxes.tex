@@ -14,7 +14,8 @@
   linewidth=.6pt,roundcorner=0pt,
   nobreak=false
 }
-\newmdenv[style=textbookbox,backgroundcolor=PracticeFill,
+% Allow continuation pages; reserve only the heading and opening lines.
+\newmdenv[style=textbookbox,needspace=5\baselineskip,backgroundcolor=PracticeFill,
   linecolor=PracticeRule,linewidth=2pt,
   topline=false,bottomline=false,rightline=false]{practicebox}
 \newmdenv[style=textbookbox,backgroundcolor=white,

@@ -53,7 +53,7 @@ X_{i} & = & \sum_{j}\hat{X}_{i,j}=\sum_{j}p_{ij}F_{j}.
 
 Consider the share of variance that is explained---through the $n$ variables ($X_{1},\ldots,X_{n}$)---by the first factor $F_{1}$:
 \begin{eqnarray*}
-\frac{\sum_{i}\hat{X}'_{i,1}\hat{X}_{i,1}}{\sum_{i}X_{i}'X_{i}} & = & \frac{\sum_{i}p_{i1}F'_{1}F_{1}p_{i1}}{tr(X'X)} = \frac{\sum_{i}p_{i1}^{2}\lambda_{1}}{tr(X'X)} = \frac{\lambda_{1}}{\sum_{i}\lambda_{i}}.
+\frac{\sum_{i}\hat{X}'_{i,1}\hat{X}_{i,1}}{\sum_{i}X_{i}'X_{i}} & = & \frac{\sum_{i}p_{i1}F'_{1}F_{1}p_{i1}}{\operatorname{tr}(X'X)} = \frac{\sum_{i}p_{i1}^{2}\lambda_{1}}{\operatorname{tr}(X'X)} = \frac{\lambda_{1}}{\sum_{i}\lambda_{i}}.
 \end{eqnarray*}
 
 Intuitively, if the first eigenvalue is large, it means that the first factor captures a large share of the fluctuations of the $n$ $X_{i}$'s.
@@ -128,7 +128,7 @@ $$
 :::
 
 :::{.definition #MoorPenrose name="Moore-Penrose inverse"}
-If $M \in \mathbb{R}^{m \times n}$, then its Moore-Penrose pseudo inverse (exists and) is the unique matrix $M^*  \in \mathbb{R}^{n \times m}$ that satisfies:
+If $M \in \mathbb{R}^{m \times n}$, then its Moore-Penrose pseudoinverse (exists and) is the unique matrix $M^*  \in \mathbb{R}^{n \times m}$ that satisfies:
 
 i. $M M^* M = M$
 ii. $M^* M M^* = M^*$
@@ -139,8 +139,8 @@ iv. $(M^* M)'=M^* M$.
 :::{.proposition #MoorPenroseProperties name="Properties of the Moore-Penrose inverse"}
 
 * If $M$ is invertible then $M^* = M^{-1}$.
-* The pseudo-inverse of a zero matrix is its transpose.
-* The pseudo-inverse of the pseudo-inverse is the original matrix.
+* The pseudoinverse of a zero matrix is its transpose.
+* The pseudoinverse of the pseudoinverse is the original matrix.
 :::
 
 :::{.definition #idempotent name="Idempotent matrix"}
@@ -156,7 +156,7 @@ The eigenvalues of an idempotent matrix are either 1 or 0.
 If $\lambda$ is an eigenvalue of an idempotent matrix $M$ then $\exists x \ne 0$ s.t. $Mx=\lambda x$. Hence $M^2x=\lambda M x \Rightarrow (1-\lambda)Mx=0$. Either all element of  $Mx$ are zero, in which case $\lambda=0$ or at least one element of $Mx$ is nonzero, in which case $\lambda=1$.
 :::
 
-:::{.proposition #chi2idempotent name="Idempotent matrix and chi-square distribution"}
+:::{.proposition #chi2idempotent name="Rank of a symmetric idempotent matrix"}
 The rank of a symmetric idempotent matrix is equal to its trace.
 :::
 :::{.proof}
@@ -165,7 +165,7 @@ The result follows from Proposition \@ref(prp:rootsidempotent), combined with th
 
 
 :::{.proposition #constrainedLS name="Constrained least squares"}
-Assume $X$ has full column rank and $R$ has full row rank. For compatible restrictions, the solution of the following optimisation problem:
+Assume $X$ has full column rank and $R$ has full row rank. For compatible restrictions, the solution of the following optimization problem:
 \begin{eqnarray*}
 \underset{\boldsymbol\beta}{\min} && || \bv{y} - \bv{X}\boldsymbol\beta ||^2 \\
 && \mbox{subject to } \bv{R}\boldsymbol\beta = \bv{q}
@@ -347,7 +347,7 @@ X' \Sigma^{-1}X \sim \chi^2(n).
 $$
 :::
 :::{.proof}
-Because $\Sigma$ is a symmetrical definite positive matrix, it admits the spectral decomposition $PDP'$ where $P$ is an orthogonal matrix (i.e. $PP'=Id$) and D is a diagonal matrix with strictly positive entries. Denoting by $\sqrt{D^{-1}}$ the diagonal matrix whose diagonal entries are the inverse square roots of those of $D$, it is easily checked that the covariance matrix of $Y:=\sqrt{D^{-1}}P'X$ is $Id$. Therefore $Y$ is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of $Y$ are then also independent. Hence $Y'Y=\sum_i Y_i^2 \sim \chi^2(n)$.
+Because $\Sigma$ is a symmetric positive-definite matrix, it admits the spectral decomposition $PDP'$ where $P$ is an orthogonal matrix (i.e. $PP'=I$) and $D$ is a diagonal matrix with strictly positive entries. Denoting by $\sqrt{D^{-1}}$ the diagonal matrix whose diagonal entries are the inverse square roots of those of $D$, it is easily checked that the covariance matrix of $Y:=\sqrt{D^{-1}}P'X$ is $I$. Therefore $Y$ is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of $Y$ are then also independent. Hence $Y'Y=\sum_i Y_i^2 \sim \chi^2(n)$.
 
 It remains to note that $Y'Y=X'PD^{-1}P'X=X'\operatorname{Var}(X)^{-1}X$ to conclude.
 :::
@@ -372,7 +372,7 @@ $$
 $$
 It is denoted as: $x_n \overset{L^r}{\rightarrow} x$.
 
-For $r=2$, this convergence is called **mean square convergence**.
+For $r=2$, this convergence is called **mean-square convergence**.
 :::
 
 :::{.definition #convergenceAlmost name="Almost sure convergence"}
@@ -386,7 +386,7 @@ $x_n$ is said to converge in distribution (or in law) to $x$ if
 $$
 \lim_{n \rightarrow \infty} F_{x_n}(s) = F_{x}(s)
 $$
-for all $s$ at which $F_X$ --the cumulative distribution of $X$-- is continuous.
+for every continuity point $s$ of $F_x$, the cumulative distribution function of $x$.
 
 It is denoted as: $x_n \overset{d}{\rightarrow} x$.
 :::

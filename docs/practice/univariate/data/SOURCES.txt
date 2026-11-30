@@ -1,0 +1,44 @@
+Data supplied with In practice -- Chapter 2
+
+diagnostic-short.csv / diagnostic-long.csv
+Four synthetic scalar series A-D, with 200 / 2000 observations, respectively.
+'observation' is a simulation index, not a calendar date. Each short series
+is exactly the first 200 observations of its longer counterpart.
+Generated in R 4.5.1 using stats::arima.sim, Gaussian innovations with standard
+deviation 2, fixed seeds 2201-2204, and 2000 discarded initialization values.
+The generator and model specifications are released with the instructor analysis
+after the classroom discussion. No real-world measurement units apply.
+
+swiss-growth.csv
+150 annual observations, 1871-2020, columns year and growth.
+Source: JST in the checked IdSS 0.3.0 archive used by the course,
+Jorda-Schularick-Taylor Macrohistory Database, release 6.
+https://www.macrohistory.net/database/
+Select iso == "CHE", sort by year. Aggregate real GDP is rgdpmad * pop
+(real GDP per capita times population). Growth is 100 * diff(log(real GDP)),
+percent per year. This is the same saved extract used in Chapter 1,
+included here so that this starter folder is independent.
+
+frozen-juice.csv
+612 monthly observations, January 1950-December 2000.
+Source: FrozenJuice in AER 1.2-17, distributed with Stock and Watson's
+Introduction to Econometrics teaching data.
+https://search.r-project.org/CRAN/refmans/AER/html/FrozenJuice.html
+Original sources: US Bureau of Labor Statistics, orange-juice producer price
+series wpu02420301 and finished-goods producer price index; NOAA, Orlando-area
+daily minimum temperatures. The file is exported from AER, not newly downloaded
+from the original agencies. It is a fixed historical sample.
+date: first day of the labelled month.
+price: producer price series for frozen orange juice, in AER's original scale.
+ppi: finished-goods producer price index, in AER's original index scale.
+fdd: monthly freezing-degree-day sum, in Fahrenheit degree-days; it is not a
+count of cold days. For example, AER assigns January 11-February 10 to February.
+real_price = price / ppi; its arbitrary constant scale cancels in log changes.
+growth = 100 * diff(log(real_price)), monthly percent log change, NOT annualized.
+The first growth observation is NA because no preceding price is supplied.
+No observations are interpolated or seasonally adjusted by these scripts.
+The two weather models use the same complete-case window after creating lags.
+Both are conditional OLS fits; the chapter's ARMA-X illustration also uses an
+IdSS likelihood fit, which need not give identical estimates.
+
+Prepared for these activities on 30 November 2026.

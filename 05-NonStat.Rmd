@@ -27,6 +27,24 @@ By the law of total variance (Proposition \@ref(prp:conditionalMoments), Equatio
 \end{equation}
 Consequently, when $\sigma^2>0$, there is no causal covariance-stationary finite-variance solution: stationarity would require the two unconditional variances to be equal.
 
+:::: {.practicebox #practice-nonstat-transform data-latex=""}
+
+**In practice 5.1 — Should we detrend or difference?**
+
+**Context.** Two series show persistent movements over time. An analyst proposes applying the same transformation to both.
+
+**Data.** [Download two simulated paths](practice/nonstationarity/data/trend-paths.csv), `A` and `B`, with 240 observations. Their mechanisms will be revealed with the later analysis. The [data notes](practice/nonstationarity/data/SOURCES.txt) describe the file and transformations.
+
+**Question.** Does a visible trend tell you whether to remove a deterministic trend or take first differences?
+
+**Before running the code.** Explain how a deterministic trend with stationary deviations could differ from a random walk with drift after a one-time innovation.
+
+**Explore.** Compare levels, residuals after fitting a linear trend and first differences. Does a zero sample mean of detrended residuals establish stationarity? Explain what additional evidence or assumptions you would need to choose a model.
+
+**Starter code.** Use `01-detrend-or-difference.R` in the [Chapter 5 starter archive](practice/nonstationarity-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
+
 ## Issues when working with nonstationary time series
 
 Let us discuss three issues associated with nonstationary processes:
@@ -36,7 +54,7 @@ Let us discuss three issues associated with nonstationary processes:
 
 ### Bias of the autoregressive coefficient towards zero {#the-bias-of-autoregressive-coefficient-towards-zero}
 
-Consider a non-stationary $y_t$ process (e.g., $y_t$ follows a random walk). For a Gaussian random walk without drift, initialized at zero and fitted with an intercept, the estimate $\hat\phi$ in the (OLS) regression $y_t = c + \phi y_{t-1} + \varepsilon_t$ is then biased toward zero. In particular, we have the approximation $\mathbb{E}(\hat\phi)\approx1-5.3/T$, where $T$ is the sample size (see, e.g., @Abadir_1993). The 5th percentile of the distribution of $\hat\phi$ is approximately $1 - 14.1/T$, e.g., 0.824 for $T=80$. This notably poses problems for forecasts. Indeed, while we have $\mathbb{E}_t(y_{t+h})=y_t$ if $y_t$ follows a random walk, someone who would fit an AR(1) process and would obtain for instance $\hat\phi=0.824$ would obtain $\hat y_{t+10\mid t}=\hat m+0.824^{10}(y_t-\hat m)\approx\hat m+0.144(y_t-\hat m)$, where $\hat m=\hat c/(1-\hat\phi)$. Omitting the estimated intercept would give an incorrect forecast.
+Consider a nonstationary $y_t$ process (e.g., $y_t$ follows a random walk). For a Gaussian random walk without drift, initialized at zero and fitted with an intercept, the estimate $\hat\phi$ in the (OLS) regression $y_t = c + \phi y_{t-1} + \varepsilon_t$ is then biased toward zero. In particular, we have the approximation $\mathbb{E}(\hat\phi)\approx1-5.3/T$, where $T$ is the sample size (see, e.g., @Abadir_1993). The 5th percentile of the distribution of $\hat\phi$ is approximately $1 - 14.1/T$, e.g., 0.824 for $T=80$. This notably poses problems for forecasts. Indeed, while we have $\mathbb{E}_t(y_{t+h})=y_t$ if $y_t$ follows a random walk, someone who would fit an AR(1) process and would obtain for instance $\hat\phi=0.824$ would obtain $\hat y_{t+10\mid t}=\hat m+0.824^{10}(y_t-\hat m)\approx\hat m+0.144(y_t-\hat m)$, where $\hat m=\hat c/(1-\hat\phi)$. Omitting the estimated intercept would give an incorrect forecast.
 
 This is illustrated by Figure \@ref(fig:nonStat1). The figure shows the simulated distributions of $\hat\phi$, obtained by OLS in the linear model $y_t = c + \phi y_{t-1} + \varepsilon_t$. We consider two sample sizes ($T=50$, left plot, and $T=200$, right plot). The dashed vertical lines indicate the simulation means; the solid vertical lines give the approximations $1-5.3/T$.
 
@@ -72,9 +90,27 @@ for(T in vec.T){
 ```
 
 
+:::: {.practicebox #practice-nonstat-coefficient data-latex=""}
+
+**In practice 5.2 — Does an estimated coefficient below one establish stationarity?**
+
+**Context.** A fitted AR(1) coefficient is below one. A report concludes that the underlying series returns to a constant mean.
+
+**Data.** [Download random-walk coefficient estimates](practice/nonstationarity/data/rw-coefficient-simulations.csv) from 1,000 replications at each of two sample sizes, and a [representative path](practice/nonstationarity/data/rw-first-path.csv). The true coefficient is one throughout. Construction and deliberately invalid Student-reference calculations are documented in the [data notes](practice/nonstationarity/data/SOURCES.txt).
+
+**Question.** What does the fitted coefficient establish about the generating process?
+
+**Before running the code.** Distinguish a property of an estimated model from evidence about the population process.
+
+**Explore.** Compare coefficient distributions for 80 and 320 regression observations. Contrast the fitted AR forecast, including its intercept, with the known random-walk forecast. Explain why an ordinary Student reference cannot validate a unit-root test.
+
+**Starter code.** Use `02-coefficient-below-one.R` in the [Chapter 5 starter archive](practice/nonstationarity-starter.zip). Saved Monte Carlo results avoid a compulsory simulation step.
+
+::::
+
 ### Spurious regressions
 
-Consider two independent non-stationary (unit roots) variables. If we regress one on the other, and if we use the standard OLS formulas to compute the standard deviation of the regression parameter, it can be shown that we will tend to underestimate this standard deviation.  As a result, if we use standard $t$-statistics to test for the existence of a relationship between the two variables, we will often have false positive, i.e., we will often reject the null hypothesis of no relationship ($H_0$: regression coefficient = 0). This phenomenon is called *spurious regressions* (see, e.g., these [examples](https://www.tylervigen.com/spurious-correlations)).
+Consider two independent nonstationary (unit roots) variables. If we regress one on the other, and if we use the standard OLS formulas to compute the standard deviation of the regression parameter, it can be shown that we will tend to underestimate this standard deviation.  As a result, if we use standard $t$-statistics to test for the existence of a relationship between the two variables, we will often obtain false positives, i.e., we will often reject the null hypothesis of no relationship ($H_0$: regression coefficient = 0). This phenomenon is called *spurious regressions* (see, e.g., these [examples](https://www.tylervigen.com/spurious-correlations)).
 
 This situation is illustrated by Figure \@ref(fig:nonStat2). We simulate two independent random walks, $x_t$ and $y_t$, and we regress $y_t$ on $x_t$ by OLS. (We consider two different sample sizes, $T=50$ and $T=200$.) The solid lines represent the densities of the estimated $\beta$'s, that are the slope coefficients of the regressions. The dashed curves are invalid stationary-OLS reference approximations, not the true asymptotic distribution of the slope in this integrated setting. Each is a zero-mean normal density whose standard deviation is the mean conventional OLS standard error across the replications. Their excessive concentration illustrates how conventional OLS inference overstates precision in a spurious regression.
 
@@ -113,9 +149,27 @@ for(T in vec.T){
 
 ```
 
+:::: {.practicebox #practice-nonstat-spurious data-latex=""}
+
+**In practice 5.3 — Can independent series produce a convincing regression?**
+
+**Context.** A regression has an apparently significant slope and a persuasive fitted relationship, although its two variables were generated independently.
+
+**Data.** [Download the independent random walks](practice/nonstationarity/data/independent-walks.csv) and [repeated-regression results](practice/nonstationarity/data/spurious-simulations.csv). The latter contain 1,000 replications at each of two sample sizes. See the [data notes](practice/nonstationarity/data/SOURCES.txt).
+
+**Question.** Can conventional significance and a good fit establish a meaningful relationship in this setting?
+
+**Before running the code.** Predict whether increasing the sample size will repair the conventional level-regression inference.
+
+**Explore.** Examine slopes, conventional p-values, fit and residual dependence in levels and differences. Compare rejection rates across repeated samples. Why is differencing appropriate for this known independent-walk experiment, without being a universal instruction to discard level relationships?
+
+**Starter code.** Use `03-spurious-regression.R` in the [Chapter 5 starter archive](practice/nonstationarity-starter.zip). New simulations can be run with a supplied function.
+
+::::
+
 ## Nonstationarity tests
 
-Hence, employing (OLS) regressions with non-stationary variables may be misleading. It is therefore important, before employing these techniques (OLS), to check that the variables are stationary. To do so, specific tests are used. These tests are called stationarity and non-stationarity (or unit-root) tests. In the context of a stationarity test, the null hypothesis that $y_t$ is stationary or trend-stationary (i.e. equal to the sum of a linear trend and a stationary component). In the context of a non-stationarity (or unit root) tests, the null hypothesis is a unit root within the maintained model. These tests do not cover every possible source of nonstationarity, such as structural breaks.
+Hence, employing (OLS) regressions with nonstationary variables may be misleading. It is therefore important, before employing these techniques (OLS), to check that the variables are stationary. To do so, specific tests are used. These tests are called stationarity and nonstationarity (or unit-root) tests. In a stationarity test, the null hypothesis is that $y_t$ is stationary or trend-stationary (i.e. equal to the sum of a linear trend and a stationary component). In a unit-root test, the null hypothesis is a unit root within the maintained model. These tests do not cover every possible source of nonstationarity, such as structural breaks.
 
 To illustrate, consider the AR(1) case:
 \begin{equation}
@@ -128,7 +182,7 @@ $$
 $$
 This stationary asymptotic approximation is invalid at $\phi=1$; substituting the boundary value does not give the unit-root limit.
 
-Even if standard OLS results are not valid any more in the non-stationary case, many (non)stationary tests make use of statistics that were used in the standard OLS analysis. Even if the $t$-statistic does not admit the Student-$t$ distribution any more, one can still compute this statistic. The idea behind several unit-root tests is simply to determine the distribution of these OLS-based statistics under the null hypothesis of non-stationarity. Let us define $H_0$ as follows:
+A unit-root test can use an OLS-based statistic even though its usual stationary reference distribution is invalid. The statistic remains computable; its reference must instead be derived under the unit-root null and the chosen deterministic specification. In the AR(1) model, consider
 $$
 H_0:\quad \phi = 1 \quad and \quad H_1: \quad |\phi| < 1.
 $$
@@ -139,7 +193,7 @@ t_{\phi=1} = \frac{\phi^{OLS}-1}{\sigma^{OLS}_{\phi}},
 $$
 where $\phi^{OLS}$ is the OLS estimate of $\phi$ and $\sigma^{OLS}_{\phi}$ is the usual OLS-based standard error estimate of $\phi^{OLS}$.
 
-Importantly, it has to be noted that, *under the null hypothesis, $t_{\phi=1}$  is not distributed as a Student-t variable* (see Definition \@ref(def:tStudent)).
+Under the null hypothesis, *$t_{\phi=1}$ does not have a Student $t$ distribution* (see Definition \@ref(def:tStudent)).
 
 
 :::{.theorem #cvgceunitroot name="Convergence results"}
@@ -225,7 +279,7 @@ The displayed coefficient statistic has the simple DF limit only in the unaugmen
 
 ### Phillips-Perron test {#unit-root-pp}
 
-The regression underyling the @Phillips_Perron_1988 test is as follows:
+The regression underlying the @Phillips_Perron_1988 test is as follows:
 $$
 \Delta y_t = \boldsymbol\beta' D_t + \pi y_{t-1} + \varepsilon_t.
 $$
@@ -257,7 +311,7 @@ $$
 
 If $|\phi|<1$, the OLS estimate $\phi^{OLS}_T$ is generally inconsistent if the $\varepsilon_t$s are serially correlated (the true residuals and the regressors are correlated). When $\phi=1$, the rate of convergence of $\phi^{OLS}_T$ is $T$ (*super-consistency*), which ensures that $\phi^{OLS}_T \overset{p}{\rightarrow} 1$ even if the $\varepsilon_t$s are serially correlated.
 
-As the ADF test, this test is **one-sided left-tailed** (reject the null if the test statistics are sufficiently negative). The critical values are obtained by simulation; they can for instance be found [here](http://www.econ.uiuc.edu/~econ508/DFtable.pdf).
+Like the ADF test, this test is **one-sided left-tailed** (reject the null if the test statistics are sufficiently negative). The critical values are obtained by simulation; they can for instance be found [here](http://www.econ.uiuc.edu/~econ508/DFtable.pdf).
 
 
 
@@ -326,6 +380,32 @@ knitr::kable(p.values,digits=4,caption="Unit-root and stationarity tests: approx
 At 5%, ADF fails to reject a unit root for both series, whereas PP rejects for inflation only, narrowly. Both KPSS specifications reject stationarity. Thus the evidence about inflation is mixed. These tests do not prove that either series is $I(1)$: differenced data, deterministic terms, lag sensitivity and possible breaks also require examination. The VECM example in the next chapter is conditional on a maintained $I(1)$ specification.
 
 :::
+:::: {.practicebox #practice-nonstat-tests data-latex=""}
+
+**In practice 5.4 — What should we conclude when stationarity tests disagree?**
+
+**Context.** Different tests or settings appear to give different classifications of the same macroeconomic series.
+
+**Data.** [Download US inflation and interest rates](practice/nonstationarity/data/us-inflation-rate.csv), 1959 Q2–2015 Q1, from IdSS, and the [saved ADF, PP and KPSS results](practice/nonstationarity/data/test-results.csv). The [data notes](practice/nonstationarity/data/SOURCES.txt) define units, null hypotheses, deterministic terms and tuning parameters.
+
+**Question.** Do these results unambiguously establish an integration order for either series?
+
+**Before running the code.** State each null hypothesis and the direction of rejection. Distinguish constant-only from constant-plus-trend specifications.
+
+**Explore.** Compare the reported statistics with their matching 5% critical values, then examine sensitivity to lags or HAC truncation. Consider limited power, residual dependence and possible breaks before writing a conclusion. Does non-rejection prove the null?
+
+**Starter code.** Use `04-tests-disagree.R` in the [Chapter 5 starter archive](practice/nonstationarity-starter.zip). Reading the saved results needs base R only; optional test recomputation uses `urca`.
+
+::::
+
+## Chapter summary
+
+- Deterministic trends and stochastic trends require different transformations. A visible trend alone does not select a model.
+- Random walks have finite-date moments, but their unconditional variance changes over time. Stationary-regression asymptotics then fail.
+- An estimated autoregressive coefficient below one does not establish stationarity. Independent integrated series can produce misleading level regressions.
+- ADF and PP tests have a unit-root null; KPSS has a stationarity null. Deterministic terms, lag choices and critical values must match the test.
+- Non-rejection does not prove a null hypothesis. Mixed results call for sensitivity checks, residual diagnostics and attention to breaks.
+
 ```{=latex}
 \clearpage
 \Needspace{28\baselineskip}

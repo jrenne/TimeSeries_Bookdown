@@ -8,7 +8,7 @@ related: "forecasting"
 
 ## Statement
 
-Let annual inflation be $\pi_t=0.02+\varepsilon_t+0.4\varepsilon_{t-1}$, where $\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)$ and $\sigma=0.01$.
+Measure inflation in decimal units (0.02 means 2%). Let annual inflation be $\pi_t=0.02+\varepsilon_t+0.4\varepsilon_{t-1}$, where $\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)$ and $\sigma=0.01$.
 
 State whether each assertion is true or false and justify your answer.
 

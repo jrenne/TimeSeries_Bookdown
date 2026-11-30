@@ -1,0 +1,7 @@
+"scenario","predicted_mean","predicted_variance","measurement_variance","observation"
+"Baseline",0,1,1,2
+"Noisy measurement",0,1,9,2
+"Uncertain prediction",0,9,1,2
+"Precise prediction",0,0.25,1,2
+"Large positive surprise",0,1,1,6
+"Negative surprise",0,1,1,-2

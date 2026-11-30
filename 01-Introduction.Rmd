@@ -31,7 +31,7 @@ $$
 Thus, an MDS is unpredictable from past information. In particular, if $y_t$ is a martingale, then $y_t-y_{t-1}$ is an MDS.
 
 :::{.example #ARCH name="ARCH process"}
-The strictly stationary ARCH process studied in Section \@ref(ARCHGARCH) has innovations that are both white noise and an MDS, but are not i.i.d.:
+The strictly stationary ARCH process studied in Chapter \@ref(ARCHGARCH) has innovations that are both white noise and an MDS, but are not i.i.d.:
 $$
 \varepsilon_{t} = \sigma_t \times z_{t},
 $$
@@ -89,11 +89,13 @@ Ly_t:=y_{t-1}.(\#eq:lagOp)
 
 Applying it repeatedly gives $L^2y_t=L(Ly_t)=y_{t-2}$ and, more generally, $L^ky_t=y_{t-k}$.
 
-For example, consider $y_t=\mu+\phi y_{t-1}+\varepsilon_t$, where $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,\sigma^2)$. This is an AR(1) process, studied in Section \@ref(Univariate). Its dynamics can be written compactly as
+For example, consider $y_t=c+\phi y_{t-1}+\varepsilon_t$, where $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,\sigma^2)$. This is an AR(1) process, studied in Chapter \@ref(Univariate). Its dynamics can be written compactly as
 $$
-(1-\phi L) y_t = \mu + \varepsilon_t.
+(1-\phi L) y_t = c + \varepsilon_t.
 $$
 
+
+Here $c$ is the recursion intercept. In the causal stationary case, $|\phi|<1$, the unconditional mean is $\mu=c/(1-\phi)$; these two quantities should be distinguished.
 
 ## Moments and stationarity {#conditional-and-unconditional-moments}
 
@@ -184,7 +186,7 @@ A stronger concept, **strict stationarity**, requires the entire joint distribut
 
 **Explore.** Compare the full-sample averages with averages before and from 2000. Explain whether the differences change your interpretation. These are descriptive comparisons, not formal stationarity tests.
 
-**Starter code.** Use `01-average.R` in the [Chapter 1 starter folder](practice/basics-starter.zip). Extract the archive and run the script from the folder containing `practice`. Only base R is needed.
+**Starter code.** Use `01-average.R` in the [Chapter 1 starter archive](practice/basics-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
 
 ::::
 
@@ -211,9 +213,9 @@ $$
 
 The long historical series for Swiss real-GDP growth in Figure \@ref(fig:autocov) provides an empirical illustration. The data are taken from the @JST_2017 dataset.[^FootnoteJST]
 
-[^FootnoteJST]: Release 6 of the [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/). Its `gdp` column is nominal GDP. We construct an aggregate real-GDP index as `rgdpmad * pop` (real GDP per capita times population); its constant scale cancels in log differences. The level sample is 1870--2020, giving annual log growth for 1871--2020. Growth is expressed in decimal log points, not percentage points. See the [release-6 variable documentation](https://sfff5b3ac9317c4be.jimcontent.com/download/version/1676279836/module/9834516169/name/JST_documentationR6.pdf).
+[^FootnoteJST]: Release 6 of the [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/). Its `gdp` column is nominal GDP. We construct an aggregate real-GDP index as `rgdpmad * pop` (real GDP per capita times population); its constant scale cancels in log differences. The level sample is 1870--2020, giving annual log growth for 1871--2020. Growth is $100\Delta\log(\text{real GDP})$, in percent per year, as in the In practice data. See the [release-6 variable documentation](https://sfff5b3ac9317c4be.jimcontent.com/download/version/1676279836/module/9834516169/name/JST_documentationR6.pdf).
 
-```{r autocov, fig.cap="Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
+```{r autocov, fig.cap="Annual Swiss real-GDP growth, computed as 100 times the log difference of real GDP, in percent per year (1871–2020). The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 library(IdSS)
 data(JST);data <- subset(JST,iso=="CHE")
 data$real.gdp <- data$rgdpmad * data$pop
@@ -221,24 +223,24 @@ stopifnot(all(diff(data$year) == 1),
           all(is.finite(data$real.gdp)), all(data$real.gdp > 0))
 par(plt=c(.1,.95,.1,.95))
 T <- dim(data)[1]
-data$growth <- c(NaN,log(data$real.gdp[2:T]/data$real.gdp[1:(T-1)]))
-plot(data$year,data$growth,type="l",xlab="",ylab="",lwd=2)
+data$growth <- c(NA_real_,100*diff(log(data$real.gdp)))
+plot(data$year,data$growth,type="l",xlab="Year",ylab="Growth (%)",lwd=2)
 abline(h=mean(data$growth,na.rm = TRUE),col="grey45",lty=2,xlab="",ylab="")
 ```
 
 Figure \@ref(fig:autocov2) relates current GDP growth to its own lagged values. In panel (a), each point has coordinates $(y_{t-1},y_t)$. The slope of the OLS line is $\widehat{\operatorname{Cov}}(y_t,y_{t-1})/\widehat{\operatorname{Var}}(y_{t-1})$. Under covariance stationarity and ergodicity for the required sample moments, it consistently estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation. These plots do not establish that the historical series is stationary.
 
 
-```{r autocov2, echo=FALSE, fig.cap="Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\\hat{\\gamma}_j/\\widehat{\\operatorname{Var}}(y_t)$, where hats denote sample moments.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
+```{r autocov2, echo=FALSE, fig.cap="Swiss annual real-GDP growth in percent (1871–2020), plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\\hat{\\gamma}_j/\\widehat{\\operatorname{Var}}(y_t)$, where hats denote sample moments.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 y <- data$growth
 j <- 1;y_1 <- c(rep(NaN,j),y[1:(T-j)])
 j <- 3;y_3 <- c(rep(NaN,j),y[1:(T-j)])
 par(mfrow=c(1,2))
-plot(y_1,y,xlim=c(-.3,.3),ylim=c(-.3,.3),main="(a) order: one",
+plot(y_1,y,xlim=c(-30,30),ylim=c(-30,30),main="(a) order: one",
      xlab=expression(y[t-1]),ylab=expression(y[t]))
 grid()
 abline(lm(y~y_1),col="black",lwd=2)
-plot(y_3,y,xlim=c(-.3,.3),ylim=c(-.3,.3),main="(b) order: three",
+plot(y_3,y,xlim=c(-30,30),ylim=c(-30,30),main="(b) order: three",
      xlab=expression(y[t-3]),ylab=expression(y[t]))
 grid()
 abline(lm(y~y_3),col="black",lwd=2)
@@ -260,7 +262,7 @@ abline(lm(y~y_3),col="black",lwd=2)
 
 **Explore.** Plot both series and compare their summaries. Repeat with another random seed. Does shuffling always make the sample autocorrelation closer to zero? Explain why the dates attached to the shuffled values no longer have their original economic meaning.
 
-**Starter code.** Use `02-order.R` in the [Chapter 1 starter folder](practice/basics-starter.zip). Extract the archive and run the script from the folder containing `practice`. Only base R is needed.
+**Starter code.** Use `02-order.R` in the [Chapter 1 starter archive](practice/basics-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
 
 ::::
 
@@ -271,19 +273,20 @@ Serial dependence changes the precision with which a sample mean estimates a pop
 
 :::{.theorem #CLTcovstat name="Central limit theorem for covariance-stationary processes"}
 
-Suppose that $y_t$ is covariance stationary, its autocovariances are absolutely summable,
+Suppose that $y_t$ is covariance stationary, and its autocovariances are absolutely summable:
 $$
 \sum_{j=-\infty}^{+\infty}|\gamma_j|<\infty,
 $$
-Then the first two conclusions below hold. For the distributional conclusion, assume additionally strict stationarity and a dependence condition implying a CLT. One concrete sufficient condition is: for some $\delta>0$, $\mathbb E|y_t|^{2+\delta}<\infty$ and the strong-mixing coefficients $\alpha(j)$ satisfy $\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}<\infty$; see [Shalizi, Theorem 355](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf). Under these additional conditions,
+Then:
 \begin{equation}
 \bar{y}_T \overset{m.s.}{\rightarrow} \mu = \mathbb{E}(y_t) (\#eq:TCL20)
 \end{equation}
 
 \begin{equation}
-\mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] = \sum_{j=-\infty}^{+\infty} \gamma_j (\#eq:TCL2)
+\lim_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] = \sum_{j=-\infty}^{+\infty} \gamma_j (\#eq:TCL2)
 \end{equation}
 
+For the distributional conclusion below, additionally assume strict stationarity and a dependence condition implying a CLT. One sufficient condition is: for some $\delta>0$, $\mathbb E|y_t|^{2+\delta}<\infty$ and the strong-mixing coefficients satisfy $\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}<\infty$; see [Shalizi, Theorem 355](https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf). Under these additional conditions,
 \begin{equation}
 \sqrt{T}(\bar{y}_T - \mu) \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) (\#eq:TCL4ts).
 \end{equation}
@@ -362,7 +365,7 @@ for(rho in all.rho){
 
 **Context.** An analyst reports a 95% confidence interval for mean US GDP growth using the sample standard deviation divided by $\sqrt{T}$. This calculation treats observations as independent.
 
-**Data.** Use the `growth` column of the [quarterly US data file](practice/basics/data/us-macro.csv): 231 observations from 1966 Q1 to 2023 Q3, constructed as $100\Delta\log(GDP_t)$ from FRED series GDPC1. Growth is in percent per quarter, without annualization. The same file is used in In practice 1.1.
+**Data.** Use the `growth` column of the [quarterly US data file](practice/basics/data/us-macro.csv): 231 observations from 1966 Q1 to 2023 Q3, constructed as $100\Delta\log(GDP_t)$ from FRED series GDPC1. Growth is in percent per quarter, without annualization. The [data notes](practice/basics/data/SOURCES.txt) document its construction; the same file is used in In practice 1.1.
 
 **Question.** How sensitive is the reported precision to allowing for serial dependence? Under which assumptions would you trust either interval?
 
@@ -370,10 +373,18 @@ for(rho in all.rho){
 
 **Explore.** Compare the independence-based interval with $\bar y_T\pm1.96\sqrt{\widehat S^{NW}/T}$ for truncation lags $q=4,8,12,20$. Interpret the differences and discuss sensitivity to $q$. These are intervals for a population mean under the stated assumptions, not prediction intervals for next quarter's growth. A dependence correction does not resolve a changing population mean.
 
-**Starter code.** Use `03-precision.R` in the [Chapter 1 starter folder](practice/basics-starter.zip). The Newey–West function is supplied. First explain the comparison; implementing the estimator yourself is an optional extension.
+**Starter code.** Use `03-precision.R` in the [Chapter 1 starter archive](practice/basics-starter.zip). The Newey–West function is supplied. First explain the comparison; implementing the estimator yourself is an optional extension.
 
 ::::
 
+
+## Chapter summary
+
+- White noise rules out serial correlation; an MDS rules out prediction of the innovation mean from the stated information set. Neither implies independence.
+- The lag operator expresses dynamic models compactly. A recursion intercept differs from an unconditional mean.
+- Covariance stationarity concerns time-invariant first and second moments; sample patterns alone do not establish it.
+- Serial dependence affects the precision of a sample mean through the long-run variance. CLTs require additional moment and dependence conditions.
+- Newey–West estimation allows suitable serial dependence and heteroskedasticity, but does not repair an unstable population mean.
 
 ```{=latex}
 \clearpage

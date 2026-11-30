@@ -132,6 +132,24 @@ lines(grid.rs,dnorm(grid.rs,mean.rs,sqrt(variance.rs)),lty=2,col="grey45",lwd=2)
 legend("topright",c("Mixture","Matched Gaussian"),lty=c(1,2),bty="o",bg="white",box.col="white")
 ```
 
+:::: {.practicebox #practice-regimes-frequency data-latex=""}
+
+**In practice 8.1 — Same regime frequencies, same dynamics?**
+
+**Context.** Two models spend the same long-run fraction of time in each regime, but one generates long spells while the other redraws the state independently.
+
+**Data.** [Download simulated paths and states](practice/regimes/data/regime-paths.csv) and their [transition matrices](practice/regimes/data/transition-matrices.csv). Each model supplies 800 observations. See the [data notes](practice/regimes/data/SOURCES.txt) for initialization and duration conventions.
+
+**Question.** Does spending 25% of the time in the low-mean regime imply a 25% probability of that regime at every date, whatever the history?
+
+**Before running the code.** Predict which model will generate longer low-state spells, despite identical stationary weights.
+
+**Explore.** Compare expected durations, empirical frequencies and observed spells. Distinguish a stationary fraction of time from a conditional transition probability. Explain why finite-sample fractions need not exactly equal their population values.
+
+**Starter code.** Use `01-same-frequency-different-dynamics.R` in the [Chapter 8 starter archive](practice/regimes-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
+
 ## Prediction and the Hamilton filter {#rs-filter}
 
 Three probability vectors answer different questions:
@@ -245,6 +263,24 @@ $$
 \mathbb E\!\left[(\mathbf1_{\{s_t=j\}}-\xi_{t\mid t,j})^2\right].
 $$
 This is the conditional-expectation projection result of Chapter \@ref(forecasting). It does not guarantee a correct classification at every date, or that the probability becomes more extreme after each new observation. Selecting the most probable state separately at each date also differs from finding the single most probable *joint path* of regimes.
+
+:::: {.practicebox #practice-regimes-reveal data-latex=""}
+
+**In practice 8.2 — Was that observation the beginning of a downturn?**
+
+**Context.** A negative growth observation could be a temporary innovation or the beginning of a low-growth spell. Later observations may change its historical interpretation.
+
+**Data.** [Download the simulated observations](practice/regimes/data/reveal-observations.csv), [known model parameters](practice/regimes/data/reveal-parameters.csv) and [saved probabilities](practice/regimes/data/reveal-probabilities.csv). The [data notes](practice/regimes/data/SOURCES.txt) describe the focus-selection rule and information sets.
+
+**Question.** How should the assessment of the focus date change as subsequent observations are revealed?
+
+**Before running the code.** Distinguish the prior prediction, the update using that observation, and a later reassessment using future observations.
+
+**Explore.** Begin with no later data, then reveal two, five or ten additional observations. Keep parameters fixed. Does smoothing necessarily make a probability more extreme or establish the true state with certainty?
+
+**Starter code.** Use `02-reveal-the-future.R` in the [Chapter 8 starter archive](practice/regimes-starter.zip). Pause before increasing `extra_observations` and explain what information has changed.
+
+::::
 
 ## Likelihood and estimation {#rs-estimation}
 
@@ -360,6 +396,24 @@ legend("topright",c("Filtered","Smoothed"),lty=c(1,2),col=c("black","grey45"),bt
 
 The smoother revises the historical assessment after later growth observations arrive. Even a filtered series computed with full-sample parameter estimates uses future data **indirectly through those estimates**. A genuine real-time exercise must estimate parameters and transformations from information available at each forecast origin and, when relevant, use historical data vintages.
 
+:::: {.practicebox #practice-regimes-audit data-latex=""}
+
+**In practice 8.3 — Was this recession probability available at the time?**
+
+**Context.** A report claims that a historical model probability shows the model had already detected a recession at that date.
+
+**Data.** [Download adjusted US real-GNP growth](practice/regimes/data/gnp-growth.csv) and [fitted probabilities with sample cutoffs](practice/regimes/data/gnp-probabilities.csv), from the IdSS BQ reconstruction. The [data notes](practice/regimes/data/SOURCES.txt) explain the transformations and estimation.
+
+**Question.** Is a filtered probability automatically a real-time probability? Does a low-growth regime necessarily mean an official recession?
+
+**Before running the code.** List the information needed to evaluate the claim for 1974 Q1, separately from the model's numerical probability.
+
+**Explore.** Audit the observation, parameter-estimation and transformation sample ends. Quarter labels are not release dates. Explain what would be needed for a genuinely real-time exercise, including data vintages and release timing.
+
+**Starter code.** Use `03-real-time-audit.R` in the [Chapter 8 starter archive](practice/regimes-starter.zip). Distinguish a retrospective statistical classification from a claim about what was knowable then.
+
+::::
+
 ## Forecasting when regimes are uncertain {#rs-forecasting}
 
 For known parameters and $h\ge1$, the regime forecast is
@@ -439,13 +493,31 @@ abline(v=0,lty=3)
 
 The future realization is displayed only for comparison and is not used to construct the fan. In an empirical forecast, parameter estimation would add uncertainty that is omitted by this fixed-parameter simulation.
 
+:::: {.practicebox #practice-regimes-forecast data-latex=""}
+
+**In practice 8.4 — What uncertainty disappears when we choose just one regime?**
+
+**Context.** A forecaster selects the most likely current regime, treats it as certain and holds it fixed for all future periods.
+
+**Data.** [Download known parameters and current filtered probabilities](practice/regimes/data/forecast-parameters.csv), plus [saved predictive draws](practice/regimes/data/forecast-draws.csv). The [data notes](practice/regimes/data/SOURCES.txt) specify the origin, transitions and forecast conventions.
+
+**Question.** Which sources of uncertainty are omitted by fixing a single regime?
+
+**Before running the code.** Distinguish uncertainty about the current state, future regime switches and future innovations.
+
+**Explore.** Compare one-step mean, within-regime variance, between-regime variance and prediction intervals, then examine later horizons. Explain why a Gaussian approximation need not reproduce the mixture's quantiles. Neither calculation includes parameter uncertainty.
+
+**Starter code.** Use `04-uncertain-regime-forecast.R` in the [Chapter 8 starter archive](practice/regimes-starter.zip). Separate exact one-step mixture quantiles from simulated multi-step pointwise intervals.
+
+::::
+
 ## Application: calm and turbulent currency markets {#rs-volatility}
 
 A second application lets only the variance switch:
 $$
 r_t=\sigma_{s_t}z_t,\qquad \sigma_1<\sigma_2.
 $$
-We maintain zero conditional mean as a simple return specification. Here a state labelled “turbulent” means a high fitted return variance; it is not an observed financial-crisis indicator. See @Ang_Timmermann_2012 for broader financial applications.
+We maintain zero conditional mean as a simple return specification. Here a state labeled “turbulent” means a high fitted return variance; it is not an observed financial-crisis indicator. See @Ang_Timmermann_2012 for broader financial applications.
 
 Use the existing `eurusd` observations to form **weekly** log returns. The final available quote of each ISO calendar week represents that week; using ISO week-year `%G` avoids misclassifying weeks that straddle New Year. Holidays and the sample endpoints can shorten some intervals. We retain those observed intervals without filling missing exchange-rate quotes.
 
@@ -520,7 +592,11 @@ Its observation density depends on the current and lagged regimes. One can augme
 
 ## Chapter summary
 
-The Markov chain describes regime persistence. The forward filter combines its transition probabilities with each observation's conditional density and computes the likelihood. The backward smoother revises historical regime probabilities using subsequent observations. Forecasting integrates both innovation uncertainty and uncertainty about future regimes. Estimation must distinguish these state probabilities from parameter uncertainty and must confront labeling, initialization, local optima, and nonregular comparisons between different numbers of regimes.
+- A Markov transition matrix describes regime persistence. Stationary regime frequencies differ from probabilities conditional on the observed history.
+- The forward filter combines transitions with observation densities; the backward smoother uses later observations to revise historical state probabilities.
+- Forecasts integrate uncertainty about innovations, the current state and future regime switches. Mixture quantiles generally differ from Gaussian approximations.
+- Estimation must address regime labels, initialization, local optima and parameter uncertainty. Regular comparisons between different numbers of regimes are not automatic.
+- Full-sample fitted probabilities describe a retrospective model assessment. Economic labels and real-time claims require additional assumptions and an audit of information cutoffs.
 
 ```{=latex}
 \clearpage

@@ -196,6 +196,18 @@
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by \href{https://www.jprenne.com}{Jean-Paul Renne} and \href{https://faculty.crest.fr/amonfort/}{Alain Monfort}.
 
+\section{Using the In practice activities}\label{using-in-practice}
+
+The nine chapters contain 35 short activities connecting a model to a question about data. Each box gives a context, a dataset, a question and starter code. Work in pairs: first make a prediction without running the code, then explore the supplied evidence and discuss your interpretation. A useful conclusion states a finding, the evidence supporting it and one limitation. A possible analysis can be discussed in a later class.
+
+You may use AI to help understand or adapt code. Be ready to explain the quantities being computed, verify their units and information dates, and defend the assumptions behind your conclusion. A numerical result is a starting point for discussion.
+
+Each chapter has a downloadable \textbf{starter archive} containing its scripts, CSV files and data notes. Extract it, open the resulting folder in R or RStudio, and set the working directory to the folder containing \texttt{practice}. Run the named script from there. The default activities use \textbf{base R only}; optional recomputation requiring another package is identified explicitly. Every activity links to its own inputs and source notes, so no earlier lab files are needed.
+
+Read the data notes before comparing results. A growth rate in these activities is generally \(100\Delta\log\) of a level, with frequency and any annualization stated explicitly. A change in a rate measured in percent is expressed in percentage points. Forecast errors, impulse responses and uncertainty intervals must retain the corresponding units and information cutoff.
+
+\section{Running the computational examples}\label{running-examples}
+
 The computational examples use \textbf{IdSS 0.3.0}. The checked source
 archive is supplied in this course's \texttt{packages/} directory. From the complete
 course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R} to
@@ -271,7 +283,7 @@ White noise imposes zero serial correlation, but not necessarily serial independ
 Thus, an MDS is unpredictable from past information. In particular, if \(y_t\) is a martingale, then \(y_t-y_{t-1}\) is an MDS.
 
 \begin{example}[ARCH process]
-\protect\hypertarget{exm:ARCH}{}\label{exm:ARCH}The strictly stationary ARCH process studied in Section \ref{ARCHGARCH} has innovations that are both white noise and an MDS, but are not i.i.d.:
+\protect\hypertarget{exm:ARCH}{}\label{exm:ARCH}The strictly stationary ARCH process studied in Chapter \ref{ARCHGARCH} has innovations that are both white noise and an MDS, but are not i.i.d.:
 \[
 \varepsilon_{t} = \sigma_t \times z_{t},
 \]
@@ -317,10 +329,12 @@ Ly_t:=y_{t-1}.\label{eq:lagOp}
 
 Applying it repeatedly gives \(L^2y_t=L(Ly_t)=y_{t-2}\) and, more generally, \(L^ky_t=y_{t-k}\).
 
-For example, consider \(y_t=\mu+\phi y_{t-1}+\varepsilon_t\), where \(\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,\sigma^2)\). This is an AR(1) process, studied in Section \ref{Univariate}. Its dynamics can be written compactly as
+For example, consider \(y_t=c+\phi y_{t-1}+\varepsilon_t\), where \(\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,\sigma^2)\). This is an AR(1) process, studied in Chapter \ref{Univariate}. Its dynamics can be written compactly as
 \[
-(1-\phi L) y_t = \mu + \varepsilon_t.
+(1-\phi L) y_t = c + \varepsilon_t.
 \]
+
+Here \(c\) is the recursion intercept. In the causal stationary case, \(|\phi|<1\), the unconditional mean is \(\mu=c/(1-\phi)\); these two quantities should be distinguished.
 
 \section{Moments and stationarity}\label{conditional-and-unconditional-moments}
 
@@ -429,7 +443,7 @@ A stronger concept, \textbf{strict stationarity}, requires the entire joint dist
 
 \textbf{Explore.} Compare the full-sample averages with averages before and from 2000. Explain whether the differences change your interpretation. These are descriptive comparisons, not formal stationarity tests.
 
-\textbf{Starter code.} Use \texttt{01-average.R} in the \href{practice/basics-starter.zip}{Chapter 1 starter folder}. Extract the archive and run the script from the folder containing \texttt{practice}. Only base R is needed.
+\textbf{Starter code.} Use \texttt{01-average.R} in the \href{practice/basics-starter.zip}{Chapter 1 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
 
 \end{practicebox}
 
@@ -452,7 +466,7 @@ By symmetry of covariance and covariance stationarity,
 \]
 \end{definition}
 
-The long historical series for Swiss real-GDP growth in Figure \ref{fig:autocov} provides an empirical illustration. The data are taken from the \citet{JST_2017} dataset.\footnote{Release 6 of the \href{https://www.macrohistory.net/database/}{Jordà-Schularick-Taylor Macrohistory Database}. Its \texttt{gdp} column is nominal GDP. We construct an aggregate real-GDP index as \texttt{rgdpmad\ *\ pop} (real GDP per capita times population); its constant scale cancels in log differences. The level sample is 1870--2020, giving annual log growth for 1871--2020. Growth is expressed in decimal log points, not percentage points. See the \href{https://sfff5b3ac9317c4be.jimcontent.com/download/version/1676279836/module/9834516169/name/JST_documentationR6.pdf}{release-6 variable documentation}.}
+The long historical series for Swiss real-GDP growth in Figure \ref{fig:autocov} provides an empirical illustration. The data are taken from the \citet{JST_2017} dataset.\footnote{Release 6 of the \href{https://www.macrohistory.net/database/}{Jordà-Schularick-Taylor Macrohistory Database}. Its \texttt{gdp} column is nominal GDP. We construct an aggregate real-GDP index as \texttt{rgdpmad\ *\ pop} (real GDP per capita times population); its constant scale cancels in log differences. The level sample is 1870--2020, giving annual log growth for 1871--2020. Growth is \(100\Delta\log(\text{real GDP})\), in percent per year, as in the In practice data. See the \href{https://sfff5b3ac9317c4be.jimcontent.com/download/version/1676279836/module/9834516169/name/JST_documentationR6.pdf}{release-6 variable documentation}.}
 
 \begin{figure}
 
@@ -460,7 +474,7 @@ The long historical series for Swiss real-GDP growth in Figure \ref{fig:autocov}
 
 }
 
-\caption{Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.}\label{fig:autocov}
+\caption{Annual Swiss real-GDP growth, computed as 100 times the log difference of real GDP, in percent per year (1871–2020). The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.}\label{fig:autocov}
 \end{figure}
 
 Figure \ref{fig:autocov2} relates current GDP growth to its own lagged values. In panel (a), each point has coordinates \((y_{t-1},y_t)\). The slope of the OLS line is \(\widehat{\operatorname{Cov}}(y_t,y_{t-1})/\widehat{\operatorname{Var}}(y_{t-1})\). Under covariance stationarity and ergodicity for the required sample moments, it consistently estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation. These plots do not establish that the historical series is stationary.
@@ -471,7 +485,7 @@ Figure \ref{fig:autocov2} relates current GDP growth to its own lagged values. I
 
 }
 
-\caption{Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\hat{\gamma}_j/\widehat{\operatorname{Var}}(y_t)$, where hats denote sample moments.}\label{fig:autocov2}
+\caption{Swiss annual real-GDP growth in percent (1871–2020), plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\hat{\gamma}_j/\widehat{\operatorname{Var}}(y_t)$, where hats denote sample moments.}\label{fig:autocov2}
 \end{figure}
 
 \phantomsection\label{practice-basics-order}
@@ -488,7 +502,7 @@ Figure \ref{fig:autocov2} relates current GDP growth to its own lagged values. I
 
 \textbf{Explore.} Plot both series and compare their summaries. Repeat with another random seed. Does shuffling always make the sample autocorrelation closer to zero? Explain why the dates attached to the shuffled values no longer have their original economic meaning.
 
-\textbf{Starter code.} Use \texttt{02-order.R} in the \href{practice/basics-starter.zip}{Chapter 1 starter folder}. Extract the archive and run the script from the folder containing \texttt{practice}. Only base R is needed.
+\textbf{Starter code.} Use \texttt{02-order.R} in the \href{practice/basics-starter.zip}{Chapter 1 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
 
 \end{practicebox}
 
@@ -497,19 +511,20 @@ Figure \ref{fig:autocov2} relates current GDP growth to its own lagged values. I
 Serial dependence changes the precision with which a sample mean estimates a population mean. Under suitable conditions, a Central Limit Theorem (CLT; see Theorem \ref{thm:LindbergLevyCLT}) continues to apply, but its asymptotic variance depends on all the autocovariances of the process.
 
 \begin{theorem}[Central limit theorem for covariance-stationary processes]
-\protect\hypertarget{thm:CLTcovstat}{}\label{thm:CLTcovstat}Suppose that \(y_t\) is covariance stationary, its autocovariances are absolutely summable,
+\protect\hypertarget{thm:CLTcovstat}{}\label{thm:CLTcovstat}Suppose that \(y_t\) is covariance stationary, and its autocovariances are absolutely summable:
 \[
 \sum_{j=-\infty}^{+\infty}|\gamma_j|<\infty,
 \]
-Then the first two conclusions below hold. For the distributional conclusion, assume additionally strict stationarity and a dependence condition implying a CLT. One concrete sufficient condition is: for some \(\delta>0\), \(\mathbb E|y_t|^{2+\delta}<\infty\) and the strong-mixing coefficients \(\alpha(j)\) satisfy \(\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}<\infty\); see \href{https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf}{Shalizi, Theorem 355}. Under these additional conditions,
+Then:
 \begin{equation}
 \bar{y}_T \overset{m.s.}{\rightarrow} \mu = \mathbb{E}(y_t) \label{eq:TCL20}
 \end{equation}
 
 \begin{equation}
-\mbox{lim}_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] = \sum_{j=-\infty}^{+\infty} \gamma_j \label{eq:TCL2}
+\lim_{T \rightarrow +\infty} T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] = \sum_{j=-\infty}^{+\infty} \gamma_j \label{eq:TCL2}
 \end{equation}
 
+For the distributional conclusion below, additionally assume strict stationarity and a dependence condition implying a CLT. One sufficient condition is: for some \(\delta>0\), \(\mathbb E|y_t|^{2+\delta}<\infty\) and the strong-mixing coefficients satisfy \(\sum_{j\ge1}\alpha(j)^{\delta/(2+\delta)}<\infty\); see \href{https://www.stat.cmu.edu/~cshalizi/754/2006/notes/lecture-27.pdf}{Shalizi, Theorem 355}. Under these additional conditions,
 \begin{equation}
 \sqrt{T}(\bar{y}_T - \mu) \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right) \label{eq:TCL4ts}.
 \end{equation}
@@ -570,7 +585,7 @@ The same type of simulations can be performed using \href{https://jrenne.shinyap
 
 \textbf{Context.} An analyst reports a 95\% confidence interval for mean US GDP growth using the sample standard deviation divided by \(\sqrt{T}\). This calculation treats observations as independent.
 
-\textbf{Data.} Use the \texttt{growth} column of the \href{practice/basics/data/us-macro.csv}{quarterly US data file}: 231 observations from 1966 Q1 to 2023 Q3, constructed as \(100\Delta\log(GDP_t)\) from FRED series GDPC1. Growth is in percent per quarter, without annualization. The same file is used in In practice 1.1.
+\textbf{Data.} Use the \texttt{growth} column of the \href{practice/basics/data/us-macro.csv}{quarterly US data file}: 231 observations from 1966 Q1 to 2023 Q3, constructed as \(100\Delta\log(GDP_t)\) from FRED series GDPC1. Growth is in percent per quarter, without annualization. The \href{practice/basics/data/SOURCES.txt}{data notes} document its construction; the same file is used in In practice 1.1.
 
 \textbf{Question.} How sensitive is the reported precision to allowing for serial dependence? Under which assumptions would you trust either interval?
 
@@ -578,9 +593,25 @@ The same type of simulations can be performed using \href{https://jrenne.shinyap
 
 \textbf{Explore.} Compare the independence-based interval with \(\bar y_T\pm1.96\sqrt{\widehat S^{NW}/T}\) for truncation lags \(q=4,8,12,20\). Interpret the differences and discuss sensitivity to \(q\). These are intervals for a population mean under the stated assumptions, not prediction intervals for next quarter's growth. A dependence correction does not resolve a changing population mean.
 
-\textbf{Starter code.} Use \texttt{03-precision.R} in the \href{practice/basics-starter.zip}{Chapter 1 starter folder}. The Newey--West function is supplied. First explain the comparison; implementing the estimator yourself is an optional extension.
+\textbf{Starter code.} Use \texttt{03-precision.R} in the \href{practice/basics-starter.zip}{Chapter 1 starter archive}. The Newey--West function is supplied. First explain the comparison; implementing the estimator yourself is an optional extension.
 
 \end{practicebox}
+
+\section{Chapter summary}\label{chapter-summary}
+
+\begin{itemize}
+\tightlist
+\item
+  White noise rules out serial correlation; an MDS rules out prediction of the innovation mean from the stated information set. Neither implies independence.
+\item
+  The lag operator expresses dynamic models compactly. A recursion intercept differs from an unconditional mean.
+\item
+  Covariance stationarity concerns time-invariant first and second moments; sample patterns alone do not establish it.
+\item
+  Serial dependence affects the precision of a sample mean through the long-run variance. CLTs require additional moment and dependence conditions.
+\item
+  Newey--West estimation allows suitable serial dependence and heteroskedasticity, but does not repair an unstable population mean.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -710,7 +741,7 @@ y_t = \mu + \varepsilon^*_t +\frac{1}{\theta}\varepsilon^*_{t-1},
 where \(\operatorname{Var}(\varepsilon^*_t)=\theta^2\sigma^2\). Thus, second moments alone cannot distinguish the coefficients \(\theta\) and \(1/\theta\). The representation satisfying \(|\theta|<1\) has a stable, absolutely summable inverse filter. When \(|\theta|=1\), neither reciprocal representation is stably invertible. Stable invertibility is stronger than recovery in the closed linear span of the past used in Wold theory.
 
 \begin{definition}[MA(q) process]
-\protect\hypertarget{def:MAq}{}\label{def:MAq}A \(q^{th}\)-order Moving Average process \(\{y_t\}\) is defined through:
+\protect\hypertarget{def:MAq}{}\label{def:MAq}A \(q^{th}\)-order moving-average process \(\{y_t\}\) is defined through:
 \[
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q},
 \]
@@ -718,7 +749,7 @@ where \(\{\varepsilon_t\}_{t = -\infty}^{+\infty}\) is a white noise process (De
 \end{definition}
 
 \begin{proposition}[Covariance stationarity of an MA(q) process]
-\protect\hypertarget{prp:covMAq}{}\label{prp:covMAq}Finite-order Moving Average processes are covariance-stationary.
+\protect\hypertarget{prp:covMAq}{}\label{prp:covMAq}Finite-order moving-average processes are covariance-stationary.
 
 Moreover, the autocovariances of an MA(q) process (as defined in Definition \ref{def:MAq}) are given by:
 \begin{equation}
@@ -1003,7 +1034,7 @@ where \(\{\varepsilon_t\}_{t \in ] -\infty,+\infty[}\), of variance \(\sigma^2\)
 \end{definition}
 
 \begin{proposition}[Stationarity of an ARMA(p,q) process]
-\protect\hypertarget{prp:statioARMApq}{}\label{prp:statioARMApq}Assume that the AR and MA polynomials have no common zero (a minimal representation). The ARMA(\(p\),\(q\)) process defined in \ref{def:ARMApq} has a causal covariance-stationary solution if and only if the roots of
+\protect\hypertarget{prp:statioARMApq}{}\label{prp:statioARMApq}Assume that the AR and MA polynomials have no common zero (a minimal representation). The ARMA(\(p\),\(q\)) process defined in Definition \ref{def:ARMApq} has a causal covariance-stationary solution if and only if the roots of
 \[
 1 - \phi_1 z - \dots - \phi_p z^p=0
 \]
@@ -1066,6 +1097,24 @@ The R functions \texttt{acf} and \texttt{pacf} implement sample diagnostics. Pop
 
 \caption{Simulated samples and correlograms for two processes, each with 1,000 observations. Left column: (a) simulated MA(2) process, (c) its sample autocorrelation function, and (e) its sample partial autocorrelation function. Right column: (b) simulated AR(1) process, (d) its sample autocorrelation function, and (f) its sample partial autocorrelation function.}\label{fig:pacf}
 \end{figure}
+
+\phantomsection\label{practice-univariate-correlograms}
+\begin{practicebox}
+\textbf{In practice 2.1 --- Can we recognize a process from its correlogram?}
+
+\textbf{Context.} You receive four anonymous series and must suggest plausible descriptions of their dynamics.
+
+\textbf{Data.} \href{practice/univariate/data/diagnostic-short.csv}{Download the four simulated series}, each with 200 observations. A \href{practice/univariate/data/diagnostic-long.csv}{longer sample} contains 2,000 observations from the same realizations. Columns \texttt{A} to \texttt{D} identify the series; \texttt{observation} is a simulation index. See the \href{practice/univariate/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Which AR, MA or ARMA specifications would you investigate for each series? Give two plausible candidates and identify what makes the choice uncertain.
+
+\textbf{Before running the code.} Sketch the population ACF/PACF patterns you would expect for a low-order AR and a low-order MA model.
+
+\textbf{Explore.} Examine the trajectories and sample correlograms, then compare with the longer sample. Which features become clearer? Avoid treating every bar outside a reference band as evidence for an additional lag.
+
+\textbf{Starter code.} Use \texttt{01-correlograms.R} in the \href{practice/univariate-starter.zip}{Chapter 2 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
 
 \section{Wold decomposition}\label{WoldSection}
 
@@ -1235,7 +1284,7 @@ Consider the annual Swiss GDP growth from the JST macro-history database. Let us
 
 }
 
-\caption{Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth series; (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.}\label{fig:IRFgdp1}
+\caption{Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth in percent, 100 times the annual log difference (1871–2020); (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.}\label{fig:IRFgdp1}
 \end{figure}
 
 The two bottom plots of Figure \ref{fig:IRFgdp1} describe the sample serial dependence. We use an MA(2) and an AR(1) as two illustrative low-order candidates for real-GDP growth. Sample ACF/PACF reference bands are approximate diagnostic guides; these plots alone neither select the true order nor establish the model assumptions. Compare fitted residuals, information criteria and out-of-sample performance. Figure \ref{fig:IRFgdp2} shows the IRFs from these two specifications.
@@ -1246,16 +1295,34 @@ The two bottom plots of Figure \ref{fig:IRFgdp1} describe the sample serial depe
 
 }
 
-\caption{Dynamic response of Swiss annual growth to a shock on the innovation $\varepsilon_t$ at date $t=0$. The solid line corresponds to an AR(1) specification; the dashed line corresponds to a MA(2) specification.}\label{fig:IRFgdp2}
+\caption{Response of Swiss annual growth (percentage points) to a one-percentage-point innovation $\varepsilon_t$ at date $t=0$. The solid line corresponds to an AR(1) specification; the dashed line corresponds to a MA(2) specification.}\label{fig:IRFgdp2}
 \end{figure}
 
 The same kind of algorithm (as in Proposition \ref{prp:computPsi}) can be used to compute the impact of an increase in an exogenous variable \(x_t\) within an ARMA-X(p,q,r) model (see next section).
+
+\phantomsection\label{practice-univariate-shock-duration}
+\begin{practicebox}
+\textbf{In practice 2.2 --- How long does a shock last?}
+
+\textbf{Context.} Two analysts fit an AR(1) and an MA(2) to annual Swiss GDP growth. They disagree about how long an innovation affects the economy.
+
+\textbf{Data.} \href{practice/univariate/data/swiss-growth.csv}{Download Swiss real-GDP growth}, 1871--2020, from JST in IdSS. \texttt{growth} is \(100\Delta\log(GDP_t)\), in percent per year, constructed from \texttt{rgdpmad\ *\ pop}. The \href{practice/univariate/data/SOURCES.txt}{data notes} document the source.
+
+\textbf{Question.} Do the two fitted models imply the same persistence? Does a return of growth to its reference path also imply that the level of GDP returns to its reference path?
+
+\textbf{Before running the code.} Draw the response shapes that an AR(1) and an MA(2) can produce. Distinguish a response of growth from a response of the GDP level.
+
+\textbf{Explore.} Compare the responses to a one-percentage-point innovation in growth on impact. Accumulate the growth responses to recover the response of \(100\log(GDP)\). Explain what is held fixed and what assumptions would be needed for a causal interpretation.
+
+\textbf{Starter code.} Use \texttt{02-shock-duration.R} in the \href{practice/univariate-starter.zip}{Chapter 2 starter archive}. The script supplies the response calculations and conversion to percentage changes in the GDP level.
+
+\end{practicebox}
 
 \section{ARMA processes with exogenous variables (ARMA-X)}\label{ARMAIRF}
 
 \subsection{Definitions (ARMA-X)}\label{ARMAXDef}
 
-An ARMA model describes the internal dynamics of \(y_t\) but does not include an observed external variable \(x_t\). If \(x_t\) influences \(y_t\) and can be treated as exogenous, the model can be extended to an ARMA-X specification. If the two variables influence each other, their joint dynamics should instead be modeled with a vector autoregression, introduced in Section \ref{VAR}.
+An ARMA model describes the internal dynamics of \(y_t\) but does not include an observed external variable \(x_t\). If \(x_t\) influences \(y_t\) and can be treated as exogenous, the model can be extended to an ARMA-X specification. If the two variables influence each other, their joint dynamics should instead be modeled with a vector autoregression, introduced in Chapter \ref{VAR}.
 
 To formalize exogeneity, let \(\{\varepsilon_t\}\) denote the innovation entering the dynamics of \(y_t\) alongside \(x_t\).
 
@@ -1340,7 +1407,7 @@ This example uses the data in \citet{Stock_Watson_2003} (Chapter 16). The variab
 
 }
 
-\caption{Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) freezing-degree-days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003).}\label{fig:freez}
+\caption{Orange-juice data used in the ARMA-X example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) freezing-degree-days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003).}\label{fig:freez}
 \end{figure}
 \begin{table}
 
@@ -1378,6 +1445,24 @@ Figure \ref{fig:freez4} shows the dynamic multiplier associated with each of the
 
 \end{example}
 
+\phantomsection\label{practice-univariate-orange-juice}
+\begin{practicebox}
+\textbf{In practice 2.3 --- Does a cold winter permanently raise orange-juice prices?}
+
+\textbf{Context.} A weather event affects orange production. An analyst uses its estimated effect on monthly price growth to discuss the future price level.
+
+\textbf{Data.} \href{practice/univariate/data/frozen-juice.csv}{Download the monthly orange-juice data}, January 1950--December 2000, exported from \texttt{FrozenJuice} in AER. \texttt{real\_price} is \texttt{price/ppi}; \texttt{growth} is \(100\Delta\log(\text{real price})\). \texttt{fdd} measures freezing-degree-days in Fahrenheit degree-days, not a count of cold days. See the \href{practice/univariate/data/SOURCES.txt}{data notes} for sources and timing.
+
+\textbf{Question.} Can a temporary weather change have a lasting effect on the real price level even when its effect on price growth disappears?
+
+\textbf{Before running the code.} Distinguish the contemporaneous regression coefficient, the later growth responses and their cumulative effect.
+
+\textbf{Explore.} Compare a distributed-lag model with three weather lags and an ARX model with three growth lags and one weather lag. Both use conditional OLS and the same dates. Consider one extra freezing-degree-day at date zero, holding later weather fixed. Discuss stability, exogeneity and dependence on the specification.
+
+\textbf{Starter code.} Use \texttt{03-orange-juice.R} in the \href{practice/univariate-starter.zip}{Chapter 2 starter archive}. The models and dynamic-response calculations are supplied.
+
+\end{practicebox}
+
 \begin{example}[Real effect of a monetary policy shock]
 \protect\hypertarget{exm:Ramey1}{}\label{exm:Ramey1}
 
@@ -1392,7 +1477,7 @@ In this example, we use the monthly monetary-policy shock proposed by \citet{Bu_
 \caption{U.S. industrial production and monetary-policy shocks. The solid black line is the year-on-year growth rate of industrial production; the dashed grey line is the monthly BRW monetary-policy shock multiplied by 40 for readability. The common sample begins in 1994. Sources: U.S. government macroeconomic series via FRED and Bu, Rogers, and Wu shock series via the Board of Governors.}\label{fig:Ramey1fig}
 \end{figure}
 
-The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.
+The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modeling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.
 
 Figure \ref{fig:Ramey3} displays the resulting dynamic multiplier, with nominal 95\% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The bands use the delta method: locally linearize the multiplier as a function of the estimated regression coefficients, then propagate their covariance through its gradient. Section \ref{irf-delta} explains this calculation with an AR(1) example; Appendix \ref{Delta} gives the general result. Here, the covariance is HAC to accommodate residual dependence.
 
@@ -1421,12 +1506,16 @@ f_{X_2,X_1}(x,y)=f_{X_2\mid X_1}(x\mid y)f_{X_1}(y).
 \]
 Using it leads to the following decomposition of our likelihood function (by considering that \(X_2=Y_T\) and \(X_1=(Y_{T-1},Y_{T-2},\dots,Y_1)\)):
 \begin{eqnarray*}
-f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) &=&f_{\underbrace{Y_T}_{=X_2}|\underbrace{Y_{T-1},\dots,Y_1}_{=X_1}}(y_T,\dots,y_1;\boldsymbol\theta) \times \\
+f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) &=&f_{\underbrace{Y_T}_{=X_2}|\underbrace{Y_{T-1},\dots,Y_1}_{=X_1}}(y_T\mid y_{T-1},\dots,y_1;\boldsymbol\theta) \times \\
 && f_{\underbrace{Y_{T-1},\dots,Y_1}_{=X_1}}(y_{T-1},\dots,y_1;\boldsymbol\theta).
 \end{eqnarray*}
 Using the previous expression recursively, one obtains that for any \(1 \leq p \leq T\):
 \begin{equation}
-f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta) \times \prod_{t=p+1}^{T} f_{Y_t|Y_{t-1},\dots,Y_1}(y_t,\dots,y_1;\boldsymbol\theta).\label{eq:recursMLE}
+\begin{aligned}
+f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta)
+&= f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta)\\
+&\quad\times \prod_{t=p+1}^{T} f_{Y_t|Y_{t-1},\dots,Y_1}(y_t\mid y_{t-1},\dots,y_1;\boldsymbol\theta).
+\end{aligned}\label{eq:recursMLE}
 \end{equation}
 
 In the time series context, if process \(y_t\) is Markovian, then there exists a useful way to rewrite the likelihood \(\mathcal{L}(\boldsymbol\theta;\mathbf{y})\). Let us first recall the definition of a Markovian process:
@@ -1452,16 +1541,16 @@ y_t = c + \phi_1 y_{t-1} + \varepsilon_t, \quad \varepsilon_t \sim\,i.i.d.\, \ma
 \]
 For \(t>1\):
 \[
-f_{Y_t|Y_{t-1},\dots,Y_1}(y_t,\dots,y_1;\boldsymbol\theta) = f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta)
+f_{Y_t|Y_{t-1},\dots,Y_1}(y_t\mid y_{t-1},\dots,y_1;\boldsymbol\theta) = f_{Y_t|Y_{t-1}}(y_t\mid y_{t-1};\boldsymbol\theta)
 \]
 and
 \[
-f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(y_t - c - \phi_1 y_{t-1})^2}{2\sigma^2}\right).
+f_{Y_t|Y_{t-1}}(y_t\mid y_{t-1};\boldsymbol\theta) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(y_t - c - \phi_1 y_{t-1})^2}{2\sigma^2}\right).
 \]
 
 These expressions can be plugged into Equation \eqref{eq:recursMLE} that ultimately takes the following form with \(p=1\)
 \[
-f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\theta) \times \prod_{t=2}^{T} f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta)
+f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\theta) \times \prod_{t=2}^{T} f_{Y_t|Y_{t-1}}(y_t\mid y_{t-1};\boldsymbol\theta)
 \]
 But what about \(f_{Y_1}(y_1;\boldsymbol\theta)\)? There exist two possibilities:
 
@@ -1513,7 +1602,7 @@ Equation \eqref{eq:Lstar} then rewrites:
 \log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})  &=& - \frac{T-1}{2} \log(2\pi) - (T-1)\log(\sigma) \nonumber \\
 && - \frac{1}{2\sigma^2} \underbrace{(Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')}_{=\displaystyle \sum_{t=2}^T (y_t-c-\phi_1 y_{t-1})^2},
 \end{eqnarray}
-which is maximised for\footnote{Writing \(\beta=[c,\phi_1]'\), the residual sum of squares is \(Y'Y-2\beta'X'Y+\beta'X'X\beta\). Its derivative is \(-2X'Y+2X'X\beta\). The first-order condition gives \(X'X\hat\beta=X'Y\), hence \(\hat\beta=[\hat c,\hat\phi_1]'=(X'X)^{-1}X'Y\).}:
+which is maximized for\footnote{Writing \(\beta=[c,\phi_1]'\), the residual sum of squares is \(Y'Y-2\beta'X'Y+\beta'X'X\beta\). Its derivative is \(-2X'Y+2X'X\beta\). The first-order condition gives \(X'X\hat\beta=X'Y\), hence \(\hat\beta=[\hat c,\hat\phi_1]'=(X'X)^{-1}X'Y\).}:
 \begin{equation}
 [\hat{c},\hat\phi_1]' = (X'X)^{-1}X'Y \label{eq:AROLSmean}
 \end{equation}
@@ -1528,9 +1617,9 @@ which is maximised for\footnote{Writing \(\beta=[c,\phi_1]'\), the residual sum 
 Let us turn to a stable Gaussian AR(p), initialized in its stationary distribution, which is Markovian of order \(p\). We have:
 \begin{eqnarray*}
 \log \mathcal{L}(\boldsymbol\theta;\mathbf{y}) &=& \log f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta) +\\
-&& \underbrace{\sum_{t=p+1}^{T} \log f_{Y_t|Y_{t-1},\dots,Y_{t-p}}(y_t,\dots,y_{t-p};\boldsymbol\theta)}_{\log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})}.
+&& \underbrace{\sum_{t=p+1}^{T} \log f_{Y_t|Y_{t-1},\dots,Y_{t-p}}(y_t\mid y_{t-1},\dots,y_{t-p};\boldsymbol\theta)}_{\log \mathcal{L}^*(\boldsymbol\theta;\mathbf{y})}.
 \end{eqnarray*}
-where \(f_{Y_p,\dots,Y_{1}}(y_p,\dots,y_{1};\boldsymbol\theta)\) is the marginal distribution of \(\mathbf{y}_{1:p} := [y_p,\dots,y_1]'\). The marginal distribution of \(\mathbf{y}_{1:p}\) is Gaussian; it is therefore fully characterised by its mean and covariance matrix:
+where \(f_{Y_p,\dots,Y_{1}}(y_p,\dots,y_{1};\boldsymbol\theta)\) is the marginal distribution of \(\mathbf{y}_{1:p} := [y_p,\dots,y_1]'\). The marginal distribution of \(\mathbf{y}_{1:p}\) is Gaussian; it is therefore fully characterized by its mean and covariance matrix:
 \begin{eqnarray*}
 \mathbb{E}(\mathbf{y}_{1:p})&=&\frac{c}{1-\phi_1-\dots-\phi_p} \mathbf{1}_{p\times 1} \\
 \operatorname{Var}(\mathbf{y}_{1:p}) &=& \left[\begin{array}{cccc}
@@ -1632,7 +1721,7 @@ The two sets of estimated coefficients can be compared directly. In \texttt{stat
 
 \subsubsection{Maximum likelihood estimation of an MA(1) process}\label{estimMA1}
 
-Let us now turn to Moving-Average processes. Start with the MA(1):
+Let us now turn to moving-average processes. Start with the MA(1):
 \[
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1},\quad \varepsilon_t \sim i.i.d.\mathcal{N}(0,\sigma^2).
 \]
@@ -1801,28 +1890,39 @@ Thus one minimizes \(\log(SSR/T)+k\phi(T)/T\) over models evaluated on the same 
 The selected specification is ARMA(0,0) in this candidate grid. Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.
 \end{example}
 
-\section{Chapter summary}\label{chapter-summary}
+\phantomsection\label{practice-univariate-model-choice}
+\begin{practicebox}
+\textbf{In practice 2.4 --- Which model would you keep?}
 
-The main ideas of the chapter can be organized around the role of innovations:
+\textbf{Context.} You must recommend a parsimonious model for the historical dynamics of Swiss GDP growth.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
+\textbf{Data.} \href{practice/univariate/data/swiss-growth.csv}{Download the annual Swiss data}. The sample covers 1871--2020. In this file, \texttt{growth} is \(100\Delta\log(GDP_t)\), in percent per year. Source: JST in IdSS; see the \href{practice/univariate/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Which ARMA specification would you retain, and what evidence or limitation would you report alongside it?
+
+\textbf{Before running the code.} Could the model with the highest likelihood differ from those preferred by AIC or BIC? Explain the trade-off.
+
+\textbf{Explore.} Compare ARMA\((p,q)\) models for \(p,q=0,\ldots,3\), estimated by Gaussian maximum likelihood on the same observations. Inspect convergence, parameter counts, information criteria and residual correlograms. If AIC and BIC agree, does that establish the model as the true data-generating process? Reserve out-of-sample forecast comparisons for Chapter 4.
+
+\textbf{Starter code.} Use \texttt{04-model-choice.R} in the \href{practice/univariate-starter.zip}{Chapter 2 starter archive}. Failed fits are recorded and excluded from rankings; residual checks are supplied.
+
+\end{practicebox}
+
+\section{Chapter summary}\label{chapter-summary-1}
+
+\begin{itemize}
 \tightlist
 \item
-  An MA(q) model specifies directly how the current and last \(q\) innovations affect \(y_t\); its autocorrelation function cuts off after lag \(q\).
+  MA models specify responses to recent innovations; AR models specify dependence on observed lags. Stability of the AR polynomial gives a causal stationary solution.
 \item
-  An AR(p) model specifies how \(y_t\) depends on its own lags. A causal stationary solution exists when the roots of the AR polynomial lie outside the unit circle; its partial autocorrelation function cuts off after lag \(p\).
+  Invertibility makes the model innovations recoverable from observations. The Wold representation separates innovation-driven variation from a perfectly predictable component.
 \item
-  Invertibility makes model shocks recoverable from current and past observations. In an invertible representation, these shocks are the one-step forecast innovations.
+  Population ACF and PACF cutoffs help suggest candidate orders. Sample correlograms are diagnostics, not proof of the model.
 \item
-  The Wold theorem shows that every covariance-stationary process has an MA(\(\infty\)) representation in its forecast innovations, up to a perfectly predictable component.
+  Impulse responses describe the effect of a specified innovation. A response in growth and its cumulative effect on a log level have different interpretations.
 \item
-  The Wold coefficient \(\psi_h\) has two immediate uses: it is the response at horizon \(h\) to a unit innovation, and it enters the variance of the \(h\)-step forecast error.
-\item
-  ARMA models estimate the infinite Wold coefficient sequence parsimoniously, while ARMA-X models extend the analysis to an observed exogenous variable.
-\item
-  ACF and PACF diagnostics suggest candidate models; likelihood methods estimate them; information criteria balance fit against complexity.
-\end{enumerate}
+  Likelihood methods estimate parameters, information criteria balance fit and complexity, and residual checks assess remaining dependence. Forecast evaluation also requires a separate information cutoff.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -2308,7 +2408,7 @@ State whether each assertion is true or false and justify your answer.
 
 \begin{exercisebox}
 
-\begin{exercise}[Effects and forecasts in an ARMAX model]
+\begin{exercise}[Effects and forecasts in an ARMA-X model]
 \protect\hypertarget{exr:ex-exam2025-armax-effects-and-forecasts}{}\label{exr:ex-exam2025-armax-effects-and-forecasts}
 
 \textbf{EXAM-2025 \textbar{} Exam \textbar{} True/false}\\
@@ -2343,9 +2443,9 @@ State whether each assertion is true or false and justify your answer.
 
 \chapter{Multivariate models}\label{VAR}
 
-This section presents vector autoregressive (VAR) models and their moving-average extensions (VARMA). Their structural versions are denoted SVAR and SVARMA. VAR models are widely used in macroeconomic analysis: their reduced forms are simple to estimate and conveniently capture the dynamics of multivariate systems. General VARMA estimation requires additional care. VAR popularity is notably due to \citet{Sims_1980}'s influential work. A comprehensive survey is proposed by \citet{Stock_Watson_2016}.
+This chapter presents vector autoregressive (VAR) models and their moving-average extensions (VARMA). Their structural versions are denoted SVAR and SVARMA. VAR models are widely used in macroeconomic analysis: their reduced forms are simple to estimate and conveniently capture the dynamics of multivariate systems. General VARMA estimation requires additional care. VAR popularity is notably due to \citet{Sims_1980}'s influential work. A comprehensive survey is proposed by \citet{Stock_Watson_2016}.
 
-In economics, VAR models are often employed in order to identify \emph{structural} shocks, that are independent primitive exogenous forces that drive economic variables (\citet{Ramey_2016_NBER}). They are often given a specific economic meaning (e.g., demand and supply shocks). Once structural shocks have been identified, researchers use the resulting Structural VAR model to produce Impulse Response Functions that describe the dynamic reactions of endogenous variables to the shocks.
+In economics, VAR models are often employed in order to identify \emph{structural} shocks, that are independent primitive exogenous forces that drive economic variables (\citet{Ramey_2016_NBER}). They are often given a specific economic meaning (e.g., demand and supply shocks). Once structural shocks have been identified, researchers use the resulting structural VAR model to produce impulse response functions that describe the dynamic reactions of endogenous variables to the shocks.
 
 Working with these models (VAR and VARMA models) often involves two steps: in a first step, the \textbf{reduced-form} version of the model is estimated; in a second step, \textbf{structural shocks} are identified and IRFs are produced.
 
@@ -2376,7 +2476,7 @@ SVARMA:& y_t &=& c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + \\
 &&& B_0 \eta_t+ B_1 \eta_{t-1} + \dots +  B_q \eta_{t-q},
 \end{array}\label{eq:yVARMA}
 \end{eqnarray}
-with \(\varepsilon_t = B_0\eta_t\), and \(B_j = \Theta_j B_0\), for \(j \ge 0\) (with \(\Theta_0 = Id\)), where \(\eta_t\) has the same zero-mean, unit-covariance i.i.d. normalization as above and \(B_0\) is nonsingular.
+with \(\varepsilon_t = B_0\eta_t\), and \(B_j = \Theta_j B_0\), for \(j \ge 0\) (with \(\Theta_0 = I\)), where \(\eta_t\) has the same zero-mean, unit-covariance i.i.d. normalization as above and \(B_0\) is nonsingular.
 \end{definition}
 
 \section{IRFs in SVARMA}\label{IRFSVARMA}
@@ -2422,7 +2522,7 @@ If \(y_t\) follows the VARMA model described in Definition \ref{def:SVARMA}, the
   \[
   \Psi_h = \Phi_1 \Psi_{h-1} + \dots + \Phi_p \Psi_{h-p} + \Theta_h B_0,
   \]
-  with \(\Theta_0 = Id\) and \(\Theta_h = 0\) for \(h>q\).
+  with \(\Theta_0 = I\) and \(\Theta_h = 0\) for \(h>q\).
 \end{enumerate}
 
 \end{proposition}
@@ -2492,7 +2592,7 @@ With unit-covariance white-noise innovations, mean-square convergence of this se
 \begin{equation}
 \sum_{i=0}^\infty \|\Psi_i\|_F^2 < \infty,\label{eq:condiInfiniteMA}
 \end{equation}
-where \(\|A\|\) denotes a norm of the matrix \(A\) (e.g.~\(\|A\|=\sqrt{tr(AA')}\)). Absolute summability is stronger and is useful for long-run effects. With i.i.d. innovations a causal stationary linear process is also ergodic. Square summability implies \(\|\Psi_h\|\rightarrow 0\) when \(h\) gets large.
+where \(\|A\|\) denotes a norm of the matrix \(A\) (e.g.~\(\|A\|=\sqrt{\operatorname{tr}(AA')}\)). Absolute summability is stronger and is useful for long-run effects. With i.i.d. innovations a causal stationary linear process is also ergodic. Square summability implies \(\|\Psi_h\|\rightarrow 0\) when \(h\) gets large.
 
 What should be satisfied by \(\Phi_k\)'s and \(\Theta_k\)'s for a VARMA-based process (Equation \eqref{eq:yVARMA}) to be stationary? The conditions will be similar to that we have in the univariate case. Let us introduce the following notations:
 \begin{eqnarray}
@@ -2569,13 +2669,13 @@ where \(\phi_i\) is the \(i^{th}\) row of \(\Phi_1\), and where \(\varepsilon_{i
 
 This section discusses the estimation of VAR models. Equation \eqref{eq:yVAR} can be written:
 \[
-y_{t}=c+\Phi(L)y_{t-1}+\varepsilon_{t},
+y_{t}=c+A(L)y_{t-1}+\varepsilon_{t},
 \]
-with \(\Phi(L) = \Phi_1 + \Phi_2 L + \dots + \Phi_p L^{p-1}\).
+with \(A(L) = \Phi_1 + \Phi_2 L + \dots + \Phi_p L^{p-1}\). The AR polynomial defined above remains \(\Phi(L)=I-LA(L)\).
 
 For Gaussian innovations, conditioning on the available past gives:
 \[
-y_{t}\mid y_{t-1},y_{t-2},\ldots,y_{-p+1}\sim \mathcal{N}(c+\Phi_{1}y_{t-1}+\ldots\Phi_{p}y_{t-p},\Omega).
+y_{t}\mid y_{t-1},y_{t-2},\ldots,y_{-p+1}\sim \mathcal{N}(c+\Phi_{1}y_{t-1}+\ldots+\Phi_{p}y_{t-p},\Omega).
 \]
 
 Using \citet{Hamilton_1994}'s notations, denote with \(\Pi\) the matrix \(\left[\begin{array}{ccccc}
@@ -2606,7 +2706,7 @@ The ML estimate of \(\Omega\), denoted by \(\hat{\Omega}\), is the residual cova
 \hat{\Omega} = \frac{1}{T} \sum_{t=1}^T \hat{\varepsilon}_t\hat{\varepsilon}_t',\quad\mbox{with } \hat{\varepsilon}_t= y_t - \hat{\Pi}'x_t.
 \end{equation}
 
-The asymptotic distributions of these estimators are the ones resulting from standard OLS formula.
+The asymptotic distributions of these estimators are the ones resulting from standard OLS formulas under the conditions stated below.
 \end{proposition}
 
 \begin{proof}
@@ -2680,8 +2780,8 @@ The simplicity of the VAR framework and the tractability of its MLE open the way
 \]
 The last term is:
 \begin{eqnarray*}
-\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t} &=& \mbox{Tr}\left[\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\right] = \mbox{Tr}\left[\sum_{t=1}^{T}\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right]\\
-&=&\mbox{Tr}\left[\hat{\Omega}^{-1}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right] = \mbox{Tr}\left[\hat{\Omega}^{-1}\left(T\hat{\Omega}\right)\right]=Tn.
+\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t} &=& \operatorname{tr}\left[\sum_{t=1}^{T}\hat{\varepsilon}_{t}'\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\right] = \operatorname{tr}\left[\sum_{t=1}^{T}\hat{\Omega}^{-1}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right]\\
+&=&\operatorname{tr}\left[\hat{\Omega}^{-1}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}_{t}'\right] = \operatorname{tr}\left[\hat{\Omega}^{-1}\left(T\hat{\Omega}\right)\right]=Tn.
 \end{eqnarray*}
 Therefore, the optimized log-likelihood is simply obtained by:
 \begin{equation}
@@ -2693,7 +2793,7 @@ Assume that we want to test the null hypothesis that a set of variables follows 
 2\left(\hat{L}_{1}-\hat{L}_{0}\right)&=&T\left(\log\left|\hat{\Omega}_{1}^{-1}\right|-\log\left|\hat{\Omega}_{0}^{-1}\right|\right)  \overset{d}{\rightarrow}\chi^2(n^{2}(p_{1}-p_{0})).
 \end{eqnarray*}
 
-What precedes can be used to help determine the appropriate number of lags to use in the specification. In a VAR, using too many lags consumes numerous degrees of freedom: with \(p\) lags, each of the \(n\) equations in the VAR contains \(n\times p\) coefficients plus the intercept term. Adding lags improve in-sample fit, but is likely to result in over-parameterization and affect the \textbf{out-of-sample} prediction performance.
+What precedes can be used to help determine the appropriate number of lags to use in the specification. In a VAR, using too many lags consumes numerous degrees of freedom: with \(p\) lags, each of the \(n\) equations in the VAR contains \(n\times p\) coefficients plus the intercept term. Adding lags improves in-sample fit, but is likely to result in over-parameterization and affect the \textbf{out-of-sample} prediction performance.
 
 To select appropriate lag length, \textbf{selection criteria} are often used. In the context of VAR models, using Equation \eqref{eq:optimzedLogL} (Gaussian case), we have for instance:
 \begin{eqnarray*}
@@ -2806,11 +2906,29 @@ The following tests assess the two directional joint restrictions at three lags 
 ## 2    217 -3 1.5451 0.2038
 \end{verbatim}
 
+\phantomsection\label{practice-var-granger}
+\begin{practicebox}
+\textbf{In practice 3.1 --- Does Granger causality mean economic causality?}
+
+\textbf{Context.} An analyst finds no predictive contribution from one variable's lags and concludes that the variable cannot affect the other series.
+
+\textbf{Data.} \href{practice/multivariate/data/granger-system.csv}{Download two simulated series}, \texttt{y1} and \texttt{y2}, with 600 observations. The \href{practice/multivariate/data/SOURCES.txt}{data notes} describe their generation; the structural system will be revealed with the later analysis.
+
+\textbf{Question.} Does an absence of predictive content in the lags rule out a contemporaneous response to a shared shock?
+
+\textbf{Before running the code.} State what the null hypothesis of a directional Granger test says, and what it does not say.
+
+\textbf{Explore.} Fit a VAR(2), test both directions jointly over the two lags, and inspect residual correlation. Distinguish a non-rejection in this sample from a known population restriction. What additional assumptions would identify economic shocks?
+
+\textbf{Starter code.} Use \texttt{01-granger.R} in the \href{practice/multivariate-starter.zip}{Chapter 3 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
+
 \section{Standard identification techniques}\label{identifStruct}
 
 \subsection{The identification problem}\label{IdentifPbm}
 
-In Section \ref{estimVAR}, we have seen how to estimate \(\operatorname{Var}(\varepsilon_t) =\Omega\) and the \(\Phi_k\) matrices in the context of a VAR model. But the IRFs are functions of \(B\) and of the \(\Phi_k\)'s, not of \(\Omega\) the \(\Phi_k\)'s (see Section \ref{IRFSVARMA}). We have \(\Omega = BB'\), which provides some restrictions on the components of \(B\), but this is not sufficient to fully identify \(B\). Indeed, seen a system of equations whose unknowns are the \(b_{i,j}\)'s (components of \(B\)), the system \(\Omega = BB'\) contains only \(n(n+1)/2\) linearly independent equations. For instance, for \(n=2\):
+In Section \ref{estimVAR}, we have seen how to estimate \(\operatorname{Var}(\varepsilon_t) =\Omega\) and the \(\Phi_k\) matrices in the context of a VAR model. But the IRFs are functions of \(B\) and of the \(\Phi_k\)'s, not of \(\Omega\) and the \(\Phi_k\)'s alone (see Section \ref{IRFSVARMA}). We have \(\Omega = BB'\), which provides some restrictions on the components of \(B\), but this is not sufficient to fully identify \(B\). Indeed, seen a system of equations whose unknowns are the \(b_{i,j}\)'s (components of \(B\)), the system \(\Omega = BB'\) contains only \(n(n+1)/2\) linearly independent equations. For instance, for \(n=2\):
 \begin{eqnarray*}
 &&\left[
 \begin{array}{cc}
@@ -2871,7 +2989,7 @@ We then have 3 linearly independent equations but 4 unknowns. Therefore, \(B\) i
 \begin{itemize}
 \tightlist
 \item
-  Additional computations are required to implement this. One needs to compute the cumulative effect of one of the structural shocks \(u_{t}\) on one of the endogenous variable.
+  Additional computations are required to implement this. One needs to compute the cumulative effect of one of the structural shocks \(\eta_{t}\) on one of the endogenous variables.
 \item
   Examples include \citet{Blanchard_Quah_1989}, \citet{Faust_Leeper_1997}, \citet{Gali_1999}, \citet{Erceg_et_al_2005}, \citet{NBERc11177}.
 \end{itemize}
@@ -2921,7 +3039,7 @@ g_t\\
 \pi_t\\
 i_t
 \end{array}\right]
-= c+\Phi(L)
+= c+A(L)
 \left[\begin{array}{c}
 g_{t-1}\\
 \pi_{t-1}\\
@@ -2970,7 +3088,7 @@ Without loss of generality, we can set \(n_1=n\), \(n_2=n-1\), etc. After the co
 \Omega_\varepsilon = BB'.
 \]
 
-For instance, \citet{DEDOLA20051543} estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyse the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: the industrial production, the consumer price index, a commodity price index, the short-term rate, monetary aggregate and the effective exchange rate (except for the US). This ordering implies that monetary policy reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks with a one-period lag only.
+For instance, \citet{DEDOLA20051543} estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyze the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: the industrial production, the consumer price index, a commodity price index, the short-term rate, monetary aggregate and the effective exchange rate (except for the US). This ordering implies that monetary policy reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks with a one-period lag only.
 
 The confidence bands in the following application use the residual bootstrap developed in Section \ref{irf-bootstrap}.
 
@@ -3004,6 +3122,24 @@ An equivalent approach consists in computing the Cholesky decomposition of \(BB'
 
 \caption{Responses of U.S. macroeconomic variables to a contractionary monetary-policy shock identified recursively as in Christiano, Eichenbaum, and Evans (1996). Solid lines are point estimates; dashed lines are 90\% pointwise confidence bands obtained by bootstrapping the estimated VAR(3). Monthly sample: January 1965–June 1995.}\label{fig:CEE}
 \end{figure}
+
+\phantomsection\label{practice-var-ordering}
+\begin{practicebox}
+\textbf{In practice 3.2 --- Can changing the ordering change the economic story?}
+
+\textbf{Context.} Two analysts agree on the estimated VAR but use different recursive restrictions to identify a monetary-policy shock.
+
+\textbf{Data.} \href{practice/multivariate/data/us-three-variable.csv}{Download the quarterly US extract}, 1959 Q2--2015 Q1, exported from \texttt{US3var} in IdSS. It contains an output gap, annualized GDP-deflator inflation and the federal funds rate. The rate is the first-month observation of each quarter. See the \href{practice/multivariate/data/SOURCES.txt}{data notes} for definitions and units.
+
+\textbf{Question.} Why can the responses differ when the reduced-form model has not changed?
+
+\textbf{Before running the code.} Explain the contemporaneous restrictions when the policy rate is ordered last, and when it is ordered first.
+
+\textbf{Explore.} Keep the variables, sample and three lags fixed. Change only the recursive ordering, and normalize each event to a 25-basis-point rate increase on impact. Does this normalization make the two identified events economically identical?
+
+\textbf{Starter code.} Use \texttt{02-ordering.R} in the \href{practice/multivariate-starter.zip}{Chapter 3 starter archive}. Estimation and response calculations are supplied.
+
+\end{practicebox}
 
 \subsection{Long-run restrictions}\label{long-run-restrictions}
 
@@ -3049,25 +3185,25 @@ y_{t} &=& c+\Phi y_{t-1}+\varepsilon_{t}\\
 \end{eqnarray*}
 which is a structural rotation of the Wold innovation representation of this stable VAR.
 
-The sequence of shocks \(\{\eta_t\}\) determines the sequence \(\{y_t\}\). What if \(\{\eta_t\}\) is replaced with \(\{\tilde{\eta}_t\}\), where \(\tilde{\eta}_t=\eta_t\) if \(t \ne s\) and \(\tilde{\eta}_s=\eta_s + \gamma\)? Assume \(\{\tilde{y}_t\}\) is the associated ``perturbated'' sequence. We have \(\tilde{y}_t = y_t\) if \(t<s\). For \(t \ge s\), the Wold decomposition of \(\{\tilde{y}_t\}\) implies:
+The sequence of shocks \(\{\eta_t\}\) determines the sequence \(\{y_t\}\). What if \(\{\eta_t\}\) is replaced with \(\{\tilde{\eta}_t\}\), where \(\tilde{\eta}_t=\eta_t\) if \(t \ne s\) and \(\tilde{\eta}_s=\eta_s + \gamma\)? Assume \(\{\tilde{y}_t\}\) is the associated perturbed sequence. We have \(\tilde{y}_t = y_t\) if \(t<s\). For \(t \ge s\), the Wold decomposition of \(\{\tilde{y}_t\}\) implies:
 \[
 \tilde{y}_t = y_t + \Phi^{t-s} B \gamma.
 \]
 Therefore, the cumulative impact of \(\gamma\) on \(\tilde{y}_t\) will be (for \(t \ge s\)):
 \begin{eqnarray}
 (\tilde{y}_t - y_t) +  (\tilde{y}_{t-1} - y_{t-1}) + \dots +  (\tilde{y}_s - y_s) &=& \nonumber \\
-(Id + \Phi + \Phi^2 + \dots + \Phi^{t-s}) B \gamma.&& \label{eq:cumul}
+(I + \Phi + \Phi^2 + \dots + \Phi^{t-s}) B \gamma.&& \label{eq:cumul}
 \end{eqnarray}
 
 Consider a shock on \(\eta_{1,t}\), with a magnitude of \(1\). This shock corresponds to \(\gamma = [1,0,\dots,0]'\). Given Equation \eqref{eq:cumul}, the long-run cumulative effect of this shock on the endogenous variables is given by:
 \[
-\underbrace{(Id+\Phi+\ldots+\Phi^{k}+\ldots)}_{=(Id - \Phi)^{-1}}B\left[\begin{array}{c}
+\underbrace{(I+\Phi+\ldots+\Phi^{k}+\ldots)}_{=(I - \Phi)^{-1}}B\left[\begin{array}{c}
 1\\
 0\\
 \vdots\\
 0\end{array}\right],
 \]
-that is the first column of the \(n \times n\) matrix \(\Theta \equiv (Id - \Phi)^{-1}B\).
+that is the first column of the \(n \times n\) matrix \(\Theta \equiv (I - \Phi)^{-1}B\).
 
 For an original VAR(\(p\)), the \(n\times n\) cumulative impact matrix is
 \[
@@ -3106,7 +3242,7 @@ Impose the zero long-run output response of the demand shock exactly. Write \(S=
 ## unemp -0.2263069 0.1760084
 \end{verbatim}
 
-The first column is labelled demand under the maintained zero long-run output restriction; the second is labelled supply. These labels require the economic identification assumptions, not only a matrix factorization.
+The first column is labeled demand under the maintained zero long-run output restriction; the second is labeled supply. These labels require the economic identification assumptions, not only a matrix factorization.
 
 Figure \ref{fig:BQ4} displays the resulting IRFs. The input growth series is \(100\Delta\log(GNP_t)\). Cumulating its response therefore gives \(100\) times the response of the \textbf{log level of real GNP}, approximately a percentage response, rather than a change in the raw GNP level. Unemployment responses are in percentage points. Horizon zero is the impact date.
 
@@ -3124,6 +3260,24 @@ Figure \ref{fig:BQ4} displays the resulting IRFs. The input growth series is \(1
 
 \caption{Impulse responses in the Blanchard-Quah model: (a) real-GNP log level to a demand shock; (b) unemployment to a demand shock; (c) real-GNP log level to a supply shock; and (d) unemployment to a supply shock. GNP units are 100 times log changes; unemployment units are percentage points. Horizons are quarters after impact, starting at zero.}\label{fig:BQ4}
 \end{figure}
+
+\phantomsection\label{practice-var-long-run}
+\begin{practicebox}
+\textbf{In practice 3.3 --- Did we discover that demand has no long-run effect?}
+
+\textbf{Context.} A report presents a zero long-run output response to a demand shock as a finding from the data.
+
+\textbf{Data.} \href{practice/multivariate/data/bq-reconstruction.csv}{Download the BQ teaching reconstruction}, 1948 Q2--1987 Q4, from IdSS. It contains adjusted real-GNP log growth and detrended unemployment. This is an open reconstruction, not the authors' original vintage. Transformations are recorded in the \href{practice/multivariate/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Which parts of the reported response are imposed by identification, and which remain estimated?
+
+\textbf{Before running the code.} Explain why a zero infinite-horizon restriction need not imply a zero cumulative response after ten quarters.
+
+\textbf{Explore.} Compare VAR(4) and VAR(8) on identical response dates. Impose the same long-run restriction and sign conventions. Examine the exact long-run impact matrix and the short-run paths separately. Does changing the lag order alter the meaning of an estimated structural shock?
+
+\textbf{Starter code.} Use \texttt{03-long-run.R} in the \href{practice/multivariate-starter.zip}{Chapter 3 starter archive}. Both fits condition on the first eight observations.
+
+\end{practicebox}
 
 \section{Inference for impulse responses}\label{irf-inference}
 
@@ -3233,6 +3387,40 @@ Here is the algorithm:
 Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.
 
 All intervals described here are \textbf{pointwise}: nominal coverage applies separately to each preselected response and horizon, not to the entire set of plotted curves. Simultaneous bands require a procedure calibrated jointly over the selected responses and horizons. The delta method and parameter-draw Monte Carlo rely on asymptotic parameter approximations. A bootstrap may improve finite-sample inference under suitable assumptions, but near-unit-root dynamics, heteroskedasticity, and weak identification need special treatment.
+
+\phantomsection\label{practice-var-uncertainty}
+\begin{practicebox}
+\textbf{In practice 3.4 --- How much should we trust this impulse response?}
+
+\textbf{Context.} A smooth estimated output response is used to claim that a monetary-policy shock reduces activity.
+
+\textbf{Data.} Use the \href{practice/multivariate/data/us-three-variable.csv}{US three-variable extract}, 1959 Q2--2015 Q1, from IdSS. Variables and units are described in the \href{practice/multivariate/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} What can you say about the sign at a preselected horizon, and what can you say about the whole response path?
+
+\textbf{Before running the code.} Comment on the point estimate alone. Identify which uncertainties a confidence band would need to include.
+
+\textbf{Explore.} Add 95\% pointwise residual-bootstrap intervals, re-estimating the VAR and recursive identification in every draw. Inspect horizons four and eight. Then compare three and four lags on the same dates, retaining the same identification and 25-basis-point normalization. Separate sampling uncertainty, specification sensitivity and identification assumptions.
+
+\textbf{Starter code.} Use \texttt{04-irf-uncertainty.R} in the \href{practice/multivariate-starter.zip}{Chapter 3 starter archive}. The script supplies 399 draws per model and reports unstable bootstrap estimates rather than silently discarding them.
+
+\end{practicebox}
+
+\section{Chapter summary}\label{chapter-summary-2}
+
+\begin{itemize}
+\tightlist
+\item
+  VAR models describe joint dynamics; their reduced-form innovations can be contemporaneously correlated.
+\item
+  Under the stated innovation and stability assumptions, equation-by-equation OLS estimates the reduced form. Lag selection and residual diagnostics remain necessary.
+\item
+  Granger causality concerns predictive information in a specified information set; it does not by itself identify an economic causal effect.
+\item
+  Structural impulse responses require an impact matrix and identifying restrictions beyond the reduced-form covariance. Recursive ordering and long-run restrictions impose different assumptions.
+\item
+  Confidence bands describe sampling uncertainty conditional on the model and identification. They do not validate those identifying assumptions.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -3417,15 +3605,15 @@ Forecasts produced by professional forecasters are available on these web pages:
 \begin{itemize}
 \tightlist
 \item
-  \href{https://www.philadelphiafed.org/research-and-data/real-time-center/survey-of-professional-forecasters/}{Philly Fed Survey of Professional Forecasters}.
+  \href{https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters}{Philly Fed Survey of Professional Forecasters}.
 \item
-  \href{http://www.ecb.europa.eu/stats/prices/indic/forecast/html/index.en.html}{ECB Survey of Professional Forecasters}.
+  \href{https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html}{ECB Survey of Professional Forecasters}.
 \item
-  \href{https://www.imf.org/external/pubs/ft/weo/2016/update/01/}{IMF World Economic Outlook}.
+  \href{https://www.imf.org/en/publications/weo}{IMF World Economic Outlook}.
 \item
-  \href{http://www.oecd.org/eco/economicoutlook.htm}{OECD Global Economic Outlook}.
+  \href{https://www.oecd.org/en/topics/economic-outlook.html}{OECD Global Economic Outlook}.
 \item
-  \href{http://ec.europa.eu/economy_finance/eu/forecasts/index_en.htm}{European Commission Economic Forecasts}.
+  \href{https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/economic-forecasts_en}{European Commission Economic Forecasts}.
 \end{itemize}
 
 \section{Optimal point forecasts}\label{forecast-optimal}
@@ -3434,7 +3622,7 @@ How to formalize the forecasting problem? Assume the current date is \(t\). We w
 
 The forecaster aims at minimizing (a function of) the forecast error. It is usual to consider the following (quadratic) loss function:
 \[
-\underbrace{\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)}_{\mbox{Mean square error (MSE)}}
+\underbrace{\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)}_{\mbox{Mean squared error (MSE)}}
 \]
 where \(y^*_{t+1}\) is the forecast of \(y_{t+1}\) (function of \(x_t\)).
 
@@ -3459,7 +3647,7 @@ Consider the function \(f:\) \(\boldsymbol\alpha \rightarrow \mathbb{E}\left( [y
 \[
 f(\boldsymbol\alpha) = \mathbb{E}\left( y_{t+1}^2 - 2 y_{t+1} x_t'\boldsymbol\alpha + \boldsymbol\alpha'x_t x_t'\boldsymbol\alpha \right).
 \]
-We have \(\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha = \mathbb{E}(-2 y_{t+1} x_t + 2 x_t x_t'\boldsymbol\alpha)\). The function is minimised for \(\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha =0\).
+We have \(\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha = \mathbb{E}(-2 y_{t+1} x_t + 2 x_t x_t'\boldsymbol\alpha)\). The function is minimized for \(\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha =0\).
 \end{proof}
 
 Equation \eqref{eq:proj} implies that \(\mathbb{E}\left( y_{t+1}x_t \right)=\mathbb{E}\left(x_tx_t' \right)\boldsymbol\alpha\). (Note that \(x_t x_t'\boldsymbol\alpha=x_t (x_t'\boldsymbol\alpha)=(\boldsymbol\alpha'x_t) x_t\).)
@@ -3479,6 +3667,24 @@ Consider the regression \(y_{t+1} = \boldsymbol\beta'\mathbf{x}_t + \varepsilon_
 \mathbf{b} = \left[ \underbrace{ \frac{1}{T} \sum_{t=1}^T \mathbf{x}_t\mathbf{x}_t'}_{\mathbf{m}_1} \right]^{-1}\left[  \underbrace{ \frac{1}{T} \sum_{t=1}^T \mathbf{x}_t y_{t+1}}_{\mathbf{m}_2} \right].
 \]
 If \(\{x_t,y_t\}\) is covariance-stationary and ergodic for the second moments then the sample moments (\(\mathbf{m}_1\) and \(\mathbf{m}_2\)) converge in probability to the associated population moments and \(\mathbf{b} \overset{p}{\rightarrow} \boldsymbol\alpha\) (where \(\boldsymbol\alpha\) is defined in Equation \eqref{eq:linproj}).
+
+\phantomsection\label{practice-forecast-optimal}
+\begin{practicebox}
+\textbf{In practice 4.1 --- What makes a forecast optimal?}
+
+\textbf{Context.} Two analysts receive the same distribution of possible future GDP growth but recommend different point forecasts.
+
+\textbf{Data.} \href{practice/forecasting/data/growth-scenarios.csv}{Download 5,000 simulated growth scenarios}, in annual percent log growth. These represent one hypothetical predictive distribution with recession risk, not a historical series. See the \href{practice/forecasting/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Can both recommendations be optimal if the analysts face different losses?
+
+\textbf{Before running the code.} Explain why a left tail could separate the mean, median and most likely outcome.
+
+\textbf{Explore.} Compare the mean and median forecasts under squared-error and absolute-error loss. Explain the role of the recession scenarios. Which decision objective would support each recommendation?
+
+\textbf{Starter code.} Use \texttt{01-optimal-forecast.R} in the \href{practice/forecasting-starter.zip}{Chapter 4 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
 
 \section{Forecasts in ARMA models}\label{forecast-arma}
 
@@ -3609,11 +3815,29 @@ Two methods to determine relevant specifications:
   Check that the estimated model is consistent with the data. See below.
 \end{enumerate}
 
+\phantomsection\label{practice-forecast-interval}
+\begin{practicebox}
+\textbf{In practice 4.2 --- What does this forecast interval tell us?}
+
+\textbf{Context.} A report places a narrow confidence interval for average growth next to a forecast of next year's growth.
+
+\textbf{Data.} \href{practice/forecasting/data/swiss-growth-inflation.csv}{Download Swiss growth and inflation}, 1871--2020, from JST in IdSS. Use \texttt{growth}, defined as \(100\Delta\log(\text{real GDP})\). The forecast origin is 2010; observations from 2011 onward are held back. See the \href{practice/forecasting/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Do an interval for a constant population mean and a prediction interval for one future observation answer the same question?
+
+\textbf{Before running the code.} List the sources of uncertainty in the future observation and identify those included in an interval for the historical mean.
+
+\textbf{Explore.} Fit AR(1) through 2010, forecast the next five annual observations and inspect plug-in prediction intervals. Then reveal the realizations. Does one missed 95\% interval establish that the procedure is invalid? What parameter uncertainty has been omitted?
+
+\textbf{Starter code.} Use \texttt{02-forecast-interval.R} in the \href{practice/forecasting-starter.zip}{Chapter 4 starter archive}. The separate mean interval uses a supplied Newey--West calculation.
+
+\end{practicebox}
+
 \section{Forecast evaluation}\label{forecast-evaluation}
 
 Once one has fitted a model on a given dataset (of length \(T\), say), one computes MSE (mean square errors) to evaluate the performance of the model. But this MSE is the \textbf{in-sample} one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary \(R^2\) cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.
 
-Therefore, it is important to analyse \textbf{out-of-sample} performances of the forecasting model:
+Therefore, it is important to analyze \textbf{out-of-sample} performances of the forecasting model:
 
 \begin{enumerate}
 \def\labelenumi{\alph{enumi}.}
@@ -3624,6 +3848,24 @@ Therefore, it is important to analyse \textbf{out-of-sample} performances of the
   Use the remaining available periods (\(T^*+1,\dots,T\)) to compute \textbf{out-of-sample} forecasting errors (and compute their MSE). In an out-of-sample exercise, it is important to make sure that the data used to produce a forecast (as of date \(T^*\)) were indeed available on date \(T^*\).
 \end{enumerate}
 
+\phantomsection\label{practice-forecast-protocol}
+\begin{practicebox}
+\textbf{In practice 4.3 --- Are these forecasts really out of sample?}
+
+\textbf{Context.} Two reports compare the same forecasting models and target years, but estimate their parameters using different date cutoffs.
+
+\textbf{Data.} \href{practice/forecasting/data/backtest-records.csv}{Download the recorded forecasts} and the \href{practice/forecasting/data/swiss-growth-inflation.csv}{Swiss input series}. Records contain origin, target, horizon, parameter-estimation cutoff, forecast and realization. The \href{practice/forecasting/data/SOURCES.txt}{data notes} define both protocols.
+
+\textbf{Question.} Which reported scores describe a forecasting rule that could have been implemented at the stated origin?
+
+\textbf{Before running the code.} Identify what must be known before a forecast can legitimately be issued at date \(t\).
+
+\textbf{Explore.} Audit the two protocols for the historical mean, AR(1), ARMA(2,2) and VAR(1). Compare their errors for common target years, 1971--2020, at horizons one and two. Distinguish future information in parameter estimation from the use of revised data: even the protocol respecting origin cutoffs remains a pseudo-out-of-sample exercise.
+
+\textbf{Starter code.} Use \texttt{03-out-of-sample.R} in the \href{practice/forecasting-starter.zip}{Chapter 4 starter archive}. Complete forecast regeneration is supplied as an optional step.
+
+\end{practicebox}
+
 \subsection{Diebold-Mariano test}\label{forecast-dm}
 
 This test compares forecast losses under an appropriate sampling scheme. When estimated models are nested, the loss differential can have a degenerate limit under the null, and conventional DM critical values need not be valid. See \href{https://doi.org/10.1080/07350015.2014.983236}{Diebold (2015)}.
@@ -3632,7 +3874,7 @@ How to compare different forecasting approaches? \citet{Diebold_Mariano_1995} ha
 
 Assume that you want to compare approaches A and B. You have historical data sets and you have implemented both approaches in the past, providing you with two sets of forecasting errors: \(\{e^{A}_t\}_{t=1,\dots,T}\) and \(\{e^{B}_t\}_{t=1,\dots,T}\).
 
-It may be the case that your forecasts serve a specific purpose and that, for instance, you dislike positive forecasting errors and you care less about negative errors. We assume you are able to formalise this by means of a \textbf{loss function \(L(e)\)}. For instance:
+It may be the case that your forecasts serve a specific purpose and that, for instance, you dislike positive forecasting errors and you care less about negative errors. We assume you are able to formalize this by means of a \textbf{loss function \(L(e)\)}. For instance:
 
 \begin{itemize}
 \tightlist
@@ -3661,7 +3903,7 @@ where \(\Phi\) is the c.d.f. of the standard normal distribution.
 \begin{example}[Forecasting Swiss GDP growth]
 \protect\hypertarget{exm:SwissOutOfSample}{}\label{exm:SwissOutOfSample}We use a long historical time series of the Swiss GDP growth taken from the \citet{JST_2017} dataset (see Figure \ref{fig:autocov}, and Example \ref{exm:SwissGrowthAIC}).
 
-We want to forecast this GDP growth. We envision two specifications : an AR(1) specification and an ARMA(2,2) specification, fixed in advance for this illustration. Selecting these models from the full evaluation sample would contaminate the exercise. We are interested in 2-year-ahead forecasts (i.e., \(h=2\) since the data are yearly). This is a pseudo-out-of-sample exercise with revised historical data, rather than a real-time evaluation using data vintages available at each forecast origin.
+We want to forecast this GDP growth. We envision two specifications: an AR(1) specification and an ARMA(2,2) specification, fixed in advance for this illustration. Selecting these models from the full evaluation sample would contaminate the exercise. We evaluate 2-year-ahead forecasts (\(h=2\)) for the 50 target years 1971--2020, using origins 1969--2018, as in the In practice comparison. This is a pseudo-out-of-sample exercise with revised historical data, rather than a real-time evaluation using data vintages available at each forecast origin.
 
 \begin{verbatim}
 ## Registered S3 method overwritten by 'quantmod':
@@ -3674,27 +3916,61 @@ We want to forecast this GDP growth. We envision two specifications : an AR(1) s
 ##  Diebold-Mariano Test
 ## 
 ## data:  e1e2
-## DM = -1.2703, Forecast horizon = 2, Loss function power = 2, p-value =
-## 0.8949
+## DM = -1.309, Forecast horizon = 2, Loss function power = 2, p-value =
+## 0.9017
 ## alternative hypothesis: greater
 \end{verbatim}
 
-With \texttt{alternative\ =\ "greater"} The alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is 0.895. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.
+With \texttt{alternative\ =\ "greater"}, the alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is 0.902. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.
 
-Assume now that we want to compare the AR(1) process to a VAR model (see Definition \ref{def:SVAR}). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation rate.
+Assume now that we want to compare the AR(1) process to a VAR model (see Definition \ref{def:SVAR}). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation. Both variables are measured as 100 times annual log differences, in percent.
 
 \begin{verbatim}
 ## 
 ##  Diebold-Mariano Test
 ## 
 ## data:  e1e3
-## DM = 1.1481, Forecast horizon = 2, Loss function power = 2, p-value =
-## 0.1283
+## DM = 1.0999, Forecast horizon = 2, Loss function power = 2, p-value =
+## 0.1384
 ## alternative hypothesis: greater
 \end{verbatim}
 
-The VAR comparison also involves nested forecasting restrictions, so the conventional DM p-value has the same qualification. The sample MSEs are \ensuremath{5.194\times 10^{-4}} (AR), \ensuremath{5.645\times 10^{-4}} (ARMA), and \ensuremath{4.419\times 10^{-4}} (VAR); these are realized scores on this evaluation sample, not proofs of population dominance.
+The VAR comparison also involves nested forecasting restrictions, so the conventional DM p-value has the same qualification. The sample MSEs are 5.13 (AR), 5.585 (ARMA), and 4.398 (VAR); these are mean squared errors in squared percentage points on the 50 common target years, 1971--2020, not proofs of population dominance.
 \end{example}
+
+\phantomsection\label{practice-forecast-winner}
+\begin{practicebox}
+\textbf{In practice 4.4 --- Can we declare a winner?}
+
+\textbf{Context.} The model with the smallest reported RMSE is presented as the best forecasting method.
+
+\textbf{Data.} Use protocol B in the \href{practice/forecasting/data/backtest-records.csv}{recorded forecast file}, with common targets from 1971 to 2020. Definitions and units are in the \href{practice/forecasting/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Does a ranking on this evaluation sample establish general predictive superiority?
+
+\textbf{Before running the code.} Explain how the horizon, evaluation period and loss function could affect your recommendation.
+
+\textbf{Explore.} Compare RMSE and MAE at horizons one and two, overall and in two fixed subperiods. Examine the loss-difference series for AR(1) versus ARMA(2,2). Discuss dependence, sample size and model nesting before interpreting the supplied DM calculation. Does a HAC correction resolve every calibration issue?
+
+\textbf{Starter code.} Use \texttt{04-forecast-winner.R} in the \href{practice/forecasting-starter.zip}{Chapter 4 starter archive}. Normal-reference p-values are labeled illustrative: these fitted models are nested, so ordinary DM calibration is not established here.
+
+\end{practicebox}
+
+\section{Chapter summary}\label{chapter-summary-3}
+
+\begin{itemize}
+\tightlist
+\item
+  An optimal point forecast depends on the loss function: the conditional mean minimizes squared error, while a conditional median minimizes absolute error.
+\item
+  ARMA forecasts propagate dynamics and future innovations. Plug-in prediction intervals generally omit parameter-estimation uncertainty.
+\item
+  A confidence interval for a population mean differs from a prediction interval for a future observation.
+\item
+  Forecast evaluation must respect the information available at each origin and compare common targets. Revised-data backtests remain pseudo-out-of-sample exercises.
+\item
+  Loss rankings depend on the horizon and evaluation period. Conventional Diebold--Mariano calibration is not automatic for nested estimated models.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -3755,7 +4031,7 @@ Here \(d_t=e_{j,t}^2-e_{A,t}^2\), for \(j=B,C\). There are 100 forecast errors, 
 \textbf{EXAM-2024 \textbar{} Exam \textbar{} True/false}\\
 Review Section \ref{forecasting}.
 
-Let annual inflation be \(\pi_t=0.02+\varepsilon_t+0.4\varepsilon_{t-1}\), where \(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\) and \(\sigma=0.01\).
+Measure inflation in decimal units (0.02 means 2\%). Let annual inflation be \(\pi_t=0.02+\varepsilon_t+0.4\varepsilon_{t-1}\), where \(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,\sigma^2)\) and \(\sigma=0.01\).
 
 State whether each assertion is true or false and justify your answer.
 
@@ -3788,7 +4064,7 @@ State whether each assertion is true or false and justify your answer.
 \textbf{EXAM-2025 \textbar{} Exam \textbar{} True/false}\\
 Review Section \ref{forecasting}.
 
-Let \(y_t=\log(GDP_t/GDP_{t-1})\) and suppose
+Let \(y_t=\log(GDP_t/GDP_{t-1})\) (growth in decimal log units) and suppose
 \[
 y_t=\mu+\varepsilon_t+0.5\varepsilon_{t-1}+0.2\varepsilon_{t-2},
 \qquad
@@ -3846,6 +4122,24 @@ By the law of total variance (Proposition \ref{prp:conditionalMoments}, Equation
 \end{equation}
 Consequently, when \(\sigma^2>0\), there is no causal covariance-stationary finite-variance solution: stationarity would require the two unconditional variances to be equal.
 
+\phantomsection\label{practice-nonstat-transform}
+\begin{practicebox}
+\textbf{In practice 5.1 --- Should we detrend or difference?}
+
+\textbf{Context.} Two series show persistent movements over time. An analyst proposes applying the same transformation to both.
+
+\textbf{Data.} \href{practice/nonstationarity/data/trend-paths.csv}{Download two simulated paths}, \texttt{A} and \texttt{B}, with 240 observations. Their mechanisms will be revealed with the later analysis. The \href{practice/nonstationarity/data/SOURCES.txt}{data notes} describe the file and transformations.
+
+\textbf{Question.} Does a visible trend tell you whether to remove a deterministic trend or take first differences?
+
+\textbf{Before running the code.} Explain how a deterministic trend with stationary deviations could differ from a random walk with drift after a one-time innovation.
+
+\textbf{Explore.} Compare levels, residuals after fitting a linear trend and first differences. Does a zero sample mean of detrended residuals establish stationarity? Explain what additional evidence or assumptions you would need to choose a model.
+
+\textbf{Starter code.} Use \texttt{01-detrend-or-difference.R} in the \href{practice/nonstationarity-starter.zip}{Chapter 5 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
+
 \section{Issues when working with nonstationary time series}\label{issues-when-working-with-nonstationary-time-series}
 
 Let us discuss three issues associated with nonstationary processes:
@@ -3855,7 +4149,7 @@ Let us discuss three issues associated with nonstationary processes:
 
 \subsection{Bias of the autoregressive coefficient towards zero}\label{the-bias-of-autoregressive-coefficient-towards-zero}
 
-Consider a non-stationary \(y_t\) process (e.g., \(y_t\) follows a random walk). For a Gaussian random walk without drift, initialized at zero and fitted with an intercept, the estimate \(\hat\phi\) in the (OLS) regression \(y_t = c + \phi y_{t-1} + \varepsilon_t\) is then biased toward zero. In particular, we have the approximation \(\mathbb{E}(\hat\phi)\approx1-5.3/T\), where \(T\) is the sample size (see, e.g., \citet{Abadir_1993}). The 5th percentile of the distribution of \(\hat\phi\) is approximately \(1 - 14.1/T\), e.g., 0.824 for \(T=80\). This notably poses problems for forecasts. Indeed, while we have \(\mathbb{E}_t(y_{t+h})=y_t\) if \(y_t\) follows a random walk, someone who would fit an AR(1) process and would obtain for instance \(\hat\phi=0.824\) would obtain \(\hat y_{t+10\mid t}=\hat m+0.824^{10}(y_t-\hat m)\approx\hat m+0.144(y_t-\hat m)\), where \(\hat m=\hat c/(1-\hat\phi)\). Omitting the estimated intercept would give an incorrect forecast.
+Consider a nonstationary \(y_t\) process (e.g., \(y_t\) follows a random walk). For a Gaussian random walk without drift, initialized at zero and fitted with an intercept, the estimate \(\hat\phi\) in the (OLS) regression \(y_t = c + \phi y_{t-1} + \varepsilon_t\) is then biased toward zero. In particular, we have the approximation \(\mathbb{E}(\hat\phi)\approx1-5.3/T\), where \(T\) is the sample size (see, e.g., \citet{Abadir_1993}). The 5th percentile of the distribution of \(\hat\phi\) is approximately \(1 - 14.1/T\), e.g., 0.824 for \(T=80\). This notably poses problems for forecasts. Indeed, while we have \(\mathbb{E}_t(y_{t+h})=y_t\) if \(y_t\) follows a random walk, someone who would fit an AR(1) process and would obtain for instance \(\hat\phi=0.824\) would obtain \(\hat y_{t+10\mid t}=\hat m+0.824^{10}(y_t-\hat m)\approx\hat m+0.144(y_t-\hat m)\), where \(\hat m=\hat c/(1-\hat\phi)\). Omitting the estimated intercept would give an incorrect forecast.
 
 This is illustrated by Figure \ref{fig:nonStat1}. The figure shows the simulated distributions of \(\hat\phi\), obtained by OLS in the linear model \(y_t = c + \phi y_{t-1} + \varepsilon_t\). We consider two sample sizes (\(T=50\), left plot, and \(T=200\), right plot). The dashed vertical lines indicate the simulation means; the solid vertical lines give the approximations \(1-5.3/T\).
 
@@ -3868,9 +4162,27 @@ This is illustrated by Figure \ref{fig:nonStat1}. The figure shows the simulated
 \caption{Kernel-density estimates of the OLS estimator $\hat\phi$ for a unit-root process, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. The dashed grey line marks the simulation mean; the solid black line marks the approximation $1-5.3/T$.}\label{fig:nonStat1}
 \end{figure}
 
+\phantomsection\label{practice-nonstat-coefficient}
+\begin{practicebox}
+\textbf{In practice 5.2 --- Does an estimated coefficient below one establish stationarity?}
+
+\textbf{Context.} A fitted AR(1) coefficient is below one. A report concludes that the underlying series returns to a constant mean.
+
+\textbf{Data.} \href{practice/nonstationarity/data/rw-coefficient-simulations.csv}{Download random-walk coefficient estimates} from 1,000 replications at each of two sample sizes, and a \href{practice/nonstationarity/data/rw-first-path.csv}{representative path}. The true coefficient is one throughout. Construction and deliberately invalid Student-reference calculations are documented in the \href{practice/nonstationarity/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} What does the fitted coefficient establish about the generating process?
+
+\textbf{Before running the code.} Distinguish a property of an estimated model from evidence about the population process.
+
+\textbf{Explore.} Compare coefficient distributions for 80 and 320 regression observations. Contrast the fitted AR forecast, including its intercept, with the known random-walk forecast. Explain why an ordinary Student reference cannot validate a unit-root test.
+
+\textbf{Starter code.} Use \texttt{02-coefficient-below-one.R} in the \href{practice/nonstationarity-starter.zip}{Chapter 5 starter archive}. Saved Monte Carlo results avoid a compulsory simulation step.
+
+\end{practicebox}
+
 \subsection{Spurious regressions}\label{spurious-regressions}
 
-Consider two independent non-stationary (unit roots) variables. If we regress one on the other, and if we use the standard OLS formulas to compute the standard deviation of the regression parameter, it can be shown that we will tend to underestimate this standard deviation. As a result, if we use standard \(t\)-statistics to test for the existence of a relationship between the two variables, we will often have false positive, i.e., we will often reject the null hypothesis of no relationship (\(H_0\): regression coefficient = 0). This phenomenon is called \emph{spurious regressions} (see, e.g., these \href{https://www.tylervigen.com/spurious-correlations}{examples}).
+Consider two independent nonstationary (unit roots) variables. If we regress one on the other, and if we use the standard OLS formulas to compute the standard deviation of the regression parameter, it can be shown that we will tend to underestimate this standard deviation. As a result, if we use standard \(t\)-statistics to test for the existence of a relationship between the two variables, we will often obtain false positives, i.e., we will often reject the null hypothesis of no relationship (\(H_0\): regression coefficient = 0). This phenomenon is called \emph{spurious regressions} (see, e.g., these \href{https://www.tylervigen.com/spurious-correlations}{examples}).
 
 This situation is illustrated by Figure \ref{fig:nonStat2}. We simulate two independent random walks, \(x_t\) and \(y_t\), and we regress \(y_t\) on \(x_t\) by OLS. (We consider two different sample sizes, \(T=50\) and \(T=200\).) The solid lines represent the densities of the estimated \(\beta\)'s, that are the slope coefficients of the regressions. The dashed curves are invalid stationary-OLS reference approximations, not the true asymptotic distribution of the slope in this integrated setting. Each is a zero-mean normal density whose standard deviation is the mean conventional OLS standard error across the replications. Their excessive concentration illustrates how conventional OLS inference overstates precision in a spurious regression.
 
@@ -3883,9 +4195,27 @@ This situation is illustrated by Figure \ref{fig:nonStat2}. We simulate two inde
 \caption{Distribution of the OLS slope in regressions between two independent random walks, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. Solid black lines are kernel-density estimates of the simulated slopes; dashed grey lines are zero-mean normal reference densities using the mean conventional OLS standard error across replications. These reference densities are invalid under this integrated data-generating process.}\label{fig:nonStat2}
 \end{figure}
 
+\phantomsection\label{practice-nonstat-spurious}
+\begin{practicebox}
+\textbf{In practice 5.3 --- Can independent series produce a convincing regression?}
+
+\textbf{Context.} A regression has an apparently significant slope and a persuasive fitted relationship, although its two variables were generated independently.
+
+\textbf{Data.} \href{practice/nonstationarity/data/independent-walks.csv}{Download the independent random walks} and \href{practice/nonstationarity/data/spurious-simulations.csv}{repeated-regression results}. The latter contain 1,000 replications at each of two sample sizes. See the \href{practice/nonstationarity/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Can conventional significance and a good fit establish a meaningful relationship in this setting?
+
+\textbf{Before running the code.} Predict whether increasing the sample size will repair the conventional level-regression inference.
+
+\textbf{Explore.} Examine slopes, conventional p-values, fit and residual dependence in levels and differences. Compare rejection rates across repeated samples. Why is differencing appropriate for this known independent-walk experiment, without being a universal instruction to discard level relationships?
+
+\textbf{Starter code.} Use \texttt{03-spurious-regression.R} in the \href{practice/nonstationarity-starter.zip}{Chapter 5 starter archive}. New simulations can be run with a supplied function.
+
+\end{practicebox}
+
 \section{Nonstationarity tests}\label{nonstationarity-tests}
 
-Hence, employing (OLS) regressions with non-stationary variables may be misleading. It is therefore important, before employing these techniques (OLS), to check that the variables are stationary. To do so, specific tests are used. These tests are called stationarity and non-stationarity (or unit-root) tests. In the context of a stationarity test, the null hypothesis that \(y_t\) is stationary or trend-stationary (i.e.~equal to the sum of a linear trend and a stationary component). In the context of a non-stationarity (or unit root) tests, the null hypothesis is a unit root within the maintained model. These tests do not cover every possible source of nonstationarity, such as structural breaks.
+Hence, employing (OLS) regressions with nonstationary variables may be misleading. It is therefore important, before employing these techniques (OLS), to check that the variables are stationary. To do so, specific tests are used. These tests are called stationarity and nonstationarity (or unit-root) tests. In a stationarity test, the null hypothesis is that \(y_t\) is stationary or trend-stationary (i.e.~equal to the sum of a linear trend and a stationary component). In a unit-root test, the null hypothesis is a unit root within the maintained model. These tests do not cover every possible source of nonstationarity, such as structural breaks.
 
 To illustrate, consider the AR(1) case:
 \begin{equation}
@@ -3898,7 +4228,7 @@ If \(y_t\) is stationary (i.e.~if \(|\phi|<1\), Proposition \ref{prp:statioAR1})
 \]
 This stationary asymptotic approximation is invalid at \(\phi=1\); substituting the boundary value does not give the unit-root limit.
 
-Even if standard OLS results are not valid any more in the non-stationary case, many (non)stationary tests make use of statistics that were used in the standard OLS analysis. Even if the \(t\)-statistic does not admit the Student-\(t\) distribution any more, one can still compute this statistic. The idea behind several unit-root tests is simply to determine the distribution of these OLS-based statistics under the null hypothesis of non-stationarity. Let us define \(H_0\) as follows:
+A unit-root test can use an OLS-based statistic even though its usual stationary reference distribution is invalid. The statistic remains computable; its reference must instead be derived under the unit-root null and the chosen deterministic specification. In the AR(1) model, consider
 \[
 H_0:\quad \phi = 1 \quad and \quad H_1: \quad |\phi| < 1.
 \]
@@ -3909,7 +4239,7 @@ t_{\phi=1} = \frac{\phi^{OLS}-1}{\sigma^{OLS}_{\phi}},
 \]
 where \(\phi^{OLS}\) is the OLS estimate of \(\phi\) and \(\sigma^{OLS}_{\phi}\) is the usual OLS-based standard error estimate of \(\phi^{OLS}\).
 
-Importantly, it has to be noted that, \emph{under the null hypothesis, \(t_{\phi=1}\) is not distributed as a Student-t variable} (see Definition \ref{def:tStudent}).
+Under the null hypothesis, \emph{\(t_{\phi=1}\) does not have a Student \(t\) distribution} (see Definition \ref{def:tStudent}).
 
 \begin{theorem}[Convergence results]
 \protect\hypertarget{thm:cvgceunitroot}{}\label{thm:cvgceunitroot}If \(y_t\) follows Equation \eqref{eq:AR1} (with \(\operatorname{Var}(\varepsilon_t)=\sigma^2\)) and \(\phi=1\), with i.i.d. innovations of variance \(\sigma^2>0\), no drift, and \(y_0=o_p(\sqrt T)\), then:
@@ -3999,7 +4329,7 @@ The displayed coefficient statistic has the simple DF limit only in the unaugmen
 
 \subsection{Phillips-Perron test}\label{unit-root-pp}
 
-The regression underyling the \citet{Phillips_Perron_1988} test is as follows:
+The regression underlying the \citet{Phillips_Perron_1988} test is as follows:
 \[
 \Delta y_t = \boldsymbol\beta' D_t + \pi y_{t-1} + \varepsilon_t.
 \]
@@ -4036,7 +4366,7 @@ When the underlying regression is: \(y_t = \alpha + \phi y_{t-1} + \varepsilon_t
 
 If \(|\phi|<1\), the OLS estimate \(\phi^{OLS}_T\) is generally inconsistent if the \(\varepsilon_t\)s are serially correlated (the true residuals and the regressors are correlated). When \(\phi=1\), the rate of convergence of \(\phi^{OLS}_T\) is \(T\) (\emph{super-consistency}), which ensures that \(\phi^{OLS}_T \overset{p}{\rightarrow} 1\) even if the \(\varepsilon_t\)s are serially correlated.
 
-As the ADF test, this test is \textbf{one-sided left-tailed} (reject the null if the test statistics are sufficiently negative). The critical values are obtained by simulation; they can for instance be found \href{http://www.econ.uiuc.edu/~econ508/DFtable.pdf}{here}.
+Like the ADF test, this test is \textbf{one-sided left-tailed} (reject the null if the test statistics are sufficiently negative). The critical values are obtained by simulation; they can for instance be found \href{http://www.econ.uiuc.edu/~econ508/DFtable.pdf}{here}.
 
 \section{Stationarity test: KPSS}\label{stationarity-test-kpss}
 
@@ -4101,6 +4431,40 @@ Federal funds rate & 0.3838 & 0.3614 & 0.01 & 0.01\\
 
 At 5\%, ADF fails to reject a unit root for both series, whereas PP rejects for inflation only, narrowly. Both KPSS specifications reject stationarity. Thus the evidence about inflation is mixed. These tests do not prove that either series is \(I(1)\): differenced data, deterministic terms, lag sensitivity and possible breaks also require examination. The VECM example in the next chapter is conditional on a maintained \(I(1)\) specification.
 \end{example}
+
+\phantomsection\label{practice-nonstat-tests}
+\begin{practicebox}
+\textbf{In practice 5.4 --- What should we conclude when stationarity tests disagree?}
+
+\textbf{Context.} Different tests or settings appear to give different classifications of the same macroeconomic series.
+
+\textbf{Data.} \href{practice/nonstationarity/data/us-inflation-rate.csv}{Download US inflation and interest rates}, 1959 Q2--2015 Q1, from IdSS, and the \href{practice/nonstationarity/data/test-results.csv}{saved ADF, PP and KPSS results}. The \href{practice/nonstationarity/data/SOURCES.txt}{data notes} define units, null hypotheses, deterministic terms and tuning parameters.
+
+\textbf{Question.} Do these results unambiguously establish an integration order for either series?
+
+\textbf{Before running the code.} State each null hypothesis and the direction of rejection. Distinguish constant-only from constant-plus-trend specifications.
+
+\textbf{Explore.} Compare the reported statistics with their matching 5\% critical values, then examine sensitivity to lags or HAC truncation. Consider limited power, residual dependence and possible breaks before writing a conclusion. Does non-rejection prove the null?
+
+\textbf{Starter code.} Use \texttt{04-tests-disagree.R} in the \href{practice/nonstationarity-starter.zip}{Chapter 5 starter archive}. Reading the saved results needs base R only; optional test recomputation uses \texttt{urca}.
+
+\end{practicebox}
+
+\section{Chapter summary}\label{chapter-summary-4}
+
+\begin{itemize}
+\tightlist
+\item
+  Deterministic trends and stochastic trends require different transformations. A visible trend alone does not select a model.
+\item
+  Random walks have finite-date moments, but their unconditional variance changes over time. Stationary-regression asymptotics then fail.
+\item
+  An estimated autoregressive coefficient below one does not establish stationarity. Independent integrated series can produce misleading level regressions.
+\item
+  ADF and PP tests have a unit-root null; KPSS has a stationarity null. Deterministic terms, lag choices and critical values must match the test.
+\item
+  Non-rejection does not prove a null hypothesis. Mixed results call for sensitivity checks, residual diagnostics and attention to breaks.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -4278,6 +4642,24 @@ For instance, the left plot of Figure \ref{fig:CointegEx} suggests that the tren
 \caption{Simulated illustration of frequency-dependent comovement: (a) $x_t$ (solid black), $y_t$ (dashed grey), and their common stochastic trend $w_t$ (dotted light grey); (b) correlation between $x_t-x_{t-h}$ and $y_t-y_{t-h}$ as a function of the differencing horizon $h$. Although $x_t$ and $y_t$ share a positive long-run trend, their short-run changes are negatively correlated.}\label{fig:CointegEx}
 \end{figure}
 
+\phantomsection\label{practice-cointeg-horizons}
+\begin{practicebox}
+\textbf{In practice 6.1 --- Can short-run and long-run comovements have opposite signs?}
+
+\textbf{Context.} Two series appear to move together over long periods, yet their quarterly changes may tell a different story.
+
+\textbf{Data.} \href{practice/cointegration/data/comovement-paths.csv}{Download two simulated quarterly paths}, with 2,000 observations and arbitrary units. The \href{practice/cointegration/data/SOURCES.txt}{data notes} describe the sample; the mechanisms will be revealed with the later analysis.
+
+\textbf{Question.} Does negative correlation between quarterly changes rule out a positive long-run relationship?
+
+\textbf{Before running the code.} Predict the signs of correlations between changes over one, four and twenty quarters.
+
+\textbf{Explore.} Compare these correlations with the plots in levels. Explain which movements each transformation emphasizes and what a regression of quarterly changes would leave out. The longer changes overlap; do not treat them as independent observations.
+
+\textbf{Starter code.} Use \texttt{01-short-and-long-run.R} in the \href{practice/cointegration-starter.zip}{Chapter 6 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
+
 \begin{definition}[Integrated variables]
 \protect\hypertarget{def:Id}{}\label{def:Id}A univariate process \(\{y_t\}\) is \(I(d)\), for integer \(d\ge0\), when \(d\) differences are needed to obtain a short-memory \(I(0)\) process with finite positive long-run variance. For \(d=0\) no differencing is needed. Deterministic trends are handled separately. Mere covariance stationarity of a difference is insufficient: an overdifferenced stationary series can have zero long-run variance.
 \end{definition}
@@ -4298,7 +4680,7 @@ These statements treat deterministic trends separately, as in the definition abo
 
 \section{The bivariate case}\label{the-bivariate-case}
 
-If we regress an \(I(1)\) variable \(y_t\) on another independent \(I(1)\) variable \(x_t\), the usual (OLS-based) t-tests on regression coefficients often (misleadingly) show statistically significant coefficients (we then speak of spurious regressions, see Section \ref{NonStat}). A solution is to regress \(\Delta y_t\) (that is \(I(0)\)) on \(\Delta x_t\) and conduct inference under a correctly specified stationary model, allowing for serial dependence and heteroskedasticity when needed. However, as stated above, the economic interpretation of the regression then changes, as doing so amounts to focusing on the high-frequency movements of the variables.
+If we regress an \(I(1)\) variable \(y_t\) on another independent \(I(1)\) variable \(x_t\), the usual (OLS-based) t-tests on regression coefficients often (misleadingly) show statistically significant coefficients (we then speak of spurious regressions, see Chapter \ref{NonStat}). A solution is to regress \(\Delta y_t\) (that is \(I(0)\)) on \(\Delta x_t\) and conduct inference under a correctly specified stationary model, allowing for serial dependence and heteroskedasticity when needed. However, as stated above, the economic interpretation of the regression then changes, as doing so amounts to focusing on the high-frequency movements of the variables.
 
 Let us now consider the case where \(y_t\) and \(x_t\) are still \(I(1)\), but where they satisfy:
 \begin{equation}
@@ -4411,9 +4793,9 @@ or
 \]
 Taking the expectation on both sides gives \(\Phi(1)\mu=0\). Therefore, for the previous equation to hold for any \(\varepsilon_t\), we must have
 \[
-(1-L) Id = \Phi(L)H(L).
+(1-L) I = \Phi(L)H(L).
 \]
-The previous equality implies that \((1-z) Id = \Phi(z)H(z)\) for \(|z|\le1\) under the maintained summability conditions. In particular, for \(z=1\):
+The previous equality implies that \((1-z) I = \Phi(z)H(z)\) for \(|z|\le1\) under the maintained summability conditions. In particular, for \(z=1\):
 \[
 0 = \Phi(1)H(1).
 \]
@@ -4443,7 +4825,7 @@ y_t = c + \{\Phi_1 + \Phi_2\} y_{t-1} + \{-\Phi_2\} \Delta y_{t-1} + \varepsilon
 \]
 \end{example}
 
-Subtracting \(y_{t-1}\) from both sides of Equation \eqref{eq:yVECM2} and remarking that \(-\Phi(1) = \rho - Id\) (recall that \(\Phi(L) = I - \Phi_1 L - \dots - \Phi_p L^p\)), we get:
+Subtracting \(y_{t-1}\) from both sides of Equation \eqref{eq:yVECM2} and remarking that \(-\Phi(1) = \rho - I\) (recall that \(\Phi(L) = I - \Phi_1 L - \dots - \Phi_p L^p\)), we get:
 \[
 \Delta y_t = \{c - \underbrace{\Phi(1) y_{t-1}}_{=BA'y_{t-1}}\} + \zeta_1 \Delta y_{t-1} + \dots + \zeta_{p-1} \Delta y_{t-p+1} + \varepsilon_t.
 \]
@@ -4468,7 +4850,7 @@ y_t = \Phi_1 y_{t-1} + \varepsilon_t = \left[\begin{array}{cc}
 
 The eigenvalues of \(\Phi_1\) are \(1\) and \(0.3\). With positive-definite \(\Sigma\) and a stationary initialization of the transitory component, \(y_t\) is \(I(1)\). We have:
 \[
-\Phi(1) = Id - \left[\begin{array}{cc}
+\Phi(1) = I - \left[\begin{array}{cc}
 0.5 & 0.5 \\
 0.2 & 0.8 \\
 \end{array}
@@ -4513,9 +4895,27 @@ When \(y_{1,t}\) is substantially above \(y_{2,t}\), \(z_t\) is large, the influ
 
 \end{example}
 
+\phantomsection\label{practice-cointeg-adjustment}
+\begin{practicebox}
+\textbf{In practice 6.2 --- Who corrects the disequilibrium?}
+
+\textbf{Context.} In the preceding VECM, \(z_t=y_{1,t}-y_{2,t}\) and the adjustment coefficients in the change equations are \(-0.5\) and \(0.2\).
+
+\textbf{Data.} Start from \((y_{1,0},y_{2,0})=(2,0)\) and use the model above. \href{practice/cointegration/data/conditional-paths.csv}{Download the conditional mean paths}; construction is described in the \href{practice/cointegration/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Must both variables move to close the gap? Does the sign of a reported adjustment coefficient depend on how the gap is defined?
+
+\textbf{Before running the code.} Predict both next-period changes and the remaining gap when future innovations have mean zero.
+
+\textbf{Explore.} Trace the conditional mean paths. Reverse the definition to \(y_{2,t}-y_{1,t}\) and adjust the coefficients consistently. Then let only the first variable adjust. Explain why normalization changes the reported signs without changing the underlying predictions.
+
+\textbf{Starter code.} Use \texttt{02-who-adjusts.R} in the \href{practice/cointegration-starter.zip}{Chapter 6 starter archive}. Keep conditional mean paths distinct from noisy realized trajectories.
+
+\end{practicebox}
+
 \section{Cointegration in practice}\label{cointegration-in-practice}
 
-Assume that we have a vector of variables \(y_t\) and that we want to investigate the joint dynamics of its components. If the \(y_{i,t}\)s are \(I(1)\), we may need to use a VECM. Therefore, in the first place, one has to test for the stationarity of \(y_t\)'s components (see Section \ref{NonStat}).
+Assume that we have a vector of variables \(y_t\) and that we want to investigate the joint dynamics of its components. If the \(y_{i,t}\)s are \(I(1)\), we may need to use a VECM. Therefore, in the first place, one has to test for the stationarity of \(y_t\)'s components (see Chapter \ref{NonStat}).
 
 If the components of \(y_t\) are \(I(1)\), one has to determine the existence of cointegrating vectors. There are two general possibilities to do this:
 
@@ -4537,7 +4937,7 @@ If the components of \(y_t\) are \(I(1)\), one has to determine the existence of
 \end{enumerate}
 
 In the first case, we proceed in two steps:
-a. If \(\pi^*\) is suspected to be a cointegrating vector, we can then use unit-root or stationarity tests on \(z_t={\pi^*}' y_t\) (see Section \ref{NonStat}).
+a. If \(\pi^*\) is suspected to be a cointegrating vector, we can then use unit-root or stationarity tests on \(z_t={\pi^*}' y_t\) (see Chapter \ref{NonStat}).
 b. Estimate Equation \eqref{eq:VECM3} by OLS.
 
 In the following, we focus on the second case, when there is at most one cointegration relationship. (In the general case, one can for instance implement the \citet{Johansen_1991} approach.)
@@ -4551,6 +4951,24 @@ where \(z_t \sim I(0)\).
 The first step consists in estimating the previous equation by OLS (regression of \(y_{1,t}\) on \(y_{2,t},\dots,y_{n,t}\)). The second step consists in estimating Equation \eqref{eq:VECM3} also by OLS, after having replaced \(z_{t-1}\) by the (lagged) residuals of the first step OLS regression (\(\hat{z}_{t-1}\)). Because of high speed convergence of the first-step regression (the convergence is in \(1/T\), see Equation \eqref{eq:bTsuperconv}), the estimated stationary error-correction regressor can be used in the second stage without changing its first-order limit under the regular Engle--Granger conditions. Standard inference on stationary short-run and adjustment coefficients still requires correct dynamics and suitable innovation and covariance assumptions. Superconsistency alone does not validate every second-step test.
 
 It remains to explain how to test for the existence of a cointegration relationship. This amounts to testing whether \(z_t\) is stationary. Note however that we do not observe the ``true'' \(z_t\), but only OLS-based estimates \(\hat{z}_t\). Therefore, the critical values of the usual unit-root tests are not the same. The appropriate critical values are given by \citet{Phillips_Ouliaris_1990}.
+
+\phantomsection\label{practice-cointeg-level-fit}
+\begin{practicebox}
+\textbf{In practice 6.3 --- Does a good level regression establish cointegration?}
+
+\textbf{Context.} An analyst interprets a strong fitted relationship between two trending variables as evidence of a long-run equilibrium.
+
+\textbf{Data.} \href{practice/cointegration/data/regression-pairs.csv}{Download two simulated pairs}, each with 320 observations, and their \href{practice/cointegration/data/po-test-results.csv}{saved Phillips--Ouliaris test results}. See the \href{practice/cointegration/data/SOURCES.txt}{data notes} for specifications and p-value bounds.
+
+\textbf{Question.} What distinguishes a cointegrating regression from an appealing but spurious level relationship?
+
+\textbf{Before running the code.} State what you would want to know about the level-regression residuals beyond a high \(R^2\).
+
+\textbf{Explore.} Compare fitted relationships, residual persistence and tests whose null is no cointegration. Explain why residuals from an estimated relation need a different reference from an ordinary unit-root test. Neither a plot nor non-rejection proves a model.
+
+\textbf{Starter code.} Use \texttt{03-level-fit-and-cointegration.R} in the \href{practice/cointegration-starter.zip}{Chapter 6 starter archive}. Reading saved results needs base R; optional recomputation uses \texttt{tseries}.
+
+\end{practicebox}
 
 \begin{example}[VECM for U.S. inflation and nominal interest rates]
 \protect\hypertarget{exm:VECMUS}{}\label{exm:VECMUS}The data are the annualized GDP-deflator inflation rate and federal funds rate from Example \ref{exm:NonStatExample}. Its unit-root evidence for inflation is mixed. The following is therefore an illustration \textbf{conditional on treating both variables as \(I(1)\)}, not a conclusion that this assumption has been established. In the first step, we estimate \(z_t\) and apply \citet{Phillips_Ouliaris_1990}'s test of no cointegration:
@@ -4593,6 +5011,40 @@ di\_2 & -0.0393 & 0.5625 & 0.0828 & 0.1626\\
 
 The estimated adjustment coefficient on \(z_{t-1}\) in the interest-rate equation is -0.104 (its conventional second-stage p-value is 0.00139). With \(z_t=i_t-\hat a-\hat\beta\pi_t\), a positive disequilibrium contributes negatively to the next interest-rate change, holding the lagged changes fixed. This is conditional statistical adjustment in the fitted system; a negative coefficient alone neither proves system stability nor identifies an economic causal effect.
 \end{example}
+
+\phantomsection\label{practice-cointeg-interpretation}
+\begin{practicebox}
+\textbf{In practice 6.4 --- What does this estimated adjustment actually tell us?}
+
+\textbf{Context.} A fitted interest-rate equation responds negatively to a positive gap from its estimated long-run relation with inflation.
+
+\textbf{Data.} \href{practice/cointegration/data/us-inflation-rate.csv}{Download US inflation and interest rates}, 1959 Q2--2015 Q1, from IdSS. Units, timing and the two-stage specification are in the \href{practice/cointegration/data/SOURCES.txt}{data notes}. Treating both series as \(I(1)\) remains a maintained assumption.
+
+\textbf{Question.} Does estimated error correction establish an economic causal mechanism or validate a Fisher interpretation?
+
+\textbf{Before running the code.} For \(z_t=i_t-\hat a-\hat\beta\pi_t>0\), predict the contribution of a negative adjustment coefficient to the next rate change, holding lagged changes fixed.
+
+\textbf{Explore.} Decompose the fitted change for 2008 Q4 into intercept, correction and short-run terms. Distinguish the fitted value from the realization. This is an in-sample decomposition, not a real-time forecast. Does observed inflation measure the expected inflation in a Fisher relation?
+
+\textbf{Starter code.} Use \texttt{04-interpret-adjustment.R} in the \href{practice/cointegration-starter.zip}{Chapter 6 starter archive}. Explain one conclusion supported by the fitted model and one that requires additional assumptions.
+
+\end{practicebox}
+
+\section{Chapter summary}\label{chapter-summary-5}
+
+\begin{itemize}
+\tightlist
+\item
+  Differencing integrated variables can remove economically relevant long-run information. Short-run and long-run comovements can even have opposite signs.
+\item
+  Cointegration means that a nonzero combination of integrated variables has lower integration order. A high level-regression fit is insufficient evidence.
+\item
+  A VECM combines changes with lagged disequilibria. Cointegrating-vector normalization changes reported adjustment signs, while consistent reparameterization leaves predictions unchanged.
+\item
+  Superconsistency does not justify ordinary first-stage inference. Residual-based cointegration tests require their own reference distributions.
+\item
+  Empirical conclusions remain conditional on integration orders, deterministic terms and stable adjustment dynamics; an estimated long-run relation is not automatically structural.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -4659,11 +5111,29 @@ Let us employ this test on the return series plotted in panel (a) of Figure \ref
 
 The p-value is extremely close to zero. This rejects the no-ARCH restriction in this auxiliary regression. It is evidence of dependence in squared returns, not a test of every feature of an i.i.d. distribution.
 
+\phantomsection\label{practice-volatility-predictability}
+\begin{practicebox}
+\textbf{In practice 7.1 --- Can volatility be predictable when returns are not?}
+
+\textbf{Context.} Daily returns show little linear persistence, yet large absolute movements seem to arrive in clusters.
+
+\textbf{Data.} \href{practice/volatility/data/eurusd-returns.csv}{Download EUR/USD log returns}, January 1999--December 2025, from IdSS. Units, dates and the zero-mean assumption are described in the \href{practice/volatility/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Does weak autocorrelation of returns imply independence or an unpredictable conditional variance?
+
+\textbf{Before running the code.} Predict which will show more persistence: returns, absolute returns or squared returns.
+
+\textbf{Explore.} Compare their autocorrelations and the ARCH LM results. Distinguish forecasting the sign of a return from forecasting its conditional variance. Explain what rejection of the no-ARCH restriction establishes, and what it leaves open.
+
+\textbf{Starter code.} Use \texttt{01-predictable-volatility.R} in the \href{practice/volatility-starter.zip}{Chapter 7 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
+
 \section{The ARCH model}\label{ARCH}
 
 \subsection{The two ARCH specifications}\label{the-two-arch-specifications}
 
-Consider the auto-regressive process following:
+Consider the following autoregressive process:
 \begin{equation}
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + u_t,\label{eq:linearreg}
 \end{equation}
@@ -4697,6 +5167,24 @@ Here \(w_t\) is an integrable MDS; it need not have finite variance. In particul
 
 Finite variance of \(u_t\) must be distinguished from covariance stationarity of \(u_t^2\), which requires a finite fourth moment. For Gaussian ARCH(1), the additional condition is \(3\alpha_1^2<1\). Thus \(\alpha_1<1\) alone is insufficient for the squared process. When \(w_t\) has finite variance, the displayed squared recursion can be treated as a weak AR model. Its polynomial has no roots in \(|z|\le1\) when \(\sum_j\alpha_j<1\), since \(|\sum_j\alpha_jz^j|\le\sum_j\alpha_j<1\); that argument alone does not establish the missing fourth moment.
 
+\phantomsection\label{practice-volatility-proxy}
+\begin{practicebox}
+\textbf{In practice 7.2 --- Does a large return reveal the day's volatility?}
+
+\textbf{Context.} An analyst treats the squared return observed today as if it were today's conditional variance.
+
+\textbf{Data.} \href{practice/volatility/data/arch-simulation.csv}{Download simulated ARCH returns and their known conditional variance}, with 2,000 observations and arbitrary units. The \href{practice/volatility/data/SOURCES.txt}{data notes} specify when each quantity is known.
+
+\textbf{Question.} Does \(\mathbb E(u_t^2\mid\mathcal I_{t-1})=h_t\) mean that \(u_t^2=h_t\) for an individual observation?
+
+\textbf{Before running the code.} Distinguish the variance known from past information from the squared innovation realized at date \(t\).
+
+\textbf{Explore.} Compare \(u_t^2\) and \(h_t\) in time plots and across observations. Can a large innovation occur with moderate conditional variance, or a small innovation with high variance? Explain when today's squared return becomes available to update the next variance.
+
+\textbf{Starter code.} Use \texttt{02-squared-return-and-variance.R} in the \href{practice/volatility-starter.zip}{Chapter 7 starter archive}. Interpret the squared return as a noisy proxy, keeping the forecast's information date explicit.
+
+\end{practicebox}
+
 \subsection{Maximum likelihood estimation of an ARCH process}\label{maximum-likelihood-estimation-of-an-arch-process}
 
 Assume the complete model is:
@@ -4723,7 +5211,7 @@ The log likelihood function is given by:
 \[
 \log \mathcal{L}(\theta) = \sum_{t=1}^T \log(f(y_t|\mathbf{x_t},\mathcal{I}_{t-1})),
 \]
-where \(\theta\), the vector of unknown parameters, is \([\boldsymbol\beta',\zeta,\boldsymbol\alpha']'\), where \(\boldsymbol\alpha=[\alpha_1,\dots,\alpha_m]'\). The maximisation of the log likelihood is performed numerically.
+where \(\theta\), the vector of unknown parameters, is \([\boldsymbol\beta',\zeta,\boldsymbol\alpha']'\), where \(\boldsymbol\alpha=[\alpha_1,\dots,\alpha_m]'\). The maximization of the log likelihood is performed numerically.
 
 Note that one can also use non-Gaussian distributions for \(v_t\). (For that, one has to replace the normal distribution in Equation \eqref{eq:densityN}.)
 
@@ -4802,7 +5290,25 @@ with missing coefficients set to zero. This is a weak ARMA representation of squ
 \]
 A finite variance of returns alone does not imply a finite variance of squared returns.
 
-GARCH models can also be estimated by the ML approach.Table \ref{tab:estimGARCH2X} reports the estimated parameters when fitting a GARCH(1,1) model on the EUR/USD return dataset.
+\phantomsection\label{practice-volatility-persistence}
+\begin{practicebox}
+\textbf{In practice 7.3 --- Same unconditional variance, same volatility dynamics?}
+
+\textbf{Context.} Two GARCH(1,1) models have the same long-run variance but different persistence.
+
+\textbf{Data.} \href{practice/volatility/data/persistence-parameters.csv}{Download the model parameters} and \href{practice/volatility/data/persistence-paths.csv}{variance forecast paths}. Both start with conditional variance four and have long-run variance one. The \href{practice/volatility/data/SOURCES.txt}{data notes} translate the intercept into the chapter's parameterization.
+
+\textbf{Question.} Does the same unconditional variance imply the same recovery from an episode of high volatility?
+
+\textbf{Before running the code.} Predict which model will remain above its long-run variance for longer.
+
+\textbf{Explore.} Trace the expected conditional variances and compare the time taken to halve their initial excess. Explain why persistence involves both the ARCH and GARCH coefficients. Future innovations are integrated over, rather than set to zero.
+
+\textbf{Starter code.} Use \texttt{03-same-variance-different-persistence.R} in the \href{practice/volatility-starter.zip}{Chapter 7 starter archive}. Change persistence while keeping the unconditional variance fixed.
+
+\end{practicebox}
+
+GARCH models can also be estimated by the ML approach. Table \ref{tab:estimGARCH2X} reports the estimated parameters when fitting a GARCH(1,1) model on the EUR/USD return dataset.
 
 Figure \ref{fig:estimGARCH3X} compares the conditional standard deviations (\(\sqrt{h_t}\)) resulting from the ARCH(2) and the GARCH(1,1) specifications.
 
@@ -4832,15 +5338,49 @@ delta1 & 0.9641 & 0.0041 & 233.9913\\
 \caption{Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models use a zero conditional mean and are estimated by Gaussian quasi-likelihood over 5 January 1999–31 December 2025.}\label{fig:estimGARCH3X}
 \end{figure}
 
+\phantomsection\label{practice-volatility-diagnostics}
+\begin{practicebox}
+\textbf{In practice 7.4 --- Has the fitted model explained the volatility?}
+
+\textbf{Context.} A fitted model produces a plausible variance path. An analyst concludes that its standardized innovations must therefore be independent and Gaussian.
+
+\textbf{Data.} \href{practice/volatility/data/fitted-variances.csv}{Download EUR/USD returns and fitted ARCH/GARCH variances}, with the \href{practice/volatility/data/fit-parameters.csv}{estimated parameters}. The \href{practice/volatility/data/SOURCES.txt}{data notes} describe the common comparison sample and full-sample estimation.
+
+\textbf{Question.} Does removing dependence in squared standardized residuals validate the entire conditional distribution?
+
+\textbf{Before running the code.} State what you would examine in \(u_t/\sqrt{\hat h_t}\) beyond the persistence of its square.
+
+\textbf{Explore.} Compare standardized-residual autocorrelations, Gaussian quantile plots and exceedances of \(\pm1.96\sqrt{\hat h_t}\). Are these bands for returns or confidence intervals for volatility? Distinguish in-sample diagnostics from out-of-sample calibration.
+
+\textbf{Starter code.} Use \texttt{04-model-diagnostics.R} in the \href{practice/volatility-starter.zip}{Chapter 7 starter archive}. No model fitting is required. Give one remaining concern and a diagnostic that addresses it.
+
+\end{practicebox}
+
 \section{ARCH-in-mean}\label{arch-in-mean}
 
-Another extension of the ARCH model is the \textbf{ARCH-in-Mean}, or ARCH-M model. That model is close to that specified by Equations \eqref{eq:linearreg}, \eqref{eq:uhv} and \eqref{eq:hARCH}, but it also allows for a potential effect of \(h_t\) on \(\mathbb{E}_{t-1}(y_{t})\):
+Another extension of the ARCH model is the \textbf{ARCH-in-mean}, or ARCH-M model. That model is close to that specified by Equations \eqref{eq:linearreg}, \eqref{eq:uhv} and \eqref{eq:hARCH}, but it also allows for a potential effect of \(h_t\) on \(\mathbb{E}_{t-1}(y_{t})\):
 \begin{eqnarray*}
 y_t &=& c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + {\color{blue}\delta h_t}+ u_t \\
 u_t &=& \sqrt{h_t} v_t \\
 h_t &=& \zeta + \alpha_1 u_{t-1}^2 + \dots + \alpha_m u_{t-m}^2,
 \end{eqnarray*}
 where \(v_t\) is a zero-mean unit-variance i.i.d. sequence independent of past information. The additional conditional-mean term requires separate stability and moment conditions; stability of the AR polynomial alone does not establish covariance stationarity of this nonlinear mean model.
+
+\section{Chapter summary}\label{chapter-summary-6}
+
+\begin{itemize}
+\tightlist
+\item
+  Returns can be serially uncorrelated while their conditional variance is predictable. The ARCH LM test examines dependence in squared innovations.
+\item
+  ARCH and GARCH specify a conditional variance using past squared innovations and, for GARCH, past variances. A realized square is a noisy proxy for that variance.
+\item
+  Finite unconditional variance and finite fourth moments are distinct requirements. A weak ARMA representation of squares needs the latter.
+\item
+  GARCH persistence depends on both ARCH and GARCH coefficients. Equal long-run variances need not imply equal adjustment speeds.
+\item
+  Standardized-residual diagnostics examine dependence and distributional fit. Gaussian return prediction bands are not confidence intervals for volatility, and fitted diagnostics do not establish out-of-sample calibration.
+\end{itemize}
 
 \chapter{Regime-switching models}\label{regime-switching}
 
@@ -4954,6 +5494,24 @@ Both have stationary weights \(q=(.25,.75)'\), and therefore the same stationary
 \caption{Same stationary marginal density, different persistence. The two upper panels show simulated observations; grey shading marks the low-mean regime. Both models have stationary regime probabilities (0.25,0.75). The lower panel compares their common theoretical mixture density with a Gaussian having the same mean and variance. Units are illustrative growth percentage points.}\label{fig:rs-mixture}
 \end{figure}
 
+\phantomsection\label{practice-regimes-frequency}
+\begin{practicebox}
+\textbf{In practice 8.1 --- Same regime frequencies, same dynamics?}
+
+\textbf{Context.} Two models spend the same long-run fraction of time in each regime, but one generates long spells while the other redraws the state independently.
+
+\textbf{Data.} \href{practice/regimes/data/regime-paths.csv}{Download simulated paths and states} and their \href{practice/regimes/data/transition-matrices.csv}{transition matrices}. Each model supplies 800 observations. See the \href{practice/regimes/data/SOURCES.txt}{data notes} for initialization and duration conventions.
+
+\textbf{Question.} Does spending 25\% of the time in the low-mean regime imply a 25\% probability of that regime at every date, whatever the history?
+
+\textbf{Before running the code.} Predict which model will generate longer low-state spells, despite identical stationary weights.
+
+\textbf{Explore.} Compare expected durations, empirical frequencies and observed spells. Distinguish a stationary fraction of time from a conditional transition probability. Explain why finite-sample fractions need not exactly equal their population values.
+
+\textbf{Starter code.} Use \texttt{01-same-frequency-different-dynamics.R} in the \href{practice/regimes-starter.zip}{Chapter 8 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
+
 \section{Prediction and the Hamilton filter}\label{rs-filter}
 
 Three probability vectors answer different questions:
@@ -5058,6 +5616,24 @@ Smoothing improves the mean-square estimate of a regime indicator \textbf{on ave
 \mathbb E\!\left[(\mathbf1_{\{s_t=j\}}-\xi_{t\mid t,j})^2\right].
 \]
 This is the conditional-expectation projection result of Chapter \ref{forecasting}. It does not guarantee a correct classification at every date, or that the probability becomes more extreme after each new observation. Selecting the most probable state separately at each date also differs from finding the single most probable \emph{joint path} of regimes.
+
+\phantomsection\label{practice-regimes-reveal}
+\begin{practicebox}
+\textbf{In practice 8.2 --- Was that observation the beginning of a downturn?}
+
+\textbf{Context.} A negative growth observation could be a temporary innovation or the beginning of a low-growth spell. Later observations may change its historical interpretation.
+
+\textbf{Data.} \href{practice/regimes/data/reveal-observations.csv}{Download the simulated observations}, \href{practice/regimes/data/reveal-parameters.csv}{known model parameters} and \href{practice/regimes/data/reveal-probabilities.csv}{saved probabilities}. The \href{practice/regimes/data/SOURCES.txt}{data notes} describe the focus-selection rule and information sets.
+
+\textbf{Question.} How should the assessment of the focus date change as subsequent observations are revealed?
+
+\textbf{Before running the code.} Distinguish the prior prediction, the update using that observation, and a later reassessment using future observations.
+
+\textbf{Explore.} Begin with no later data, then reveal two, five or ten additional observations. Keep parameters fixed. Does smoothing necessarily make a probability more extreme or establish the true state with certainty?
+
+\textbf{Starter code.} Use \texttt{02-reveal-the-future.R} in the \href{practice/regimes-starter.zip}{Chapter 8 starter archive}. Pause before increasing \texttt{extra\_observations} and explain what information has changed.
+
+\end{practicebox}
 
 \section{Likelihood and estimation}\label{rs-estimation}
 
@@ -5170,6 +5746,24 @@ For historical context, shade the \href{https://www.nber.org/research/data/us-bu
 
 The smoother revises the historical assessment after later growth observations arrive. Even a filtered series computed with full-sample parameter estimates uses future data \textbf{indirectly through those estimates}. A genuine real-time exercise must estimate parameters and transformations from information available at each forecast origin and, when relevant, use historical data vintages.
 
+\phantomsection\label{practice-regimes-audit}
+\begin{practicebox}
+\textbf{In practice 8.3 --- Was this recession probability available at the time?}
+
+\textbf{Context.} A report claims that a historical model probability shows the model had already detected a recession at that date.
+
+\textbf{Data.} \href{practice/regimes/data/gnp-growth.csv}{Download adjusted US real-GNP growth} and \href{practice/regimes/data/gnp-probabilities.csv}{fitted probabilities with sample cutoffs}, from the IdSS BQ reconstruction. The \href{practice/regimes/data/SOURCES.txt}{data notes} explain the transformations and estimation.
+
+\textbf{Question.} Is a filtered probability automatically a real-time probability? Does a low-growth regime necessarily mean an official recession?
+
+\textbf{Before running the code.} List the information needed to evaluate the claim for 1974 Q1, separately from the model's numerical probability.
+
+\textbf{Explore.} Audit the observation, parameter-estimation and transformation sample ends. Quarter labels are not release dates. Explain what would be needed for a genuinely real-time exercise, including data vintages and release timing.
+
+\textbf{Starter code.} Use \texttt{03-real-time-audit.R} in the \href{practice/regimes-starter.zip}{Chapter 8 starter archive}. Distinguish a retrospective statistical classification from a claim about what was knowable then.
+
+\end{practicebox}
+
 \section{Forecasting when regimes are uncertain}\label{rs-forecasting}
 
 For known parameters and \(h\ge1\), the regime forecast is
@@ -5225,13 +5819,31 @@ We can also simulate the full predictive distribution: draw the current state fr
 
 The future realization is displayed only for comparison and is not used to construct the fan. In an empirical forecast, parameter estimation would add uncertainty that is omitted by this fixed-parameter simulation.
 
+\phantomsection\label{practice-regimes-forecast}
+\begin{practicebox}
+\textbf{In practice 8.4 --- What uncertainty disappears when we choose just one regime?}
+
+\textbf{Context.} A forecaster selects the most likely current regime, treats it as certain and holds it fixed for all future periods.
+
+\textbf{Data.} \href{practice/regimes/data/forecast-parameters.csv}{Download known parameters and current filtered probabilities}, plus \href{practice/regimes/data/forecast-draws.csv}{saved predictive draws}. The \href{practice/regimes/data/SOURCES.txt}{data notes} specify the origin, transitions and forecast conventions.
+
+\textbf{Question.} Which sources of uncertainty are omitted by fixing a single regime?
+
+\textbf{Before running the code.} Distinguish uncertainty about the current state, future regime switches and future innovations.
+
+\textbf{Explore.} Compare one-step mean, within-regime variance, between-regime variance and prediction intervals, then examine later horizons. Explain why a Gaussian approximation need not reproduce the mixture's quantiles. Neither calculation includes parameter uncertainty.
+
+\textbf{Starter code.} Use \texttt{04-uncertain-regime-forecast.R} in the \href{practice/regimes-starter.zip}{Chapter 8 starter archive}. Separate exact one-step mixture quantiles from simulated multi-step pointwise intervals.
+
+\end{practicebox}
+
 \section{Application: calm and turbulent currency markets}\label{rs-volatility}
 
 A second application lets only the variance switch:
 \[
 r_t=\sigma_{s_t}z_t,\qquad \sigma_1<\sigma_2.
 \]
-We maintain zero conditional mean as a simple return specification. Here a state labelled ``turbulent'' means a high fitted return variance; it is not an observed financial-crisis indicator. See \citet{Ang_Timmermann_2012} for broader financial applications.
+We maintain zero conditional mean as a simple return specification. Here a state labeled ``turbulent'' means a high fitted return variance; it is not an observed financial-crisis indicator. See \citet{Ang_Timmermann_2012} for broader financial applications.
 
 Use the existing \texttt{eurusd} observations to form \textbf{weekly} log returns. The final available quote of each ISO calendar week represents that week; using ISO week-year \texttt{\%G} avoids misclassifying weeks that straddle New Year. Holidays and the sample endpoints can shorten some intervals. We retain those observed intervals without filling missing exchange-rate quotes.
 
@@ -5299,9 +5911,21 @@ Its observation density depends on the current and lagged regimes. One can augme
 
 \textbf{Structural interpretation.} A latent statistical regime is not automatically an exogenous policy intervention or a structural shock. Economic labels and counterfactual impulse responses require additional identifying assumptions, just as in Chapter \ref{VAR}.
 
-\section{Chapter summary}\label{chapter-summary-1}
+\section{Chapter summary}\label{chapter-summary-7}
 
-The Markov chain describes regime persistence. The forward filter combines its transition probabilities with each observation's conditional density and computes the likelihood. The backward smoother revises historical regime probabilities using subsequent observations. Forecasting integrates both innovation uncertainty and uncertainty about future regimes. Estimation must distinguish these state probabilities from parameter uncertainty and must confront labeling, initialization, local optima, and nonregular comparisons between different numbers of regimes.
+\begin{itemize}
+\tightlist
+\item
+  A Markov transition matrix describes regime persistence. Stationary regime frequencies differ from probabilities conditional on the observed history.
+\item
+  The forward filter combines transitions with observation densities; the backward smoother uses later observations to revise historical state probabilities.
+\item
+  Forecasts integrate uncertainty about innovations, the current state and future regime switches. Mixture quantiles generally differ from Gaussian approximations.
+\item
+  Estimation must address regime labels, initialization, local optima and parameter uncertainty. Regular comparisons between different numbers of regimes are not automatic.
+\item
+  Full-sample fitted probabilities describe a retrospective model assessment. Economic labels and real-time claims require additional assumptions and an audit of information cutoffs.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -5576,6 +6200,24 @@ Date & Predicted & Filtered & Smoothed\\
 \end{tabular}
 \end{table}
 
+\phantomsection\label{practice-kalman-weight}
+\begin{practicebox}
+\textbf{In practice 9.1 --- How much should this new observation change our estimate?}
+
+\textbf{Context.} A new measurement differs substantially from the predicted signal. An analyst proposes giving it more weight because it is surprising.
+
+\textbf{Data.} \href{practice/kalman/data/update-scenarios.csv}{Download scalar update scenarios}, with predicted means, predicted variances and measurement variances. The \href{practice/kalman/data/SOURCES.txt}{data notes} distinguish prediction from measurement timing.
+
+\textbf{Question.} Does a larger surprise necessarily deserve a larger Kalman gain or imply a different posterior variance?
+
+\textbf{Before running the code.} Rank the measurement weights when the prediction or the measurement becomes less precise.
+
+\textbf{Explore.} Compare mean revisions and posterior variances across scenarios. Hold the predicted variance and measurement noise fixed while changing the observed value. Explain which parts of the Gaussian update depend on that value and which do not.
+
+\textbf{Starter code.} Use \texttt{01-weight-of-new-information.R} in the \href{practice/kalman-starter.zip}{Chapter 9 starter archive}. Extract the archive and run the script from the folder containing \texttt{practice}. The default activities use base R only.
+
+\end{practicebox}
+
 \section{Missing observations and information arrivals}\label{kf-missing}
 
 Let \(M_t\) select the components observed at \(t\). Apply the same update to
@@ -5599,6 +6241,24 @@ Different publication dates create a \textbf{ragged edge}. The filter can incorp
 \end{figure}
 
 During a run without measurements the covariance need not increase without bound: in this stable AR(1) it approaches its unconditional variance. In a random-walk signal it grows with the gap length. This distinction follows from the transition equation, rather than from a universal property of missing data.
+
+\phantomsection\label{practice-kalman-missing}
+\begin{practicebox}
+\textbf{In practice 9.2 --- No observations, no change?}
+
+\textbf{Context.} An indicator is unavailable for twenty observations. A report assumes that no new data means no change in either the state estimate or its uncertainty.
+
+\textbf{Data.} \href{practice/kalman/data/missing-observations.csv}{Download two simulated measurement series}, their \href{practice/kalman/data/missing-parameters.csv}{known parameters} and \href{practice/kalman/data/missing-estimates.csv}{saved estimates}. The \href{practice/kalman/data/SOURCES.txt}{data notes} specify the fixed missing block and initialization.
+
+\textbf{Question.} How do the estimate and its uncertainty evolve without measurements in a stationary AR(1) signal versus a random walk?
+
+\textbf{Before running the code.} Predict the mean and variance dynamics during the gap, keeping state prediction distinct from measurement updating.
+
+\textbf{Explore.} Compare the two models and the deliberately incorrect zero-filled calculation. Why does uncertainty remain bounded in one model and accumulate in the other? What false information does a zero replacement introduce?
+
+\textbf{Starter code.} Use \texttt{02-no-observations.R} in the \href{practice/kalman-starter.zip}{Chapter 9 starter archive}. Missing values skip measurement updates, not the state transition.
+
+\end{practicebox}
 
 \section{Backward smoothing and state uncertainty}\label{kf-smoothing}
 
@@ -5703,6 +6363,24 @@ A smooth statistical component is not automatically \textbf{potential GDP}, and 
 
 Filtering uses observations through \(t\), while smoothing uses the whole sample. Even filtered estimates cease to be real-time estimates if their parameters, transformations or revised data use future information. Here the hyperparameters are fixed, but the supplied GDP vintage is revised; this remains a historical illustration.
 
+\phantomsection\label{practice-kalman-potential}
+\begin{practicebox}
+\textbf{In practice 9.3 --- Have we estimated potential GDP?}
+
+\textbf{Context.} A smooth component extracted from real GDP is labeled potential output, and its residual is interpreted as an economic output gap.
+
+\textbf{Data.} \href{practice/kalman/data/us-real-gdp.csv}{Download the US real-GDP snapshot}, \href{practice/kalman/data/gdp-settings.csv}{two variance settings} and \href{practice/kalman/data/gdp-estimates.csv}{saved decompositions}. Sources, units and initialization are in the \href{practice/kalman/data/SOURCES.txt}{data notes}.
+
+\textbf{Question.} Which features of the economic diagnosis are identified by the data, and which depend on the model and smoothing choices?
+
+\textbf{Before running the code.} Predict how reducing slope-innovation variance relative to measurement variance will change the trend.
+
+\textbf{Explore.} Compare both trends and residuals, including 2009 Q1 and 2020 Q2. Explain why a smooth statistical trend alone does not identify potential GDP. What additional economic restrictions or evidence would support that interpretation?
+
+\textbf{Starter code.} Use \texttt{03-statistical-trend-or-potential.R} in the \href{practice/kalman-starter.zip}{Chapter 9 starter archive}. The settings are sensitivity choices, not estimated or validated parameters; the GDP vintage and smoothing are retrospective.
+
+\end{practicebox}
+
 \subsection{Forecasts from a genuine sample cutoff}\label{forecasts-from-a-genuine-sample-cutoff}
 
 For known constant matrices and no future observations,
@@ -5774,6 +6452,24 @@ When \(x_t=0\), the observation contains no information about the slope. A negat
 \caption{Recovering a changing financial exposure in simulation, conditional on an independent market-return path and known variance parameters. Top: true beta, filtered beta, smoothed beta and a pointwise 95 percent smoothed state interval; the horizontal line is the constant no-intercept OLS slope. Middle: absolute market return. Bottom: filtered beta uncertainty. Small market movements reveal little about beta. Neither the smoothed estimates nor the full-sample OLS slope were available at each historical date.}\label{fig:kf-tvp-figure}
 \end{figure}
 
+\phantomsection\label{practice-kalman-beta}
+\begin{practicebox}
+\textbf{In practice 9.4 --- When does an observation teach us about beta?}
+
+\textbf{Context.} A time-varying regression updates its latent slope whenever a new dependent-variable observation arrives. The regressor sometimes equals zero or takes a large negative value.
+
+\textbf{Data.} \href{practice/kalman/data/beta-observations.csv}{Download the simulated regression}, \href{practice/kalman/data/beta-parameters.csv}{known parameters}, \href{practice/kalman/data/beta-estimates.csv}{saved estimates} and \href{practice/kalman/data/beta-update-cases.csv}{controlled update cases}. See the \href{practice/kalman/data/SOURCES.txt}{data notes} for the exogenous regressor design.
+
+\textbf{Question.} Does every new observation supply information about the slope? Can a negative gain be correct?
+
+\textbf{Before running the code.} Compare zero, small, large positive and large negative regressors, holding predicted uncertainty and the innovation fixed.
+
+\textbf{Explore.} Compare gains, coefficient revisions and posterior variances. Explain why opposite regressor signs can give the same precision but opposite revisions. During a zero-regressor block, distinguish an uninformative measurement from accumulating state uncertainty.
+
+\textbf{Starter code.} Use \texttt{04-learning-about-beta.R} in the \href{practice/kalman-starter.zip}{Chapter 9 starter archive}. Exogeneity holds by construction here; an observed empirical regressor does not automatically satisfy it.
+
+\end{practicebox}
+
 \section{Economic identification and extensions}\label{kf-extensions}
 
 \textbf{Unemployment and the NAIRU.} A statistical unemployment trend alone does not identify the non-accelerating inflation rate of unemployment. One can add economic restrictions through an expectations-augmented Phillips relation. For example, let \(u_t=n_t+g_t\), where \(n_t\) is a slowly moving component and \(g_t\) is a stationary unemployment gap. Specify
@@ -5791,9 +6487,21 @@ The inflation equation assumes adaptive expectations and omits supply controls f
 
 \textbf{Nonlinear and non-Gaussian models.} Extended and unscented Kalman filters are approximations to nonlinear filtering. Particle methods target more general filtering distributions. Combining a continuous state with a hidden discrete regime generally generates Gaussian mixtures whose number of components grows with possible regime histories. A single Gaussian Kalman recursion cannot exactly replace that mixture merely by averaging the regime matrices.
 
-\section{Chapter summary}\label{chapter-summary-2}
+\section{Chapter summary}\label{chapter-summary-8}
 
-The transition equation predicts a latent continuous state. The measurement innovation updates that prediction, with a gain determined by covariance and measurement quality. Missing coordinates are omitted from the update, while state uncertainty propagates through the transition. Backward smoothing uses later observations and reduces conditional covariance under the Gaussian model. The same innovations produce the observed-data likelihood and forecasts, provided initialization, noise timing and covariance conventions are aligned. Economic interpretations of trends, gaps and changing coefficients require assumptions beyond the algorithm.
+\begin{itemize}
+\tightlist
+\item
+  The transition equation predicts a latent continuous state; the measurement innovation updates it. The gain depends on covariance and measurement quality.
+\item
+  Missing coordinates are omitted from the measurement update, while the transition continues to propagate the state and its uncertainty.
+\item
+  Backward smoothing uses later observations and reduces conditional covariance under the fixed-parameter Gaussian model. State intervals differ from parameter confidence intervals.
+\item
+  The same innovations yield the observed-data likelihood and forecasts, with consistent initialization, disturbance timing and covariance conventions.
+\item
+  Statistical trends, gaps and changing coefficients require additional economic restrictions for structural interpretation. The filtering algorithm alone does not identify potential output or a NAIRU.
+\end{itemize}
 
 \clearpage
 \Needspace{28\baselineskip}
@@ -6030,7 +6738,7 @@ X_{i} & = & \sum_{j}\hat{X}_{i,j}=\sum_{j}p_{ij}F_{j}.
 
 Consider the share of variance that is explained---through the \(n\) variables (\(X_{1},\ldots,X_{n}\))---by the first factor \(F_{1}\):
 \begin{eqnarray*}
-\frac{\sum_{i}\hat{X}'_{i,1}\hat{X}_{i,1}}{\sum_{i}X_{i}'X_{i}} & = & \frac{\sum_{i}p_{i1}F'_{1}F_{1}p_{i1}}{tr(X'X)} = \frac{\sum_{i}p_{i1}^{2}\lambda_{1}}{tr(X'X)} = \frac{\lambda_{1}}{\sum_{i}\lambda_{i}}.
+\frac{\sum_{i}\hat{X}'_{i,1}\hat{X}_{i,1}}{\sum_{i}X_{i}'X_{i}} & = & \frac{\sum_{i}p_{i1}F'_{1}F_{1}p_{i1}}{\operatorname{tr}(X'X)} = \frac{\sum_{i}p_{i1}^{2}\lambda_{1}}{\operatorname{tr}(X'X)} = \frac{\lambda_{1}}{\sum_{i}\lambda_{i}}.
 \end{eqnarray*}
 
 Intuitively, if the first eigenvalue is large, it means that the first factor captures a large share of the fluctuations of the \(n\) \(X_{i}\)'s.
@@ -6088,7 +6796,7 @@ We have:
 \begin{definition}[Moore-Penrose inverse]
 \protect\hypertarget{def:MoorPenrose}{}\label{def:MoorPenrose}
 
-If \(M \in \mathbb{R}^{m \times n}\), then its Moore-Penrose pseudo inverse (exists and) is the unique matrix \(M^*  \in \mathbb{R}^{n \times m}\) that satisfies:
+If \(M \in \mathbb{R}^{m \times n}\), then its Moore-Penrose pseudoinverse (exists and) is the unique matrix \(M^*  \in \mathbb{R}^{n \times m}\) that satisfies:
 
 \begin{enumerate}
 \def\labelenumi{\roman{enumi}.}
@@ -6113,9 +6821,9 @@ If \(M \in \mathbb{R}^{m \times n}\), then its Moore-Penrose pseudo inverse (exi
 \item
   If \(M\) is invertible then \(M^* = M^{-1}\).
 \item
-  The pseudo-inverse of a zero matrix is its transpose.
+  The pseudoinverse of a zero matrix is its transpose.
 \item
-  The pseudo-inverse of the pseudo-inverse is the original matrix.
+  The pseudoinverse of the pseudoinverse is the original matrix.
 \end{itemize}
 
 \end{proposition}
@@ -6134,7 +6842,7 @@ If \(M\) is a symmetric idempotent matrix, then \(M'M=M\).
 If \(\lambda\) is an eigenvalue of an idempotent matrix \(M\) then \(\exists x \ne 0\) s.t. \(Mx=\lambda x\). Hence \(M^2x=\lambda M x \Rightarrow (1-\lambda)Mx=0\). Either all element of \(Mx\) are zero, in which case \(\lambda=0\) or at least one element of \(Mx\) is nonzero, in which case \(\lambda=1\).
 \end{proof}
 
-\begin{proposition}[Idempotent matrix and chi-square distribution]
+\begin{proposition}[Rank of a symmetric idempotent matrix]
 \protect\hypertarget{prp:chi2idempotent}{}\label{prp:chi2idempotent}The rank of a symmetric idempotent matrix is equal to its trace.
 \end{proposition}
 
@@ -6143,7 +6851,7 @@ The result follows from Proposition \ref{prp:rootsidempotent}, combined with the
 \end{proof}
 
 \begin{proposition}[Constrained least squares]
-\protect\hypertarget{prp:constrainedLS}{}\label{prp:constrainedLS}Assume \(X\) has full column rank and \(R\) has full row rank. For compatible restrictions, the solution of the following optimisation problem:
+\protect\hypertarget{prp:constrainedLS}{}\label{prp:constrainedLS}Assume \(X\) has full column rank and \(R\) has full row rank. For compatible restrictions, the solution of the following optimization problem:
 \begin{eqnarray*}
 \underset{\boldsymbol\beta}{\min} && || \mathbf{y} - \mathbf{X}\boldsymbol\beta ||^2 \\
 && \mbox{subject to } \mathbf{R}\boldsymbol\beta = \mathbf{q}
@@ -6328,7 +7036,7 @@ X' \Sigma^{-1}X \sim \chi^2(n).
 \end{proposition}
 
 \begin{proof}
-Because \(\Sigma\) is a symmetrical definite positive matrix, it admits the spectral decomposition \(PDP'\) where \(P\) is an orthogonal matrix (i.e.~\(PP'=Id\)) and D is a diagonal matrix with strictly positive entries. Denoting by \(\sqrt{D^{-1}}\) the diagonal matrix whose diagonal entries are the inverse square roots of those of \(D\), it is easily checked that the covariance matrix of \(Y:=\sqrt{D^{-1}}P'X\) is \(Id\). Therefore \(Y\) is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of \(Y\) are then also independent. Hence \(Y'Y=\sum_i Y_i^2 \sim \chi^2(n)\).
+Because \(\Sigma\) is a symmetric positive-definite matrix, it admits the spectral decomposition \(PDP'\) where \(P\) is an orthogonal matrix (i.e.~\(PP'=I\)) and \(D\) is a diagonal matrix with strictly positive entries. Denoting by \(\sqrt{D^{-1}}\) the diagonal matrix whose diagonal entries are the inverse square roots of those of \(D\), it is easily checked that the covariance matrix of \(Y:=\sqrt{D^{-1}}P'X\) is \(I\). Therefore \(Y\) is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of \(Y\) are then also independent. Hence \(Y'Y=\sum_i Y_i^2 \sim \chi^2(n)\).
 
 It remains to note that \(Y'Y=X'PD^{-1}P'X=X'\operatorname{Var}(X)^{-1}X\) to conclude.
 \end{proof}
@@ -6351,7 +7059,7 @@ It is denoted as: \(\mbox{plim } x_n = c\).
 \]
 It is denoted as: \(x_n \overset{L^r}{\rightarrow} x\).
 
-For \(r=2\), this convergence is called \textbf{mean square convergence}.
+For \(r=2\), this convergence is called \textbf{mean-square convergence}.
 \end{definition}
 
 \begin{definition}[Almost sure convergence]
@@ -6365,7 +7073,7 @@ It is denoted as: \(x_n \overset{a.s.}{\rightarrow} c\).
 \[
 \lim_{n \rightarrow \infty} F_{x_n}(s) = F_{x}(s)
 \]
-for all \(s\) at which \(F_X\) --the cumulative distribution of \(X\)-- is continuous.
+for every continuity point \(s\) of \(F_x\), the cumulative distribution function of \(x\).
 
 It is denoted as: \(x_n \overset{d}{\rightarrow} x\).
 \end{definition}

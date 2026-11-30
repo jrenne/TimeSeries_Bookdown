@@ -1,0 +1,77 @@
+Data supplied with In practice — Chapter 6
+
+comovement-paths.csv
+2,000 synthetic quarterly observations. time is an index, not a calendar date;
+x and y have arbitrary units. Seed 6601, Gaussian innovations. The simulation
+mechanism is released with the later instructor analysis. One-, four- and
+20-quarter changes are formed as x[t]-x[t-h] and y[t]-y[t-h], with T-h pairs.
+Longer changes overlap. The correlations are descriptive; neither observations
+nor horizons are independent replications. Plots in levels show the first
+160 observations; correlations use the whole supplied sample.
+
+conditional-paths.csv
+13 conditional mean observations at horizons 0-12 from initial (y1,y2)=(2,0).
+The VAR(1) matrix has rows (0.5,0.5) and (0.2,0.8). Innovations have conditional
+mean zero. z=y1-y2, so the change equations have adjustment coefficients
+(-0.5,0.2). This is a known-model calculation, not an estimated causal effect,
+not a noisy realized path and not an empirical forecast evaluation.
+The optional one-adjuster scenario has rows (0.5,0.5) and (0,1).
+
+regression-pairs.csv
+Two simulated pairs, A and B, with 320 observations each; time is an index and
+units are arbitrary. Pair A uses seed 6603. Pair B uses seed 5512 and reproduces
+the complete first T=320 random-walk replication of the Chapter 5 Monte Carlo.
+No pair is selected by its regression fit or cointegration-test outcome.
+The data are copied here: no previous chapter, lab or downloaded folder is
+needed. Full construction is released with the later instructor analysis.
+The descriptive level regressions include an intercept and no time trend.
+
+po-test-results.csv
+Six saved Phillips–Ouliaris results from tseries 0.10-58: each of A, B and US
+under short/long HAC bandwidth rules. Null: no cointegration, conditional on
+the component series being I(1). This is not a test establishing that assumption.
+The first-stage level regression includes an intercept, no trend (demean=TRUE).
+The tested statistic is the residual-based Z-alpha, NOT an ADF t statistic.
+The dependent variable is y, regressor x; for US, y is rate and x is inflation.
+Residual AR(1) estimation includes neither intercept nor trend in the second
+regression. Bartlett/Newey–West truncation is floor(n/100) for short and
+floor(n/30) for long, where n=T-1 is the residual AR regression sample size.
+The matching demeaned two-variable 5% critical value is -20.49 from the table
+in tseries::po.test (Phillips–Ouliaris Table Ia); rejection is in the left tail.
+The package interpolates p-values only within its tabulation. '< 0.01' and
+'> 0.15' preserve the bound warnings, rather than treating the printed endpoint
+as an exact p-value. The warnings are stored explicitly. Non-rejection does
+not establish no cointegration. An ordinary unit-root reference applied to
+estimated first-stage residuals does not account for that estimation.
+Results concern a single potential relation in a bivariate system, not general
+Johansen rank selection. Finite-sample results can depend on normalization,
+deterministic specification and bandwidth. The saved results fix y on x.
+https://search.r-project.org/CRAN/refmans/tseries/html/po.test.html
+https://doi.org/10.2307/2938339
+
+us-inflation-rate.csv
+224 quarterly observations, 1959 Q2-2015 Q1, exported from US3var in IdSS 0.3.0,
+as in the chapter's empirical example. No new retrieval or adjustment applied.
+inflation = 400 * diff(log(GDPDEF)), annualized quarterly log inflation, percent.
+Source: BEA GDP deflator via FRED.
+rate = FEDFUNDS observation in the first month of the quarter (Jan/Apr/Jul/Oct),
+percent per annum; NOT a quarterly average. Source: Board of Governors via FRED.
+date labels the first day of quarter. This is a historical extract, not a
+real-time vintage panel. Observed inflation does not measure expected inflation.
+https://fred.stlouisfed.org/series/GDPDEF
+https://fred.stlouisfed.org/series/FEDFUNDS
+
+The US starter estimates rate = a + beta*inflation + z on all 224 observations.
+Each change equation includes an intercept, z[t-1], and two lags of both changes.
+The effective second-stage sample has 221 dates, 1960 Q1-2015 Q1. Coefficients
+use the complete sample: the 2008 Q4 example is an IN-SAMPLE decomposition.
+Error-correction contribution = adjustment_coefficient*z[t-1]. Short-run
+contribution sums the four lagged-change terms. Intercept + correction +
+short-run contribution = fitted change; fitted + residual = realized change.
+The maintained I(1)/cointegration and dynamic assumptions are conditional;
+Chapter 5 gives mixed unit-root evidence for inflation. A negative coefficient
+alone establishes neither system stability nor a structural causal mechanism.
+
+Default scripts require base R only. Recomputing PO needs tseries, already
+recorded in the course environment. Prepared on 30 November 2026; this is not
+a new FRED retrieval date. Instructor analyses/generators are outside this ZIP.

@@ -51,7 +51,7 @@ $$
 where $\operatorname{Var}(\varepsilon^*_t)=\theta^2\sigma^2$. Thus, second moments alone cannot distinguish the coefficients $\theta$ and $1/\theta$. The representation satisfying $|\theta|<1$ has a stable, absolutely summable inverse filter. When $|\theta|=1$, neither reciprocal representation is stably invertible. Stable invertibility is stronger than recovery in the closed linear span of the past used in Wold theory.
 
 :::{.definition #MAq name="MA(q) process"}
-A $q^{th}$-order Moving Average process $\{y_t\}$ is defined through:
+A $q^{th}$-order moving-average process $\{y_t\}$ is defined through:
 $$
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q},
 $$
@@ -59,7 +59,7 @@ where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (Defi
 :::
 
 :::{.proposition #covMAq name="Covariance stationarity of an MA(q) process"}
-Finite-order Moving Average processes are covariance-stationary.
+Finite-order moving-average processes are covariance-stationary.
 
 Moreover, the autocovariances of an MA(q) process (as defined in Definition \@ref(def:MAq)) are given by:
 \begin{equation}
@@ -408,7 +408,7 @@ where  $\{\varepsilon_t\}_{t \in ] -\infty,+\infty[}$, of variance $\sigma^2$ (s
 
 :::{.proposition #statioARMApq name="Stationarity of an ARMA(p,q) process"}
 
-Assume that the AR and MA polynomials have no common zero (a minimal representation). The ARMA($p$,$q$) process defined in \@ref(def:ARMApq) has a causal covariance-stationary solution if and only if the roots of
+Assume that the AR and MA polynomials have no common zero (a minimal representation). The ARMA($p$,$q$) process defined in Definition \@ref(def:ARMApq) has a causal covariance-stationary solution if and only if the roots of
 $$
 1 - \phi_1 z - \dots - \phi_p z^p=0
 $$
@@ -490,6 +490,24 @@ par(mfg=c(2,2));acf(y.sim,main="(d) ACF: AR(1)",ci.col="grey45")
 par(mfg=c(3,2));pacf(y.sim,main="(f) PACF: AR(1)",ci.col="grey45")
 ```
 
+
+:::: {.practicebox #practice-univariate-correlograms data-latex=""}
+
+**In practice 2.1 — Can we recognize a process from its correlogram?**
+
+**Context.** You receive four anonymous series and must suggest plausible descriptions of their dynamics.
+
+**Data.** [Download the four simulated series](practice/univariate/data/diagnostic-short.csv), each with 200 observations. A [longer sample](practice/univariate/data/diagnostic-long.csv) contains 2,000 observations from the same realizations. Columns `A` to `D` identify the series; `observation` is a simulation index. See the [data notes](practice/univariate/data/SOURCES.txt).
+
+**Question.** Which AR, MA or ARMA specifications would you investigate for each series? Give two plausible candidates and identify what makes the choice uncertain.
+
+**Before running the code.** Sketch the population ACF/PACF patterns you would expect for a low-order AR and a low-order MA model.
+
+**Explore.** Examine the trajectories and sample correlograms, then compare with the longer sample. Which features become clearer? Avoid treating every bar outside a reference band as evidence for an additional lag.
+
+**Starter code.** Use `01-correlograms.R` in the [Chapter 2 starter archive](practice/univariate-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
 
 ## Wold decomposition {#WoldSection}
 
@@ -664,15 +682,15 @@ plot(0:(T-1),y.sim[,1],type="l",lwd=2,
 
 Consider the annual Swiss GDP growth from the JST macro-history database. Let us first determine relevant orders for AR and MA processes using the (P)ACF approach.
 
-```{r IRFgdp1, echo=TRUE, fig.cap="Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth series; (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
+```{r IRFgdp1, echo=TRUE, fig.cap="Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth in percent, 100 times the annual log difference (1871–2020); (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 library(IdSS)
 data(JST);data <- subset(JST,iso=="CHE")
 data$real.gdp <- data$rgdpmad * data$pop
 par(plt=c(.1,.95,.1,.95))
 T <- dim(data)[1]
-growth <- log(data$real.gdp[2:T]/data$real.gdp[1:(T-1)])
+growth <- 100*diff(log(data$real.gdp))
 par(mfrow=c(3,1));par(plt=c(.1,.95,.15,.95))
-plot(data$year[2:T],growth,type="l",xlab="",ylab="",lwd=2,
+plot(data$year[2:T],growth,type="l",xlab="",ylab="Growth (%)",lwd=2,
      main="(a) Annual real-GDP growth")
 abline(h=0,lty=2)
 acf(growth,main="(b) Autocorrelation function",ci.col="grey45")
@@ -681,19 +699,19 @@ pacf(growth,main="(c) Partial autocorrelation function",ci.col="grey45")
 
 The two bottom plots of Figure \@ref(fig:IRFgdp1) describe the sample serial dependence. We use an MA(2) and an AR(1) as two illustrative low-order candidates for real-GDP growth. Sample ACF/PACF reference bands are approximate diagnostic guides; these plots alone neither select the true order nor establish the model assumptions. Compare fitted residuals, information criteria and out-of-sample performance. Figure \@ref(fig:IRFgdp2) shows the IRFs from these two specifications.
 
-```{r IRFgdp2, echo=TRUE, fig.cap="Dynamic response of Swiss annual growth to a shock on the innovation $\\varepsilon_t$ at date $t=0$. The solid line corresponds to an AR(1) specification; the dashed line corresponds to a MA(2) specification.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
+```{r IRFgdp2, echo=TRUE, fig.cap="Response of Swiss annual growth (percentage points) to a one-percentage-point innovation $\\varepsilon_t$ at date $t=0$. The solid line corresponds to an AR(1) specification; the dashed line corresponds to a MA(2) specification.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 # Fit an AR process:
-res <- arima(growth,order=c(1,0,0))
+res <- arima(growth,order=c(1,0,0),method="ML",optim.control=list(maxit=2000))
 phi <- res$coef[1]
 T <- 11
 y.sim <- sim.arma(c=0,phi,theta=1,sigma=1,T,y.0=rep(0,length(phi)),
                   nb.sim=1,make.IRF = 1)
 par(plt=c(.15,.95,.25,.95))
 plot(0:(T-1),y.sim[,1],type="l",lwd=3,
-     xlab="Time after shock on epsilon",
-     ylab="Dynamic multiplier (shock on epsilon at t=0)",col="black")
+     xlab="Years after innovation",
+     ylab="Growth response (percentage points)",col="black")
 # Fit a MA process:
-res <- arima(growth,order=c(0,0,2))
+res <- arima(growth,order=c(0,0,2),method="ML",optim.control=list(maxit=2000))
 phi <- 0;theta <- c(1,res$coef[1:2])
 y.sim <- sim.arma(c=0,phi,theta,sigma=1,T,y.0=rep(0,length(phi)),
                   nb.sim=1,make.IRF = 1)
@@ -703,6 +721,24 @@ abline(h=0)
 
 
 The same kind of algorithm (as in Proposition \@ref(prp:computPsi)) can be used to compute the impact of an increase in an exogenous variable $x_t$ within an ARMA-X(p,q,r) model (see next section).
+
+:::: {.practicebox #practice-univariate-shock-duration data-latex=""}
+
+**In practice 2.2 — How long does a shock last?**
+
+**Context.** Two analysts fit an AR(1) and an MA(2) to annual Swiss GDP growth. They disagree about how long an innovation affects the economy.
+
+**Data.** [Download Swiss real-GDP growth](practice/univariate/data/swiss-growth.csv), 1871–2020, from JST in IdSS. `growth` is $100\Delta\log(GDP_t)$, in percent per year, constructed from `rgdpmad * pop`. The [data notes](practice/univariate/data/SOURCES.txt) document the source.
+
+**Question.** Do the two fitted models imply the same persistence? Does a return of growth to its reference path also imply that the level of GDP returns to its reference path?
+
+**Before running the code.** Draw the response shapes that an AR(1) and an MA(2) can produce. Distinguish a response of growth from a response of the GDP level.
+
+**Explore.** Compare the responses to a one-percentage-point innovation in growth on impact. Accumulate the growth responses to recover the response of $100\log(GDP)$. Explain what is held fixed and what assumptions would be needed for a causal interpretation.
+
+**Starter code.** Use `02-shock-duration.R` in the [Chapter 2 starter archive](practice/univariate-starter.zip). The script supplies the response calculations and conversion to percentage changes in the GDP level.
+
+::::
 
 ## ARMA processes with exogenous variables (ARMA-X) {#ARMAIRF}
 
@@ -717,7 +753,7 @@ The same kind of algorithm (as in Proposition \@ref(prp:computPsi)) can be used 
 
 ### Definitions (ARMA-X) {#ARMAXDef}
 
-An ARMA model describes the internal dynamics of $y_t$ but does not include an observed external variable $x_t$. If $x_t$ influences $y_t$ and can be treated as exogenous, the model can be extended to an ARMA-X specification. If the two variables influence each other, their joint dynamics should instead be modeled with a vector autoregression, introduced in Section \@ref(VAR).
+An ARMA model describes the internal dynamics of $y_t$ but does not include an observed external variable $x_t$. If $x_t$ influences $y_t$ and can be treated as exogenous, the model can be extended to an ARMA-X specification. If the two variables influence each other, their joint dynamics should instead be modeled with a vector autoregression, introduced in Chapter \@ref(VAR).
 
 To formalize exogeneity, let $\{\varepsilon_t\}$ denote the innovation entering the dynamics of $y_t$ alongside $x_t$.
 
@@ -806,7 +842,7 @@ These dynamic multipliers compare paths that differ only in $x_t$ at one date. T
 
 This example uses the data in @Stock_Watson_2003 (Chapter 16). The variable `fdd` sums $\max(0,32-\text{daily minimum temperature in degrees Fahrenheit})$ within a month: it measures freezing-degree-days, not a count of freezing days; see the [AER documentation](https://search.r-project.org/CRAN/refmans/AER/html/FrozenJuice.html). Weather exogeneity and stable dynamics are maintained modeling assumptions; the simplified specifications do not establish a causal effect by themselves. We first estimate an ARMA-X(0,0,3) model.
 
-```{r freez, warning=FALSE, message=FALSE, fig.cap="Orange-juice data used in the ARMAX example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) freezing-degree-days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)."}
+```{r freez, warning=FALSE, message=FALSE, fig.cap="Orange-juice data used in the ARMA-X example: (a) real orange-juice price; (b) monthly log price change, in percent; and (c) freezing-degree-days. Source: FrozenJuice data distributed with the AER package, based on Stock and Watson (2003)."}
 library(IdSS);library(AER)
 data("FrozenJuice")
 FJ <- as.data.frame(FrozenJuice)
@@ -879,6 +915,24 @@ lines(horizons,IRF2,lwd=2,col="grey45",lty=2)
 abline(h=0,col="grey")
 ```
 :::
+
+:::: {.practicebox #practice-univariate-orange-juice data-latex=""}
+
+**In practice 2.3 — Does a cold winter permanently raise orange-juice prices?**
+
+**Context.** A weather event affects orange production. An analyst uses its estimated effect on monthly price growth to discuss the future price level.
+
+**Data.** [Download the monthly orange-juice data](practice/univariate/data/frozen-juice.csv), January 1950–December 2000, exported from `FrozenJuice` in AER. `real_price` is `price/ppi`; `growth` is $100\Delta\log(\text{real price})$. `fdd` measures freezing-degree-days in Fahrenheit degree-days, not a count of cold days. See the [data notes](practice/univariate/data/SOURCES.txt) for sources and timing.
+
+**Question.** Can a temporary weather change have a lasting effect on the real price level even when its effect on price growth disappears?
+
+**Before running the code.** Distinguish the contemporaneous regression coefficient, the later growth responses and their cumulative effect.
+
+**Explore.** Compare a distributed-lag model with three weather lags and an ARX model with three growth lags and one weather lag. Both use conditional OLS and the same dates. Consider one extra freezing-degree-day at date zero, holding later weather fixed. Discuss stability, exogeneity and dependence on the specification.
+
+**Starter code.** Use `03-orange-juice.R` in the [Chapter 2 starter archive](practice/univariate-starter.zip). The models and dynamic-response calculations are supplied.
+
+::::
 
 <!-- \begin{frame} -->
 <!-- \begin{scriptsize} -->
@@ -987,7 +1041,7 @@ IRF.0 <- irf.function(coef(fit.arx))
 
 ```
 
-The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.
+The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modeling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.
 
 Figure \@ref(fig:Ramey3) displays the resulting dynamic multiplier, with nominal 95\% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The bands use the delta method: locally linearize the multiplier as a function of the estimated regression coefficients, then propagate their covariance through its gradient. Section \@ref(irf-delta) explains this calculation with an AR(1) example; Appendix \@ref(Delta) gives the general result. Here, the covariance is HAC to accommodate residual dependence.
 
@@ -1013,6 +1067,8 @@ lines(horizons,IRF.0-critical*sqrt(diag(mat.var.cov.IRF)),col="grey45",lty=2,lwd
 ```
 :::
 
+
+
 ## Maximum likelihood estimation (MLE) of ARMA processes {#estimARMA}
 
 ### Generalities {#Generalities}
@@ -1027,12 +1083,16 @@ f_{X_2,X_1}(x,y)=f_{X_2\mid X_1}(x\mid y)f_{X_1}(y).
 $$
 Using it leads to the following decomposition of our likelihood function (by considering that $X_2=Y_T$ and $X_1=(Y_{T-1},Y_{T-2},\dots,Y_1)$):
 \begin{eqnarray*}
-f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) &=&f_{\underbrace{Y_T}_{=X_2}|\underbrace{Y_{T-1},\dots,Y_1}_{=X_1}}(y_T,\dots,y_1;\boldsymbol\theta) \times \\
+f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) &=&f_{\underbrace{Y_T}_{=X_2}|\underbrace{Y_{T-1},\dots,Y_1}_{=X_1}}(y_T\mid y_{T-1},\dots,y_1;\boldsymbol\theta) \times \\
 && f_{\underbrace{Y_{T-1},\dots,Y_1}_{=X_1}}(y_{T-1},\dots,y_1;\boldsymbol\theta).
 \end{eqnarray*}
 Using the previous expression recursively, one obtains that for any $1 \leq p \leq T$:
 \begin{equation}
-f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta) \times \prod_{t=p+1}^{T} f_{Y_t|Y_{t-1},\dots,Y_1}(y_t,\dots,y_1;\boldsymbol\theta).(\#eq:recursMLE)
+\begin{aligned}
+f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta)
+&= f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta)\\
+&\quad\times \prod_{t=p+1}^{T} f_{Y_t|Y_{t-1},\dots,Y_1}(y_t\mid y_{t-1},\dots,y_1;\boldsymbol\theta).
+\end{aligned}(\#eq:recursMLE)
 \end{equation}
 
 In the time series context, if process $y_t$ is Markovian, then there exists a useful way to rewrite the likelihood $\mathcal{L}(\boldsymbol\theta;\bv{y})$. Let us first recall the definition of a Markovian process:
@@ -1058,16 +1118,16 @@ y_t = c + \phi_1 y_{t-1} + \varepsilon_t, \quad \varepsilon_t \sim\,i.i.d.\, \ma
 $$
 For $t>1$:
 $$
-f_{Y_t|Y_{t-1},\dots,Y_1}(y_t,\dots,y_1;\boldsymbol\theta) = f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta)
+f_{Y_t|Y_{t-1},\dots,Y_1}(y_t\mid y_{t-1},\dots,y_1;\boldsymbol\theta) = f_{Y_t|Y_{t-1}}(y_t\mid y_{t-1};\boldsymbol\theta)
 $$
 and
 $$
-f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(y_t - c - \phi_1 y_{t-1})^2}{2\sigma^2}\right).
+f_{Y_t|Y_{t-1}}(y_t\mid y_{t-1};\boldsymbol\theta) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(y_t - c - \phi_1 y_{t-1})^2}{2\sigma^2}\right).
 $$
 
 These expressions can be plugged into Equation \@ref(eq:recursMLE) that ultimately takes the following form with $p=1$
 $$
-f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\theta) \times \prod_{t=2}^{T} f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta)
+f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\theta) \times \prod_{t=2}^{T} f_{Y_t|Y_{t-1}}(y_t\mid y_{t-1};\boldsymbol\theta)
 $$
 But what about $f_{Y_1}(y_1;\boldsymbol\theta)$? There exist two possibilities:
 
@@ -1109,7 +1169,7 @@ Equation \@ref(eq:Lstar) then rewrites:
 \log \mathcal{L}^*(\boldsymbol\theta;\bv{y})  &=& - \frac{T-1}{2} \log(2\pi) - (T-1)\log(\sigma) \nonumber \\
 && - \frac{1}{2\sigma^2} \underbrace{(Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')}_{=\displaystyle \sum_{t=2}^T (y_t-c-\phi_1 y_{t-1})^2},
 \end{eqnarray}
-which is maximised for^[Writing $\beta=[c,\phi_1]'$, the residual sum of squares is $Y'Y-2\beta'X'Y+\beta'X'X\beta$. Its derivative is $-2X'Y+2X'X\beta$. The first-order condition gives $X'X\hat\beta=X'Y$, hence $\hat\beta=[\hat c,\hat\phi_1]'=(X'X)^{-1}X'Y$.]:
+which is maximized for^[Writing $\beta=[c,\phi_1]'$, the residual sum of squares is $Y'Y-2\beta'X'Y+\beta'X'X\beta$. Its derivative is $-2X'Y+2X'X\beta$. The first-order condition gives $X'X\hat\beta=X'Y$, hence $\hat\beta=[\hat c,\hat\phi_1]'=(X'X)^{-1}X'Y$.]:
 \begin{equation}
 [\hat{c},\hat\phi_1]' = (X'X)^{-1}X'Y (\#eq:AROLSmean)
 \end{equation}
@@ -1124,9 +1184,9 @@ which is maximised for^[Writing $\beta=[c,\phi_1]'$, the residual sum of squares
 Let us turn to a stable Gaussian AR(p), initialized in its stationary distribution, which is Markovian of order $p$. We have:
 \begin{eqnarray*}
 \log \mathcal{L}(\boldsymbol\theta;\bv{y}) &=& \log f_{Y_p,\dots,Y_1}(y_p,\dots,y_1;\boldsymbol\theta) +\\
-&& \underbrace{\sum_{t=p+1}^{T} \log f_{Y_t|Y_{t-1},\dots,Y_{t-p}}(y_t,\dots,y_{t-p};\boldsymbol\theta)}_{\log \mathcal{L}^*(\boldsymbol\theta;\bv{y})}.
+&& \underbrace{\sum_{t=p+1}^{T} \log f_{Y_t|Y_{t-1},\dots,Y_{t-p}}(y_t\mid y_{t-1},\dots,y_{t-p};\boldsymbol\theta)}_{\log \mathcal{L}^*(\boldsymbol\theta;\bv{y})}.
 \end{eqnarray*}
-where $f_{Y_p,\dots,Y_{1}}(y_p,\dots,y_{1};\boldsymbol\theta)$ is the marginal distribution of $\bv{y}_{1:p} := [y_p,\dots,y_1]'$. The marginal distribution of $\bv{y}_{1:p}$ is Gaussian; it is therefore fully characterised by its mean and covariance matrix:
+where $f_{Y_p,\dots,Y_{1}}(y_p,\dots,y_{1};\boldsymbol\theta)$ is the marginal distribution of $\bv{y}_{1:p} := [y_p,\dots,y_1]'$. The marginal distribution of $\bv{y}_{1:p}$ is Gaussian; it is therefore fully characterized by its mean and covariance matrix:
 \begin{eqnarray*}
 \mathbb{E}(\bv{y}_{1:p})&=&\frac{c}{1-\phi_1-\dots-\phi_p} \bv{1}_{p\times 1} \\
 \operatorname{Var}(\bv{y}_{1:p}) &=& \left[\begin{array}{cccc}
@@ -1229,7 +1289,7 @@ The two sets of estimated coefficients can be compared directly. In `stats::arim
 
 #### Maximum likelihood estimation of an MA(1) process {#estimMA1}
 
-Let us now turn to Moving-Average processes. Start with the MA(1):
+Let us now turn to moving-average processes. Start with the MA(1):
 $$
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1},\quad \varepsilon_t \sim i.i.d.\mathcal{N}(0,\sigma^2).
 $$
@@ -1378,7 +1438,7 @@ library(IdSS);data(JST)
 data <- subset(JST,iso=="CHE")
 data$real.gdp <- data$rgdpmad * data$pop
 T <- dim(data)[1]
-y <- c(NaN,log(data$real.gdp[2:T]/data$real.gdp[1:(T-1)]))
+y <- c(NA_real_,100*diff(log(data$real.gdp)))
 # Use AIC criteria to look for appropriate specif:
 max.p <- 3;max.q <- 3;
 all.AIC <- matrix(NA_real_,max.p+1,max.q+1)
@@ -1399,17 +1459,31 @@ print(c(best.p,best.q))
 The selected specification is ARMA(`r best.p`,`r best.q`) in this candidate grid. Although a richer model may improve in-sample fit, here the improvement is not large enough to offset the AIC penalty for additional parameters.
 :::
 
+:::: {.practicebox #practice-univariate-model-choice data-latex=""}
+
+**In practice 2.4 — Which model would you keep?**
+
+**Context.** You must recommend a parsimonious model for the historical dynamics of Swiss GDP growth.
+
+**Data.** [Download the annual Swiss data](practice/univariate/data/swiss-growth.csv). The sample covers 1871–2020. In this file, `growth` is $100\Delta\log(GDP_t)$, in percent per year. Source: JST in IdSS; see the [data notes](practice/univariate/data/SOURCES.txt).
+
+**Question.** Which ARMA specification would you retain, and what evidence or limitation would you report alongside it?
+
+**Before running the code.** Could the model with the highest likelihood differ from those preferred by AIC or BIC? Explain the trade-off.
+
+**Explore.** Compare ARMA$(p,q)$ models for $p,q=0,\ldots,3$, estimated by Gaussian maximum likelihood on the same observations. Inspect convergence, parameter counts, information criteria and residual correlograms. If AIC and BIC agree, does that establish the model as the true data-generating process? Reserve out-of-sample forecast comparisons for Chapter 4.
+
+**Starter code.** Use `04-model-choice.R` in the [Chapter 2 starter archive](practice/univariate-starter.zip). Failed fits are recorded and excluded from rankings; residual checks are supplied.
+
+::::
+
 ## Chapter summary
 
-The main ideas of the chapter can be organized around the role of innovations:
-
-1. An MA(q) model specifies directly how the current and last $q$ innovations affect $y_t$; its autocorrelation function cuts off after lag $q$.
-2. An AR(p) model specifies how $y_t$ depends on its own lags. A causal stationary solution exists when the roots of the AR polynomial lie outside the unit circle; its partial autocorrelation function cuts off after lag $p$.
-3. Invertibility makes model shocks recoverable from current and past observations. In an invertible representation, these shocks are the one-step forecast innovations.
-4. The Wold theorem shows that every covariance-stationary process has an MA($\infty$) representation in its forecast innovations, up to a perfectly predictable component.
-5. The Wold coefficient $\psi_h$ has two immediate uses: it is the response at horizon $h$ to a unit innovation, and it enters the variance of the $h$-step forecast error.
-6. ARMA models estimate the infinite Wold coefficient sequence parsimoniously, while ARMA-X models extend the analysis to an observed exogenous variable.
-7. ACF and PACF diagnostics suggest candidate models; likelihood methods estimate them; information criteria balance fit against complexity.
+- MA models specify responses to recent innovations; AR models specify dependence on observed lags. Stability of the AR polynomial gives a causal stationary solution.
+- Invertibility makes the model innovations recoverable from observations. The Wold representation separates innovation-driven variation from a perfectly predictable component.
+- Population ACF and PACF cutoffs help suggest candidate orders. Sample correlograms are diagnostics, not proof of the model.
+- Impulse responses describe the effect of a specified innovation. A response in growth and its cumulative effect on a log level have different interpretations.
+- Likelihood methods estimate parameters, information criteria balance fit and complexity, and residual checks assess remaining dependence. Forecast evaluation also requires a separate information cutoff.
 
 ```{=latex}
 \clearpage

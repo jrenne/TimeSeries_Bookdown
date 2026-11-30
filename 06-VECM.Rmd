@@ -37,6 +37,24 @@ plot(1:max.h,all.cor,lwd=2,type="l",
 abline(h=0,col="grey",lty=3)
 ```
 
+:::: {.practicebox #practice-cointeg-horizons data-latex=""}
+
+**In practice 6.1 — Can short-run and long-run comovements have opposite signs?**
+
+**Context.** Two series appear to move together over long periods, yet their quarterly changes may tell a different story.
+
+**Data.** [Download two simulated quarterly paths](practice/cointegration/data/comovement-paths.csv), with 2,000 observations and arbitrary units. The [data notes](practice/cointegration/data/SOURCES.txt) describe the sample; the mechanisms will be revealed with the later analysis.
+
+**Question.** Does negative correlation between quarterly changes rule out a positive long-run relationship?
+
+**Before running the code.** Predict the signs of correlations between changes over one, four and twenty quarters.
+
+**Explore.** Compare these correlations with the plots in levels. Explain which movements each transformation emphasizes and what a regression of quarterly changes would leave out. The longer changes overlap; do not treat them as independent observations.
+
+**Starter code.** Use `01-short-and-long-run.R` in the [Chapter 6 starter archive](practice/cointegration-starter.zip). Extract the archive and run the script from the folder containing `practice`. The default activities use base R only.
+
+::::
+
 :::{.definition #Id name="Integrated variables"}
 
 A univariate process $\{y_t\}$ is $I(d)$, for integer $d\ge0$, when $d$ differences are needed to obtain a short-memory $I(0)$ process with finite positive long-run variance. For $d=0$ no differencing is needed. Deterministic trends are handled separately. Mere covariance stationarity of a difference is insufficient: an overdifferenced stationary series can have zero long-run variance.
@@ -53,7 +71,7 @@ These statements treat deterministic trends separately, as in the definition abo
 
 ## The bivariate case
 
-If we regress an $I(1)$ variable $y_t$ on another independent $I(1)$ variable $x_t$, the usual (OLS-based) t-tests on regression coefficients often (misleadingly) show statistically significant coefficients (we then speak of spurious regressions, see Section \@ref(NonStat)). A solution is to regress $\Delta y_t$ (that is $I(0)$) on $\Delta x_t$ and conduct inference under a correctly specified stationary model, allowing for serial dependence and heteroskedasticity when needed. However, as stated above, the economic interpretation of the regression then changes, as doing so amounts to focusing on the high-frequency movements of the variables.
+If we regress an $I(1)$ variable $y_t$ on another independent $I(1)$ variable $x_t$, the usual (OLS-based) t-tests on regression coefficients often (misleadingly) show statistically significant coefficients (we then speak of spurious regressions, see Chapter \@ref(NonStat)). A solution is to regress $\Delta y_t$ (that is $I(0)$) on $\Delta x_t$ and conduct inference under a correctly specified stationary model, allowing for serial dependence and heteroskedasticity when needed. However, as stated above, the economic interpretation of the regression then changes, as doing so amounts to focusing on the high-frequency movements of the variables.
 
 Let us now consider the case where $y_t$ and $x_t$ are still $I(1)$, but where they satisfy:
 \begin{equation}
@@ -162,9 +180,9 @@ $$
 $$
 Taking the expectation on both sides gives $\Phi(1)\mu=0$. Therefore, for the previous equation to hold for any $\varepsilon_t$, we must have
 $$
-(1-L) Id = \Phi(L)H(L).
+(1-L) I = \Phi(L)H(L).
 $$
-The previous equality implies that $(1-z) Id = \Phi(z)H(z)$ for $|z|\le1$ under the maintained summability conditions. In particular, for $z=1$:
+The previous equality implies that $(1-z) I = \Phi(z)H(z)$ for $|z|\le1$ under the maintained summability conditions. In particular, for $z=1$:
 $$
 0 = \Phi(1)H(1).
 $$
@@ -196,7 +214,7 @@ $$
 :::
 
 
-Subtracting $y_{t-1}$ from both sides of Equation \@ref(eq:yVECM2) and remarking that $-\Phi(1) = \rho - Id$ (recall that $\Phi(L) = I - \Phi_1 L - \dots - \Phi_p L^p$), we get:
+Subtracting $y_{t-1}$ from both sides of Equation \@ref(eq:yVECM2) and remarking that $-\Phi(1) = \rho - I$ (recall that $\Phi(L) = I - \Phi_1 L - \dots - \Phi_p L^p$), we get:
 $$
 \Delta y_t = \{c - \underbrace{\Phi(1) y_{t-1}}_{=BA'y_{t-1}}\} + \zeta_1 \Delta y_{t-1} + \dots + \zeta_{p-1} \Delta y_{t-p+1} + \varepsilon_t.
 $$
@@ -229,7 +247,7 @@ $$
 
 The eigenvalues of $\Phi_1$ are $1$ and $0.3$. With positive-definite $\Sigma$ and a stationary initialization of the transitory component, $y_t$ is $I(1)$. We have:
 $$
-\Phi(1) = Id - \left[\begin{array}{cc}
+\Phi(1) = I - \left[\begin{array}{cc}
 0.5 & 0.5 \\
 0.2 & 0.8 \\
 \end{array}
@@ -273,16 +291,34 @@ for(t in 2:T){
   y <- M %*% y_1 + rnorm(2)
   Y <- rbind(Y,c(y))
 }
-par(plt=c(.1,.95,.15,.95))
+par(plt=c(.1,.95,.2,.95))
 plot(Y[,1],type="l",col="black",lwd=2,xlab="time t",ylab="")
 lines(Y[,2],type="l",col="grey45",lty=2,lwd=2)
 ```
 :::
 
 
+:::: {.practicebox #practice-cointeg-adjustment data-latex=""}
+
+**In practice 6.2 — Who corrects the disequilibrium?**
+
+**Context.** In the preceding VECM, $z_t=y_{1,t}-y_{2,t}$ and the adjustment coefficients in the change equations are $-0.5$ and $0.2$.
+
+**Data.** Start from $(y_{1,0},y_{2,0})=(2,0)$ and use the model above. [Download the conditional mean paths](practice/cointegration/data/conditional-paths.csv); construction is described in the [data notes](practice/cointegration/data/SOURCES.txt).
+
+**Question.** Must both variables move to close the gap? Does the sign of a reported adjustment coefficient depend on how the gap is defined?
+
+**Before running the code.** Predict both next-period changes and the remaining gap when future innovations have mean zero.
+
+**Explore.** Trace the conditional mean paths. Reverse the definition to $y_{2,t}-y_{1,t}$ and adjust the coefficients consistently. Then let only the first variable adjust. Explain why normalization changes the reported signs without changing the underlying predictions.
+
+**Starter code.** Use `02-who-adjusts.R` in the [Chapter 6 starter archive](practice/cointegration-starter.zip). Keep conditional mean paths distinct from noisy realized trajectories.
+
+::::
+
 ## Cointegration in practice
 
-Assume that we have a vector of variables $y_t$ and that we want to investigate the joint dynamics of its components. If the $y_{i,t}$s are $I(1)$, we may need to use a VECM. Therefore, in the first place, one has to test for the stationarity of $y_t$'s components (see Section \@ref(NonStat)).
+Assume that we have a vector of variables $y_t$ and that we want to investigate the joint dynamics of its components. If the $y_{i,t}$s are $I(1)$, we may need to use a VECM. Therefore, in the first place, one has to test for the stationarity of $y_t$'s components (see Chapter \@ref(NonStat)).
 
 If the components of $y_t$ are  $I(1)$, one has to determine the existence of cointegrating vectors. There are two general possibilities to do this:
 
@@ -292,7 +328,7 @@ If the components of $y_t$ are  $I(1)$, one has to determine the existence of co
 2. We have no a priori regarding the cointegration relationship. We have to estimate (and test) the potential cointegration relationship.
 
 In the first case, we proceed in two steps:
-a. If $\pi^*$ is suspected to be a cointegrating vector, we can then use unit-root or stationarity tests on $z_t={\pi^*}' y_t$ (see Section \@ref(NonStat)).
+a. If $\pi^*$ is suspected to be a cointegrating vector, we can then use unit-root or stationarity tests on $z_t={\pi^*}' y_t$ (see Chapter \@ref(NonStat)).
 b. Estimate Equation \@ref(eq:VECM3) by OLS.
 
 In the following, we focus on the second case, when there is at most one cointegration relationship. (In the general case, one can for instance implement the @Johansen_1991 approach.)
@@ -306,6 +342,24 @@ where $z_t \sim I(0)$.
 The first step consists in estimating the previous equation by OLS (regression of $y_{1,t}$ on $y_{2,t},\dots,y_{n,t}$). The second step consists in estimating Equation \@ref(eq:VECM3) also by OLS, after having replaced $z_{t-1}$ by the (lagged) residuals of the first step OLS regression ($\hat{z}_{t-1}$). Because of high speed convergence of the first-step regression (the convergence is in $1/T$, see Equation \@ref(eq:bTsuperconv)), the estimated stationary error-correction regressor can be used in the second stage without changing its first-order limit under the regular Engle–Granger conditions. Standard inference on stationary short-run and adjustment coefficients still requires correct dynamics and suitable innovation and covariance assumptions. Superconsistency alone does not validate every second-step test.
 
 It remains to explain how to test for the existence of a cointegration relationship. This amounts to testing whether $z_t$ is stationary. Note however that we do not observe the "true" $z_t$, but only OLS-based estimates $\hat{z}_t$. Therefore, the critical values of the usual unit-root tests are not the same. The appropriate critical values are given by @Phillips_Ouliaris_1990.
+
+:::: {.practicebox #practice-cointeg-level-fit data-latex=""}
+
+**In practice 6.3 — Does a good level regression establish cointegration?**
+
+**Context.** An analyst interprets a strong fitted relationship between two trending variables as evidence of a long-run equilibrium.
+
+**Data.** [Download two simulated pairs](practice/cointegration/data/regression-pairs.csv), each with 320 observations, and their [saved Phillips–Ouliaris test results](practice/cointegration/data/po-test-results.csv). See the [data notes](practice/cointegration/data/SOURCES.txt) for specifications and p-value bounds.
+
+**Question.** What distinguishes a cointegrating regression from an appealing but spurious level relationship?
+
+**Before running the code.** State what you would want to know about the level-regression residuals beyond a high $R^2$.
+
+**Explore.** Compare fitted relationships, residual persistence and tests whose null is no cointegration. Explain why residuals from an estimated relation need a different reference from an ordinary unit-root test. Neither a plot nor non-rejection proves a model.
+
+**Starter code.** Use `03-level-fit-and-cointegration.R` in the [Chapter 6 starter archive](practice/cointegration-starter.zip). Reading saved results needs base R; optional recomputation uses `tseries`.
+
+::::
 
 :::{.example #VECMUS name="VECM for U.S. inflation and nominal interest rates"}
 
@@ -352,6 +406,32 @@ knitr::kable(table_N01, caption = "Results of the second-stage OLS regressions (
 
 The estimated adjustment coefficient on $z_{t-1}$ in the interest-rate equation is `r round(coef(eq1)["z_1"],3)` (its conventional second-stage p-value is `r signif(summary(eq1)$coef["z_1",4],3)`). With $z_t=i_t-\hat a-\hat\beta\pi_t$, a positive disequilibrium contributes negatively to the next interest-rate change, holding the lagged changes fixed. This is conditional statistical adjustment in the fitted system; a negative coefficient alone neither proves system stability nor identifies an economic causal effect.
 :::
+:::: {.practicebox #practice-cointeg-interpretation data-latex=""}
+
+**In practice 6.4 — What does this estimated adjustment actually tell us?**
+
+**Context.** A fitted interest-rate equation responds negatively to a positive gap from its estimated long-run relation with inflation.
+
+**Data.** [Download US inflation and interest rates](practice/cointegration/data/us-inflation-rate.csv), 1959 Q2–2015 Q1, from IdSS. Units, timing and the two-stage specification are in the [data notes](practice/cointegration/data/SOURCES.txt). Treating both series as $I(1)$ remains a maintained assumption.
+
+**Question.** Does estimated error correction establish an economic causal mechanism or validate a Fisher interpretation?
+
+**Before running the code.** For $z_t=i_t-\hat a-\hat\beta\pi_t>0$, predict the contribution of a negative adjustment coefficient to the next rate change, holding lagged changes fixed.
+
+**Explore.** Decompose the fitted change for 2008 Q4 into intercept, correction and short-run terms. Distinguish the fitted value from the realization. This is an in-sample decomposition, not a real-time forecast. Does observed inflation measure the expected inflation in a Fisher relation?
+
+**Starter code.** Use `04-interpret-adjustment.R` in the [Chapter 6 starter archive](practice/cointegration-starter.zip). Explain one conclusion supported by the fitted model and one that requires additional assumptions.
+
+::::
+
+## Chapter summary
+
+- Differencing integrated variables can remove economically relevant long-run information. Short-run and long-run comovements can even have opposite signs.
+- Cointegration means that a nonzero combination of integrated variables has lower integration order. A high level-regression fit is insufficient evidence.
+- A VECM combines changes with lagged disequilibria. Cointegrating-vector normalization changes reported adjustment signs, while consistent reparameterization leaves predictions unchanged.
+- Superconsistency does not justify ordinary first-stage inference. Residual-based cointegration tests require their own reference distributions.
+- Empirical conclusions remain conditional on integration orders, deterministic terms and stable adjustment dynamics; an estimated long-run relation is not automatically structural.
+
 ```{=latex}
 \clearpage
 \Needspace{28\baselineskip}

@@ -1,0 +1,51 @@
+Data supplied with In practice -- Chapter 3
+
+granger-system.csv
+600 observations of two synthetic variables, y1 and y2.
+'observation' is an index, not a calendar date; units are arbitrary.
+Generated for this chapter using Gaussian structural disturbances, a fixed seed
+(3301) and 2000 discarded initialization observations. The full generator and
+structural coefficients are supplied with the later instructor analysis.
+
+us-three-variable.csv
+224 quarterly observations, 1959 Q2-2015 Q1.
+Source: US3var in the checked IdSS 0.3.0 archive used by the course.
+This export renames Date, y.gdp.gap, infl and r; it does not re-estimate gaps,
+change units, interpolate values or update the historical data vintage.
+date: first day of the labelled quarter.
+output_gap: 100 * (log(real GDP) - log(potential real GDP)), in percent log points.
+Original series: BEA GDPC1 and CBO GDPPOT, via FRED.
+inflation: 400 * diff(log(GDP deflator)), annualized quarterly log inflation,
+in percentage points. Original series: BEA GDPDEF, via FRED.
+rate: the FEDFUNDS monthly observation for the first month of each quarter
+(January, April, July, October), as selected in the IdSS source construction;
+percent per annum. This is NOT a quarterly average of the monthly rates.
+Original source: Board of Governors, FEDFUNDS, via FRED.
+https://fred.stlouisfed.org/series/GDPC1
+https://fred.stlouisfed.org/series/GDPPOT
+https://fred.stlouisfed.org/series/GDPDEF
+https://fred.stlouisfed.org/series/FEDFUNDS
+These are archived US government data, distributed with attribution through IdSS.
+The extract is a teaching sample, not a real-time-vintage panel.
+
+bq-reconstruction.csv
+159 quarterly observations, 1948 Q2-1987 Q4.
+Source: BQ in the checked IdSS 0.3.0 archive. This is an open teaching
+reconstruction, NOT the authors' original historical-vintage dataset.
+Original sources: BEA real GNP (GNPC96) and BLS unemployment (UNRATE), via FRED.
+https://fred.stlouisfed.org/series/GNPC96
+https://fred.stlouisfed.org/series/UNRATE
+date: first day of quarter.
+gnp_growth: 100 * diff(log(real GNP)), demeaned separately before 1974 and
+from 1974 onward. Units are quarterly percentage log points, NOT annualized.
+unemployment_gap: quarterly mean unemployment rate after removing a linear
+time trend, in percentage points. This is a statistical detrending, not a
+structural unemployment-gap estimate.
+IdSS computes growth/detrending on the 1948 Q1-1987 Q4 source window, then
+drops the initial missing growth observation. These transformations are
+preserved exactly in the export and not recomputed after regression trimming.
+The lag comparison conditions on the first eight rows and uses identical
+response dates and 151 observations for VAR(4) and VAR(8).
+
+All CSV files are saved with the chapter and require no external lab material.
+Prepared on 30 November 2026; this is not a new FRED retrieval date.

@@ -1,0 +1,105 @@
+Data supplied with In practice — Chapter 8
+
+Conventions
+Transition matrices are row-stochastic: p_ij=P(next state=j | current state=i).
+Probability vectors are columns, so prediction uses transpose(P), not P.
+State 1 is the lower-intercept state in every growth example. Numerical labels
+are conventions; permuting labels and both rows/columns of P changes no model.
+All default scripts run in base R. Instructor preparation uses IdSS 0.3.0.
+
+transition-matrices.csv / regime-paths.csv
+Two Gaussian switching-intercept models, 800 observations each. Persistent P
+has rows (.88,.12) and (.04,.96); independent P has rows (.25,.75),(.25,.75).
+Both have stationary probabilities (.25,.75). Intercepts are (-.6,.8), AR
+coefficients zero and innovation standard deviations (.5,.5), in arbitrary
+illustrative growth units. Initial states are drawn from the stationary weights;
+with zero AR coefficients this gives exact stationary one-date distributions.
+Seeds 8801/8802; the simulated true states are supplied for this activity.
+Plots show the first 180 observations and the common theoretical mixture density.
+Expected spell durations 1/(1-p_ii) count observation periods, not calendar dates.
+Empirical completed-spell means omit the first/last spells of the finite window,
+which can be censored. They remain finite-window summaries, not an unbiased
+estimator or an exact identity with theoretical durations.
+
+reveal-observations.csv / reveal-parameters.csv / reveal-probabilities.csv
+A 120-observation switching-intercept AR(1), seed 8803, after 1,000 burn-in
+observations. Known c=(-.7,.9), phi=(.35,.35), sigma=(.9,.9), with P rows
+(.90,.10),(.04,.96). Growth has arbitrary illustrative units. initial_y is the
+preceding simulated observation. Inference fixes the initial prior at (.5,.5),
+a conditional initialization choice, not the exact joint stationary conditional
+state law given that initial observation. Parameters are known and held fixed.
+Focus selection uses only information through the candidate date: take the
+first negative observation at times 31-80 whose predicted low-state probability
+is between .15 and .65; otherwise take the first negative observation in that
+window. No later observations, true state or full-sample smoothed probabilities
+are used to select it. The saved focus is observation 43.
+The probability CSV records full-run predicted/filtered and full-sample smoothed
+low-state probabilities. The starter starts with no observations after the focus;
+change extra_observations to reveal later data. Full-run filtering agrees with
+prefix filtering at fixed parameters. Prefix smoothing uses only the revealed
+prefix; it must not substitute the saved full-sample smoother at earlier reveals.
+The true state path remains in the instructor folder until discussion.
+
+GNP files: gnp-growth.csv, gnp-probabilities.csv, gnp-parameters.csv,
+gnp-fit-metadata.csv
+159 quarterly real-GNP growth observations, 1948 Q2-1987 Q4, from the IdSS BQ
+teaching reconstruction. Despite BQ's Dgdp column name, this is GNP, not GDP.
+adjusted_growth is 100*log growth demeaned separately on either side of the
+historical sample break. The transformation uses the complete historical sample.
+This is a reconstruction from public U.S. government series, not the original
+Blanchard–Quah or Hamilton vintage dataset. No new extraction or adjustment is
+performed in the starter. GNP source: BEA GNPC96 via FRED. BQ also contains BLS
+UNRATE, unused in this activity.
+https://fred.stlouisfed.org/series/GNPC96
+
+Conditional estimation uses IdSS::fit_msar with ar=TRUE, switching_variance=FALSE,
+eight starts, common AR coefficient and innovation variance. The first growth
+observation conditions the likelihood, leaving 158 probability observations,
+1948 Q3-1987 Q4. Initial regime weights are fixed at (.5,.5) during estimation.
+Labels are ordered by intercept, which is not itself a regime-conditional mean.
+The retained fit is converged and has no binding teaching-routine constraint.
+Standard deviation floor, transition bounds .005/.995 and AR bound .98 are the
+same modeling constraints documented in the chapter. Fit metadata record sample
+size, log likelihood and convergence; no regular regime-number LR test is made.
+
+Every probability row records three distinct sample cutoffs. For filtering,
+filtered_observations_end equals that row's quarter label; smoothing uses all
+observations through 1987 Q4. Both use parameters fitted through 1987 Q4 and the
+same full-sample BQ preprocessing. transformation_sample_end describes the
+complete preprocessing pipeline fixed for the full historical sample, rather
+than a claim about a minimal date-specific transformation window.
+Quarter labels use the first day of the quarter. They are NOT release dates or
+proof that the quarter's complete growth observation had already been published.
+The CSV is a historical extract, not a real-time vintage panel. Filtered does
+not mean free of indirect future information through estimates/transformation.
+The audit fixes 1974 Q1 in advance; it is not selected by classification success.
+Low growth in this adjusted series is a latent statistical state, not an observed
+NBER recession indicator or an identified structural shock. No official chronology
+is used as a fitting target in this exercise.
+
+forecast-parameters.csv / forecast-draws.csv
+A hypothetical known-parameter forecast origin, independent of the empirical
+GNP fit. c=(-.7,.9), common phi=.35, common sigma=.6; P rows (.90,.10),(.04,.96).
+The last observed y is -.2; current FILTERED probabilities are (.45,.55).
+The prior and initial_y fields are included for the common parameter-file schema
+and are not used in forecasts; forecasts start from the supplied current posterior.
+One-step predicted weights are transpose(P) times those probabilities: (.427,.573).
+The integrated forecast keeps uncertainty about the current state, future state
+transitions and innovations. The comparison instead treats state 2 as certain
+and suppresses all future switches. This changes two assumptions at once; it
+is not a decomposition of their separate effects or a fitted model comparison.
+The one-step total variance is within-regime variance plus variance of the
+state-conditional means. Exact mixture quantiles solve the weighted Gaussian CDF;
+they are not mean +/-1.96 standard deviations. Exact multi-step means/variances
+retain state-specific joint moments rather than multiplying marginal means.
+forecast-draws.csv supplies 10,000 predictive paths at horizons 1-12, seed 8804.
+Each row first draws the current state from (.45,.55), then future states and
+innovations; it is a scenario, not an observed historical path. The draw column
+identifies scenarios. Multi-step intervals are approximate simulated pointwise
+95% quantiles, not simultaneous bands; they have Monte Carlo error. Both forecasts
+omit parameter-estimation uncertainty because the parameters are treated as known.
+No subsequent realization is used to choose the forecast origin or draw sample.
+
+Prepared on 30 November 2026. This is not a new FRED retrieval date. The student
+ZIP includes every required CSV and script, with no previous-lab dependency.
+Private interpretation, data-preparation code and the reveal truth are excluded.
