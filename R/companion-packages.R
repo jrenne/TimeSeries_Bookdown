@@ -4,7 +4,7 @@ use_companion_packages <- function(root = getwd()) {
   standard_library <- file.path(root, "renv", "library")
   if (dir.exists(standard_library)) .libPaths(c(standard_library, .libPaths()))
   if (!requireNamespace("digest", quietly = TRUE)) {
-    stop("Restore the course environment first: Rscript --vanilla scripts/setup.R")
+    stop("In the RStudio Console, run source(\"scripts/setup.R\") first.")
   }
   manifest <- utils::read.delim(file.path(root, "packages", "manifest.tsv"),
                               stringsAsFactors = FALSE, check.names = FALSE)
@@ -54,7 +54,7 @@ check_course_environment <- function(root = getwd()) {
     if (package_version(available) != package_version(wanted)) paste(p, "is", available, "but requires", wanted) else ""
   }, character(1))
   if (any(nzchar(problems))) {
-    stop(paste(c("Restore the course environment: Rscript --vanilla scripts/setup.R",
+    stop(paste(c("In the RStudio Console, run source(\"scripts/setup.R\") to restore the course environment.",
                  problems[nzchar(problems)]), collapse = "\n"))
   }
   invisible(TRUE)

@@ -1,5 +1,5 @@
 # Restore CRAN dependencies first, then install the checked companion archive.
-if (!file.exists("renv.lock")) stop("Run from the course directory")
+if (!file.exists("renv.lock")) stop("Open TimeSeries_Bookdown.Rproj in RStudio before running this script.")
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 if (!requireNamespace("renv", quietly = TRUE)) utils::install.packages("renv")
 library <- file.path(getwd(), "renv", "library")

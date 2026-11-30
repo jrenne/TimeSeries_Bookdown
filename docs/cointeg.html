@@ -643,14 +643,14 @@ where <span class="math inline">\(z_t \sim I(0)\)</span>.</p>
 <div class="example">
 <p><span id="exm:VECMUS" class="example"><strong>Example 6.3  (VECM for U.S. inflation and nominal interest rates) </strong></span>The data are the annualized GDP-deflator inflation rate and federal funds rate from Example <a href="NonStat.html#exm:NonStatExample">5.1</a>. Its unit-root evidence for inflation is mixed. The following is therefore an illustration <strong>conditional on treating both variables as <span class="math inline">\(I(1)\)</span></strong>, not a conclusion that this assumption has been established. In the first step, we estimate <span class="math inline">\(z_t\)</span> and apply <span class="citation">P. C. B. Phillips and Ouliaris (<a href="#ref-Phillips_Ouliaris_1990">1990</a>)</span>’s test of no cointegration:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="cointeg.html#cb62-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(tseries)</span>
-<span id="cb62-2"><a href="cointeg.html#cb62-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(US3var)[<span class="dv">1</span>]</span>
-<span id="cb62-3"><a href="cointeg.html#cb62-3" tabindex="-1"></a>infl <span class="ot">&lt;-</span> US3var<span class="sc">$</span>infl</span>
-<span id="cb62-4"><a href="cointeg.html#cb62-4" tabindex="-1"></a>i    <span class="ot">&lt;-</span> US3var<span class="sc">$</span>r</span>
-<span id="cb62-5"><a href="cointeg.html#cb62-5" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(i<span class="sc">~</span>infl)</span>
-<span id="cb62-6"><a href="cointeg.html#cb62-6" tabindex="-1"></a>z <span class="ot">&lt;-</span> eq<span class="sc">$</span>residuals</span>
-<span id="cb62-7"><a href="cointeg.html#cb62-7" tabindex="-1"></a>test.po <span class="ot">&lt;-</span> <span class="fu">po.test</span>(<span class="fu">cbind</span>(i,infl))</span>
-<span id="cb62-8"><a href="cointeg.html#cb62-8" tabindex="-1"></a>test.po</span></code></pre></div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="cointeg.html#cb63-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(tseries)</span>
+<span id="cb63-2"><a href="cointeg.html#cb63-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(US3var)[<span class="dv">1</span>]</span>
+<span id="cb63-3"><a href="cointeg.html#cb63-3" tabindex="-1"></a>infl <span class="ot">&lt;-</span> US3var<span class="sc">$</span>infl</span>
+<span id="cb63-4"><a href="cointeg.html#cb63-4" tabindex="-1"></a>i    <span class="ot">&lt;-</span> US3var<span class="sc">$</span>r</span>
+<span id="cb63-5"><a href="cointeg.html#cb63-5" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(i<span class="sc">~</span>infl)</span>
+<span id="cb63-6"><a href="cointeg.html#cb63-6" tabindex="-1"></a>z <span class="ot">&lt;-</span> eq<span class="sc">$</span>residuals</span>
+<span id="cb63-7"><a href="cointeg.html#cb63-7" tabindex="-1"></a>test.po <span class="ot">&lt;-</span> <span class="fu">po.test</span>(<span class="fu">cbind</span>(i,infl))</span>
+<span id="cb63-8"><a href="cointeg.html#cb63-8" tabindex="-1"></a>test.po</span></code></pre></div>
 </details>
 <pre><code>## 
 ##  Phillips-Ouliaris Cointegration Test
@@ -660,21 +660,21 @@ where <span class="math inline">\(z_t \sim I(0)\)</span>.</p>
 ## p-value = 0.01</code></pre>
 <p>The test rejects its null of <strong>no cointegration</strong> at 5% under the maintained <span class="math inline">\(I(1)\)</span> specification. The printed p-value of 0.01 is a lower tabulation bound. This conditional evidence does not establish the integration orders or a structural Fisher relationship. We now estimate an illustrative VECM using two OLS regressions:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="cointeg.html#cb64-1" tabindex="-1"></a>infl_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb64-2"><a href="cointeg.html#cb64-2" tabindex="-1"></a>infl_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
-<span id="cb64-3"><a href="cointeg.html#cb64-3" tabindex="-1"></a>infl_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
-<span id="cb64-4"><a href="cointeg.html#cb64-4" tabindex="-1"></a>i_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb64-5"><a href="cointeg.html#cb64-5" tabindex="-1"></a>i_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
-<span id="cb64-6"><a href="cointeg.html#cb64-6" tabindex="-1"></a>i_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
-<span id="cb64-7"><a href="cointeg.html#cb64-7" tabindex="-1"></a>z_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,z[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
-<span id="cb64-8"><a href="cointeg.html#cb64-8" tabindex="-1"></a>dinfl   <span class="ot">&lt;-</span> infl   <span class="sc">-</span> infl_1</span>
-<span id="cb64-9"><a href="cointeg.html#cb64-9" tabindex="-1"></a>dinfl_1 <span class="ot">&lt;-</span> infl_1 <span class="sc">-</span> infl_2</span>
-<span id="cb64-10"><a href="cointeg.html#cb64-10" tabindex="-1"></a>dinfl_2 <span class="ot">&lt;-</span> infl_2 <span class="sc">-</span> infl_3</span>
-<span id="cb64-11"><a href="cointeg.html#cb64-11" tabindex="-1"></a>di   <span class="ot">&lt;-</span> i   <span class="sc">-</span> i_1</span>
-<span id="cb64-12"><a href="cointeg.html#cb64-12" tabindex="-1"></a>di_1 <span class="ot">&lt;-</span> i_1 <span class="sc">-</span> i_2</span>
-<span id="cb64-13"><a href="cointeg.html#cb64-13" tabindex="-1"></a>di_2 <span class="ot">&lt;-</span> i_2 <span class="sc">-</span> i_3</span>
-<span id="cb64-14"><a href="cointeg.html#cb64-14" tabindex="-1"></a>eq1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(di    <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span>
-<span id="cb64-15"><a href="cointeg.html#cb64-15" tabindex="-1"></a>eq2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(dinfl <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span></code></pre></div>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="cointeg.html#cb65-1" tabindex="-1"></a>infl_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb65-2"><a href="cointeg.html#cb65-2" tabindex="-1"></a>infl_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
+<span id="cb65-3"><a href="cointeg.html#cb65-3" tabindex="-1"></a>infl_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,infl[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
+<span id="cb65-4"><a href="cointeg.html#cb65-4" tabindex="-1"></a>i_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb65-5"><a href="cointeg.html#cb65-5" tabindex="-1"></a>i_2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-2</span>)])</span>
+<span id="cb65-6"><a href="cointeg.html#cb65-6" tabindex="-1"></a>i_3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>,i[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-3</span>)])</span>
+<span id="cb65-7"><a href="cointeg.html#cb65-7" tabindex="-1"></a>z_1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NaN</span>,z[<span class="dv">1</span><span class="sc">:</span>(T<span class="dv">-1</span>)])</span>
+<span id="cb65-8"><a href="cointeg.html#cb65-8" tabindex="-1"></a>dinfl   <span class="ot">&lt;-</span> infl   <span class="sc">-</span> infl_1</span>
+<span id="cb65-9"><a href="cointeg.html#cb65-9" tabindex="-1"></a>dinfl_1 <span class="ot">&lt;-</span> infl_1 <span class="sc">-</span> infl_2</span>
+<span id="cb65-10"><a href="cointeg.html#cb65-10" tabindex="-1"></a>dinfl_2 <span class="ot">&lt;-</span> infl_2 <span class="sc">-</span> infl_3</span>
+<span id="cb65-11"><a href="cointeg.html#cb65-11" tabindex="-1"></a>di   <span class="ot">&lt;-</span> i   <span class="sc">-</span> i_1</span>
+<span id="cb65-12"><a href="cointeg.html#cb65-12" tabindex="-1"></a>di_1 <span class="ot">&lt;-</span> i_1 <span class="sc">-</span> i_2</span>
+<span id="cb65-13"><a href="cointeg.html#cb65-13" tabindex="-1"></a>di_2 <span class="ot">&lt;-</span> i_2 <span class="sc">-</span> i_3</span>
+<span id="cb65-14"><a href="cointeg.html#cb65-14" tabindex="-1"></a>eq1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(di    <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span>
+<span id="cb65-15"><a href="cointeg.html#cb65-15" tabindex="-1"></a>eq2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(dinfl <span class="sc">~</span> z_1 <span class="sc">+</span> dinfl_1 <span class="sc">+</span> di_1 <span class="sc">+</span> dinfl_2 <span class="sc">+</span> di_2)</span></code></pre></div>
 </details>
 <p>Table <a href="cointeg.html#tab:EngleGrangerUS3">6.1</a> reports the estimated coefficients in <code>eq1</code> and <code>eq2</code>, together with their p-values:</p>
 <table>
@@ -758,7 +758,7 @@ where <span class="math inline">\(z_t \sim I(0)\)</span>.</p>
 <div id="cointegration-exercises" class="section level2 hasAnchor" number="6.6">
 <h2><span class="header-section-number">6.6</span> Exercises<a href="cointeg.html#cointegration-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="cointeg.html#cb65-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="st">&quot;ex-cointegration&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="cointeg.html#cb66-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="st">&quot;ex-cointegration&quot;</span>)</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">

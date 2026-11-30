@@ -36,7 +36,7 @@ configure_code_display(params$show_code_in_pdf)
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by [Jean-Paul Renne](https://www.jprenne.com) and [Alain Monfort](https://faculty.crest.fr/amonfort/).
 
-## Using the In practice activities {#using-in-practice}
+## Using the In practice activities {#using-in-practice .unnumbered}
 
 The nine chapters contain 35 short activities connecting a model to a question about data. Each box gives a context, a dataset, a question and starter code. Work in pairs: first make a prediction without running the code, then explore the supplied evidence and discuss your interpretation. A useful conclusion states a finding, the evidence supporting it and one limitation. A possible analysis can be discussed in a later class.
 
@@ -44,25 +44,32 @@ You may use AI to help understand or adapt code. Be ready to explain the quantit
 
 Each chapter has a downloadable **starter archive** containing its scripts, CSV files and data notes. Extract it, open the resulting folder in R or RStudio, and set the working directory to the folder containing `practice`. Run the named script from there. The default activities use **base R only**; optional recomputation requiring another package is identified explicitly. Every activity links to its own inputs and source notes, so no earlier lab files are needed.
 
-Read the data notes before comparing results. A growth rate in these activities is generally $100\Delta\log$ of a level, with frequency and any annualization stated explicitly. A change in a rate measured in percent is expressed in percentage points. Forecast errors, impulse responses and uncertainty intervals must retain the corresponding units and information cutoff.
+## Running the computational examples {#running-examples .unnumbered}
 
-## Running the computational examples {#running-examples}
+The examples use the **IdSS** R package supplied with the course. You can set up and run everything from **RStudio**.
 
-The computational examples use **IdSS 0.3.0**. The checked source
-archive is supplied in this course's `packages/` directory. From the complete
-course source directory, first run `Rscript --vanilla scripts/setup.R` to
-restore the recorded environment. The following R commands then select the
-course's private package installation. See the repository README for details.
+**First use.**
 
-```{r installCompanion, eval=FALSE}
+1. [Download the course files](https://github.com/jrenne/TimeSeries_Bookdown/archive/refs/heads/main.zip) and extract the ZIP archive.
+2. Open `TimeSeries_Bookdown.Rproj` in RStudio. This sets the working directory to the course folder.
+
+In the **Console** pane, run:
+
+```{r setupCompanion, eval=FALSE, timeseries_hide_pdf_code=FALSE, class.source="fold-none"}
+source("scripts/setup.R")
+```
+
+This installs the required packages, including the course version of IdSS (0.3.0). An internet connection is needed for this initial setup, which may take a few minutes.
+
+**At the start of each session.** With the course project open in RStudio, run these lines in the Console:
+
+```{r installCompanion, eval=FALSE, timeseries_hide_pdf_code=FALSE, class.source="fold-none"}
 source("R/companion-packages.R")
 use_companion_packages()
 library(IdSS)
 ```
 
-The chapter on [regime-switching models](#regime-switching) adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its statistical routines and datasets are supplied by IdSS.
-
-The chapter on [state-space models and the Kalman filter](#kalman) develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the functions in IdSS 0.3.0 and the same dependencies.
+You can then copy a chapter's R code into a new R script and run it from the editor. The In practice starter archives can also be used on their own, following the instructions above.
 
 **Useful (R) links:**
 

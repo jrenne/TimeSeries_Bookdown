@@ -620,22 +620,22 @@ Figure 5.3: Quarterly U.S. inflation and short-term interest rates, in percent. 
 </div>
 <p>The <a href="https://search.r-project.org/CRAN/refmans/tseries/html/adf.test.html">ADF</a> and <a href="https://search.r-project.org/CRAN/refmans/tseries/html/pp.test.html">PP</a> routines in <code>tseries</code> both include a constant and a linear trend: their null is a unit root and their maintained alternative is trend stationarity. We report <a href="https://search.r-project.org/CRAN/refmans/tseries/html/kpss.test.html">KPSS</a> tests with both a level-stationary and a trend-stationary null. Different nulls and deterministic specifications must be distinguished. A printed KPSS p-value of <code>0.01</code> is a lower tabulation bound, not an exact p-value; the suppressed warnings below concern those bounds.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="NonStat.html#cb59-1" tabindex="-1"></a><span class="fu">library</span>(tseries)</span>
-<span id="cb59-2"><a href="NonStat.html#cb59-2" tabindex="-1"></a>test.adf.infl <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>infl,<span class="at">k=</span><span class="dv">4</span>)</span>
-<span id="cb59-3"><a href="NonStat.html#cb59-3" tabindex="-1"></a>test.adf.r    <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>r,<span class="at">k=</span><span class="dv">4</span>)</span>
-<span id="cb59-4"><a href="NonStat.html#cb59-4" tabindex="-1"></a>test.pp.infl <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>infl)</span>
-<span id="cb59-5"><a href="NonStat.html#cb59-5" tabindex="-1"></a>test.pp.r    <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>r)</span>
-<span id="cb59-6"><a href="NonStat.html#cb59-6" tabindex="-1"></a>test.kpss.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl)</span>
-<span id="cb59-7"><a href="NonStat.html#cb59-7" tabindex="-1"></a>test.kpss.r    <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r)</span>
-<span id="cb59-8"><a href="NonStat.html#cb59-8" tabindex="-1"></a>test.kpss.trend.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
-<span id="cb59-9"><a href="NonStat.html#cb59-9" tabindex="-1"></a>test.kpss.trend.r <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
-<span id="cb59-10"><a href="NonStat.html#cb59-10" tabindex="-1"></a>p.values <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb59-11"><a href="NonStat.html#cb59-11" tabindex="-1"></a>  <span class="at">Inflation=</span><span class="fu">c</span>(test.adf.infl<span class="sc">$</span>p.value,test.pp.infl<span class="sc">$</span>p.value,</span>
-<span id="cb59-12"><a href="NonStat.html#cb59-12" tabindex="-1"></a>              test.kpss.infl<span class="sc">$</span>p.value,test.kpss.trend.infl<span class="sc">$</span>p.value),</span>
-<span id="cb59-13"><a href="NonStat.html#cb59-13" tabindex="-1"></a>  <span class="st">`</span><span class="at">Federal funds rate</span><span class="st">`</span><span class="ot">=</span><span class="fu">c</span>(test.adf.r<span class="sc">$</span>p.value,test.pp.r<span class="sc">$</span>p.value,</span>
-<span id="cb59-14"><a href="NonStat.html#cb59-14" tabindex="-1"></a>                        test.kpss.r<span class="sc">$</span>p.value,test.kpss.trend.r<span class="sc">$</span>p.value))</span>
-<span id="cb59-15"><a href="NonStat.html#cb59-15" tabindex="-1"></a><span class="fu">colnames</span>(p.values) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;ADF, trend&quot;</span>,<span class="st">&quot;PP, trend&quot;</span>,<span class="st">&quot;KPSS, level&quot;</span>,<span class="st">&quot;KPSS, trend&quot;</span>)</span>
-<span id="cb59-16"><a href="NonStat.html#cb59-16" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(p.values,<span class="at">digits=</span><span class="dv">4</span>,<span class="at">caption=</span><span class="st">&quot;Unit-root and stationarity tests: approximate p-values, subject to tabulation bounds.&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="NonStat.html#cb60-1" tabindex="-1"></a><span class="fu">library</span>(tseries)</span>
+<span id="cb60-2"><a href="NonStat.html#cb60-2" tabindex="-1"></a>test.adf.infl <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>infl,<span class="at">k=</span><span class="dv">4</span>)</span>
+<span id="cb60-3"><a href="NonStat.html#cb60-3" tabindex="-1"></a>test.adf.r    <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>r,<span class="at">k=</span><span class="dv">4</span>)</span>
+<span id="cb60-4"><a href="NonStat.html#cb60-4" tabindex="-1"></a>test.pp.infl <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>infl)</span>
+<span id="cb60-5"><a href="NonStat.html#cb60-5" tabindex="-1"></a>test.pp.r    <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>r)</span>
+<span id="cb60-6"><a href="NonStat.html#cb60-6" tabindex="-1"></a>test.kpss.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl)</span>
+<span id="cb60-7"><a href="NonStat.html#cb60-7" tabindex="-1"></a>test.kpss.r    <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r)</span>
+<span id="cb60-8"><a href="NonStat.html#cb60-8" tabindex="-1"></a>test.kpss.trend.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
+<span id="cb60-9"><a href="NonStat.html#cb60-9" tabindex="-1"></a>test.kpss.trend.r <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
+<span id="cb60-10"><a href="NonStat.html#cb60-10" tabindex="-1"></a>p.values <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb60-11"><a href="NonStat.html#cb60-11" tabindex="-1"></a>  <span class="at">Inflation=</span><span class="fu">c</span>(test.adf.infl<span class="sc">$</span>p.value,test.pp.infl<span class="sc">$</span>p.value,</span>
+<span id="cb60-12"><a href="NonStat.html#cb60-12" tabindex="-1"></a>              test.kpss.infl<span class="sc">$</span>p.value,test.kpss.trend.infl<span class="sc">$</span>p.value),</span>
+<span id="cb60-13"><a href="NonStat.html#cb60-13" tabindex="-1"></a>  <span class="st">`</span><span class="at">Federal funds rate</span><span class="st">`</span><span class="ot">=</span><span class="fu">c</span>(test.adf.r<span class="sc">$</span>p.value,test.pp.r<span class="sc">$</span>p.value,</span>
+<span id="cb60-14"><a href="NonStat.html#cb60-14" tabindex="-1"></a>                        test.kpss.r<span class="sc">$</span>p.value,test.kpss.trend.r<span class="sc">$</span>p.value))</span>
+<span id="cb60-15"><a href="NonStat.html#cb60-15" tabindex="-1"></a><span class="fu">colnames</span>(p.values) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;ADF, trend&quot;</span>,<span class="st">&quot;PP, trend&quot;</span>,<span class="st">&quot;KPSS, level&quot;</span>,<span class="st">&quot;KPSS, trend&quot;</span>)</span>
+<span id="cb60-16"><a href="NonStat.html#cb60-16" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(p.values,<span class="at">digits=</span><span class="dv">4</span>,<span class="at">caption=</span><span class="st">&quot;Unit-root and stationarity tests: approximate p-values, subject to tabulation bounds.&quot;</span>)</span></code></pre></div>
 </details>
 <table>
 <caption><span id="tab:figInflr2">Table 5.1: </span>Unit-root and stationarity tests: approximate p-values, subject to tabulation bounds.</caption>
@@ -690,7 +690,7 @@ Figure 5.3: Quarterly U.S. inflation and short-term interest rates, in percent. 
 <div id="nonstationarity-exercises" class="section level2 hasAnchor" number="5.5">
 <h2><span class="header-section-number">5.5</span> Exercises<a href="NonStat.html#nonstationarity-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="NonStat.html#cb60-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;ex-order-integration&quot;</span>, <span class="st">&quot;ex-integration-true-false&quot;</span>, <span class="st">&quot;ex-unit-root-tests&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="NonStat.html#cb61-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;ex-order-integration&quot;</span>, <span class="st">&quot;ex-integration-true-false&quot;</span>, <span class="st">&quot;ex-unit-root-tests&quot;</span>))</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">
@@ -773,7 +773,7 @@ Review Section <a href="NonStat.html#NonStat">5</a>.</p>
 </div>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="NonStat.html#cb61-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2025&quot;</span>, <span class="st">&quot;ex-exam2025-lag-polynomials-and-integration&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="NonStat.html#cb62-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2025&quot;</span>, <span class="st">&quot;ex-exam2025-lag-polynomials-and-integration&quot;</span>)</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">

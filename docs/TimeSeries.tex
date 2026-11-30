@@ -37,6 +37,46 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
 \usepackage{longtable,booktabs,array}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
@@ -196,7 +236,8 @@
 
 Time series constitute a prevalent data type in several disciplines, notably macroeconomics and finance. The modeling of time series is crucial for many purposes, including forecasting, understanding macroeconomic mechanisms, and risk assessment. This course proposes an introduction to time series analysis. It has been developed by \href{https://www.jprenne.com}{Jean-Paul Renne} and \href{https://faculty.crest.fr/amonfort/}{Alain Monfort}.
 
-\section{Using the In practice activities}\label{using-in-practice}
+\section*{Using the In practice activities}\label{using-in-practice}
+\addcontentsline{toc}{section}{Using the In practice activities}
 
 The nine chapters contain 35 short activities connecting a model to a question about data. Each box gives a context, a dataset, a question and starter code. Work in pairs: first make a prediction without running the code, then explore the supplied evidence and discuss your interpretation. A useful conclusion states a finding, the evidence supporting it and one limitation. A possible analysis can be discussed in a later class.
 
@@ -204,19 +245,43 @@ You may use AI to help understand or adapt code. Be ready to explain the quantit
 
 Each chapter has a downloadable \textbf{starter archive} containing its scripts, CSV files and data notes. Extract it, open the resulting folder in R or RStudio, and set the working directory to the folder containing \texttt{practice}. Run the named script from there. The default activities use \textbf{base R only}; optional recomputation requiring another package is identified explicitly. Every activity links to its own inputs and source notes, so no earlier lab files are needed.
 
-Read the data notes before comparing results. A growth rate in these activities is generally \(100\Delta\log\) of a level, with frequency and any annualization stated explicitly. A change in a rate measured in percent is expressed in percentage points. Forecast errors, impulse responses and uncertainty intervals must retain the corresponding units and information cutoff.
+\section*{Running the computational examples}\label{running-examples}
+\addcontentsline{toc}{section}{Running the computational examples}
 
-\section{Running the computational examples}\label{running-examples}
+The examples use the \textbf{IdSS} R package supplied with the course. You can set up and run everything from \textbf{RStudio}.
 
-The computational examples use \textbf{IdSS 0.3.0}. The checked source
-archive is supplied in this course's \texttt{packages/} directory. From the complete
-course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R} to
-restore the recorded environment. The following R commands then select the
-course's private package installation. See the repository README for details.
+\textbf{First use.}
 
-The chapter on \hyperref[regime-switching]{regime-switching models} adds Markov-chain dynamics, filtering, smoothing, and non-Gaussian forecasts, with simulations and historical macroeconomic and currency-market examples. Its statistical routines and datasets are supplied by IdSS.
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \href{https://github.com/jrenne/TimeSeries_Bookdown/archive/refs/heads/main.zip}{Download the course files} and extract the ZIP archive.
+\item
+  Open \texttt{TimeSeries\_Bookdown.Rproj} in RStudio. This sets the working directory to the course folder.
+\end{enumerate}
 
-The chapter on \hyperref[kalman]{state-space models and the Kalman filter} develops continuous-state filtering, backward smoothing, missing observations and innovations likelihood. Examples cover statistical GDP trends, seasonal components and time-varying financial exposures, using the functions in IdSS 0.3.0 and the same dependencies.
+In the \textbf{Console} pane, run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{source}\NormalTok{(}\StringTok{"scripts/setup.R"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+This installs the required packages, including the course version of IdSS (0.3.0). An internet connection is needed for this initial setup, which may take a few minutes.
+
+\textbf{At the start of each session.} With the course project open in RStudio, run these lines in the Console:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{source}\NormalTok{(}\StringTok{"R/companion{-}packages.R"}\NormalTok{)}
+\FunctionTok{use\_companion\_packages}\NormalTok{()}
+\FunctionTok{library}\NormalTok{(IdSS)}
+\end{Highlighting}
+\end{Shaded}
+
+You can then copy a chapter's R code into a new R script and run it from the editor. The In practice starter archives can also be used on their own, following the instructions above.
 
 \textbf{Useful (R) links:}
 

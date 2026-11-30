@@ -4,18 +4,27 @@ Companion package: **IdSS 0.3.0**, supplied as a source archive in
 `packages/`, with a SHA-256 manifest. The course does not install a moving
 GitHub branch or use an unrelated globally installed copy.
 
-Use R 4.5.1. From the complete course source directory:
+Use R 4.5.1 to match the recorded environment. Download and extract the course
+source, then open `TimeSeries_Bookdown.Rproj` in RStudio. In the RStudio Console,
+run the setup once:
 
-```sh
-Rscript --vanilla scripts/setup.R
-Rscript --vanilla scripts/build.R all
+```r
+source("scripts/setup.R")
+```
+
+At the start of each session, select the course packages and load IdSS:
+
+```r
+source("R/companion-packages.R")
+use_companion_packages()
+library(IdSS)
 ```
 
 Setup restores the CRAN versions in `renv.lock` into `renv/library/`; it then
 installs the checked companion archive into `.course-library/`. Both are
 ignored by Git. CRAN restoration requires internet; subsequent course builds
 use the installed dependencies and packaged data without live data downloads.
-Use `html` or `pdf` instead of `all` for a single format. Pandoc is required;
+The complete book can also be rebuilt from the RStudio Console (see below). Pandoc is required;
 PDF also needs XeLaTeX. On macOS the build discovers RStudio's bundled Pandoc.
 Each format runs in a fresh R session. Existing global packages are unchanged.
 
@@ -63,7 +72,13 @@ not contain a redundant overall title or source note.
 
 ## Building the book
 
-From the repository root:
+With the course project open in RStudio, run:
+
+```r
+source("scripts/build.R")
+```
+
+This rebuilds HTML and PDF. The equivalent commands for automated builds are:
 
 ```sh
 Rscript --vanilla scripts/build.R html

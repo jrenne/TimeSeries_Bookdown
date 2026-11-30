@@ -409,21 +409,21 @@ div.csl-indent {
 \]</span>
 where <span class="math inline">\(z_t \sim i.i.d.\,\mathcal{N}(0,1)\)</span> and <span class="math inline">\(\sigma_t^2 = w + \alpha \varepsilon_{t-1}^2\)</span> (with <span class="math inline">\(w&gt;0\)</span> and <span class="math inline">\(0 &lt; \alpha &lt;1\)</span>).</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="Intro.html#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
-<span id="cb2-2"><a href="Intro.html#cb2-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="dv">500</span></span>
-<span id="cb2-3"><a href="Intro.html#cb2-3" tabindex="-1"></a>burn.in <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
-<span id="cb2-4"><a href="Intro.html#cb2-4" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="dv">1</span>; alpha <span class="ot">&lt;-</span> .<span class="dv">98</span></span>
-<span id="cb2-5"><a href="Intro.html#cb2-5" tabindex="-1"></a>all_epsilon <span class="ot">&lt;-</span> <span class="cn">NULL</span>; epsilon_1 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb2-6"><a href="Intro.html#cb2-6" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(T <span class="sc">+</span> burn.in)){</span>
-<span id="cb2-7"><a href="Intro.html#cb2-7" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(w <span class="sc">+</span> alpha <span class="sc">*</span> epsilon_1<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb2-8"><a href="Intro.html#cb2-8" tabindex="-1"></a>  epsilon <span class="ot">&lt;-</span> sigma <span class="sc">*</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
-<span id="cb2-9"><a href="Intro.html#cb2-9" tabindex="-1"></a>  all_epsilon <span class="ot">&lt;-</span> <span class="fu">c</span>(all_epsilon,epsilon)</span>
-<span id="cb2-10"><a href="Intro.html#cb2-10" tabindex="-1"></a>  epsilon_1 <span class="ot">&lt;-</span> epsilon</span>
-<span id="cb2-11"><a href="Intro.html#cb2-11" tabindex="-1"></a>}</span>
-<span id="cb2-12"><a href="Intro.html#cb2-12" tabindex="-1"></a>all_epsilon <span class="ot">&lt;-</span> <span class="fu">tail</span>(all_epsilon,T)</span>
-<span id="cb2-13"><a href="Intro.html#cb2-13" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
-<span id="cb2-14"><a href="Intro.html#cb2-14" tabindex="-1"></a><span class="fu">plot</span>(all_epsilon,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
-<span id="cb2-15"><a href="Intro.html#cb2-15" tabindex="-1"></a>     <span class="at">ylab=</span><span class="fu">expression</span>(epsilon[t]),<span class="at">xlab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="Intro.html#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
+<span id="cb3-2"><a href="Intro.html#cb3-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb3-3"><a href="Intro.html#cb3-3" tabindex="-1"></a>burn.in <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb3-4"><a href="Intro.html#cb3-4" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="dv">1</span>; alpha <span class="ot">&lt;-</span> .<span class="dv">98</span></span>
+<span id="cb3-5"><a href="Intro.html#cb3-5" tabindex="-1"></a>all_epsilon <span class="ot">&lt;-</span> <span class="cn">NULL</span>; epsilon_1 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb3-6"><a href="Intro.html#cb3-6" tabindex="-1"></a><span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(T <span class="sc">+</span> burn.in)){</span>
+<span id="cb3-7"><a href="Intro.html#cb3-7" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(w <span class="sc">+</span> alpha <span class="sc">*</span> epsilon_1<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="Intro.html#cb3-8" tabindex="-1"></a>  epsilon <span class="ot">&lt;-</span> sigma <span class="sc">*</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
+<span id="cb3-9"><a href="Intro.html#cb3-9" tabindex="-1"></a>  all_epsilon <span class="ot">&lt;-</span> <span class="fu">c</span>(all_epsilon,epsilon)</span>
+<span id="cb3-10"><a href="Intro.html#cb3-10" tabindex="-1"></a>  epsilon_1 <span class="ot">&lt;-</span> epsilon</span>
+<span id="cb3-11"><a href="Intro.html#cb3-11" tabindex="-1"></a>}</span>
+<span id="cb3-12"><a href="Intro.html#cb3-12" tabindex="-1"></a>all_epsilon <span class="ot">&lt;-</span> <span class="fu">tail</span>(all_epsilon,T)</span>
+<span id="cb3-13"><a href="Intro.html#cb3-13" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb3-14"><a href="Intro.html#cb3-14" tabindex="-1"></a><span class="fu">plot</span>(all_epsilon,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
+<span id="cb3-15"><a href="Intro.html#cb3-15" tabindex="-1"></a>     <span class="at">ylab=</span><span class="fu">expression</span>(epsilon[t]),<span class="at">xlab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:simulGARCHointro"></span>
 <img src="TimeSeries_files/figure-html/simulGARCHointro-1.png" alt="Simulated ARCH(1) innovation $\varepsilon_t=\sigma_tz_t$ with $z_t\sim i.i.d.\,\mathcal{N}(0,1)$ and $\sigma_t^2=1+0.98\varepsilon_{t-1}^2$. After discarding 5,000 initialization observations, the sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels." width="95%" />
@@ -534,11 +534,11 @@ A positive value means that observations <span class="math inline">\(j\)</span> 
 <p>For a covariance-stationary process, <span class="math inline">\(\operatorname{Var}(y_t)=\gamma_0\)</span> at every date. Notice that stationarity does <strong>not</strong> imply that conditional moments or forecasts must be constant.</p>
 <p>Figure <a href="Intro.html#fig:NONNstat1">1.2</a> illustrates a process that is not covariance stationary. For <span class="math inline">\(y_t=0.1t+\varepsilon_t\)</span>, where <span class="math inline">\(\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,1)\)</span>, the unconditional mean is <span class="math inline">\(\mathbb{E}(y_t)=0.1t\)</span> and therefore changes over time.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="Intro.html#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">102</span>)</span>
-<span id="cb3-2"><a href="Intro.html#cb3-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="dv">200</span></span>
-<span id="cb3-3"><a href="Intro.html#cb3-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fl">0.1</span><span class="sc">*</span>(<span class="dv">1</span><span class="sc">:</span>T) <span class="sc">+</span> <span class="fu">rnorm</span>(T)</span>
-<span id="cb3-4"><a href="Intro.html#cb3-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
-<span id="cb3-5"><a href="Intro.html#cb3-5" tabindex="-1"></a><span class="fu">plot</span>(y,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="Intro.html#cb4-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">102</span>)</span>
+<span id="cb4-2"><a href="Intro.html#cb4-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb4-3"><a href="Intro.html#cb4-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fl">0.1</span><span class="sc">*</span>(<span class="dv">1</span><span class="sc">:</span>T) <span class="sc">+</span> <span class="fu">rnorm</span>(T)</span>
+<span id="cb4-4"><a href="Intro.html#cb4-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb4-5"><a href="Intro.html#cb4-5" tabindex="-1"></a><span class="fu">plot</span>(y,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:NONNstat1"></span>
 <img src="TimeSeries_files/figure-html/NONNstat1-1.png" alt="Simulated nonstationary process $y_t=0.1t+\varepsilon_t$, where $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,1)$. Its unconditional mean increases linearly with time, so the process is not covariance stationary." width="95%" />
@@ -576,16 +576,16 @@ Figure 1.2: Simulated nonstationary process <span class="math inline">\(y_t=0.1t
 </div>
 <p>The long historical series for Swiss real-GDP growth in Figure <a href="Intro.html#fig:autocov">1.3</a> provides an empirical illustration. The data are taken from the <span class="citation">Jordà, Schularick, and Taylor (<a href="#ref-JST_2017">2017</a>)</span> dataset.<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="Intro.html#cb4-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
-<span id="cb4-2"><a href="Intro.html#cb4-2" tabindex="-1"></a><span class="fu">data</span>(JST);data <span class="ot">&lt;-</span> <span class="fu">subset</span>(JST,iso<span class="sc">==</span><span class="st">&quot;CHE&quot;</span>)</span>
-<span id="cb4-3"><a href="Intro.html#cb4-3" tabindex="-1"></a>data<span class="sc">$</span>real.gdp <span class="ot">&lt;-</span> data<span class="sc">$</span>rgdpmad <span class="sc">*</span> data<span class="sc">$</span>pop</span>
-<span id="cb4-4"><a href="Intro.html#cb4-4" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">diff</span>(data<span class="sc">$</span>year) <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb4-5"><a href="Intro.html#cb4-5" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">is.finite</span>(data<span class="sc">$</span>real.gdp)), <span class="fu">all</span>(data<span class="sc">$</span>real.gdp <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
-<span id="cb4-6"><a href="Intro.html#cb4-6" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
-<span id="cb4-7"><a href="Intro.html#cb4-7" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
-<span id="cb4-8"><a href="Intro.html#cb4-8" tabindex="-1"></a>data<span class="sc">$</span>growth <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>,<span class="dv">100</span><span class="sc">*</span><span class="fu">diff</span>(<span class="fu">log</span>(data<span class="sc">$</span>real.gdp)))</span>
-<span id="cb4-9"><a href="Intro.html#cb4-9" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>year,data<span class="sc">$</span>growth,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;Year&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Growth (%)&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
-<span id="cb4-10"><a href="Intro.html#cb4-10" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="fu">mean</span>(data<span class="sc">$</span>growth,<span class="at">na.rm =</span> <span class="cn">TRUE</span>),<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="Intro.html#cb5-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb5-2"><a href="Intro.html#cb5-2" tabindex="-1"></a><span class="fu">data</span>(JST);data <span class="ot">&lt;-</span> <span class="fu">subset</span>(JST,iso<span class="sc">==</span><span class="st">&quot;CHE&quot;</span>)</span>
+<span id="cb5-3"><a href="Intro.html#cb5-3" tabindex="-1"></a>data<span class="sc">$</span>real.gdp <span class="ot">&lt;-</span> data<span class="sc">$</span>rgdpmad <span class="sc">*</span> data<span class="sc">$</span>pop</span>
+<span id="cb5-4"><a href="Intro.html#cb5-4" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">diff</span>(data<span class="sc">$</span>year) <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb5-5"><a href="Intro.html#cb5-5" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">is.finite</span>(data<span class="sc">$</span>real.gdp)), <span class="fu">all</span>(data<span class="sc">$</span>real.gdp <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb5-6"><a href="Intro.html#cb5-6" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb5-7"><a href="Intro.html#cb5-7" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>]</span>
+<span id="cb5-8"><a href="Intro.html#cb5-8" tabindex="-1"></a>data<span class="sc">$</span>growth <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>,<span class="dv">100</span><span class="sc">*</span><span class="fu">diff</span>(<span class="fu">log</span>(data<span class="sc">$</span>real.gdp)))</span>
+<span id="cb5-9"><a href="Intro.html#cb5-9" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>year,data<span class="sc">$</span>growth,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;Year&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Growth (%)&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb5-10"><a href="Intro.html#cb5-10" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h=</span><span class="fu">mean</span>(data<span class="sc">$</span>growth,<span class="at">na.rm =</span> <span class="cn">TRUE</span>),<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:autocov"></span>
 <img src="TimeSeries_files/figure-html/autocov-1.png" alt="Annual Swiss real-GDP growth, computed as 100 times the log difference of real GDP, in percent per year (1871–2020). The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6." width="95%" />
@@ -692,7 +692,7 @@ Figure 1.5: Simulated AR(1) processes <span class="math inline">\(x_t = \mu + \r
 <div id="introduction-exercises" class="section level2 hasAnchor" number="1.5">
 <h2><span class="header-section-number">1.5</span> Exercises<a href="Intro.html#introduction-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="Intro.html#cb5-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2024&quot;</span>, <span class="st">&quot;ex-exam2024-long-run-variance&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="Intro.html#cb6-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2024&quot;</span>, <span class="st">&quot;ex-exam2024-long-run-variance&quot;</span>)</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">
@@ -711,7 +711,7 @@ Review Section <a href="Intro.html#Intro">1</a>.</p>
 </div>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="Intro.html#cb6-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2025&quot;</span>, <span class="st">&quot;ex-exam2025-autocovariances-and-clt&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="Intro.html#cb7-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2025&quot;</span>, <span class="st">&quot;ex-exam2025-autocovariances-and-clt&quot;</span>)</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">
