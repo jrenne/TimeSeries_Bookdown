@@ -78,6 +78,13 @@ render_course_format <- function(format, output_dir = NULL) {
   if (!is.null(output_dir)) args <- c(args, shQuote(output_dir))
   status <- system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", args))
   if (status != 0L) stop("Course build failed for ", format)
+  if (identical(unname(format), "bookdown::gitbook")) {
+    destination <- if (is.null(output_dir)) "docs" else output_dir
+    dir.create(destination, recursive = TRUE, showWarnings = FALSE)
+    if (!file.copy("practice", destination, recursive = TRUE, overwrite = TRUE)) {
+      stop("Cannot copy In practice student resources")
+    }
+  }
   if (identical(unname(format), "bookdown::pdf_book") && is.null(output_dir)) {
     status <- system2(file.path(R.home("bin"), "Rscript"),
       c("--vanilla", shQuote(file.path("scripts", "check-pdf-layout.R"))))

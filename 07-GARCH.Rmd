@@ -6,7 +6,7 @@ Many financial and macroeconomic variables are hit by shocks whose variance is n
 
 Autoregressive Conditional Heteroskedasticity (ARCH) and its generalized version (GARCH) constitute useful tools to model such time series.
 
-```{r GARCHsmireturns, echo=FALSE, fig.cap="EUR/USD returns and volatility clustering: (a) daily log returns, $100\\Delta\\log(S_t)$, in percent; (b) 30-day rolling root mean square of daily returns, used as a descriptive volatility measure. Periods of large absolute returns coincide with sustained increases in the rolling measure. Source: Board of Governors of the Federal Reserve System, H.10 series DEXUSEU, retrieved from FRED; 5 January 1999–31 December 2025.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+```{r GARCHsmireturns, echo=FALSE, fig.cap="EUR/USD returns and volatility clustering: (a) daily log returns, $100\\Delta\\log(S_t)$, in percent; (b) 30-day rolling root mean square of daily returns, used as a descriptive volatility measure. Periods of large absolute returns coincide with sustained increases in the rolling measure. Source: Board of Governors of the Federal Reserve System, H.10 series DEXUSEU, retrieved from FRED; 5 January 1999–31 December 2025.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 library(IdSS);data(eurusd)
 fx <- data.frame(
   Date = eurusd$Date[-1],
@@ -50,7 +50,7 @@ Consider the auto-regressive process following:
 \begin{equation}
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + u_t,(\#eq:linearreg)
 \end{equation}
-where $u_t$ is a white noise (Def. \@ref(def:whitenoise)), i.e. $\mathbb{E}(u_t)=0$, $\mathbb{E}(u_t^2)=\sigma^2$ and $\mathbb{E}(u_t u_s)=0$ if $s \ne t$. Importantly, note that while the *unconditional variance* of $u_t$ is $\sigma^2$, its *conditional variance* can be time-varying. This is the case in the context of (G)ARCH models.
+where $u_t$ is a white noise (Definition \@ref(def:whitenoise)), i.e. $\mathbb{E}(u_t)=0$, $\mathbb{E}(u_t^2)=\sigma^2$ and $\mathbb{E}(u_t u_s)=0$ if $s \ne t$. Importantly, note that while the *unconditional variance* of $u_t$ is $\sigma^2$, its *conditional variance* can be time-varying. This is the case in the context of (G)ARCH models.
 
 Define ARCH(m) through the multiplicative representation
 \begin{equation}
@@ -80,13 +80,13 @@ Here $w_t$ is an integrable MDS; it need not have finite variance. In particular
 
 Finite variance of $u_t$ must be distinguished from covariance stationarity of $u_t^2$, which requires a finite fourth moment. For Gaussian ARCH(1), the additional condition is $3\alpha_1^2<1$. Thus $\alpha_1<1$ alone is insufficient for the squared process. When $w_t$ has finite variance, the displayed squared recursion can be treated as a weak AR model. Its polynomial has no roots in $|z|\le1$ when $\sum_j\alpha_j<1$, since $|\sum_j\alpha_jz^j|\le\sum_j\alpha_j<1$; that argument alone does not establish the missing fourth moment.
 
-### Maximum Likelihood Estimation of an ARCH process
+### Maximum likelihood estimation of an ARCH process
 
 Assume the complete model is:
 $$
 y_t = \bv{x}_t'\boldsymbol\beta + u_t,
 $$
-where $\bv{x}_t$ is a $k \times 1$ vector of explanatory variables and $u_t$ is as specified in Eq. \@ref(eq:uhv).
+where $\bv{x}_t$ is a $k \times 1$ vector of explanatory variables and $u_t$ is as specified in Equation \@ref(eq:uhv).
 
 To write the likelihood function, it is convenient to condition on the first $m$ observations. Let us denote by $\mathcal{I}_t$ the following information set:
 $$
@@ -108,7 +108,7 @@ $$
 $$
 where $\theta$, the vector of unknown parameters, is $[\boldsymbol\beta',\zeta,\boldsymbol\alpha']'$, where $\boldsymbol\alpha=[\alpha_1,\dots,\alpha_m]'$. The maximisation of the log likelihood is performed numerically.
 
-Note that one can also use non-Gaussian distributions for $v_t$. (For that, one has to replace the normal distribution in Eq. \@ref(eq:densityN).)
+Note that one can also use non-Gaussian distributions for $v_t$. (For that, one has to replace the normal distribution in Equation \@ref(eq:densityN).)
 
 Let us fit an ARCH(2) model on the EUR/USD return data (panel (a) of Figure \@ref(fig:GARCHsmireturns)). For this, we make use of function `compute.garch` of package `IdSS`. This function takes four arguments:
 
@@ -154,7 +154,7 @@ knitr::kable(tab.results,caption = "ARCH(2) Gaussian quasi-likelihood estimates 
 ```
 
 
-```{r estimGARCH3, echo=FALSE, fig.cap="Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\\pm1.96\\sqrt{\\hat h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025.", fig.align = 'left-aligned'}
+```{r estimGARCH3, echo=FALSE, fig.cap="Daily EUR/USD log returns and conditional-volatility bands from the estimated ARCH(2) model. The solid black line shows returns; dashed grey lines show $\\pm1.96\\sqrt{\\hat h_t}$. The estimation sample runs from 5 January 1999 through 31 December 2025.", fig.align = 'center'}
 par(mfrow=c(1,1))
 par(plt=c(0.15,0.95,0.2,0.95))
 plot(fx$Date,fx$r,xlab="",ylab="Return (percent)",type="l")
@@ -165,7 +165,7 @@ lines(fx$Date,+qnorm(.975)*sqrt(estim.arch$h),col="grey45",lty=2)
 
 ## The GARCH model {#GARCH}
 
-One can generalize the model and replace Eq. \@ref(eq:hARCH) with:
+One can generalize the model and replace Equation \@ref(eq:hARCH) with:
 \begin{eqnarray}
 h_t &=& (1-\delta_1 - \delta_2 - \dots - \delta_r) \zeta + \nonumber \\
 &&\delta_1 h_{t-1} + \delta_2 h_{t-2} + \dots + \delta_r h_{t-r} + \nonumber \\
@@ -207,7 +207,7 @@ knitr::kable(tab.results,caption="GARCH(1,1) Gaussian quasi-likelihood estimates
 ```
 
 
-```{r estimGARCH3X, echo=FALSE, fig.cap="Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models use a zero conditional mean and are estimated by Gaussian quasi-likelihood over 5 January 1999–31 December 2025.", fig.align = 'left-aligned'}
+```{r estimGARCH3X, echo=FALSE, fig.cap="Estimated conditional standard deviation of daily EUR/USD returns. The solid black line is the ARCH(2) estimate; the dashed grey line is the GARCH(1,1) estimate. Both models use a zero conditional mean and are estimated by Gaussian quasi-likelihood over 5 January 1999–31 December 2025.", fig.align = 'center'}
 par(mfrow=c(1,1))
 par(plt=c(0.15,0.95,0.2,0.95))
 plot(fx$Date,sqrt(estim.arch$h),xlab="Date",ylab="Conditional s.d. (percent)",type="l")
@@ -217,7 +217,7 @@ lines(fx$Date,sqrt(estim.garch$h),type="l",col="grey45",lty=2)
 
 ## ARCH-in-mean
 
-Another extension of the ARCH model is the **ARCH-in-Mean**, or ARCH-M model. That model is close to that specified by Eqs. \@ref(eq:linearreg), \@ref(eq:uhv) and \@ref(eq:hARCH), but it also allows for a potential effect of $h_t$ on $\mathbb{E}_{t-1}(y_{t})$:
+Another extension of the ARCH model is the **ARCH-in-Mean**, or ARCH-M model. That model is close to that specified by Equations \@ref(eq:linearreg), \@ref(eq:uhv) and \@ref(eq:hARCH), but it also allows for a potential effect of $h_t$ on $\mathbb{E}_{t-1}(y_{t})$:
 \begin{eqnarray*}
 y_t &=& c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + {\color{blue}\delta h_t}+ u_t \\
 u_t &=& \sqrt{h_t} v_t \\

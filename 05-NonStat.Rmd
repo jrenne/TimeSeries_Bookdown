@@ -1,4 +1,4 @@
-# Non-stationary processes {#NonStat}
+# Nonstationary processes {#NonStat}
 
 In time series analysis, nonstationarity has several crucial implications. Indeed, various time-series regression procedures are not reliable anymore when processes are nonstationary.
 
@@ -15,15 +15,15 @@ where $\varepsilon_t$ is a sequence of i.i.d. mean-zero shocks with variance $\s
 If $y_t=w_t+x_t$, with $x_t$ stationary, standard stationary-regression inference can fail. This does not mean that a random walk has no moments. With a finite-variance initial value $w_0$ independent of future innovations, $w_t=w_0+\sum_{s=1}^t\varepsilon_s$ has
 $$
 \mathbb E(w_t)=\mathbb E(w_0),\qquad
-\mathbb Var(w_t)=\mathbb Var(w_0)+t\sigma^2.
+\operatorname{Var}(w_t)=\operatorname{Var}(w_0)+t\sigma^2.
 $$
 The moments exist at each finite date, but the variance is not constant. For the random walk itself (not for an arbitrary sum $w_t+x_t$),
 $$
-\mathbb E_t(w_{t+h})=w_t,\qquad \mathbb Var_t(w_{t+h})=h\sigma^2.
+\mathbb E_t(w_{t+h})=w_t,\qquad \operatorname{Var}_t(w_{t+h})=h\sigma^2.
 $$
-By the law of total variance (Proposition \@ref(prp:conditionalMoments), Eq. \@ref(eq:total-covariance), with trivial $\mathcal F$),
+By the law of total variance (Proposition \@ref(prp:conditionalMoments), Equation \@ref(eq:total-covariance), with trivial $\mathcal F$),
 \begin{equation}
-\mathbb Var(w_t)=h\sigma^2+\mathbb Var(w_{t-h}).(\#eq:VarcondRW)
+\operatorname{Var}(w_t)=h\sigma^2+\operatorname{Var}(w_{t-h}).(\#eq:VarcondRW)
 \end{equation}
 Consequently, when $\sigma^2>0$, there is no causal covariance-stationary finite-variance solution: stationarity would require the two unconditional variances to be equal.
 
@@ -34,13 +34,13 @@ Let us discuss three issues associated with nonstationary processes:
 2. Even in large samples, the $t$-statistics cannot be approximated by the normal distribution (context: OLS regressions).
 3. Spurious regressions: OLS-based regression analysis tends to indicate relationships between *independent* nonstationary (or unit-root) series.
 
-### The bias of autoregressive coefficient towards zero
+### Bias of the autoregressive coefficient towards zero {#the-bias-of-autoregressive-coefficient-towards-zero}
 
 Consider a non-stationary $y_t$ process (e.g., $y_t$ follows a random walk). For a Gaussian random walk without drift, initialized at zero and fitted with an intercept, the estimate $\hat\phi$ in the (OLS) regression $y_t = c + \phi y_{t-1} + \varepsilon_t$ is then biased toward zero. In particular, we have the approximation $\mathbb{E}(\hat\phi)\approx1-5.3/T$, where $T$ is the sample size (see, e.g., @Abadir_1993). The 5th percentile of the distribution of $\hat\phi$ is approximately $1 - 14.1/T$, e.g., 0.824 for $T=80$. This notably poses problems for forecasts. Indeed, while we have $\mathbb{E}_t(y_{t+h})=y_t$ if $y_t$ follows a random walk, someone who would fit an AR(1) process and would obtain for instance $\hat\phi=0.824$ would obtain $\hat y_{t+10\mid t}=\hat m+0.824^{10}(y_t-\hat m)\approx\hat m+0.144(y_t-\hat m)$, where $\hat m=\hat c/(1-\hat\phi)$. Omitting the estimated intercept would give an incorrect forecast.
 
 This is illustrated by Figure \@ref(fig:nonStat1). The figure shows the simulated distributions of $\hat\phi$, obtained by OLS in the linear model $y_t = c + \phi y_{t-1} + \varepsilon_t$. We consider two sample sizes ($T=50$, left plot, and $T=200$, right plot). The dashed vertical lines indicate the simulation means; the solid vertical lines give the approximations $1-5.3/T$.
 
-```{r nonStat1, echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Kernel-density estimates of the OLS estimator $\\hat\\phi$ for a unit-root process, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. The dashed grey line marks the simulation mean; the solid black line marks the approximation $1-5.3/T$."}
+```{r nonStat1, echo=FALSE, fig.align = 'center', out.width = "95%", fig.cap = "Kernel-density estimates of the OLS estimator $\\hat\\phi$ for a unit-root process, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. The dashed grey line marks the simulation mean; the solid black line marks the approximation $1-5.3/T$."}
 library(IdSS)
 y.0 <- c(0)
 c <- 0
@@ -78,7 +78,7 @@ Consider two independent non-stationary (unit roots) variables. If we regress on
 
 This situation is illustrated by Figure \@ref(fig:nonStat2). We simulate two independent random walks, $x_t$ and $y_t$, and we regress $y_t$ on $x_t$ by OLS. (We consider two different sample sizes, $T=50$ and $T=200$.) The solid lines represent the densities of the estimated $\beta$'s, that are the slope coefficients of the regressions. The dashed curves are invalid stationary-OLS reference approximations, not the true asymptotic distribution of the slope in this integrated setting. Each is a zero-mean normal density whose standard deviation is the mean conventional OLS standard error across the replications. Their excessive concentration illustrates how conventional OLS inference overstates precision in a spurious regression.
 
-```{r nonStat2, echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Distribution of the OLS slope in regressions between two independent random walks, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. Solid black lines are kernel-density estimates of the simulated slopes; dashed grey lines are zero-mean normal reference densities using the mean conventional OLS standard error across replications. These reference densities are invalid under this integrated data-generating process."}
+```{r nonStat2, echo=FALSE, fig.align = 'center', out.width = "95%", fig.cap = "Distribution of the OLS slope in regressions between two independent random walks, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. Solid black lines are kernel-density estimates of the simulated slopes; dashed grey lines are zero-mean normal reference densities using the mean conventional OLS standard error across replications. These reference densities are invalid under this integrated data-generating process."}
 vec.T <- c(50,200)
 
 y.sim <- sim.arma(c,phi,theta,sigma,max(vec.T),y.0,nb.sim)
@@ -122,7 +122,7 @@ To illustrate, consider the AR(1) case:
 y_t = \phi y_{t-1} + \varepsilon_t, \quad \varepsilon_t \sim i.i.d.\,\mathcal{N}(0,1).(\#eq:AR1)
 \end{equation}
 
-If $y_t$ is stationary (i.e. if $|\phi|<1$, Prop. \@ref(prp:statioAR1)), it can be shown (@Hamilton_1994, p.216) that:
+If $y_t$ is stationary (i.e. if $|\phi|<1$, Proposition \@ref(prp:statioAR1)), it can be shown (@Hamilton_1994, p.216) that:
 $$
 \sqrt{T}(\phi^{OLS}-\phi) \overset{d}{\rightarrow}  \mathcal{N}(0,1-\phi^2).
 $$
@@ -139,11 +139,11 @@ t_{\phi=1} = \frac{\phi^{OLS}-1}{\sigma^{OLS}_{\phi}},
 $$
 where $\phi^{OLS}$ is the OLS estimate of $\phi$ and $\sigma^{OLS}_{\phi}$ is the usual OLS-based standard error estimate of $\phi^{OLS}$.
 
-Importantly, it has to be noted that, *under the null hypothesis, $t_{\phi=1}$  is not distributed as a Student-t variable* (see Def. \@ref(def:tStudent)).
+Importantly, it has to be noted that, *under the null hypothesis, $t_{\phi=1}$  is not distributed as a Student-t variable* (see Definition \@ref(def:tStudent)).
 
 
 :::{.theorem #cvgceunitroot name="Convergence results"}
-If $y_t$ follows Eq. \@ref(eq:AR1) (with $\mathbb{V}ar(\varepsilon_t)=\sigma^2$) and $\phi=1$, with i.i.d. innovations of variance $\sigma^2>0$, no drift, and $y_0=o_p(\sqrt T)$, then:
+If $y_t$ follows Equation \@ref(eq:AR1) (with $\operatorname{Var}(\varepsilon_t)=\sigma^2$) and $\phi=1$, with i.i.d. innovations of variance $\sigma^2>0$, no drift, and $y_0=o_p(\sqrt T)$, then:
 \begin{eqnarray}
 T^{-3/2} \sum_{t=1}^{T} y_{t} &\overset{d}{\rightarrow}& \sigma \int_{0}^{1}W(r)dr\\
 T^{-2} \sum_{t=1}^{T} y_{t}^2 &\overset{d}{\rightarrow}& \sigma^2 \int_{0}^{1}W(r)^2dr\\
@@ -170,7 +170,7 @@ The limiting distribution of $t_{\phi=1}$ has no closed form; it is called the *
 
 Although not available in closed form (it has to be evaluated numerically), the distribution of $T(\phi^{OLS}-1)$ can be used to test for the null hypothesis $\phi=1$.
 
-**Nonstationarity tests: About trends again**
+### Deterministic trends {#unit-root-trends}
 
 The right consideration for potential trends in $y_t$'s specification is crucial. We focus on two types of null hypotheses:
 
@@ -188,7 +188,7 @@ $|\phi|<1$: $y_t$ is stationary around a deterministic time trend.
 So far, we focused on AR(1) processes. But many time series have a more complicated dynamic structure.
 
 
-**Dickey-Fuller (DF) test**
+### Dickey-Fuller and augmented Dickey-Fuller tests {#unit-root-df}
 
 The specification underlying the @DF1979 test is:
 \begin{equation}
@@ -202,9 +202,9 @@ The null hypothesis of the DF test is: $\phi=1$. Test statistics:
 \mbox{ADF $t$ statistic: } && ADF_t = t_{\phi=1} = \frac{\phi^{OLS}-1}{\sigma^{OLS}_{\phi}}
 \end{eqnarray*}
 
-Under the null hypothesis ($\phi=1$) and if the regression is as in Eq. \@ref(eq:AR1) the limiting distributions of the statistics are, respectively, as in Eq. \@ref(eq:biasstat) and Eq. \@ref(eq:tstat).
+Under the null hypothesis ($\phi=1$) and if the regression is as in Equation \@ref(eq:AR1) the limiting distributions of the statistics are, respectively, as in Equation \@ref(eq:biasstat) and Equation \@ref(eq:tstat).
 
-Alternative formulation of Eq. \@ref(eq:adf11):
+Alternative formulation of Equation \@ref(eq:adf11):
 $$
 \Delta y_t = \boldsymbol\beta' D_t + \pi y_{t-1} + \sum_{i=1}^{p}\psi_i \Delta y_{t-i} + \varepsilon_t,
 $$
@@ -214,16 +214,16 @@ with $\pi = \phi - 1$. Under the null hypothesis $\pi = 0$. In this case:
 \mbox{ADF $t$ statistic: } && ADF_t = t_{\pi=0} = \frac{\pi^{OLS}}{\sigma^{OLS}_{\pi}}
 \end{eqnarray*}
 
-Under the null hypothesis ($\phi=1$) and if the regression is as in Eq. \@ref(eq:AR1) the limiting distributions of the statistics are, respectively, as in Eq. \@ref(eq:biasstat) and Eq. \@ref(eq:tstat).
+Under the null hypothesis ($\phi=1$) and if the regression is as in Equation \@ref(eq:AR1) the limiting distributions of the statistics are, respectively, as in Equation \@ref(eq:biasstat) and Equation \@ref(eq:tstat).
 
-The selection of $p$ can rely on information criteria (see Def. \@ref(def:infocriteria)). A commonly used maximum-lag rule from @Schwert_1989 is:
+The selection of $p$ can rely on information criteria (see Definition \@ref(def:infocriteria)). A commonly used maximum-lag rule from @Schwert_1989 is:
 $$
 p=\left[12 \times \left( \frac{T}{100} \right)^{1/4}\right].
 $$
 
 The displayed coefficient statistic has the simple DF limit only in the unaugmented model. With lagged differences it requires a short-run adjustment, whereas the ADF $t$ statistic has the appropriate DF limit under correct lag specification and regularity conditions. Constant and trend regressions have different critical values from the no-constant case. Use lag selection and residual diagnostics rather than treating the maximum-lag rule as an optimal lag order. This test is **one-sided left-tailed**: one rejects the null if the test statistics are sufficiently negative; we are therefore interested in the first quantiles of the limit distribution.
 
-**Phillips-Perron (PP) test**
+### Phillips-Perron test {#unit-root-pp}
 
 The regression underyling the @Phillips_Perron_1988 test is as follows:
 $$
@@ -268,13 +268,13 @@ The test proposed by @KWIATKOWSKI1992159 is a stationarity test, i.e., under the
 $$
 y_t = \boldsymbol\beta' D_t + \mu_t + \varepsilon_t,
 $$
-with $\mu_t = \mu_{t-1} + \eta_t$, $\mathbb{V}ar(\eta_t)=\sigma_\eta^2$, where $D_t = 1$ or $D_t = [1,t]'$ and where $\{\varepsilon_t\}$ is a covariance-stationary sequence.
+with $\mu_t = \mu_{t-1} + \eta_t$, $\operatorname{Var}(\eta_t)=\sigma_\eta^2$, where $D_t = 1$ or $D_t = [1,t]'$ and where $\{\varepsilon_t\}$ is a covariance-stationary sequence.
 
 The KPSS statistic corresponds to the Lagrange Multiplier test statistic associated with the hypothesis $\sigma_\eta^2=0$:
 $$
 \boxed{\xi^{KPSS}_T = \left(\frac{1}{\hat\lambda_T^2 T^2}\sum_{t=1}^T\hat{S}_t^2\right),}
 $$
-with $\hat{S}_t=\sum_{i=1}^t \hat{\varepsilon}_i$, where the $\hat{\varepsilon}_t$s are the residuals of the OLS regression of $y_t$ on $D_t$, and where $\hat\lambda^2$ is a consistent estimate of the long-run variance of $\hat{\varepsilon}_t$ (see Def. \@ref(def:LRV) and Newey-West approach, see Eq. \@ref(eq:NWest)).
+with $\hat{S}_t=\sum_{i=1}^t \hat{\varepsilon}_i$, where the $\hat{\varepsilon}_t$s are the residuals of the OLS regression of $y_t$ on $D_t$, and where $\hat\lambda^2$ is a consistent estimate of the long-run variance of $\hat{\varepsilon}_t$ (see Definition \@ref(def:LRV) and Newey-West approach, see Equation \@ref(eq:NWest)).
 
 Assume a functional CLT for the stationary error, finite positive long-run variance, and a consistent HAC estimator. KPSS show that, under the null hypothesis, $\xi^{KPSS}_T$ converges in distribution towards a distribution that does not depend on $\boldsymbol\beta$ but on the form of $D_t$. Specifically:
 
@@ -294,7 +294,7 @@ This test is a **one-sided right-tailed** test: one rejects the null if $\xi^{KP
 
 Let us use quarterly US data and test the stationarity of annualized quarterly GDP-deflator inflation and the nominal federal funds rate, both in percent. Let us first plot the data:
 
-```{r figInflr,echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Quarterly U.S. inflation and short-term interest rates, in percent. The solid black line is annualized quarterly GDP-deflator inflation; the dashed grey line is the nominal federal funds rate. Source: U.S. government series retrieved through FRED and assembled in the IdSS US3var dataset."}
+```{r figInflr,echo=FALSE, fig.align = 'center', out.width = "95%", fig.cap = "Quarterly U.S. inflation and short-term interest rates, in percent. The solid black line is annualized quarterly GDP-deflator inflation; the dashed grey line is the nominal federal funds rate. Source: U.S. government series retrieved through FRED and assembled in the IdSS US3var dataset."}
 par(plt=c(.15,.95,.1,.95))
 plot(US3var$Date,US3var$infl,ylim=c(0,20),type="l",lwd=2,
      xlab="",ylab="rates, in percent",las=1)
@@ -326,6 +326,11 @@ knitr::kable(p.values,digits=4,caption="Unit-root and stationarity tests: approx
 At 5%, ADF fails to reject a unit root for both series, whereas PP rejects for inflation only, narrowly. Both KPSS specifications reject stationarity. Thus the evidence about inflation is mixed. These tests do not prove that either series is $I(1)$: differenced data, deterministic terms, lag sensitivity and possible breaks also require examination. The VECM example in the next chapter is conditional on a maintained $I(1)$ specification.
 
 :::
+```{=latex}
+\clearpage
+\Needspace{28\baselineskip}
+```
+
 ## Exercises {#nonstationarity-exercises}
 
 ```{r nonstationarity-exercise-renderer, include=FALSE}
@@ -335,8 +340,6 @@ source("R/exercises.R")
 ```{r nonstationarity-ps4, results='asis'}
 render_exercises("ps4", c("ex-order-integration", "ex-integration-true-false", "ex-unit-root-tests"))
 ```
-
-### Exercise from the 2025 exam
 
 ```{r nonstationarity-exam-2025, results='asis'}
 render_exercises("exam-2025", "ex-exam2025-lag-polynomials-and-integration")

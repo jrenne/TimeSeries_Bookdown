@@ -19,5 +19,5 @@ State whether each assertion is true or false and justify your answer.
 1. Everything else equal, a unit increase in $x_t$ increases $y_{t+1}$ by $\beta_1$.
 2. $\mathbb E_t(x_{t+1})=\mu_x$.
 3. $\mathbb E_t(y_{t+1})=\phi_1y_t+\beta_0\mu_x+\beta_1x_t$.
-4. $\mathbb{V}ar_t(y_{t+1})=\sigma^2$.
+4. $\operatorname{Var}_t(y_{t+1})=\sigma^2$.
 5. Everything else equal, a unit increase in $\varepsilon_t$ increases $y_{t+1}$ by $\phi_1+\beta_0$.

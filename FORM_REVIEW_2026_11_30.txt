@@ -1,0 +1,62 @@
+REVUE DE LA COHERENCE DE FORME — MACROECONOMETRICS
+30 novembre 2026
+
+Perimetre
+---------
+Les neuf chapitres du Bookdown, l'annexe, les 39 exercices publics,
+les figures, tableaux, renvois et la navigation HTML/PDF. La version initiale
+comportait 175 pages PDF, toutes parcourues visuellement en planches-contact.
+Les choix recents sont maintenus : methode delta en sous-section ordinaire,
+exercices consecutifs sous une section Exercises sans sous-sections.
+
+Corrections
+-----------
+- Titres et noms des resultats harmonises en sentence case, acronymes et
+  noms propres conserves. Terminologie AR, ARMA et ARMA-X harmonisee en prose.
+- Labels complets des renvois : Equation, Definition, Proposition, etc.
+  Conservation des anciennes ancres lors des changements de titre.
+- Operateurs de variance et covariance composes uniformement en romain,
+  dans les chapitres et les exercices. Les symboles et calculs sont conserves.
+- Forecasting : ajout de sections explicites pour les previsions optimales,
+  les previsions ARMA et l'evaluation; sous-sections pour la mise en oeuvre
+  et le test de Diebold-Mariano. Les tests DF/ADF et PP ont aussi de vrais
+  sous-titres dans le chapitre sur la nonstationnarite.
+- Correction de l'attribut du titre de la proposition sur la projection
+  lineaire, qui empechait son titre de s'afficher.
+- Exemple du jus d'orange : remplacement du tableau de regression en sortie
+  de console par un tableau numerote, avec estimations, erreurs-types
+  conventionnelles et HAC, unite de la variable dependante et effectif.
+- Alignement des figures harmonise; suppression de deux titres de graphique
+  redondants. Les panneaux gardent leur lettre et leur titre descriptif.
+- Renvoi d'equation dans la legende SVARMA corrige pour le PDF par une
+  reference textuelle Bookdown, tout en conservant l'identifiant de figure.
+- En PDF, les sections Exercises commencent sur une nouvelle page pour
+  eviter les titres isoles avant le premier exercice et purger les flottants.
+- Conventions editoriales documentees dans README.md.
+
+Ecarts restants qui relevent de choix de contenu ou de sources historiques
+------------------------------------------------------------------------
+1. Seuls les chapitres 2, 8 et 9 ont une section Chapter summary. Harmoniser
+   ce point demanderait de rediger des syntheses pour les six autres chapitres.
+2. Le chapitre 7 (ARCH/GARCH) n'a pas de section Exercises. Aucun exercice
+   supplementaire n'a ete invente dans le cadre de cette revue de forme.
+3. L'illustration importee de l'exercice Reading an ACF and a PACF conserve
+   des reperes bleus. Elle est donc une exception a la charte noir/gris et
+   devrait etre reexportee depuis sa source graphique pour une uniformite
+   stricte. Les images historiques des exercices ont ete preservees.
+
+Validation
+----------
+Les 39 exercices sont conserves dans le meme ordre, avec leurs identifiants.
+Les labels des equations, definitions, propositions, theoremes et exemples
+sont preserves. Aucun doublon d'ancre ni lien interne casse dans la nouvelle
+edition HTML; aucune reference textuelle non resolue.
+Les editions HTML et PDF ont ete reconstruites. Le journal LaTeX final et
+les pages modifiees ont fait l'objet d'une verification de mise en page.
+
+Modification parallele preservee : les trois blocs In practice du chapitre 1
+et les fichiers de demarrage ajoutes pendant la revue ont ete integres
+par fusion, puis inclus dans la reconstruction finale.
+
+PDF final : 179 pages, sans avertissement LaTeX ni debordement.
+Les huit sections Exercises commencent avec leur premier exercice.

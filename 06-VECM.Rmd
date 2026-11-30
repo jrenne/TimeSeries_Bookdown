@@ -6,7 +6,7 @@ Many statistical procedures are well-defined only when the processes of interest
 
 For instance, the left plot of Figure \@ref(fig:CointegEx) suggests that the trends of $x_t$ and $y_t$ are positively correlated. However, the right plot shows that, for low values of $h$, the correlation between $x_t - x_{t-h}$ and $y_t - y_{t-h}$ is negative. This is notably the case for $h=1$, which means that the first differences of the two variables (i.e., $\Delta x_t$ and $\Delta y_t$) are negatively correlated. Hence, focusing on the first differences would lead the researcher to think that the relationship between $x_t$ and $y_t$ is a negative one (while it is only the case when one focuses on the high-frequency comovements between the two variables).
 
-```{r CointegEx, warning=FALSE,echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Simulated illustration of frequency-dependent comovement: (a) $x_t$ (solid black), $y_t$ (dashed grey), and their common stochastic trend $w_t$ (dotted light grey); (b) correlation between $x_t-x_{t-h}$ and $y_t-y_{t-h}$ as a function of the differencing horizon $h$. Although $x_t$ and $y_t$ share a positive long-run trend, their short-run changes are negatively correlated."}
+```{r CointegEx, warning=FALSE,echo=FALSE, fig.align = 'center', out.width = "95%", fig.cap = "Simulated illustration of frequency-dependent comovement: (a) $x_t$ (solid black), $y_t$ (dashed grey), and their common stochastic trend $w_t$ (dotted light grey); (b) correlation between $x_t-x_{t-h}$ and $y_t-y_{t-h}$ as a function of the differencing horizon $h$. Although $x_t$ and $y_t$ share a positive long-run trend, their short-run changes are negatively correlated."}
 library(IdSS)
 T <- 10000
 T4chart <- 700
@@ -61,23 +61,23 @@ y_t = \beta x_t + \varepsilon_t,(\#eq:yxI1)
 \end{equation}
 with $\varepsilon_t \sim I(0)$. That is, there is a linear combination of the two $I(1)$ variables that is $I(0)$.
 
-In that case, the convergence of $b$, the OLS estimate of $\beta$, is fast. Indeed, the convergence rate is in $1/T$ (versus $1/\sqrt{T}$ in the purely stationary case). This stems from the properties of nonstationary processes that are stated in  Prop. \@ref(prp:I1process). We have:
+In that case, the convergence of $b$, the OLS estimate of $\beta$, is fast. Indeed, the convergence rate is in $1/T$ (versus $1/\sqrt{T}$ in the purely stationary case). This stems from the properties of nonstationary processes that are stated in  Proposition \@ref(prp:I1process). We have:
 $$
 b_T = \frac{\sum_t x_t y_t}{\sum_t x_t^2} = \frac{\sum_t x_t (\beta x_t + \varepsilon_t)}{\sum_t x_t^2}
 = \beta + \frac{\sum_t x_t \varepsilon_t}{\sum_t x_t^2}.
 $$
-In the special driftless case where $\varepsilon_t$ is i.i.d. with variance $\sigma_\varepsilon^2$ and independent of the entire $x$ process, using properties (ii) and (iv) of Prop. \@ref(prp:I1process), we would get:
+In the special driftless case where $\varepsilon_t$ is i.i.d. with variance $\sigma_\varepsilon^2$ and independent of the entire $x$ process, using properties (ii) and (iv) of Proposition \@ref(prp:I1process), we would get:
 \begin{equation}
 b_T \approx \beta + \frac{\sigma_\varepsilon}{T}\frac{\int_{0}^{1}x_{\infty}(r)dW^{\varepsilon}_r}{\int_{0}^{1}x^2_{\infty}(r)dr}.(\#eq:bTsuperconv)
 \end{equation}
-For dependent or endogenous cointegrating errors there can be additional nuisance and bias terms; the $T$ rate alone does not justify usual first-stage $t$ tests. The limiting processes $x_{\infty}$ and $W^{\varepsilon}_r$ are defined in Prop. \@ref(prp:I1process).
+For dependent or endogenous cointegrating errors there can be additional nuisance and bias terms; the $T$ rate alone does not justify usual first-stage $t$ tests. The limiting processes $x_{\infty}$ and $W^{\varepsilon}_r$ are defined in Proposition \@ref(prp:I1process).
 
 :::{.proposition #I1process name="Properties of an I(1) process"}
 Let $v_t=\Delta y_t=\sum_{j\ge0}h_j\varepsilon_{t-j}$ be a strictly stationary causal linear process with i.i.d. mean-zero finite-variance innovations, $\sum_{j\ge0}(1+j)|h_j|<\infty$, positive long-run variance $\omega^2$, and $y_0=o_p(\sqrt T)$. The partial-sum functional CLT gives $T^{-1/2}y_{\lfloor Tr\rfloor}\Rightarrow y_\infty(r)=\omega W(r)$. Then:
 
 i. $\dfrac{1}{\sqrt{T}}\bar{y}_T \overset{d}{\rightarrow} \int_{0}^{1}y_{\infty}(r)dr$,
 ii. $\dfrac{1}{T^2}\sum_{t=1}^T y_t^2 \overset{d}{\rightarrow} \int_{0}^{1}y^2_{\infty}(r)dr$,
-iii. $\dfrac{1}{T}\sum_{t=1}^T y_t(y_t-y_{t-1}) \overset{d}{\rightarrow} \dfrac{1}{2}y^2_{\infty}(1) + \dfrac{1}{2}\mathbb{V}ar(y_t - y_{t-1})$,
+iii. $\dfrac{1}{T}\sum_{t=1}^T y_t(y_t-y_{t-1}) \overset{d}{\rightarrow} \dfrac{1}{2}y^2_{\infty}(1) + \dfrac{1}{2}\operatorname{Var}(y_t - y_{t-1})$,
 iv. $\dfrac{1}{T}\sum_{t=1}^T y_t \eta_t \overset{d}{\rightarrow} \sigma_\eta \int_{0}^{1}y_{\infty}(r)dW_r^{\eta}$ where $\eta_t$ is i.i.d. with mean zero and variance $\sigma_\eta^2$, and independent of the entire $y$ process,
 
 where $y_{\infty}(r)$ is of the form $\omega W_r$ ($W_r$ being a Brownian motion (see [extra material](https://www.dropbox.com/s/w4qc1c32pzkxngv/Simul_Brownian.pdf?dl=0)), with $\omega^2 = \sum_{k=-\infty}^{\infty} \gamma_k$, the $\gamma_k$s being the autocovariances of $H(L)\varepsilon_t$, and where $\eta_{\infty}(r)$ is of the form $\sigma_\eta W^{\eta}_r$ ($W^{\eta}_r$ Brownian motion "associated" to $\eta_t$).
@@ -96,7 +96,7 @@ where $\tilde{y}_T(r)=(1/\sqrt{T})y_{[rT]}$. The functional CLT and continuous m
 
 ## Multivariate case and VECM
 
-In the following, we consider an $n$-dimensional vector $y_t$. Moreover, $\varepsilon_t$ is an $n$-dimensional white noise process. The notion of integration (Def. \@ref(def:Id)) can also be defined in the multivariate case:
+In the following, we consider an $n$-dimensional vector $y_t$. Moreover, $\varepsilon_t$ is an $n$-dimensional white noise process. The notion of integration (Definition \@ref(def:Id)) can also be defined in the multivariate case:
 
 :::{.definition #Idmultivar name="Order of integration (multivariate case)"}
 
@@ -113,7 +113,7 @@ where the increment process is short-memory and covariance stationary, at least 
 If $y_t$ is integrated of order $d$, then its components are said to be cointegrated if there exists a nonzero linear combination of the components of $y_t$ that is integrated of an order equal to, or lower than, $d-1$.
 :::
 
-For instance, Eq. \@ref(eq:yxI1) implies that $[1,-\beta]'$ is a **cointegrating vector** and that $[y_t,x_t]'$ is cointegrated.
+For instance, Equation \@ref(eq:yxI1) implies that $[1,-\beta]'$ is a **cointegrating vector** and that $[y_t,x_t]'$ is cointegrated.
 
 Consider an $I(1)$ process with $\Delta y_t=\mu+H(L)\varepsilon_t$, i.i.d. mean-zero innovations of positive-definite covariance, and $\sum_{j\ge0}(1+j)\|H_j\|<\infty$. Define
 $$
@@ -139,7 +139,7 @@ Necessarily, we must have $\pi' \mu = 0$ and $\pi' H(1)=0$. Reciprocally, if $\p
 
 :::{.proposition #NScondCoint name="Necessary and sufficient conditions of cointegration"}
 
-If $y_t$ is $I(1)$ and admits the Wold representation Eq. \@ref(eq:I1), with $d=1$, then $\pi$ is a cointegrating vector if and only if, for a nonzero vector $\pi$ and under the weighted-summability and initialization conditions above:
+If $y_t$ is $I(1)$ and admits the Wold representation Equation \@ref(eq:I1), with $d=1$, then $\pi$ is a cointegrating vector if and only if, for a nonzero vector $\pi$ and under the weighted-summability and initialization conditions above:
 $$
 \pi' \mu = 0 \mbox{ (scalar equation) and }\pi' H(1)=0\mbox{ (vectorial equation)}.
 $$
@@ -152,7 +152,7 @@ y_t = c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + \varepsilon_t,(\#eq:yVECM1)
 \end{equation}
 or $\Phi(L)y_t = c + \varepsilon_t$ where $\Phi(L) = I - \Phi_1 L - \dots - \Phi_p L^p$.
 
-Suppose that the Wold representation of $\Delta y_t$ is Eq. \@ref(eq:I1). Premultiplying Eq. \@ref(eq:I1) by $\Phi(L)$ gives:
+Suppose that the Wold representation of $\Delta y_t$ is Equation \@ref(eq:I1). Premultiplying Equation \@ref(eq:I1) by $\Phi(L)$ gives:
 $$
 (1-L)\Phi(L)y_t = \Phi(1)\mu + \Phi(L)H(L)\varepsilon_t,
 $$
@@ -169,7 +169,7 @@ $$
 0 = \Phi(1)H(1).
 $$
 
-Take any row $\pi'$ of $\Phi(1)$. Since $\Phi(1)\mu=0$, we have $\pi'\mu=0$ (scalar equation). Since $\Phi(1)H(1)=0$, we have $\pi' H(1)=0$ (vectorial equation). Prop. \@ref(prp:NScondCoint) then implies that every row of $\Phi(1)$ lies in the cointegrating space; a zero row is not itself a cointegrating vector. Therefore, if $\{a_1,\dots,a_h\}$ constitutes a basis for the space of cointegrating vectors, then $\pi$ can be expressed as a linear combination of the $a_i$'s. That is, we must have:
+Take any row $\pi'$ of $\Phi(1)$. Since $\Phi(1)\mu=0$, we have $\pi'\mu=0$ (scalar equation). Since $\Phi(1)H(1)=0$, we have $\pi' H(1)=0$ (vectorial equation). Proposition \@ref(prp:NScondCoint) then implies that every row of $\Phi(1)$ lies in the cointegrating space; a zero row is not itself a cointegrating vector. Therefore, if $\{a_1,\dots,a_h\}$ constitutes a basis for the space of cointegrating vectors, then $\pi$ can be expressed as a linear combination of the $a_i$'s. That is, we must have:
 $$
 \pi = [a_1 \quad a_2 \quad \dots \quad a_h]b = \underbrace{A}_{n\times h}\underbrace{b}_{h \times 1},
 $$
@@ -181,7 +181,7 @@ Since this is true for all rows of $\Phi(1)$, it comes that this matrix is of th
 \end{equation}
 The argument establishes that the row space of $\Phi(1)$ lies in the cointegrating space. Equality of dimensions also uses the $I(1)$ representation theorem: unit roots are semisimple, all remaining companion roots are strictly inside the unit circle, and the innovation covariance is positive definite. Under these maintained conditions the cointegration rank is $\operatorname{rank}\Phi(1)$; a unit root alone does not exclude an $I(2)$ process. This has important implications for the dynamics of $\Delta y_t$.
 
-Consider a process $y_t$ whose VAR representation is as in Eq. \@ref(eq:yVECM1). This VAR representation can be rewritten:
+Consider a process $y_t$ whose VAR representation is as in Equation \@ref(eq:yVECM1). This VAR representation can be rewritten:
 \begin{equation}
 y_t = (c + \rho y_{t-1}) + \zeta_1 \Delta y_{t-1} + \dots + \zeta_{p-1} \Delta y_{t-p+1} + \varepsilon_t,(\#eq:yVECM2)
 \end{equation}
@@ -196,12 +196,12 @@ $$
 :::
 
 
-Subtracting $y_{t-1}$ from both sides of Eq. \@ref(eq:yVECM2) and remarking that $-\Phi(1) = \rho - Id$ (recall that $\Phi(L) = I - \Phi_1 L - \dots - \Phi_p L^p$), we get:
+Subtracting $y_{t-1}$ from both sides of Equation \@ref(eq:yVECM2) and remarking that $-\Phi(1) = \rho - Id$ (recall that $\Phi(L) = I - \Phi_1 L - \dots - \Phi_p L^p$), we get:
 $$
 \Delta y_t = \{c - \underbrace{\Phi(1) y_{t-1}}_{=BA'y_{t-1}}\} + \zeta_1 \Delta y_{t-1} + \dots + \zeta_{p-1} \Delta y_{t-p+1} + \varepsilon_t.
 $$
 
-Using Eq. \@ref(eq:BAvecm), and denoting by $z_t$ the $h$-dimensional vector $A'y_{t}$, we obtain the **error correction representation** of the cointegrated variable $y_t$:
+Using Equation \@ref(eq:BAvecm), and denoting by $z_t$ the $h$-dimensional vector $A'y_{t}$, we obtain the **error correction representation** of the cointegrated variable $y_t$:
 \begin{equation}
 \boxed{\Delta y_t = c - B z_{t-1} + \zeta_1 \Delta y_{t-1} + \dots + \zeta_{p-1} \Delta y_{t-p+1} + \varepsilon_t.}(\#eq:VECM3)
 \end{equation}
@@ -241,7 +241,7 @@ $$
 $$
 which is of rank 1. Therefore $y_t$ is of cointegration rank 1.
 
-For that process, Eq. \@ref(eq:VECM3) writes:
+For that process, Equation \@ref(eq:VECM3) writes:
 $$
 \Delta y_{t} =
 - \left[\begin{array}{cc}
@@ -263,7 +263,7 @@ We say that there is a *long-run relationship* between $y_{1,t}$ and $y_{2,t}$:
 
 When $y_{1,t}$ is substantially above $y_{2,t}$, $z_t$ is large, the influence of $-0.5 z_t$ on $\Delta y_{1,t+1}$ is negative, which tends to "correct" $y_{1,t}$ and brings it closer to $y_{2,t}$.
 
-```{r VECMexmpl, echo=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Simulated cointegrated series $y_{1,t}$ and $y_{2,t}$. The solid black line represents $y_{1,t}$; the dashed grey line represents $y_{2,t}$. Their difference follows the stationary process $z_t=0.3z_{t-1}+\\varepsilon_{1,t}-\\varepsilon_{2,t}$."}
+```{r VECMexmpl, echo=FALSE, fig.align = 'center', out.width = "95%", fig.cap = "Simulated cointegrated series $y_{1,t}$ and $y_{2,t}$. The solid black line represents $y_{1,t}$; the dashed grey line represents $y_{2,t}$. Their difference follows the stationary process $z_t=0.3z_{t-1}+\\varepsilon_{1,t}-\\varepsilon_{2,t}$."}
 M <- matrix(c(.5,.2,.5,.8),2,2)
 T <- 200
 z0 <- rnorm(1,sd=sqrt(2/(1-.3^2)))
@@ -293,21 +293,21 @@ If the components of $y_t$ are  $I(1)$, one has to determine the existence of co
 
 In the first case, we proceed in two steps:
 a. If $\pi^*$ is suspected to be a cointegrating vector, we can then use unit-root or stationarity tests on $z_t={\pi^*}' y_t$ (see Section \@ref(NonStat)).
-b. Estimate Eq. \@ref(eq:VECM3) by OLS.
+b. Estimate Equation \@ref(eq:VECM3) by OLS.
 
 In the following, we focus on the second case, when there is at most one cointegration relationship. (In the general case, one can for instance implement the @Johansen_1991 approach.)
 
-@Engle_Granger_1987 propose a two-step estimation procedure to estimate error-correction models. This method proceeds under the assumption that there is a single cointegration equation, i.e. $A' = [\alpha_1,\dots,\alpha_n]$. (Recall that $\Phi(1) = BA'$, see Eq. \@ref(eq:BAvecm).) If $\alpha_1\ne0$, one can normalize $\alpha_1=1$; otherwise another variable must be chosen on the left-hand side. In that case, the cointegration relationship, if it exists, is of the form:
+@Engle_Granger_1987 propose a two-step estimation procedure to estimate error-correction models. This method proceeds under the assumption that there is a single cointegration equation, i.e. $A' = [\alpha_1,\dots,\alpha_n]$. (Recall that $\Phi(1) = BA'$, see Equation \@ref(eq:BAvecm).) If $\alpha_1\ne0$, one can normalize $\alpha_1=1$; otherwise another variable must be chosen on the left-hand side. In that case, the cointegration relationship, if it exists, is of the form:
 $$
 y_{1,t} = - \alpha_2 y_{2,t} - \dots - \alpha_n y_{n,t} + z_t,
 $$
 where $z_t \sim I(0)$.
 
-The first step consists in estimating the previous equation by OLS (regression of $y_{1,t}$ on $y_{2,t},\dots,y_{n,t}$). The second step consists in estimating Eq. \@ref(eq:VECM3) also by OLS, after having replaced $z_{t-1}$ by the (lagged) residuals of the first step OLS regression ($\hat{z}_{t-1}$). Because of high speed convergence of the first-step regression (the convergence is in $1/T$, see Eq. \@ref(eq:bTsuperconv)), the estimated stationary error-correction regressor can be used in the second stage without changing its first-order limit under the regular Engle–Granger conditions. Standard inference on stationary short-run and adjustment coefficients still requires correct dynamics and suitable innovation and covariance assumptions. Superconsistency alone does not validate every second-step test.
+The first step consists in estimating the previous equation by OLS (regression of $y_{1,t}$ on $y_{2,t},\dots,y_{n,t}$). The second step consists in estimating Equation \@ref(eq:VECM3) also by OLS, after having replaced $z_{t-1}$ by the (lagged) residuals of the first step OLS regression ($\hat{z}_{t-1}$). Because of high speed convergence of the first-step regression (the convergence is in $1/T$, see Equation \@ref(eq:bTsuperconv)), the estimated stationary error-correction regressor can be used in the second stage without changing its first-order limit under the regular Engle–Granger conditions. Standard inference on stationary short-run and adjustment coefficients still requires correct dynamics and suitable innovation and covariance assumptions. Superconsistency alone does not validate every second-step test.
 
 It remains to explain how to test for the existence of a cointegration relationship. This amounts to testing whether $z_t$ is stationary. Note however that we do not observe the "true" $z_t$, but only OLS-based estimates $\hat{z}_t$. Therefore, the critical values of the usual unit-root tests are not the same. The appropriate critical values are given by @Phillips_Ouliaris_1990.
 
-:::{.example #VECMUS name="VECM for US inflation and nominal interest rate"}
+:::{.example #VECMUS name="VECM for U.S. inflation and nominal interest rates"}
 
 The data are the annualized GDP-deflator inflation rate and federal funds rate from Example \@ref(exm:NonStatExample). Its unit-root evidence for inflation is mixed. The following is therefore an illustration **conditional on treating both variables as $I(1)$**, not a conclusion that this assumption has been established. In the first step, we estimate $z_t$ and apply @Phillips_Ouliaris_1990's test of no cointegration:
 
@@ -352,7 +352,12 @@ knitr::kable(table_N01, caption = "Results of the second-stage OLS regressions (
 
 The estimated adjustment coefficient on $z_{t-1}$ in the interest-rate equation is `r round(coef(eq1)["z_1"],3)` (its conventional second-stage p-value is `r signif(summary(eq1)$coef["z_1",4],3)`). With $z_t=i_t-\hat a-\hat\beta\pi_t$, a positive disequilibrium contributes negatively to the next interest-rate change, holding the lagged changes fixed. This is conditional statistical adjustment in the fitted system; a negative coefficient alone neither proves system stability nor identifies an economic causal effect.
 :::
-## Exercise {#cointegration-exercises}
+```{=latex}
+\clearpage
+\Needspace{28\baselineskip}
+```
+
+## Exercises {#cointegration-exercises}
 
 ```{r cointegration-exercise-renderer, include=FALSE}
 source("R/exercises.R")

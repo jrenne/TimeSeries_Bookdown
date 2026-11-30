@@ -94,7 +94,7 @@ r&=q\odot(c\odot c+\sigma\odot\sigma)
    +\operatorname{diag}(\phi\odot\phi)P'r.
 \end{aligned}(\#eq:rs-moments)
 \end{equation}
-Here $\odot$ means elementwise multiplication, and $c,\phi,\sigma$ collect the regime parameters. Under uniform contraction these linear systems have unique solutions. Finally, $\mathbb E(y_t)=\bv1'm$ and $\mathbb Var(y_t)=\bv1'r-(\bv1'm)^2$; for $q_j>0$, the regime-conditional mean is $m_j/q_j$.
+Here $\odot$ means elementwise multiplication, and $c,\phi,\sigma$ collect the regime parameters. Under uniform contraction these linear systems have unique solutions. Finally, $\mathbb E(y_t)=\bv1'm$ and $\operatorname{Var}(y_t)=\bv1'r-(\bv1'm)^2$; for $q_j>0$, the regime-conditional mean is $m_j/q_j$.
 
 ### Same marginal distribution, different dynamics
 
@@ -164,7 +164,7 @@ f_t&:=f(y_t\mid\mathcal I_{t-1};\theta)
 \end{equation}
 
 :::{.proof}
-Apply Bayes' formula (Proposition \@ref(prp:bayesFinite), Eq. \@ref(eq:bayes-finite)) with prior weights $a_j=\xi_{t\mid t-1,j}$ and observation densities $g_j=g_{j,t}$. For state $j$, the joint conditional density of $(y_t,s_t=j)$ is $g_{j,t}\xi_{t\mid t-1,j}$. Summing over $j$ gives $f_t$, and dividing that joint density by $f_t$ gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all $K^T$ regime paths.
+Apply Bayes' formula (Proposition \@ref(prp:bayesFinite), Equation \@ref(eq:bayes-finite)) to update the state probabilities. The prior weights are $a_j=\xi_{t\mid t-1,j}$ and the observation densities are $g_j=g_{j,t}$. For state $j$, the joint conditional density of $(y_t,s_t=j)$ is $g_{j,t}\xi_{t\mid t-1,j}$. Summing over $j$ gives $f_t$, and dividing that joint density by $f_t$ gives the posterior state probability. Repeating prediction and updating is the Hamilton filter. It evaluates the likelihood without enumerating all $K^T$ regime paths.
 :::
 
 In R, the core update is simply:
@@ -371,11 +371,11 @@ $$
 f(y_{t+1}\mid\mathcal I_t)=\sum_j a_j\,
  f_{\mathcal N(\mu_j(y_t),\sigma_j^2)}(y_{t+1}).
 $$
-Iterated expectation and total variance (Proposition \@ref(prp:conditionalMoments), Eqs. \@ref(eq:iterated-expectation)--\@ref(eq:total-covariance)), conditioning additionally on $s_{t+1}$, give
+Iterated expectation and total variance (Proposition \@ref(prp:conditionalMoments), Equations \@ref(eq:iterated-expectation)--\@ref(eq:total-covariance)), conditioning additionally on $s_{t+1}$, give
 \begin{equation}
 \begin{aligned}
 \hat y_{t+1\mid t}&=\sum_j a_j\mu_j(y_t),\\
-\mathbb Var_t(y_{t+1})&=
+\operatorname{Var}_t(y_{t+1})&=
  \underbrace{\sum_j a_j\sigma_j^2}_{\text{within-regime uncertainty}}
  +\underbrace{\sum_j a_j\{\mu_j(y_t)-\hat y_{t+1\mid t}\}^2}_{\text{between-regime uncertainty}}.
 \end{aligned}(\#eq:rs-forecast-variance)
@@ -400,7 +400,7 @@ d_h&=(c\odot c+\sigma\odot\sigma)\odot a_h\\
        +(\phi\odot\phi)\odot(P'd_{h-1}).
 \end{aligned}(\#eq:rs-forecast-moments)
 \end{equation}
-Then $\hat y_{t+h\mid t}=\bv1'b_h$ and $\mathbb Var_t(y_{t+h})=\bv1'd_h-(\bv1'b_h)^2$.
+Then $\hat y_{t+h\mid t}=\bv1'b_h$ and $\operatorname{Var}_t(y_{t+h})=\bv1'd_h-(\bv1'b_h)^2$.
 
 We can also simulate the full predictive distribution: draw the current state from its **filtered** distribution, draw future states using $P$, and draw new $z_t$'s. Use simulated quantiles for non-Gaussian prediction bands.
 
@@ -426,7 +426,7 @@ par(mfrow=c(1,1),mar=c(4,4,2,1))
 limits <- range(rs.sim$y[past],quantiles.rs,rs.sim$y[origin+(1:horizon)])
 plot(past-origin,rs.sim$y[past],type="l",xlim=c(-30,horizon),ylim=limits,
      xlab="Periods from forecast origin",ylab="Growth",
-     main="Regime uncertainty and the predictive distribution")
+     main="")
 polygon(c(1:horizon,horizon:1),c(quantiles.rs[1,],rev(quantiles.rs[4,])),
         col="grey90",border=NA)
 polygon(c(1:horizon,horizon:1),c(quantiles.rs[2,],rev(quantiles.rs[3,])),
@@ -480,7 +480,7 @@ legend("topright",c("Filtered","Smoothed"),lty=c(1,2),col=c("black","grey45"),bt
 
 The model implies $\mathbb E(r_t\mid\mathcal I_{t-1})=0$, but
 $$
-\mathbb Var(r_t\mid\mathcal I_{t-1})
+\operatorname{Var}(r_t\mid\mathcal I_{t-1})
 =\sum_j\xi_{t\mid t-1,j}\sigma_j^2
 $$
 changes as the predicted regime probabilities change. With stationary initialization, returns are a white noise and an MDS, but are generally not i.i.d. Their marginal kurtosis is
@@ -514,13 +514,18 @@ $$
 y_t-\mu_{s_t}=\sum_{\ell=1}^p\phi_\ell
  (y_{t-\ell}-\mu_{s_{t-\ell}})+\varepsilon_t.
 $$
-Its observation density depends on the current and lagged regimes. One can augment the hidden state to $(s_t,\ldots,s_{t-p})$, with up to $K^{p+1}$ states. Applying the simple $K$-state filter above without this augmentation would not evaluate that likelihood. The applications in this chapter deliberately use the switching-**intercept** model in Eq. \@ref(eq:rs-ar), rather than claiming to reproduce the original switching-mean AR(4).
+Its observation density depends on the current and lagged regimes. One can augment the hidden state to $(s_t,\ldots,s_{t-p})$, with up to $K^{p+1}$ states. Applying the simple $K$-state filter above without this augmentation would not evaluate that likelihood. The applications in this chapter deliberately use the switching-**intercept** model in Equation \@ref(eq:rs-ar), rather than claiming to reproduce the original switching-mean AR(4).
 
 **Structural interpretation.** A latent statistical regime is not automatically an exogenous policy intervention or a structural shock. Economic labels and counterfactual impulse responses require additional identifying assumptions, just as in Chapter \@ref(VAR).
 
 ## Chapter summary
 
 The Markov chain describes regime persistence. The forward filter combines its transition probabilities with each observation's conditional density and computes the likelihood. The backward smoother revises historical regime probabilities using subsequent observations. Forecasting integrates both innovation uncertainty and uncertainty about future regimes. Estimation must distinguish these state probabilities from parameter uncertainty and must confront labeling, initialization, local optima, and nonregular comparisons between different numbers of regimes.
+
+```{=latex}
+\clearpage
+\Needspace{28\baselineskip}
+```
 
 ## Exercises {#rs-exercises}
 

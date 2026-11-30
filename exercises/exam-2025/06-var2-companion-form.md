@@ -26,7 +26,7 @@ $$
 State whether each assertion is true or false and justify your answer.
 
 1. $\mathbb E(y_t)=\mathbf 0_{3\times1}$.
-2. $\mathbb{V}ar(y_t)$ is the upper-left $3\times3$ block of $\sum_{j=0}^{\infty}\Phi^j\Omega^*(\Phi^j)'$.
+2. $\operatorname{Var}(y_t)$ is the upper-left $3\times3$ block of $\sum_{j=0}^{\infty}\Phi^j\Omega^*(\Phi^j)'$.
 3. $\mathbb E_t(y_{t+2})=\Phi_1y_t+\Phi_2y_{t-2}$.
 4. $\mathbb E_t(y_{t+h})$ is the upper $3\times1$ block of $\Phi^hy_t^*$.
 5. The eigenvalues of $\Phi$ have modulus strictly larger than one.

@@ -26,4 +26,4 @@ State whether each assertion is true or false and justify your answer.
 2. $y_{2,t}$ Granger-causes $y_{1,t}$.
 3. $y_{1,t}$ Granger-causes $y_{2,t}$.
 4. $\mathbb E_t(y_{t+h})=\Phi^hy_t$ for every $h\ge0$.
-5. $\mathbb{V}ar_t(y_{t+2})=I_2+\Phi\Phi'+\Phi^2(\Phi^2)'$.
+5. $\operatorname{Var}_t(y_{t+2})=I_2+\Phi\Phi'+\Phi^2(\Phi^2)'$.

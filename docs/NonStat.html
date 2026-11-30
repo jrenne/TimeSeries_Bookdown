@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Chapter 5 Non-stationary processes | Introduction to Time Series</title>
+  <title>Chapter 5 Nonstationary processes | Introduction to Time Series</title>
   <meta name="description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
   <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Chapter 5 Non-stationary processes | Introduction to Time Series" />
+  <meta property="og:title" content="Chapter 5 Nonstationary processes | Introduction to Time Series" />
   <meta property="og:type" content="book" />
   
   <meta property="og:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
   <meta name="github-repo" content="jrenne/TimeSeries_Bookdown" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Chapter 5 Non-stationary processes | Introduction to Time Series" />
+  <meta name="twitter:title" content="Chapter 5 Nonstationary processes | Introduction to Time Series" />
   
   <meta name="twitter:description" content="An introduction to time-series analysis for macroeconomics and finance, covering univariate and multivariate models, forecasting, non-stationarity, cointegration, volatility, regime switching, and state-space filtering and smoothing." />
   
@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -168,85 +168,90 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="1.1" data-path="Intro.html"><a href="Intro.html#shocks-and-lag-operator"><i class="fa fa-check"></i><b>1.1</b> Shocks and lag operator</a></li>
 <li class="chapter" data-level="1.2" data-path="Intro.html"><a href="Intro.html#conditional-and-unconditional-moments"><i class="fa fa-check"></i><b>1.2</b> Moments and stationarity</a></li>
-<li class="chapter" data-level="1.3" data-path="Intro.html"><a href="Intro.html#central-limit-theorem-clt-under-serial-dependence"><i class="fa fa-check"></i><b>1.3</b> Central Limit Theorem (CLT) under serial dependence</a></li>
-<li class="chapter" data-level="1.4" data-path="Intro.html"><a href="Intro.html#introduction-exercises"><i class="fa fa-check"></i><b>1.4</b> Exercises from past exams</a></li>
+<li class="chapter" data-level="1.3" data-path="Intro.html"><a href="Intro.html#central-limit-theorem-clt-under-serial-dependence"><i class="fa fa-check"></i><b>1.3</b> Central limit theorem (CLT) under serial dependence</a></li>
+<li class="chapter" data-level="1.4" data-path="Intro.html"><a href="Intro.html#introduction-exercises"><i class="fa fa-check"></i><b>1.4</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="2" data-path="Univariate.html"><a href="Univariate.html"><i class="fa fa-check"></i><b>2</b> Univariate processes</a>
 <ul>
-<li class="chapter" data-level="2.1" data-path="Univariate.html"><a href="Univariate.html#moving-average-ma-processes"><i class="fa fa-check"></i><b>2.1</b> Moving Average (MA) processes</a></li>
-<li class="chapter" data-level="2.2" data-path="Univariate.html"><a href="Univariate.html#ARsection"><i class="fa fa-check"></i><b>2.2</b> Auto-Regressive (AR) processes</a></li>
-<li class="chapter" data-level="2.3" data-path="Univariate.html"><a href="Univariate.html#ar-ma-processes"><i class="fa fa-check"></i><b>2.3</b> AR-MA processes</a></li>
+<li class="chapter" data-level="2.1" data-path="Univariate.html"><a href="Univariate.html#moving-average-ma-processes"><i class="fa fa-check"></i><b>2.1</b> Moving-average (MA) processes</a></li>
+<li class="chapter" data-level="2.2" data-path="Univariate.html"><a href="Univariate.html#ARsection"><i class="fa fa-check"></i><b>2.2</b> Autoregressive (AR) processes</a></li>
+<li class="chapter" data-level="2.3" data-path="Univariate.html"><a href="Univariate.html#ar-ma-processes"><i class="fa fa-check"></i><b>2.3</b> ARMA processes</a></li>
 <li class="chapter" data-level="2.4" data-path="Univariate.html"><a href="Univariate.html#PACFapproach"><i class="fa fa-check"></i><b>2.4</b> PACF approach to identify AR/MA processes</a></li>
 <li class="chapter" data-level="2.5" data-path="Univariate.html"><a href="Univariate.html#WoldSection"><i class="fa fa-check"></i><b>2.5</b> Wold decomposition</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="Univariate.html"><a href="Univariate.html#what-the-wold-representation-provides"><i class="fa fa-check"></i><b>2.5.1</b> What the Wold representation provides</a></li>
 </ul></li>
-<li class="chapter" data-level="2.6" data-path="Univariate.html"><a href="Univariate.html#IRFARMA"><i class="fa fa-check"></i><b>2.6</b> Impulse Response Functions (IRFs) in ARMA models</a></li>
+<li class="chapter" data-level="2.6" data-path="Univariate.html"><a href="Univariate.html#IRFARMA"><i class="fa fa-check"></i><b>2.6</b> Impulse response functions (IRFs) in ARMA models</a></li>
 <li class="chapter" data-level="2.7" data-path="Univariate.html"><a href="Univariate.html#ARMAIRF"><i class="fa fa-check"></i><b>2.7</b> ARMA processes with exogenous variables (ARMA-X)</a>
 <ul>
 <li class="chapter" data-level="2.7.1" data-path="Univariate.html"><a href="Univariate.html#ARMAXDef"><i class="fa fa-check"></i><b>2.7.1</b> Definitions (ARMA-X)</a></li>
 <li class="chapter" data-level="2.7.2" data-path="Univariate.html"><a href="Univariate.html#ARMAXDynamic"><i class="fa fa-check"></i><b>2.7.2</b> Dynamic multipliers in ARMA-X models</a></li>
 </ul></li>
-<li class="chapter" data-level="2.8" data-path="Univariate.html"><a href="Univariate.html#estimARMA"><i class="fa fa-check"></i><b>2.8</b> Maximum Likelihood Estimation (MLE) of ARMA processes</a>
+<li class="chapter" data-level="2.8" data-path="Univariate.html"><a href="Univariate.html#estimARMA"><i class="fa fa-check"></i><b>2.8</b> Maximum likelihood estimation (MLE) of ARMA processes</a>
 <ul>
 <li class="chapter" data-level="2.8.1" data-path="Univariate.html"><a href="Univariate.html#Generalities"><i class="fa fa-check"></i><b>2.8.1</b> Generalities</a></li>
-<li class="chapter" data-level="2.8.2" data-path="Univariate.html"><a href="Univariate.html#estimAR"><i class="fa fa-check"></i><b>2.8.2</b> Maximum Likelihood Estimation of AR processes</a></li>
-<li class="chapter" data-level="2.8.3" data-path="Univariate.html"><a href="Univariate.html#estimMA"><i class="fa fa-check"></i><b>2.8.3</b> Maximum Likelihood Estimation of MA processes</a></li>
-<li class="chapter" data-level="2.8.4" data-path="Univariate.html"><a href="Univariate.html#estimARMApq"><i class="fa fa-check"></i><b>2.8.4</b> Maximum Likelihood Estimation of an ARMA(p,q) process</a></li>
+<li class="chapter" data-level="2.8.2" data-path="Univariate.html"><a href="Univariate.html#estimAR"><i class="fa fa-check"></i><b>2.8.2</b> Maximum likelihood estimation of AR processes</a></li>
+<li class="chapter" data-level="2.8.3" data-path="Univariate.html"><a href="Univariate.html#estimMA"><i class="fa fa-check"></i><b>2.8.3</b> Maximum likelihood estimation of MA processes</a></li>
+<li class="chapter" data-level="2.8.4" data-path="Univariate.html"><a href="Univariate.html#estimARMApq"><i class="fa fa-check"></i><b>2.8.4</b> Maximum likelihood estimation of an ARMA(p,q) process</a></li>
 </ul></li>
 <li class="chapter" data-level="2.9" data-path="Univariate.html"><a href="Univariate.html#specification-choice"><i class="fa fa-check"></i><b>2.9</b> Specification choice</a></li>
 <li class="chapter" data-level="2.10" data-path="Univariate.html"><a href="Univariate.html#chapter-summary"><i class="fa fa-check"></i><b>2.10</b> Chapter summary</a></li>
-<li class="chapter" data-level="2.11" data-path="Univariate.html"><a href="Univariate.html#univariate-exercises"><i class="fa fa-check"></i><b>2.11</b> Exercises</a>
-<ul>
-<li class="chapter" data-level="2.11.1" data-path="Univariate.html"><a href="Univariate.html#exercises-from-the-2024-exam"><i class="fa fa-check"></i><b>2.11.1</b> Exercises from the 2024 exam</a></li>
-<li class="chapter" data-level="2.11.2" data-path="Univariate.html"><a href="Univariate.html#exercises-from-the-2025-exam"><i class="fa fa-check"></i><b>2.11.2</b> Exercises from the 2025 exam</a></li>
-</ul></li>
+<li class="chapter" data-level="2.11" data-path="Univariate.html"><a href="Univariate.html#univariate-exercises"><i class="fa fa-check"></i><b>2.11</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="VAR.html"><a href="VAR.html"><i class="fa fa-check"></i><b>3</b> Multivariate models</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="VAR.html"><a href="VAR.html#definition-of-vars-and-svarma-models"><i class="fa fa-check"></i><b>3.1</b> Definition of VARs (and SVARMA) models</a></li>
+<li class="chapter" data-level="3.1" data-path="VAR.html"><a href="VAR.html#definition-of-vars-and-svarma-models"><i class="fa fa-check"></i><b>3.1</b> VAR and SVARMA models</a></li>
 <li class="chapter" data-level="3.2" data-path="VAR.html"><a href="VAR.html#IRFSVARMA"><i class="fa fa-check"></i><b>3.2</b> IRFs in SVARMA</a></li>
 <li class="chapter" data-level="3.3" data-path="VAR.html"><a href="VAR.html#covariance-stationary-varma-models"><i class="fa fa-check"></i><b>3.3</b> Covariance-stationary VARMA models</a></li>
 <li class="chapter" data-level="3.4" data-path="VAR.html"><a href="VAR.html#estimVAR"><i class="fa fa-check"></i><b>3.4</b> VAR estimation</a></li>
 <li class="chapter" data-level="3.5" data-path="VAR.html"><a href="VAR.html#BlockGranger"><i class="fa fa-check"></i><b>3.5</b> Block exogeneity and Granger causality</a>
 <ul>
 <li class="chapter" data-level="3.5.1" data-path="VAR.html"><a href="VAR.html#block-exogeneity"><i class="fa fa-check"></i><b>3.5.1</b> Block exogeneity</a></li>
-<li class="chapter" data-level="3.5.2" data-path="VAR.html"><a href="VAR.html#granger-causality"><i class="fa fa-check"></i><b>3.5.2</b> Granger Causality</a></li>
+<li class="chapter" data-level="3.5.2" data-path="VAR.html"><a href="VAR.html#granger-causality"><i class="fa fa-check"></i><b>3.5.2</b> Granger causality</a></li>
 </ul></li>
 <li class="chapter" data-level="3.6" data-path="VAR.html"><a href="VAR.html#identifStruct"><i class="fa fa-check"></i><b>3.6</b> Standard identification techniques</a>
 <ul>
 <li class="chapter" data-level="3.6.1" data-path="VAR.html"><a href="VAR.html#IdentifPbm"><i class="fa fa-check"></i><b>3.6.1</b> The identification problem</a></li>
 <li class="chapter" data-level="3.6.2" data-path="VAR.html"><a href="VAR.html#a-stylized-example-motivating-short-run-restrictions"><i class="fa fa-check"></i><b>3.6.2</b> A stylized example motivating short-run restrictions</a></li>
-<li class="chapter" data-level="3.6.3" data-path="VAR.html"><a href="VAR.html#cholesky-a-specific-short-run-restriction-situation"><i class="fa fa-check"></i><b>3.6.3</b> Cholesky: a specific short-run-restriction situation</a></li>
+<li class="chapter" data-level="3.6.3" data-path="VAR.html"><a href="VAR.html#cholesky-a-specific-short-run-restriction-situation"><i class="fa fa-check"></i><b>3.6.3</b> Recursive identification by Cholesky decomposition</a></li>
 <li class="chapter" data-level="3.6.4" data-path="VAR.html"><a href="VAR.html#long-run-restrictions"><i class="fa fa-check"></i><b>3.6.4</b> Long-run restrictions</a></li>
 </ul></li>
-<li class="chapter" data-level="3.7" data-path="VAR.html"><a href="VAR.html#var-exercises"><i class="fa fa-check"></i><b>3.7</b> Exercise</a>
+<li class="chapter" data-level="3.7" data-path="VAR.html"><a href="VAR.html#irf-inference"><i class="fa fa-check"></i><b>3.7</b> Inference for impulse responses</a>
 <ul>
-<li class="chapter" data-level="3.7.1" data-path="VAR.html"><a href="VAR.html#exercise-from-the-2024-exam"><i class="fa fa-check"></i><b>3.7.1</b> Exercise from the 2024 exam</a></li>
-<li class="chapter" data-level="3.7.2" data-path="VAR.html"><a href="VAR.html#exercises-from-the-2025-exam-1"><i class="fa fa-check"></i><b>3.7.2</b> Exercises from the 2025 exam</a></li>
+<li class="chapter" data-level="3.7.1" data-path="VAR.html"><a href="VAR.html#irf-delta"><i class="fa fa-check"></i><b>3.7.1</b> Delta method: from parameter uncertainty to IRF uncertainty</a></li>
+<li class="chapter" data-level="3.7.2" data-path="VAR.html"><a href="VAR.html#irf-monte-carlo"><i class="fa fa-check"></i><b>3.7.2</b> Monte Carlo propagation of parameter uncertainty</a></li>
+<li class="chapter" data-level="3.7.3" data-path="VAR.html"><a href="VAR.html#irf-bootstrap"><i class="fa fa-check"></i><b>3.7.3</b> Residual bootstrap</a></li>
 </ul></li>
+<li class="chapter" data-level="3.8" data-path="VAR.html"><a href="VAR.html#var-exercises"><i class="fa fa-check"></i><b>3.8</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="forecasting.html"><a href="forecasting.html"><i class="fa fa-check"></i><b>4</b> Forecasting</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="forecasting.html"><a href="forecasting.html#forecasting-exercises"><i class="fa fa-check"></i><b>4.1</b> Exercise</a>
+<li class="chapter" data-level="4.1" data-path="forecasting.html"><a href="forecasting.html#forecast-optimal"><i class="fa fa-check"></i><b>4.1</b> Optimal point forecasts</a></li>
+<li class="chapter" data-level="4.2" data-path="forecasting.html"><a href="forecasting.html#forecast-arma"><i class="fa fa-check"></i><b>4.2</b> Forecasts in ARMA models</a>
 <ul>
-<li class="chapter" data-level="4.1.1" data-path="forecasting.html"><a href="forecasting.html#exercise-from-the-2024-exam-1"><i class="fa fa-check"></i><b>4.1.1</b> Exercise from the 2024 exam</a></li>
-<li class="chapter" data-level="4.1.2" data-path="forecasting.html"><a href="forecasting.html#exercise-from-the-2025-exam"><i class="fa fa-check"></i><b>4.1.2</b> Exercise from the 2025 exam</a></li>
+<li class="chapter" data-level="4.2.1" data-path="forecasting.html"><a href="forecasting.html#forecast-implementation"><i class="fa fa-check"></i><b>4.2.1</b> Implementation and forecast uncertainty</a></li>
 </ul></li>
+<li class="chapter" data-level="4.3" data-path="forecasting.html"><a href="forecasting.html#forecast-evaluation"><i class="fa fa-check"></i><b>4.3</b> Forecast evaluation</a>
+<ul>
+<li class="chapter" data-level="4.3.1" data-path="forecasting.html"><a href="forecasting.html#forecast-dm"><i class="fa fa-check"></i><b>4.3.1</b> Diebold-Mariano test</a></li>
 </ul></li>
-<li class="chapter" data-level="5" data-path="NonStat.html"><a href="NonStat.html"><i class="fa fa-check"></i><b>5</b> Non-stationary processes</a>
+<li class="chapter" data-level="4.4" data-path="forecasting.html"><a href="forecasting.html#forecasting-exercises"><i class="fa fa-check"></i><b>4.4</b> Exercises</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="NonStat.html"><a href="NonStat.html"><i class="fa fa-check"></i><b>5</b> Nonstationary processes</a>
 <ul>
 <li class="chapter" data-level="5.1" data-path="NonStat.html"><a href="NonStat.html#issues-when-working-with-nonstationary-time-series"><i class="fa fa-check"></i><b>5.1</b> Issues when working with nonstationary time series</a>
 <ul>
-<li class="chapter" data-level="5.1.1" data-path="NonStat.html"><a href="NonStat.html#the-bias-of-autoregressive-coefficient-towards-zero"><i class="fa fa-check"></i><b>5.1.1</b> The bias of autoregressive coefficient towards zero</a></li>
+<li class="chapter" data-level="5.1.1" data-path="NonStat.html"><a href="NonStat.html#the-bias-of-autoregressive-coefficient-towards-zero"><i class="fa fa-check"></i><b>5.1.1</b> Bias of the autoregressive coefficient towards zero</a></li>
 <li class="chapter" data-level="5.1.2" data-path="NonStat.html"><a href="NonStat.html#spurious-regressions"><i class="fa fa-check"></i><b>5.1.2</b> Spurious regressions</a></li>
 </ul></li>
-<li class="chapter" data-level="5.2" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-tests"><i class="fa fa-check"></i><b>5.2</b> Nonstationarity tests</a></li>
-<li class="chapter" data-level="5.3" data-path="NonStat.html"><a href="NonStat.html#stationarity-test-kpss"><i class="fa fa-check"></i><b>5.3</b> Stationarity test: KPSS</a></li>
-<li class="chapter" data-level="5.4" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-exercises"><i class="fa fa-check"></i><b>5.4</b> Exercises</a>
+<li class="chapter" data-level="5.2" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-tests"><i class="fa fa-check"></i><b>5.2</b> Nonstationarity tests</a>
 <ul>
-<li class="chapter" data-level="5.4.1" data-path="NonStat.html"><a href="NonStat.html#exercise-from-the-2025-exam-1"><i class="fa fa-check"></i><b>5.4.1</b> Exercise from the 2025 exam</a></li>
+<li class="chapter" data-level="5.2.1" data-path="NonStat.html"><a href="NonStat.html#unit-root-trends"><i class="fa fa-check"></i><b>5.2.1</b> Deterministic trends</a></li>
+<li class="chapter" data-level="5.2.2" data-path="NonStat.html"><a href="NonStat.html#unit-root-df"><i class="fa fa-check"></i><b>5.2.2</b> Dickey-Fuller and augmented Dickey-Fuller tests</a></li>
+<li class="chapter" data-level="5.2.3" data-path="NonStat.html"><a href="NonStat.html#unit-root-pp"><i class="fa fa-check"></i><b>5.2.3</b> Phillips-Perron test</a></li>
 </ul></li>
+<li class="chapter" data-level="5.3" data-path="NonStat.html"><a href="NonStat.html#stationarity-test-kpss"><i class="fa fa-check"></i><b>5.3</b> Stationarity test: KPSS</a></li>
+<li class="chapter" data-level="5.4" data-path="NonStat.html"><a href="NonStat.html#nonstationarity-exercises"><i class="fa fa-check"></i><b>5.4</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="6" data-path="cointeg.html"><a href="cointeg.html"><i class="fa fa-check"></i><b>6</b> Introduction to cointegration</a>
 <ul>
@@ -254,7 +259,7 @@ div.csl-indent {
 <li class="chapter" data-level="6.2" data-path="cointeg.html"><a href="cointeg.html#the-bivariate-case"><i class="fa fa-check"></i><b>6.2</b> The bivariate case</a></li>
 <li class="chapter" data-level="6.3" data-path="cointeg.html"><a href="cointeg.html#multivariate-case-and-vecm"><i class="fa fa-check"></i><b>6.3</b> Multivariate case and VECM</a></li>
 <li class="chapter" data-level="6.4" data-path="cointeg.html"><a href="cointeg.html#cointegration-in-practice"><i class="fa fa-check"></i><b>6.4</b> Cointegration in practice</a></li>
-<li class="chapter" data-level="6.5" data-path="cointeg.html"><a href="cointeg.html#cointegration-exercises"><i class="fa fa-check"></i><b>6.5</b> Exercise</a></li>
+<li class="chapter" data-level="6.5" data-path="cointeg.html"><a href="cointeg.html#cointegration-exercises"><i class="fa fa-check"></i><b>6.5</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="7" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html"><i class="fa fa-check"></i><b>7</b> ARCH and GARCH models</a>
 <ul>
@@ -262,7 +267,7 @@ div.csl-indent {
 <li class="chapter" data-level="7.2" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#ARCH"><i class="fa fa-check"></i><b>7.2</b> The ARCH model</a>
 <ul>
 <li class="chapter" data-level="7.2.1" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#the-two-arch-specifications"><i class="fa fa-check"></i><b>7.2.1</b> The two ARCH specifications</a></li>
-<li class="chapter" data-level="7.2.2" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#maximum-likelihood-estimation-of-an-arch-process"><i class="fa fa-check"></i><b>7.2.2</b> Maximum Likelihood Estimation of an ARCH process</a></li>
+<li class="chapter" data-level="7.2.2" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#maximum-likelihood-estimation-of-an-arch-process"><i class="fa fa-check"></i><b>7.2.2</b> Maximum likelihood estimation of an ARCH process</a></li>
 </ul></li>
 <li class="chapter" data-level="7.3" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#GARCH"><i class="fa fa-check"></i><b>7.3</b> The GARCH model</a></li>
 <li class="chapter" data-level="7.4" data-path="ARCHGARCH.html"><a href="ARCHGARCH.html#arch-in-mean"><i class="fa fa-check"></i><b>7.4</b> ARCH-in-mean</a></li>
@@ -344,7 +349,7 @@ div.csl-indent {
 <li class="chapter" data-level="10.5.2" data-path="append.html"><a href="append.html#Delta"><i class="fa fa-check"></i><b>10.5.2</b> Delta method</a></li>
 <li class="chapter" data-level="10.5.3" data-path="append.html"><a href="append.html#Bootstrap"><i class="fa fa-check"></i><b>10.5.3</b> Bootstrap</a></li>
 </ul></li>
-<li class="chapter" data-level="10.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>10.6</b> Statistical Tables</a></li>
+<li class="chapter" data-level="10.6" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>10.6</b> Statistical tables</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="copyright-and-licence.html"><a href="copyright-and-licence.html"><i class="fa fa-check"></i>Copyright and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
@@ -370,7 +375,7 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 <div id="NonStat" class="section level1 hasAnchor" number="5">
-<h1><span class="header-section-number">Chapter 5</span> Non-stationary processes<a href="NonStat.html#NonStat" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<h1><span class="header-section-number">Chapter 5</span> Nonstationary processes<a href="NonStat.html#NonStat" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>In time series analysis, nonstationarity has several crucial implications. Indeed, various time-series regression procedures are not reliable anymore when processes are nonstationary.</p>
 <p>There are different reasons why a process can be nonstationary. Two examples are trends and breaks. Generally speaking, a trend is a persistent long-term movement of a variable over time. A linear trend is a simple example of (deterministic) trend. We say that process <span class="math inline">\(y_t\)</span> is stationary around a linear trend if it is given by:
 <span class="math display">\[
@@ -384,15 +389,15 @@ where <span class="math inline">\(\varepsilon_t\)</span> is a sequence of i.i.d.
 <p>If <span class="math inline">\(y_t=w_t+x_t\)</span>, with <span class="math inline">\(x_t\)</span> stationary, standard stationary-regression inference can fail. This does not mean that a random walk has no moments. With a finite-variance initial value <span class="math inline">\(w_0\)</span> independent of future innovations, <span class="math inline">\(w_t=w_0+\sum_{s=1}^t\varepsilon_s\)</span> has
 <span class="math display">\[
 \mathbb E(w_t)=\mathbb E(w_0),\qquad
-\mathbb Var(w_t)=\mathbb Var(w_0)+t\sigma^2.
+\operatorname{Var}(w_t)=\operatorname{Var}(w_0)+t\sigma^2.
 \]</span>
 The moments exist at each finite date, but the variance is not constant. For the random walk itself (not for an arbitrary sum <span class="math inline">\(w_t+x_t\)</span>),
 <span class="math display">\[
-\mathbb E_t(w_{t+h})=w_t,\qquad \mathbb Var_t(w_{t+h})=h\sigma^2.
+\mathbb E_t(w_{t+h})=w_t,\qquad \operatorname{Var}_t(w_{t+h})=h\sigma^2.
 \]</span>
-By the law of total variance (Proposition <a href="append.html#prp:conditionalMoments">10.11</a>, Eq. <a href="append.html#eq:total-covariance">(10.5)</a>, with trivial <span class="math inline">\(\mathcal F\)</span>),
+By the law of total variance (Proposition <a href="append.html#prp:conditionalMoments">10.11</a>, Equation <a href="append.html#eq:total-covariance">(10.5)</a>, with trivial <span class="math inline">\(\mathcal F\)</span>),
 <span class="math display" id="eq:VarcondRW">\[\begin{equation}
-\mathbb Var(w_t)=h\sigma^2+\mathbb Var(w_{t-h}).\tag{5.1}
+\operatorname{Var}(w_t)=h\sigma^2+\operatorname{Var}(w_{t-h}).\tag{5.1}
 \end{equation}\]</span>
 Consequently, when <span class="math inline">\(\sigma^2&gt;0\)</span>, there is no causal covariance-stationary finite-variance solution: stationarity would require the two unconditional variances to be equal.</p>
 <div id="issues-when-working-with-nonstationary-time-series" class="section level2 hasAnchor" number="5.1">
@@ -402,10 +407,10 @@ Consequently, when <span class="math inline">\(\sigma^2&gt;0\)</span>, there is 
 2. Even in large samples, the <span class="math inline">\(t\)</span>-statistics cannot be approximated by the normal distribution (context: OLS regressions).
 3. Spurious regressions: OLS-based regression analysis tends to indicate relationships between <em>independent</em> nonstationary (or unit-root) series.</p>
 <div id="the-bias-of-autoregressive-coefficient-towards-zero" class="section level3 hasAnchor" number="5.1.1">
-<h3><span class="header-section-number">5.1.1</span> The bias of autoregressive coefficient towards zero<a href="NonStat.html#the-bias-of-autoregressive-coefficient-towards-zero" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<h3><span class="header-section-number">5.1.1</span> Bias of the autoregressive coefficient towards zero<a href="NonStat.html#the-bias-of-autoregressive-coefficient-towards-zero" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Consider a non-stationary <span class="math inline">\(y_t\)</span> process (e.g., <span class="math inline">\(y_t\)</span> follows a random walk). For a Gaussian random walk without drift, initialized at zero and fitted with an intercept, the estimate <span class="math inline">\(\hat\phi\)</span> in the (OLS) regression <span class="math inline">\(y_t = c + \phi y_{t-1} + \varepsilon_t\)</span> is then biased toward zero. In particular, we have the approximation <span class="math inline">\(\mathbb{E}(\hat\phi)\approx1-5.3/T\)</span>, where <span class="math inline">\(T\)</span> is the sample size (see, e.g., <span class="citation">Abadir (<a href="#ref-Abadir_1993">1993</a>)</span>). The 5th percentile of the distribution of <span class="math inline">\(\hat\phi\)</span> is approximately <span class="math inline">\(1 - 14.1/T\)</span>, e.g., 0.824 for <span class="math inline">\(T=80\)</span>. This notably poses problems for forecasts. Indeed, while we have <span class="math inline">\(\mathbb{E}_t(y_{t+h})=y_t\)</span> if <span class="math inline">\(y_t\)</span> follows a random walk, someone who would fit an AR(1) process and would obtain for instance <span class="math inline">\(\hat\phi=0.824\)</span> would obtain <span class="math inline">\(\hat y_{t+10\mid t}=\hat m+0.824^{10}(y_t-\hat m)\approx\hat m+0.144(y_t-\hat m)\)</span>, where <span class="math inline">\(\hat m=\hat c/(1-\hat\phi)\)</span>. Omitting the estimated intercept would give an incorrect forecast.</p>
 <p>This is illustrated by Figure <a href="NonStat.html#fig:nonStat1">5.1</a>. The figure shows the simulated distributions of <span class="math inline">\(\hat\phi\)</span>, obtained by OLS in the linear model <span class="math inline">\(y_t = c + \phi y_{t-1} + \varepsilon_t\)</span>. We consider two sample sizes (<span class="math inline">\(T=50\)</span>, left plot, and <span class="math inline">\(T=200\)</span>, right plot). The dashed vertical lines indicate the simulation means; the solid vertical lines give the approximations <span class="math inline">\(1-5.3/T\)</span>.</p>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:nonStat1"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:nonStat1"></span>
 <img src="TimeSeries_files/figure-html/nonStat1-1.png" alt="Kernel-density estimates of the OLS estimator $\hat\phi$ for a unit-root process, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. The dashed grey line marks the simulation mean; the solid black line marks the approximation $1-5.3/T$." width="95%" />
 <p class="caption">
 Figure 5.1: Kernel-density estimates of the OLS estimator <span class="math inline">\(\hat\phi\)</span> for a unit-root process, based on 1,000 Monte Carlo samples: (a) <span class="math inline">\(T=50\)</span> and (b) <span class="math inline">\(T=200\)</span>. The dashed grey line marks the simulation mean; the solid black line marks the approximation <span class="math inline">\(1-5.3/T\)</span>.
@@ -416,7 +421,7 @@ Figure 5.1: Kernel-density estimates of the OLS estimator <span class="math inli
 <h3><span class="header-section-number">5.1.2</span> Spurious regressions<a href="NonStat.html#spurious-regressions" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Consider two independent non-stationary (unit roots) variables. If we regress one on the other, and if we use the standard OLS formulas to compute the standard deviation of the regression parameter, it can be shown that we will tend to underestimate this standard deviation. As a result, if we use standard <span class="math inline">\(t\)</span>-statistics to test for the existence of a relationship between the two variables, we will often have false positive, i.e., we will often reject the null hypothesis of no relationship (<span class="math inline">\(H_0\)</span>: regression coefficient = 0). This phenomenon is called <em>spurious regressions</em> (see, e.g., these <a href="https://www.tylervigen.com/spurious-correlations">examples</a>).</p>
 <p>This situation is illustrated by Figure <a href="NonStat.html#fig:nonStat2">5.2</a>. We simulate two independent random walks, <span class="math inline">\(x_t\)</span> and <span class="math inline">\(y_t\)</span>, and we regress <span class="math inline">\(y_t\)</span> on <span class="math inline">\(x_t\)</span> by OLS. (We consider two different sample sizes, <span class="math inline">\(T=50\)</span> and <span class="math inline">\(T=200\)</span>.) The solid lines represent the densities of the estimated <span class="math inline">\(\beta\)</span>’s, that are the slope coefficients of the regressions. The dashed curves are invalid stationary-OLS reference approximations, not the true asymptotic distribution of the slope in this integrated setting. Each is a zero-mean normal density whose standard deviation is the mean conventional OLS standard error across the replications. Their excessive concentration illustrates how conventional OLS inference overstates precision in a spurious regression.</p>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:nonStat2"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:nonStat2"></span>
 <img src="TimeSeries_files/figure-html/nonStat2-1.png" alt="Distribution of the OLS slope in regressions between two independent random walks, based on 1,000 Monte Carlo samples: (a) $T=50$ and (b) $T=200$. Solid black lines are kernel-density estimates of the simulated slopes; dashed grey lines are zero-mean normal reference densities using the mean conventional OLS standard error across replications. These reference densities are invalid under this integrated data-generating process." width="95%" />
 <p class="caption">
 Figure 5.2: Distribution of the OLS slope in regressions between two independent random walks, based on 1,000 Monte Carlo samples: (a) <span class="math inline">\(T=50\)</span> and (b) <span class="math inline">\(T=200\)</span>. Solid black lines are kernel-density estimates of the simulated slopes; dashed grey lines are zero-mean normal reference densities using the mean conventional OLS standard error across replications. These reference densities are invalid under this integrated data-generating process.
@@ -431,7 +436,7 @@ Figure 5.2: Distribution of the OLS slope in regressions between two independent
 <span class="math display" id="eq:AR1">\[\begin{equation}
 y_t = \phi y_{t-1} + \varepsilon_t, \quad \varepsilon_t \sim i.i.d.\,\mathcal{N}(0,1).\tag{5.2}
 \end{equation}\]</span></p>
-<p>If <span class="math inline">\(y_t\)</span> is stationary (i.e. if <span class="math inline">\(|\phi|&lt;1\)</span>, Prop. <a href="Univariate.html#prp:statioAR1">2.3</a>), it can be shown (<span class="citation">James Douglas Hamilton (<a href="#ref-Hamilton_1994">1994</a>)</span>, p.216) that:
+<p>If <span class="math inline">\(y_t\)</span> is stationary (i.e. if <span class="math inline">\(|\phi|&lt;1\)</span>, Proposition <a href="Univariate.html#prp:statioAR1">2.3</a>), it can be shown (<span class="citation">James Douglas Hamilton (<a href="#ref-Hamilton_1994">1994</a>)</span>, p.216) that:
 <span class="math display">\[
 \sqrt{T}(\phi^{OLS}-\phi) \overset{d}{\rightarrow}  \mathcal{N}(0,1-\phi^2).
 \]</span>
@@ -445,9 +450,9 @@ H_0:\quad \phi = 1 \quad and \quad H_1: \quad |\phi| &lt; 1.
 t_{\phi=1} = \frac{\phi^{OLS}-1}{\sigma^{OLS}_{\phi}},
 \]</span>
 where <span class="math inline">\(\phi^{OLS}\)</span> is the OLS estimate of <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\sigma^{OLS}_{\phi}\)</span> is the usual OLS-based standard error estimate of <span class="math inline">\(\phi^{OLS}\)</span>.</p>
-<p>Importantly, it has to be noted that, <em>under the null hypothesis, <span class="math inline">\(t_{\phi=1}\)</span> is not distributed as a Student-t variable</em> (see Def. <a href="append.html#def:tStudent">10.10</a>).</p>
+<p>Importantly, it has to be noted that, <em>under the null hypothesis, <span class="math inline">\(t_{\phi=1}\)</span> is not distributed as a Student-t variable</em> (see Definition <a href="append.html#def:tStudent">10.10</a>).</p>
 <div class="theorem">
-<p><span id="thm:cvgceunitroot" class="theorem"><strong>Theorem 5.1  (Convergence results) </strong></span>If <span class="math inline">\(y_t\)</span> follows Eq. <a href="NonStat.html#eq:AR1">(5.2)</a> (with <span class="math inline">\(\mathbb{V}ar(\varepsilon_t)=\sigma^2\)</span>) and <span class="math inline">\(\phi=1\)</span>, with i.i.d. innovations of variance <span class="math inline">\(\sigma^2&gt;0\)</span>, no drift, and <span class="math inline">\(y_0=o_p(\sqrt T)\)</span>, then:
+<p><span id="thm:cvgceunitroot" class="theorem"><strong>Theorem 5.1  (Convergence results) </strong></span>If <span class="math inline">\(y_t\)</span> follows Equation <a href="NonStat.html#eq:AR1">(5.2)</a> (with <span class="math inline">\(\operatorname{Var}(\varepsilon_t)=\sigma^2\)</span>) and <span class="math inline">\(\phi=1\)</span>, with i.i.d. innovations of variance <span class="math inline">\(\sigma^2&gt;0\)</span>, no drift, and <span class="math inline">\(y_0=o_p(\sqrt T)\)</span>, then:
 <span class="math display">\[\begin{eqnarray}
 T^{-3/2} \sum_{t=1}^{T} y_{t} &amp;\overset{d}{\rightarrow}&amp; \sigma \int_{0}^{1}W(r)dr\\
 T^{-2} \sum_{t=1}^{T} y_{t}^2 &amp;\overset{d}{\rightarrow}&amp; \sigma^2 \int_{0}^{1}W(r)^2dr\\
@@ -468,7 +473,8 @@ t_{\phi=1} \overset{d}{\rightarrow} \frac{\int_{0}^{1}W(r)dW(r)}{\left(\int_{0}^
 <p>The previous theorem notably implies that the convergence rate of <span class="math inline">\(\phi^{OLS}\)</span> (in <span class="math inline">\(T\)</span>) is faster than if <span class="math inline">\(y_t\)</span> was stationary (in which case it is in <span class="math inline">\(\sqrt{T}\)</span>). It also implies that, asymptotically, (a) <span class="math inline">\(\phi^{OLS}\)</span> is not normally distributed and (b) <span class="math inline">\(t_{\phi=1}\)</span> is not standard normal.</p>
 <p>The limiting distribution of <span class="math inline">\(t_{\phi=1}\)</span> has no closed form; it is called the <strong>Dickey-Fuller distribution</strong>.</p>
 <p>Although not available in closed form (it has to be evaluated numerically), the distribution of <span class="math inline">\(T(\phi^{OLS}-1)\)</span> can be used to test for the null hypothesis <span class="math inline">\(\phi=1\)</span>.</p>
-<p><strong>Nonstationarity tests: About trends again</strong></p>
+<div id="unit-root-trends" class="section level3 hasAnchor" number="5.2.1">
+<h3><span class="header-section-number">5.2.1</span> Deterministic trends<a href="NonStat.html#unit-root-trends" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The right consideration for potential trends in <span class="math inline">\(y_t\)</span>’s specification is crucial. We focus on two types of null hypotheses:</p>
 <ul>
 <li>Constant only. Specification:
@@ -483,7 +489,9 @@ y_t = c + \delta t + \phi y_{t-1} + \varepsilon_t.
 <span class="math inline">\(|\phi|&lt;1\)</span>: <span class="math inline">\(y_t\)</span> is stationary around a deterministic time trend.</li>
 </ul>
 <p>So far, we focused on AR(1) processes. But many time series have a more complicated dynamic structure.</p>
-<p><strong>Dickey-Fuller (DF) test</strong></p>
+</div>
+<div id="unit-root-df" class="section level3 hasAnchor" number="5.2.2">
+<h3><span class="header-section-number">5.2.2</span> Dickey-Fuller and augmented Dickey-Fuller tests<a href="NonStat.html#unit-root-df" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The specification underlying the <span class="citation">Dickey and Fuller (<a href="#ref-DF1979">1979</a>)</span> test is:
 <span class="math display" id="eq:adf11">\[\begin{equation}
 y_t = \boldsymbol\beta&#39;D_t + \phi y_{t-1} + \sum_{i=1}^{p}\psi_i \Delta y_{t-i} + \varepsilon_t,\tag{5.5}
@@ -494,8 +502,8 @@ where <span class="math inline">\(D_t\)</span> is a vector of deterministic tren
 \mbox{Unadjusted coefficient statistic: } &amp;&amp; ADF_\pi =T(\phi^{OLS}-1)\\
 \mbox{ADF $t$ statistic: } &amp;&amp; ADF_t = t_{\phi=1} = \frac{\phi^{OLS}-1}{\sigma^{OLS}_{\phi}}
 \end{eqnarray*}\]</span></p>
-<p>Under the null hypothesis (<span class="math inline">\(\phi=1\)</span>) and if the regression is as in Eq. <a href="NonStat.html#eq:AR1">(5.2)</a> the limiting distributions of the statistics are, respectively, as in Eq. <a href="NonStat.html#eq:biasstat">(5.3)</a> and Eq. <a href="NonStat.html#eq:tstat">(5.4)</a>.</p>
-<p>Alternative formulation of Eq. <a href="NonStat.html#eq:adf11">(5.5)</a>:
+<p>Under the null hypothesis (<span class="math inline">\(\phi=1\)</span>) and if the regression is as in Equation <a href="NonStat.html#eq:AR1">(5.2)</a> the limiting distributions of the statistics are, respectively, as in Equation <a href="NonStat.html#eq:biasstat">(5.3)</a> and Equation <a href="NonStat.html#eq:tstat">(5.4)</a>.</p>
+<p>Alternative formulation of Equation <a href="NonStat.html#eq:adf11">(5.5)</a>:
 <span class="math display">\[
 \Delta y_t = \boldsymbol\beta&#39; D_t + \pi y_{t-1} + \sum_{i=1}^{p}\psi_i \Delta y_{t-i} + \varepsilon_t,
 \]</span>
@@ -504,18 +512,20 @@ with <span class="math inline">\(\pi = \phi - 1\)</span>. Under the null hypothe
 \mbox{Unadjusted coefficient statistic: } &amp;&amp; ADF_\pi = T\pi^{OLS}\\
 \mbox{ADF $t$ statistic: } &amp;&amp; ADF_t = t_{\pi=0} = \frac{\pi^{OLS}}{\sigma^{OLS}_{\pi}}
 \end{eqnarray*}\]</span></p>
-<p>Under the null hypothesis (<span class="math inline">\(\phi=1\)</span>) and if the regression is as in Eq. <a href="NonStat.html#eq:AR1">(5.2)</a> the limiting distributions of the statistics are, respectively, as in Eq. <a href="NonStat.html#eq:biasstat">(5.3)</a> and Eq. <a href="NonStat.html#eq:tstat">(5.4)</a>.</p>
-<p>The selection of <span class="math inline">\(p\)</span> can rely on information criteria (see Def. <a href="Univariate.html#def:infocriteria">2.11</a>). A commonly used maximum-lag rule from <span class="citation">Schwert (<a href="#ref-Schwert_1989">1989</a>)</span> is:
+<p>Under the null hypothesis (<span class="math inline">\(\phi=1\)</span>) and if the regression is as in Equation <a href="NonStat.html#eq:AR1">(5.2)</a> the limiting distributions of the statistics are, respectively, as in Equation <a href="NonStat.html#eq:biasstat">(5.3)</a> and Equation <a href="NonStat.html#eq:tstat">(5.4)</a>.</p>
+<p>The selection of <span class="math inline">\(p\)</span> can rely on information criteria (see Definition <a href="Univariate.html#def:infocriteria">2.11</a>). A commonly used maximum-lag rule from <span class="citation">Schwert (<a href="#ref-Schwert_1989">1989</a>)</span> is:
 <span class="math display">\[
 p=\left[12 \times \left( \frac{T}{100} \right)^{1/4}\right].
 \]</span></p>
 <p>The displayed coefficient statistic has the simple DF limit only in the unaugmented model. With lagged differences it requires a short-run adjustment, whereas the ADF <span class="math inline">\(t\)</span> statistic has the appropriate DF limit under correct lag specification and regularity conditions. Constant and trend regressions have different critical values from the no-constant case. Use lag selection and residual diagnostics rather than treating the maximum-lag rule as an optimal lag order. This test is <strong>one-sided left-tailed</strong>: one rejects the null if the test statistics are sufficiently negative; we are therefore interested in the first quantiles of the limit distribution.</p>
-<p><strong>Phillips-Perron (PP) test</strong></p>
+</div>
+<div id="unit-root-pp" class="section level3 hasAnchor" number="5.2.3">
+<h3><span class="header-section-number">5.2.3</span> Phillips-Perron test<a href="NonStat.html#unit-root-pp" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The regression underyling the <span class="citation">P. Phillips and Perron (<a href="#ref-Phillips_Perron_1988">1988</a>)</span> test is as follows:
 <span class="math display">\[
 \Delta y_t = \boldsymbol\beta&#39; D_t + \pi y_{t-1} + \varepsilon_t.
 \]</span>
-Under the weak-dependence, moment, functional-CLT and bandwidth assumptions of <a href="https://users.ssc.wisc.edu/~behansen/718/PhillipsPerron1988.pdf">Phillips and Perron (1988)</a>, serial correlation (and suitable heteroskedasticity) in the residual is handled by adjusting the test statistics <span class="math inline">\(t_{\pi=0}\)</span> and <span class="math inline">\(T\pi\)</span>:<a href="#fn10" class="footnote-ref" id="fnref10"><sup>10</sup></a></p>
+Under the weak-dependence, moment, functional-CLT and bandwidth assumptions of <a href="https://users.ssc.wisc.edu/~behansen/718/PhillipsPerron1988.pdf">Phillips and Perron (1988)</a>, serial correlation (and suitable heteroskedasticity) in the residual is handled by adjusting the test statistics <span class="math inline">\(t_{\pi=0}\)</span> and <span class="math inline">\(T\pi\)</span>:<a href="#fn9" class="footnote-ref" id="fnref9"><sup>9</sup></a></p>
 <p><span class="math display">\[\begin{eqnarray*}
 \mbox{PP $t$ stat.: } &amp;&amp; Z_t = \sqrt{\frac{\hat\gamma_{0,T}}{\hat\lambda_T^2}} t_{\pi=0,T} - \frac{\hat\lambda_T^2-\hat\gamma_{0,T}}{2\hat\lambda_T}\left(\frac{T\sigma^{OLS}_{\pi,T}}{s_T}\right)\\
 \mbox{PP bias stat.: } &amp;&amp; Z_\pi = T\pi^{OLS}_T - \frac{1}{2}(\hat\lambda_T^2-\hat\gamma_{0,T})\left(\frac{T \sigma^{OLS}_{\pi,T}}{s_T}\right)^2
@@ -542,18 +552,19 @@ s_T^2 &amp;=&amp; \frac{1}{T-k} \sum_{t=1}^{T} \hat{\varepsilon}^2_t \quad \mbox
 <p>If <span class="math inline">\(|\phi|&lt;1\)</span>, the OLS estimate <span class="math inline">\(\phi^{OLS}_T\)</span> is generally inconsistent if the <span class="math inline">\(\varepsilon_t\)</span>s are serially correlated (the true residuals and the regressors are correlated). When <span class="math inline">\(\phi=1\)</span>, the rate of convergence of <span class="math inline">\(\phi^{OLS}_T\)</span> is <span class="math inline">\(T\)</span> (<em>super-consistency</em>), which ensures that <span class="math inline">\(\phi^{OLS}_T \overset{p}{\rightarrow} 1\)</span> even if the <span class="math inline">\(\varepsilon_t\)</span>s are serially correlated.</p>
 <p>As the ADF test, this test is <strong>one-sided left-tailed</strong> (reject the null if the test statistics are sufficiently negative). The critical values are obtained by simulation; they can for instance be found <a href="http://www.econ.uiuc.edu/~econ508/DFtable.pdf">here</a>.</p>
 </div>
+</div>
 <div id="stationarity-test-kpss" class="section level2 hasAnchor" number="5.3">
 <h2><span class="header-section-number">5.3</span> Stationarity test: KPSS<a href="NonStat.html#stationarity-test-kpss" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The test proposed by <span class="citation">Kwiatkowski et al. (<a href="#ref-KWIATKOWSKI1992159">1992</a>)</span> is a stationarity test, i.e., under the null hypothesis, the process is stationary. The underlying specification is the following:
 <span class="math display">\[
 y_t = \boldsymbol\beta&#39; D_t + \mu_t + \varepsilon_t,
 \]</span>
-with <span class="math inline">\(\mu_t = \mu_{t-1} + \eta_t\)</span>, <span class="math inline">\(\mathbb{V}ar(\eta_t)=\sigma_\eta^2\)</span>, where <span class="math inline">\(D_t = 1\)</span> or <span class="math inline">\(D_t = [1,t]&#39;\)</span> and where <span class="math inline">\(\{\varepsilon_t\}\)</span> is a covariance-stationary sequence.</p>
+with <span class="math inline">\(\mu_t = \mu_{t-1} + \eta_t\)</span>, <span class="math inline">\(\operatorname{Var}(\eta_t)=\sigma_\eta^2\)</span>, where <span class="math inline">\(D_t = 1\)</span> or <span class="math inline">\(D_t = [1,t]&#39;\)</span> and where <span class="math inline">\(\{\varepsilon_t\}\)</span> is a covariance-stationary sequence.</p>
 <p>The KPSS statistic corresponds to the Lagrange Multiplier test statistic associated with the hypothesis <span class="math inline">\(\sigma_\eta^2=0\)</span>:
 <span class="math display">\[
 \boxed{\xi^{KPSS}_T = \left(\frac{1}{\hat\lambda_T^2 T^2}\sum_{t=1}^T\hat{S}_t^2\right),}
 \]</span>
-with <span class="math inline">\(\hat{S}_t=\sum_{i=1}^t \hat{\varepsilon}_i\)</span>, where the <span class="math inline">\(\hat{\varepsilon}_t\)</span>s are the residuals of the OLS regression of <span class="math inline">\(y_t\)</span> on <span class="math inline">\(D_t\)</span>, and where <span class="math inline">\(\hat\lambda^2\)</span> is a consistent estimate of the long-run variance of <span class="math inline">\(\hat{\varepsilon}_t\)</span> (see Def. <a href="Intro.html#def:LRV">1.6</a> and Newey-West approach, see Eq. <a href="Intro.html#eq:NWest">(1.6)</a>).</p>
+with <span class="math inline">\(\hat{S}_t=\sum_{i=1}^t \hat{\varepsilon}_i\)</span>, where the <span class="math inline">\(\hat{\varepsilon}_t\)</span>s are the residuals of the OLS regression of <span class="math inline">\(y_t\)</span> on <span class="math inline">\(D_t\)</span>, and where <span class="math inline">\(\hat\lambda^2\)</span> is a consistent estimate of the long-run variance of <span class="math inline">\(\hat{\varepsilon}_t\)</span> (see Definition <a href="Intro.html#def:LRV">1.6</a> and Newey-West approach, see Equation <a href="Intro.html#eq:NWest">(1.6)</a>).</p>
 <p>Assume a functional CLT for the stationary error, finite positive long-run variance, and a consistent HAC estimator. KPSS show that, under the null hypothesis, <span class="math inline">\(\xi^{KPSS}_T\)</span> converges in distribution towards a distribution that does not depend on <span class="math inline">\(\boldsymbol\beta\)</span> but on the form of <span class="math inline">\(D_t\)</span>. Specifically:</p>
 <ul>
 <li>If <span class="math inline">\(D_t = 1\)</span>:
@@ -568,7 +579,7 @@ with <span class="math inline">\(\hat{S}_t=\sum_{i=1}^t \hat{\varepsilon}_i\)</s
 <p>This test is a <strong>one-sided right-tailed</strong> test: one rejects the null if <span class="math inline">\(\xi^{KPSS}_T\)</span> is above the <span class="math inline">\((1-\alpha)\)</span> quantile of the limit distribution. The limiting processes and critical values are given in the <a href="https://doi.org/10.1016/0304-4076(92)90104-Y">original KPSS paper</a>.</p>
 <div class="example">
 <p><span id="exm:NonStatExample" class="example"><strong>Example 5.1  (Stationarity of inflation and interest rates) </strong></span>Let us use quarterly US data and test the stationarity of annualized quarterly GDP-deflator inflation and the nominal federal funds rate, both in percent. Let us first plot the data:</p>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:figInflr"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:figInflr"></span>
 <img src="TimeSeries_files/figure-html/figInflr-1.png" alt="Quarterly U.S. inflation and short-term interest rates, in percent. The solid black line is annualized quarterly GDP-deflator inflation; the dashed grey line is the nominal federal funds rate. Source: U.S. government series retrieved through FRED and assembled in the IdSS US3var dataset." width="95%" />
 <p class="caption">
 Figure 5.3: Quarterly U.S. inflation and short-term interest rates, in percent. The solid black line is annualized quarterly GDP-deflator inflation; the dashed grey line is the nominal federal funds rate. Source: U.S. government series retrieved through FRED and assembled in the IdSS US3var dataset.
@@ -576,22 +587,22 @@ Figure 5.3: Quarterly U.S. inflation and short-term interest rates, in percent. 
 </div>
 <p>The <a href="https://search.r-project.org/CRAN/refmans/tseries/html/adf.test.html">ADF</a> and <a href="https://search.r-project.org/CRAN/refmans/tseries/html/pp.test.html">PP</a> routines in <code>tseries</code> both include a constant and a linear trend: their null is a unit root and their maintained alternative is trend stationarity. We report <a href="https://search.r-project.org/CRAN/refmans/tseries/html/kpss.test.html">KPSS</a> tests with both a level-stationary and a trend-stationary null. Different nulls and deterministic specifications must be distinguished. A printed KPSS p-value of <code>0.01</code> is a lower tabulation bound, not an exact p-value; the suppressed warnings below concern those bounds.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="NonStat.html#cb60-1" tabindex="-1"></a><span class="fu">library</span>(tseries)</span>
-<span id="cb60-2"><a href="NonStat.html#cb60-2" tabindex="-1"></a>test.adf.infl <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>infl,<span class="at">k=</span><span class="dv">4</span>)</span>
-<span id="cb60-3"><a href="NonStat.html#cb60-3" tabindex="-1"></a>test.adf.r    <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>r,<span class="at">k=</span><span class="dv">4</span>)</span>
-<span id="cb60-4"><a href="NonStat.html#cb60-4" tabindex="-1"></a>test.pp.infl <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>infl)</span>
-<span id="cb60-5"><a href="NonStat.html#cb60-5" tabindex="-1"></a>test.pp.r    <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>r)</span>
-<span id="cb60-6"><a href="NonStat.html#cb60-6" tabindex="-1"></a>test.kpss.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl)</span>
-<span id="cb60-7"><a href="NonStat.html#cb60-7" tabindex="-1"></a>test.kpss.r    <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r)</span>
-<span id="cb60-8"><a href="NonStat.html#cb60-8" tabindex="-1"></a>test.kpss.trend.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
-<span id="cb60-9"><a href="NonStat.html#cb60-9" tabindex="-1"></a>test.kpss.trend.r <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
-<span id="cb60-10"><a href="NonStat.html#cb60-10" tabindex="-1"></a>p.values <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb60-11"><a href="NonStat.html#cb60-11" tabindex="-1"></a>  <span class="at">Inflation=</span><span class="fu">c</span>(test.adf.infl<span class="sc">$</span>p.value,test.pp.infl<span class="sc">$</span>p.value,</span>
-<span id="cb60-12"><a href="NonStat.html#cb60-12" tabindex="-1"></a>              test.kpss.infl<span class="sc">$</span>p.value,test.kpss.trend.infl<span class="sc">$</span>p.value),</span>
-<span id="cb60-13"><a href="NonStat.html#cb60-13" tabindex="-1"></a>  <span class="st">`</span><span class="at">Federal funds rate</span><span class="st">`</span><span class="ot">=</span><span class="fu">c</span>(test.adf.r<span class="sc">$</span>p.value,test.pp.r<span class="sc">$</span>p.value,</span>
-<span id="cb60-14"><a href="NonStat.html#cb60-14" tabindex="-1"></a>                        test.kpss.r<span class="sc">$</span>p.value,test.kpss.trend.r<span class="sc">$</span>p.value))</span>
-<span id="cb60-15"><a href="NonStat.html#cb60-15" tabindex="-1"></a><span class="fu">colnames</span>(p.values) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;ADF, trend&quot;</span>,<span class="st">&quot;PP, trend&quot;</span>,<span class="st">&quot;KPSS, level&quot;</span>,<span class="st">&quot;KPSS, trend&quot;</span>)</span>
-<span id="cb60-16"><a href="NonStat.html#cb60-16" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(p.values,<span class="at">digits=</span><span class="dv">4</span>,<span class="at">caption=</span><span class="st">&quot;Unit-root and stationarity tests: approximate p-values, subject to tabulation bounds.&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="NonStat.html#cb59-1" tabindex="-1"></a><span class="fu">library</span>(tseries)</span>
+<span id="cb59-2"><a href="NonStat.html#cb59-2" tabindex="-1"></a>test.adf.infl <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>infl,<span class="at">k=</span><span class="dv">4</span>)</span>
+<span id="cb59-3"><a href="NonStat.html#cb59-3" tabindex="-1"></a>test.adf.r    <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(US3var<span class="sc">$</span>r,<span class="at">k=</span><span class="dv">4</span>)</span>
+<span id="cb59-4"><a href="NonStat.html#cb59-4" tabindex="-1"></a>test.pp.infl <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>infl)</span>
+<span id="cb59-5"><a href="NonStat.html#cb59-5" tabindex="-1"></a>test.pp.r    <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(US3var<span class="sc">$</span>r)</span>
+<span id="cb59-6"><a href="NonStat.html#cb59-6" tabindex="-1"></a>test.kpss.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl)</span>
+<span id="cb59-7"><a href="NonStat.html#cb59-7" tabindex="-1"></a>test.kpss.r    <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r)</span>
+<span id="cb59-8"><a href="NonStat.html#cb59-8" tabindex="-1"></a>test.kpss.trend.infl <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>infl,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
+<span id="cb59-9"><a href="NonStat.html#cb59-9" tabindex="-1"></a>test.kpss.trend.r <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(US3var<span class="sc">$</span>r,<span class="at">null=</span><span class="st">&quot;Trend&quot;</span>)</span>
+<span id="cb59-10"><a href="NonStat.html#cb59-10" tabindex="-1"></a>p.values <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb59-11"><a href="NonStat.html#cb59-11" tabindex="-1"></a>  <span class="at">Inflation=</span><span class="fu">c</span>(test.adf.infl<span class="sc">$</span>p.value,test.pp.infl<span class="sc">$</span>p.value,</span>
+<span id="cb59-12"><a href="NonStat.html#cb59-12" tabindex="-1"></a>              test.kpss.infl<span class="sc">$</span>p.value,test.kpss.trend.infl<span class="sc">$</span>p.value),</span>
+<span id="cb59-13"><a href="NonStat.html#cb59-13" tabindex="-1"></a>  <span class="st">`</span><span class="at">Federal funds rate</span><span class="st">`</span><span class="ot">=</span><span class="fu">c</span>(test.adf.r<span class="sc">$</span>p.value,test.pp.r<span class="sc">$</span>p.value,</span>
+<span id="cb59-14"><a href="NonStat.html#cb59-14" tabindex="-1"></a>                        test.kpss.r<span class="sc">$</span>p.value,test.kpss.trend.r<span class="sc">$</span>p.value))</span>
+<span id="cb59-15"><a href="NonStat.html#cb59-15" tabindex="-1"></a><span class="fu">colnames</span>(p.values) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;ADF, trend&quot;</span>,<span class="st">&quot;PP, trend&quot;</span>,<span class="st">&quot;KPSS, level&quot;</span>,<span class="st">&quot;KPSS, trend&quot;</span>)</span>
+<span id="cb59-16"><a href="NonStat.html#cb59-16" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(p.values,<span class="at">digits=</span><span class="dv">4</span>,<span class="at">caption=</span><span class="st">&quot;Unit-root and stationarity tests: approximate p-values, subject to tabulation bounds.&quot;</span>)</span></code></pre></div>
 </details>
 <table>
 <caption><span id="tab:figInflr2">Table 5.1: </span>Unit-root and stationarity tests: approximate p-values, subject to tabulation bounds.</caption>
@@ -627,7 +638,7 @@ Figure 5.3: Quarterly U.S. inflation and short-term interest rates, in percent. 
 <div id="nonstationarity-exercises" class="section level2 hasAnchor" number="5.4">
 <h2><span class="header-section-number">5.4</span> Exercises<a href="NonStat.html#nonstationarity-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="NonStat.html#cb61-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;ex-order-integration&quot;</span>, <span class="st">&quot;ex-integration-true-false&quot;</span>, <span class="st">&quot;ex-unit-root-tests&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="NonStat.html#cb60-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;ps4&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;ex-order-integration&quot;</span>, <span class="st">&quot;ex-integration-true-false&quot;</span>, <span class="st">&quot;ex-unit-root-tests&quot;</span>))</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">
@@ -648,7 +659,7 @@ Review Section <a href="NonStat.html#NonStat">5</a>.</p>
 Review Section <a href="NonStat.html#NonStat">5</a>.</p>
 <p>State whether each assertion is true or false and briefly justify your answer. Let <span class="math inline">\(x_t=x_{t-1}+\varepsilon_t\)</span>, where <span class="math inline">\(\varepsilon_t\overset{i.i.d.}{\sim}\mathcal N(0,1)\)</span>, with a finite-variance <span class="math inline">\(x_0\)</span> independent of future innovations, when the assertion refers to “the random walk.”</p>
 <ol style="list-style-type: decimal">
-<li><span class="math inline">\(\mathbb{V}ar_t(x_{t+h})\to\infty\)</span> as <span class="math inline">\(h\to\infty\)</span>.</li>
+<li><span class="math inline">\(\operatorname{Var}_t(x_{t+h})\to\infty\)</span> as <span class="math inline">\(h\to\infty\)</span>.</li>
 <li><span class="math inline">\(x_t\)</span> is not covariance stationary, but <span class="math inline">\(\Delta x_t\)</span> is.</li>
 <li>If <span class="math inline">\(\Delta^2x_t\)</span> is <span class="math inline">\(I(0)\)</span> and <span class="math inline">\(\Delta x_t\)</span> is <span class="math inline">\(I(1)\)</span>, then <span class="math inline">\(x_t\)</span> is <span class="math inline">\(I(2)\)</span>.</li>
 <li>The random walk is <span class="math inline">\(I(1)\)</span>.</li>
@@ -709,10 +720,8 @@ Review Section <a href="NonStat.html#NonStat">5</a>.</p>
 </ol>
 </div>
 </div>
-<div id="exercise-from-the-2025-exam-1" class="section level3 hasAnchor" number="5.4.1">
-<h3><span class="header-section-number">5.4.1</span> Exercise from the 2025 exam<a href="NonStat.html#exercise-from-the-2025-exam-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="NonStat.html#cb62-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2025&quot;</span>, <span class="st">&quot;ex-exam2025-lag-polynomials-and-integration&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="NonStat.html#cb61-1" tabindex="-1"></a><span class="fu">render_exercises</span>(<span class="st">&quot;exam-2025&quot;</span>, <span class="st">&quot;ex-exam2025-lag-polynomials-and-integration&quot;</span>)</span></code></pre></div>
 </details>
 <div class="exercisebox">
 <div class="exercise">
@@ -742,7 +751,6 @@ Review Section <a href="NonStat.html#NonStat">5</a>.</p>
 
 </div>
 </div>
-</div>
 <h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
 <div id="ref-Abadir_1993" class="csl-entry">
@@ -769,8 +777,8 @@ Schwert, G. William. 1989. <span>“<span class="nocase">Tests for Unit Roots: A
 </div>
 <div class="footnotes">
 <hr />
-<ol start="10">
-<li id="fn10"><p>See <span class="citation">James Douglas Hamilton (<a href="#ref-Hamilton_1994">1994</a>)</span>, Table 17.2 p.514.<a href="NonStat.html#fnref10" class="footnote-back">↩︎</a></p></li>
+<ol start="9">
+<li id="fn9"><p>See <span class="citation">James Douglas Hamilton (<a href="#ref-Hamilton_1994">1994</a>)</span>, Table 17.2 p.514.<a href="NonStat.html#fnref9" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

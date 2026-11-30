@@ -48,6 +48,20 @@ source("R/companion-packages.R"); use_companion_packages()
 
 The book also uses standard CRAN packages, including `AER` for the `FrozenJuice` teaching dataset.
 
+## Editorial conventions
+
+Use sentence case for headings and named results, retaining capitals in acronyms
+and proper names. Use full cross-reference labels (Equation, Definition,
+Proposition, Figure, Table, Section, Chapter). Use `\operatorname{Var}` and
+`\operatorname{Cov}` for variance and covariance. Use ARMA-X in prose and retain
+actual R function and argument names in code. Preserve existing section anchors
+when revising heading wording.
+
+Method explanations belong in ordinary subsections. Definitions, formal results,
+and worked examples retain their established semantic frames; exercise sections
+follow the conventions below. Regression results should be numbered tables,
+not console text formatted as a table.
+
 ## Figure conventions
 
 Figures use black and grey only. Multi-panel figures carry lettered panel
@@ -69,6 +83,11 @@ The public build is controlled by `index.Rmd` and writes the student edition to 
 
 ## Problem sets
 
+Each chapter collects its exercises consecutively under a single level-two
+`Exercises` heading. Do not add subsection headings to separate problem sets,
+exam years, or individual exercises. Keep exercise titles, numbering, and source
+metadata within the exercise blocks.
+
 PS1–PS4 and the fourteen true/false questions from the 2024 and 2025 exams are integrated into the relevant chapters of the public book with the same presentation used by the EcoStat course. Public files under `exercises/` contain statements only. Private hints and solutions remain outside this repository in:
 
 ```text
@@ -85,3 +104,22 @@ The public PDF build also checks the complete final TeX log. A LaTeX warning or 
 retains that log as the `course-latex-log` artifact.
 
 The complete review of all nine chapters, the appendix and 39 exercise/answer pairs is recorded in `FULL_REVIEW_2026_11_27.txt`. It includes corrected real-GDP construction, data definitions, initial-condition algebra, inference qualifications and rerun examples.
+
+## In practice: Chapter 1 pilot
+
+Three discussion activities are embedded in `01-Introduction.Rmd`.
+`practice/basics/` contains base-R starter scripts, frozen data and source notes;
+`practice/basics-starter.zip` is the student download. Run scripts from the
+book root or from the extracted directory containing `practice`.
+The HTML build copies these resources to `docs/practice/`.
+Instructor analyses remain outside this repository in
+`TOKEEP_EcoStat/Instructor_materials/In_practice/Chapter1/`.
+After changing starter files, refresh the ZIP from the book root with
+`zip -r practice/basics-starter.zip practice/basics -x '*/.DS_Store'`.
+
+
+Data access for In practice activities must be self-contained: link directly to
+the supplied dataset or identify a documented dataset in IdSS/AEC, with original
+sources, units and transformations. Referencing an earlier lab is insufficient.
+If data acquisition is itself a learning objective, specify the source and
+retrieval steps explicitly in the activity.

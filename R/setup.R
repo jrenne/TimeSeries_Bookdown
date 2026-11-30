@@ -30,7 +30,7 @@ panel_title <- function(letter, title) {
 course_greys <- c("black", "grey45", "grey70", "grey85")
 
 # Figures fit the text width even inside a framed example.
-knitr::opts_chunk$set(out.width = "95%")
+knitr::opts_chunk$set(out.width = "95%", fig.align = "center")
 
 # Multipage statistical tables use existing knitr support and compact spacing.
 statistical_table <- function(x, ...) {

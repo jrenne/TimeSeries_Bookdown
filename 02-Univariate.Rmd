@@ -7,7 +7,7 @@ output:
 
 This chapter develops models for the dynamics of a single time series. Moving-average (MA) models describe the series directly as a function of current and past shocks, while autoregressive (AR) models relate it to its own past. ARMA models combine the two approaches. The Wold decomposition then provides the common language behind these models: under broad conditions, a stationary series can be represented as the accumulation of current and past forecast errors. This representation connects model dynamics, forecasting, and impulse responses. Throughout the chapter, AR and ARMA representations are understood to be **causal**: current values may depend on current and past shocks, but not on future shocks.
 
-## Moving Average (MA) processes
+## Moving-average (MA) processes
 
 Moving average (MA) processes are important basic processes. The moving-average process of order one (MA(1)) is defined as follows:
 
@@ -16,12 +16,12 @@ Process $y_t$ is a first-order moving average process if, for all $t$:
 \begin{equation}
 y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1},(\#eq:MA1111)
 \end{equation}
-where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)).
+where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Definition \@ref(def:whitenoise)).
 :::
 
 If $\mathbb{E}(\varepsilon_t^2)=\sigma^2$, the unconditional mean and variance are
 $$
-\mathbb{E}(y_t) = \mu, \quad \mathbb{V}ar(y_t) = (1+\theta^2)\sigma^2.
+\mathbb{E}(y_t) = \mu, \quad \operatorname{Var}(y_t) = (1+\theta^2)\sigma^2.
 $$
 
 The first autocovariance is
@@ -44,28 +44,28 @@ $$
 \right.
 $$
 
-For $\theta\ne0$, the process in Eq. \@ref(eq:MA1111), with $\mathbb{V}ar(\varepsilon_t)=\sigma^2$, has the same mean and autocovariances as
+For $\theta\ne0$, the process in Equation \@ref(eq:MA1111), with $\operatorname{Var}(\varepsilon_t)=\sigma^2$, has the same mean and autocovariances as
 $$
 y_t = \mu + \varepsilon^*_t +\frac{1}{\theta}\varepsilon^*_{t-1},
 $$
-where $\mathbb{V}ar(\varepsilon^*_t)=\theta^2\sigma^2$. Thus, second moments alone cannot distinguish the coefficients $\theta$ and $1/\theta$. The representation satisfying $|\theta|<1$ has a stable, absolutely summable inverse filter. When $|\theta|=1$, neither reciprocal representation is stably invertible. Stable invertibility is stronger than recovery in the closed linear span of the past used in Wold theory.
+where $\operatorname{Var}(\varepsilon^*_t)=\theta^2\sigma^2$. Thus, second moments alone cannot distinguish the coefficients $\theta$ and $1/\theta$. The representation satisfying $|\theta|<1$ has a stable, absolutely summable inverse filter. When $|\theta|=1$, neither reciprocal representation is stably invertible. Stable invertibility is stronger than recovery in the closed linear span of the past used in Wold theory.
 
 :::{.definition #MAq name="MA(q) process"}
 A $q^{th}$-order Moving Average process $\{y_t\}$ is defined through:
 $$
 y_t = \mu + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q},
 $$
-where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (Def. \@ref(def:whitenoise)).
+where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (Definition \@ref(def:whitenoise)).
 :::
 
-:::{.proposition #covMAq name="Covariance-stationarity of an MA(q) process"}
+:::{.proposition #covMAq name="Covariance stationarity of an MA(q) process"}
 Finite-order Moving Average processes are covariance-stationary.
 
-Moreover, the autocovariances of an MA(q) process (as defined in Def. \@ref(def:MAq)) are given by:
+Moreover, the autocovariances of an MA(q) process (as defined in Definition \@ref(def:MAq)) are given by:
 \begin{equation}
 \gamma_j = \left\{ \begin{array}{ll} \sigma^2(\theta_j\theta_0 + \theta_{j+1}\theta_{1} +  \dots + \theta_{q}\theta_{q-j}) &\mbox{for} \quad j \in \{0,\dots,q\} \\ 0 &\mbox{for} \quad j>q, \end{array} \right.(\#eq:autocovMA)
 \end{equation}
-where we use the notation $\theta_0=1$, and $\mathbb{V}ar(\varepsilon_t)=\sigma^2$.
+where we use the notation $\theta_0=1$, and $\operatorname{Var}(\varepsilon_t)=\sigma^2$.
 :::
 
 :::{.proof}
@@ -79,7 +79,7 @@ for $0\le j\le q$. When $j>q$, the two variables share no common innovation and 
 These particular all-one MA polynomials have zeros on the unit circle: the simulations illustrate covariance stationarity, not stable invertibility. The simulator initializes presample errors at zero, so the first few observations have an initialization transient. Figure \@ref(fig:simMA) displays simulated paths of two MA processes (an MA(1) and an MA(4)). Such simulations can also be produced by using panel "ARMA(p,q)" of [this web interface](https://jrenne.shinyapps.io/MacroEc/).
 
 
-```{r simMA, echo=TRUE, fig.cap="Simulated moving-average processes with unit innovation variance and intercept equal to one: (a) MA(1) process with $\\theta_0=\\theta_1=1$; (b) MA(4) process with $\\theta_0=\\cdots=\\theta_4=1$. The horizontal line marks the intercept.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r simMA, echo=TRUE, fig.cap="Simulated moving-average processes with unit innovation variance and intercept equal to one: (a) MA(1) process with $\\theta_0=\\theta_1=1$; (b) MA(4) process with $\\theta_0=\\cdots=\\theta_4=1$. The horizontal line marks the intercept.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 library(IdSS)
 set.seed(201)
 T <- 100;nb.sim <- 1
@@ -106,7 +106,7 @@ Finite-order MA models allow shocks to affect the series for only a finite numbe
 The sequence $\{\theta_{i}\}_{i\in\mathbb{N}}$ is absolutely summable if $\sum_{i=0}^{\infty}|\theta_i| < + \infty$, and it is square summable if $\sum_{i=0}^{\infty} \theta_i^2 < + \infty$.
 :::
 
-According to Prop. \@ref(prp:absMs) (in the appendix), absolute summability implies square summability.
+According to Proposition \@ref(prp:absMs) (in the appendix), absolute summability implies square summability.
 
 :::{.theorem #infMA name="Existence condition for an infinite MA process"}
 If $\{\theta_{i}\}_{i\in\mathbb{N}}$ is square summable and $\{\varepsilon_t\}$ is white noise, then the infinite sum
@@ -141,14 +141,14 @@ The absolute summability of $\{\theta_{i}\}$ and the fact that $\mathbb{E}(\vare
 :::
 
 
-## Auto-Regressive (AR) processes {#ARsection}
+## Autoregressive (AR) processes {#ARsection}
 
 :::{.definition #AR1 name="First-order AR process (AR(1))"}
 Process $y_t$ is an AR(1) process if its dynamics is defined by the following difference equation:
 $$
 y_t = c + \phi y_{t-1} + \varepsilon_t,
 $$
-where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)).
+where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Definition \@ref(def:whitenoise)).
 :::
 
 
@@ -167,7 +167,7 @@ The coefficients $\{\phi^i\}$ are square summable, so Theorem \@ref(thm:infMA) a
 $$
 \mathbb{E}(y_t)=\mu
 \qquad\mbox{and}\qquad
-\mathbb{V}ar(y_t)=\frac{\sigma^2}{1-\phi^2}.
+\operatorname{Var}(y_t)=\frac{\sigma^2}{1-\phi^2}.
 $$
 If $|\phi|\ge1$, the coefficients are not square summable and no causal covariance-stationary solution exists.
 
@@ -183,7 +183,7 @@ Therefore, $\gamma_j=\phi^j\gamma_0$ and the autocorrelation is $\rho_j=\phi^j$.
 
 
 
-:::{.proposition #statioAR1 name="Covariance-stationarity of an AR(1) process"}
+:::{.proposition #statioAR1 name="Covariance stationarity of an AR(1) process"}
 The AR(1) process in Definition \@ref(def:AR1) has a causal covariance-stationary solution if and only if $|\phi|<1$.
 :::
 
@@ -193,7 +193,7 @@ Process $y_t$ is a $p^{th}$-order autoregressive process (AR(p)) if its dynamics
 \begin{equation}
 y_t = c + \phi_1 y_{t-1} + \phi_2 y_{t-2} + \dots + \phi_p y_{t-p} + \varepsilon_t,(\#eq:AR)
 \end{equation}
-where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Def. \@ref(def:whitenoise)).
+where $\{\varepsilon_t\}_{t = -\infty}^{+\infty}$ is a white noise process (see Definition \@ref(def:whitenoise)).
 :::
 
 As we will see, the covariance-stationarity of process $y_t$ hinges on the eigenvalues of matrix $F$, defined as:
@@ -209,7 +209,7 @@ F = \left[
 \right].(\#eq:F)
 \end{equation}
 
-Note that this matrix $F$ is such that if $y_t$ follows Eq. \@ref(eq:AR), then  process $\bv{y}_t$ follows:
+Note that this matrix $F$ is such that if $y_t$ follows Equation \@ref(eq:AR), then  process $\bv{y}_t$ follows:
 $$
 \bv{y}_t = \bv{c} + F \bv{y}_{t-1} + \boldsymbol\xi_t
 $$
@@ -290,7 +290,7 @@ $$
 <!-- $$ -->
 
 :::{.proposition #Feigen name="The eigenvalues of matrix F"}
-The eigenvalues of $F$ (defined by Eq. \@ref(eq:F)) are the solutions of:
+The eigenvalues of $F$ (defined by Equation \@ref(eq:F)) are the solutions of:
 \begin{equation}
 \lambda^p - \phi_1 \lambda^{p-1} - \dots - \phi_{p-1}\lambda - \phi_p = 0.(\#eq:Feigen)
 \end{equation}
@@ -300,16 +300,16 @@ The eigenvalues of $F$ (defined by Eq. \@ref(eq:F)) are the solutions of:
 See Appendix 1.A in Hamilton (1994)
 :::
 
-:::{.proposition #stability name="Covariance-stationarity of an AR(p) process"}
+:::{.proposition #stability name="Covariance stationarity of an AR(p) process"}
 These four statements are equivalent:
 
 i. Process $\{y_t\}$, defined in Definition \@ref(def:ARp), has a causal covariance-stationary solution.
-ii. The eigenvalues of $F$ (as defined Eq. \@ref(eq:F)) lie strictly within the unit circle.
-iii. The roots of Eq. \@ref(eq:outside) (below) lie strictly outside the unit circle.
+ii. The eigenvalues of $F$ (as defined Equation \@ref(eq:F)) lie strictly within the unit circle.
+iii. The roots of Equation \@ref(eq:outside) (below) lie strictly outside the unit circle.
 \begin{equation}
 1 - \phi_1 z - \dots - \phi_{p-1}z^{p-1} - \phi_p z^p = 0.(\#eq:outside)
 \end{equation}
-iv. The roots of Eq. \@ref(eq:inside) (below) lie strictly inside the unit circle.
+iv. The roots of Equation \@ref(eq:inside) (below) lie strictly inside the unit circle.
 \begin{equation}
 \lambda^p - \phi_1 \lambda^{p-1} - \dots - \phi_{p-1}\lambda - \phi_p = 0.(\#eq:inside)
 \end{equation}
@@ -334,7 +334,7 @@ converges in mean square and is the causal stationary solution. Conversely, a ca
 <!-- \end{equation} -->
 
 
-Using the lag operator (see Eq \@ref(eq:lagOp)), if $y_t$ is a covariance-stationary AR(p) process (Def. \@ref(def:ARp)), we can write:
+Using the lag operator (see Equation \@ref(eq:lagOp)), if $y_t$ is a covariance-stationary AR(p) process (Definition \@ref(def:ARp)), we can write:
 $$
 y_t = \mu + \psi(L)\varepsilon_t,
 $$
@@ -369,7 +369,7 @@ rbind(lambda_x,lambda_y,lambda_w,lambda_z)
 ```
 The absolute values of the eigenvalues associated with process $w_t$ are both equal to `r round(abs(lambda_w),3)[1]`. Therefore, according to Proposition \@ref(prp:stability), processes $x_t$, $y_t$, and $w_t$ are covariance-stationary, but not $z_t$ (because, for the latter process, the absolute value of one of the eigenvalues of matrix $F$ is larger than 1).
 
-The computation of the autocovariances of $y_t$ is based on the so-called **Yule-Walker equations** (Eq. \@ref(eq:gammas)). Let's rewrite Eq. \@ref(eq:AR):
+The computation of the autocovariances of $y_t$ is based on the so-called **Yule-Walker equations** (Equation \@ref(eq:gammas)). Let's rewrite Equation \@ref(eq:AR):
 $$
 (y_t-\mu) = \phi_1 (y_{t-1}-\mu) + \phi_2 (y_{t-2}-\mu) + \dots + \phi_p (y_{t-p}-\mu) + \varepsilon_t.
 $$
@@ -384,7 +384,7 @@ Multiplying both sides by $y_{t-j}-\mu$ and taking expectations leads to the (Yu
 \end{equation}
 where $\sigma^2$ is the variance of $\varepsilon_t$.
 
-Using $\gamma_j=\gamma_{-j}$ (Prop. \@ref(prp:gammaMinus)), define
+Using $\gamma_j=\gamma_{-j}$ (Proposition \@ref(prp:gammaMinus)), define
 $\Gamma=(\gamma_0,\ldots,\gamma_p)'$ and $e_0=(1,0,\ldots,0)'$.
 Extend the coefficients by $\phi_\ell=0$ whenever $\ell\notin\{1,\ldots,p\}$.
 The Yule--Walker system is
@@ -395,14 +395,14 @@ $$
 where rows are indexed by $j=0,\ldots,p$ and the second formula applies to columns $k=1,\ldots,p$.
 Thus $\Gamma=\sigma^2(I-H)^{-1}e_0$. This definition also applies without missing coefficients when $p=1$ or $p=2$.
 
-## AR-MA processes
+## ARMA processes {#ar-ma-processes}
 
 :::{.definition #ARMApq name="ARMA(p,q) process"}
 $\{y_t\}$ is an ARMA($p$,$q$) process if its dynamics is described by the following equation:
 \begin{equation}
 y_t = c + \underbrace{\phi_1 y_{t-1} + \dots + \phi_p y_{t-p}}_{\mbox{AR part}} + \underbrace{\varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q}}_{\mbox{MA part}},(\#eq:ARMApq)
 \end{equation}
-where  $\{\varepsilon_t\}_{t \in ] -\infty,+\infty[}$, of variance $\sigma^2$ (say), is a white noise process (see Def. \@ref(def:whitenoise)).
+where  $\{\varepsilon_t\}_{t \in ] -\infty,+\infty[}$, of variance $\sigma^2$ (say), is a white noise process (see Definition \@ref(def:whitenoise)).
 :::
 
 
@@ -438,11 +438,11 @@ $$
 \psi(L) = \frac{1 + \theta_1 L + \dots + \theta_q L^q}{1 - \phi_1 L - \dots - \phi_p L^p} \quad and \quad \mu = \dfrac{c}{1-\phi_1 -\dots - \phi_p}.
 $$
 
-Equation \@ref(eq:ARMAwold) is a causal MA($\infty$) representation. If the MA polynomial is invertible, $\varepsilon_t$ can be recovered from current and past observations and coincides with the one-step forecast innovation. In that case, Eq. \@ref(eq:ARMAwold) is the **Wold representation** of the ARMA process. MA zeros strictly inside the unit circle can be reflected to obtain a representation with the same second moments (and the same Gaussian law when Gaussian). Unit-circle zeros cannot be removed by reflection to obtain a stable inverse.
+Equation \@ref(eq:ARMAwold) is a causal MA($\infty$) representation. If the MA polynomial is invertible, $\varepsilon_t$ can be recovered from current and past observations and coincides with the one-step forecast innovation. In that case, Equation \@ref(eq:ARMAwold) is the **Wold representation** of the ARMA process. MA zeros strictly inside the unit circle can be reflected to obtain a representation with the same second moments (and the same Gaussian law when Gaussian). Unit-circle zeros cannot be removed by reflection to obtain a stable inverse.
 
 Section \@ref(IRFARMA), and in particular Proposition \@ref(prp:computPsi), shows how to compute the coefficients of $\psi(L)$ recursively.
 
-Importantly, note that for a minimal causal representation, stationarity depends on the AR specification (or on the eigenvalues of matrix $F$, exactly as in Prop. \@ref(prp:stability)). When an ARMA process is stationary, the weights in $\psi(L)$ decay at a geometric rate.
+Importantly, note that for a minimal causal representation, stationarity depends on the AR specification (or on the eigenvalues of matrix $F$, exactly as in Proposition \@ref(prp:stability)). When an ARMA process is stationary, the weights in $\psi(L)$ decay at a geometric rate.
 
 
 ## PACF approach to identify AR/MA processes {#PACFapproach}
@@ -473,7 +473,7 @@ Besides, it can be shown that $\phi_{p,p}=\phi_p$. Hence  $\phi_{p,p}=\phi_p$ bu
 
 The R functions `acf` and `pacf` implement sample diagnostics. Population cutoffs need not be visible exactly in finite samples; default ACF bands are white-noise reference bands, not universal simultaneous confidence bands for an MA process. Figure \@ref(fig:pacf) contrasts their characteristic patterns for simulated MA(2) and AR(1) processes.
 
-```{r pacf, echo=TRUE, fig.cap="Simulated samples and correlograms for two processes, each with 1,000 observations. Left column: (a) simulated MA(2) process, (c) its sample autocorrelation function, and (e) its sample partial autocorrelation function. Right column: (b) simulated AR(1) process, (d) its sample autocorrelation function, and (f) its sample partial autocorrelation function.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+```{r pacf, echo=TRUE, fig.cap="Simulated samples and correlograms for two processes, each with 1,000 observations. Left column: (a) simulated MA(2) process, (c) its sample autocorrelation function, and (e) its sample partial autocorrelation function. Right column: (b) simulated AR(1) process, (d) its sample autocorrelation function, and (f) its sample partial autocorrelation function.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 library(IdSS)
 set.seed(202)
 par(mfrow=c(3,2))
@@ -522,7 +522,7 @@ The adjective *deterministic* does not mean that $\kappa_t$ must be a time trend
 
 ### What the Wold representation provides
 
-For a purely nondeterministic process, Eq. \@ref(eq:WoldRepresentation) becomes
+For a purely nondeterministic process, Equation \@ref(eq:WoldRepresentation) becomes
 $$
 y_t=\mu+\varepsilon_t+\psi_1\varepsilon_{t-1}
 +\psi_2\varepsilon_{t-2}+\cdots.
@@ -539,9 +539,9 @@ and the forecast error is
 y_{t+h}-\widehat y_{t+h\mid t}
 =\sum_{j=0}^{h-1}\psi_j\varepsilon_{t+h-j}.(\#eq:WoldForecastError)
 \end{equation}
-If $\mathbb{V}ar(\varepsilon_t)=\sigma_\varepsilon^2$, the corresponding forecast-error variance is
+If $\operatorname{Var}(\varepsilon_t)=\sigma_\varepsilon^2$, the corresponding forecast-error variance is
 \begin{equation}
-\mathbb{V}ar(y_{t+h}-\widehat y_{t+h\mid t})
+\operatorname{Var}(y_{t+h}-\widehat y_{t+h\mid t})
 =\sigma_\varepsilon^2\sum_{j=0}^{h-1}\psi_j^2.(\#eq:WoldForecastVariance)
 \end{equation}
 Thus, the Wold coefficients determine both the propagation of shocks and the accumulation of forecast uncertainty. These are best linear forecasts; they coincide with conditional expectations when the process is Gaussian.
@@ -563,7 +563,7 @@ $$
 $$
 and
 $$
-\mathbb{V}ar(y_{t+h}-\widehat y_{t+h\mid t})
+\operatorname{Var}(y_{t+h}-\widehat y_{t+h\mid t})
 =\sigma_\varepsilon^2\sum_{j=0}^{h-1}\phi^{2j}.
 $$
 The same coefficient $\phi^h$ measures the effect at horizon $h$ of a unit innovation at date $t$. If $|\phi|$ is close to one, both the effect of the innovation and the information contained in the current observation dissipate slowly.
@@ -571,7 +571,7 @@ The same coefficient $\phi^h$ measures the effect at horizon $h$ of a unit innov
 
 Figure \@ref(fig:WoldAR1figure) displays the two uses of the same Wold coefficients. Their individual values trace the response to an innovation, while their accumulated squares determine forecast uncertainty.
 
-```{r WoldAR1figure, echo=FALSE, fig.cap="Two implications of the Wold representation for a stationary AR(1) process with $\\phi=0.8$ and innovation standard deviation equal to one: (a) the coefficient $\\psi_h=\\phi^h$, which is also the response at horizon $h$ to a unit innovation; and (b) the standard deviation of the $h$-step forecast error, $[\\sum_{j=0}^{h-1}\\psi_j^2]^{1/2}$. The dashed grey line is the unconditional standard deviation of the process.", fig.asp=.55, out.width="95%", fig.align='left-aligned'}
+```{r WoldAR1figure, echo=FALSE, fig.cap="Two implications of the Wold representation for a stationary AR(1) process with $\\phi=0.8$ and innovation standard deviation equal to one: (a) the coefficient $\\psi_h=\\phi^h$, which is also the response at horizon $h$ to a unit innovation; and (b) the standard deviation of the $h$-step forecast error, $[\\sum_{j=0}^{h-1}\\psi_j^2]^{1/2}$. The dashed grey line is the unconditional standard deviation of the process.", fig.asp=.55, out.width="95%", fig.align='center'}
 phi.wold <- 0.8
 h.wold <- 0:20
 psi.wold <- phi.wold^h.wold
@@ -592,10 +592,10 @@ plot(forecast.h,forecast.sd,type="l",lwd=2,col="black",
 abline(h=unconditional.sd,col="grey45",lty=2,lwd=2)
 ```
 
-For a stationary and invertible ARMA process, the Wold representation is Eq. \@ref(eq:ARMAwold). ARMA modeling is therefore a parsimonious way to estimate the infinite sequence $\{\psi_j\}$ from a finite number of parameters. Proposition \@ref(prp:computPsi) below shows how to compute these coefficients recursively.
+For a stationary and invertible ARMA process, the Wold representation is Equation \@ref(eq:ARMAwold). ARMA modeling is therefore a parsimonious way to estimate the infinite sequence $\{\psi_j\}$ from a finite number of parameters. Proposition \@ref(prp:computPsi) below shows how to compute these coefficients recursively.
 
 
-## Impulse Response Functions (IRFs) in ARMA models {#IRFARMA}
+## Impulse response functions (IRFs) in ARMA models {#IRFARMA}
 
 The Wold representation has already shown how innovations enter forecast errors. It also answers a second question: how does a one-unit innovation today affect the future path of the series?
 
@@ -624,7 +624,7 @@ where $\theta_0=1$ and $\theta_h=0$ for $h>q$.
 :::
 
 :::{.proof}
-This is obtained by applying the operator $\frac{\partial}{\partial \varepsilon_{t}}$ on both sides of Eq. \@ref(eq:ARMApq):
+This is obtained by applying the operator $\frac{\partial}{\partial \varepsilon_{t}}$ on both sides of Equation \@ref(eq:ARMApq):
 $$
 y_{t+h} = c + \phi_1 y_{t+h-1} + \dots + \phi_p y_{t+h-p} + \varepsilon_{t+h} + \theta_1 \varepsilon_{t+h-1} + \dots + \theta_q \varepsilon_{t+h-q}.
 $$
@@ -632,9 +632,11 @@ $$
 
 Proposition \@ref(prp:computPsi) computes the MA($\infty$) representation of a causal ARMA process and, when the model is invertible, its Wold representation.
 
+Section \@ref(IRFSVARMA) extends this construction to multivariate structural shocks; Section \@ref(irf-inference) explains confidence intervals for estimated responses.
+
 The function `sim.arma` in package `IdSS` computes ARMA impulse responses when `make.IRF = 1`.
 
-```{r IRFarma, echo=TRUE, fig.cap="IRFs associated with the three processes. Process 1 (MA(2)): $y_t = \\varepsilon_t + \\varepsilon_{t-1} + \\varepsilon_{t-2}$. Process 2 (ARMA(1,1)): $y_{t}=0.6y_{t-1} + \\varepsilon_t + 0.5\\varepsilon_{t-1}$. Process 3 (ARMA(4,2)): $y_{t}=0.5y_{t-3} + 0.4y_{t-4} + \\varepsilon_t + \\varepsilon_{t-1} + \\varepsilon_{t-2}$.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+```{r IRFarma, echo=TRUE, fig.cap="IRFs associated with the three processes. Process 1 (MA(2)): $y_t = \\varepsilon_t + \\varepsilon_{t-1} + \\varepsilon_{t-2}$. Process 2 (ARMA(1,1)): $y_{t}=0.6y_{t-1} + \\varepsilon_t + 0.5\\varepsilon_{t-1}$. Process 3 (ARMA(4,2)): $y_{t}=0.5y_{t-3} + 0.4y_{t-4} + \\varepsilon_t + \\varepsilon_{t-1} + \\varepsilon_{t-2}$.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 T <- 21 # number of periods for IRF
 theta <- c(1,1,1);phi <- c(0);c <- 0
 y.sim <- sim.arma(c,phi,theta,sigma=1,T,y.0=rep(0,length(phi)),
@@ -662,7 +664,7 @@ plot(0:(T-1),y.sim[,1],type="l",lwd=2,
 
 Consider the annual Swiss GDP growth from the JST macro-history database. Let us first determine relevant orders for AR and MA processes using the (P)ACF approach.
 
-```{r IRFgdp1, echo=TRUE, fig.cap="Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth series; (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+```{r IRFgdp1, echo=TRUE, fig.cap="Serial-dependence diagnostics for annual Swiss real-GDP growth: (a) growth series; (b) sample autocorrelation function; and (c) sample partial autocorrelation function. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 library(IdSS)
 data(JST);data <- subset(JST,iso=="CHE")
 data$real.gdp <- data$rgdpmad * data$pop
@@ -679,7 +681,7 @@ pacf(growth,main="(c) Partial autocorrelation function",ci.col="grey45")
 
 The two bottom plots of Figure \@ref(fig:IRFgdp1) describe the sample serial dependence. We use an MA(2) and an AR(1) as two illustrative low-order candidates for real-GDP growth. Sample ACF/PACF reference bands are approximate diagnostic guides; these plots alone neither select the true order nor establish the model assumptions. Compare fitted residuals, information criteria and out-of-sample performance. Figure \@ref(fig:IRFgdp2) shows the IRFs from these two specifications.
 
-```{r IRFgdp2, echo=TRUE, fig.cap="Dynamic response of Swiss annual growth to a shock on the innovation $\\varepsilon_t$ at date $t=0$. The solid line corresponds to an AR(1) specification; the dashed line corresponds to a MA(2) specification.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+```{r IRFgdp2, echo=TRUE, fig.cap="Dynamic response of Swiss annual growth to a shock on the innovation $\\varepsilon_t$ at date $t=0$. The solid line corresponds to an AR(1) specification; the dashed line corresponds to a MA(2) specification.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 # Fit an AR process:
 res <- arima(growth,order=c(1,0,0))
 phi <- res$coef[1]
@@ -700,7 +702,7 @@ abline(h=0)
 ```
 
 
-The same kind of algorithm (as in Prop. \@ref(prp:computPsi)) can be used to compute the impact of an increase in an exogenous variable $x_t$ within an ARMAX(p,q,r) model (see next section).
+The same kind of algorithm (as in Proposition \@ref(prp:computPsi)) can be used to compute the impact of an increase in an exogenous variable $x_t$ within an ARMA-X(p,q,r) model (see next section).
 
 ## ARMA processes with exogenous variables (ARMA-X) {#ARMAIRF}
 
@@ -823,7 +825,7 @@ plot(date,c(NaN,dprice),type="l",xlab="",ylab="",
 plot(date,FJ$fdd,type="l",xlab="",ylab="",
      main="(c) Freezing-degree-days (x)")
 ```
-```{r freez2, warning=FALSE, message=FALSE}
+```{r freez2, warning=FALSE, message=FALSE, results='asis'}
 nb.lags <- 3
 FDD <- FJ$fdd[(nb.lags+1):T]
 names.FDD <- NULL
@@ -836,10 +838,14 @@ eq <- lm(dprice~FDD)
 # Compute the Newey-West std errors:
 var.cov.mat <- NeweyWest(eq,lag = 7, prewhite = FALSE)
 robust_se <- sqrt(diag(var.cov.mat))
-# Stargazer output (with and without Robust SE)
-stargazer::stargazer(eq, eq, type = "text",
-                     column.labels=c("(no HAC)","(HAC)"),keep.stat="n",
-                     se = list(NULL,robust_se),no.space = TRUE)
+# Compare conventional and HAC standard errors in a numbered table.
+comparison <- data.frame(
+  Term = c("Intercept", paste0("Freezing-degree-days, lag ", 0:nb.lags)),
+  Estimate = unname(coef(eq)),
+  `Conventional SE` = unname(sqrt(diag(vcov(eq)))),
+  `HAC SE` = unname(robust_se), check.names = FALSE)
+knitr::kable(comparison, digits=4, row.names=FALSE,
+  caption=paste0("Orange-juice distributed-lag model: OLS estimates with conventional and Newey-West standard errors (seven lags). The dependent variable is monthly log price growth, in percent; ", nobs(eq), " observations."))
 ```
 
 Let us now use function `estim.armax`, from package `IdSS` to fit an ARMA-X(3,0,1) model:
@@ -856,9 +862,9 @@ res.armax <- estim.armax(Y = dprice,p=3,q=0,X=FDD,
                          x_lags=0:nb.lags.exog)
 ```
 
-Figure \@ref(fig:freez4) shows the IRF associated with each of the two models.
+Figure \@ref(fig:freez4) shows the dynamic multiplier associated with each of the two models.
 
-```{r freez4, echo=TRUE, fig.cap="Response of changes in orange juice price (in percent) to a one-unit increase in freezing-degree-days. The solid (respectively dashed) line corresponds to the ARMAX(0,0,3) (resp. ARMAX(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r freez4, echo=TRUE, fig.cap="Response of changes in orange juice price (in percent) to a one-unit increase in freezing-degree-days. The solid (respectively dashed) line corresponds to the ARMA-X(0,0,3) (resp. ARMA-X(3,0,1)) model. The first model is estimated by OLS (see above), the second by MLE.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 nb.periods <- 20
 IRF1 <- sim.arma(c=0,phi=c(0),theta=eq$coefficients[-1],sigma=1,
                  T=nb.periods,y.0=c(0),nb.sim=1,make.IRF=1)
@@ -937,7 +943,7 @@ colnames(Matrix.of.Exog) <- paste0("BRW shock (t-", vec.lags, ")")
 indic.good.dates <- complete.cases(USmonthly$growth, Matrix.of.Exog)
 ```
 
-```{r Ramey1fig, echo=FALSE, fig.cap="U.S. industrial production and monetary-policy shocks. The solid black line is the year-on-year growth rate of industrial production; the dashed grey line is the monthly BRW monetary-policy shock multiplied by 40 for readability. The common sample begins in 1994. Sources: U.S. government macroeconomic series via FRED and Bu, Rogers, and Wu shock series via the Board of Governors.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r Ramey1fig, echo=FALSE, fig.cap="U.S. industrial production and monetary-policy shocks. The solid black line is the year-on-year growth rate of industrial production; the dashed grey line is the monthly BRW monetary-policy shock multiplied by 40 for readability. The common sample begins in 1994. Sources: U.S. government macroeconomic series via FRED and Bu, Rogers, and Wu shock series via the Board of Governors.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 par(mfrow=c(1,1),plt=c(.15,.95,.15,.95))
 plot(USmonthly$DATES[indic.good.dates],100*USmonthly$growth[indic.good.dates],type="l",
      ylim=c(-15,10),xlab="",ylab="in percent",lwd=2)
@@ -983,10 +989,10 @@ IRF.0 <- irf.function(coef(fit.arx))
 
 The specification includes the shock dated from six to twelve months earlier. This delayed distributed-lag window is useful here because the dependent variable is twelve-month industrial-production growth and monetary policy is not expected to affect production instantaneously. It also means that the estimated dynamic multiplier is exactly zero during the first six months by construction; the lag window is an identifying modelling choice, not a result inferred from the data. Overlapping twelve-month growth can induce residual serial dependence, so inference below uses a twelve-lag HAC covariance. HAC does not by itself establish shock exogeneity.
 
-Figure \@ref(fig:Ramey3) displays the resulting dynamic multiplier, with nominal 95\% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The code used to produce the confidence bands (i.e., to compute the standard deviation of the dynamic multipliers for the different horizons) is based on the Delta method (see Appendix \@ref(Delta)).^[This method consists in approximating $\mathbb{V}ar(f(\theta))$ with $\frac{\partial f(\theta)}{\partial \theta}' \mathbb{V}ar(\theta)\frac{\partial f(\theta)}{\partial \theta}$.]
+Figure \@ref(fig:Ramey3) displays the resulting dynamic multiplier, with nominal 95\% pointwise confidence bands for a shock of one sample standard deviation in the observed monthly BRW series. The bands use the delta method: locally linearize the multiplier as a function of the estimated regression coefficients, then propagate their covariance through its gradient. Section \@ref(irf-delta) explains this calculation with an AR(1) example; Appendix \@ref(Delta) gives the general result. Here, the covariance is HAC to accommodate residual dependence.
 
 
-```{r Ramey3, echo=FALSE, fig.cap="Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are nominal 95 percent pointwise bands using a HAC covariance and the delta method, for a one-sample-standard-deviation BRW shock.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r Ramey3, echo=FALSE, fig.cap="Estimated response of U.S. industrial-production growth to a BRW monetary-policy shock. The solid black line is the point estimate; the dashed grey lines are nominal 95 percent pointwise bands using a HAC covariance and the delta method, for a one-sample-standard-deviation BRW shock.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 b <- coef(fit.arx)
 d.IRF <- vapply(seq_along(b),function(j){
   step <- 1e-5*max(1,abs(b[j]))
@@ -1007,7 +1013,7 @@ lines(horizons,IRF.0-critical*sqrt(diag(mat.var.cov.IRF)),col="grey45",lty=2,lwd
 ```
 :::
 
-## Maximum Likelihood Estimation (MLE) of ARMA processes {#estimARMA}
+## Maximum likelihood estimation (MLE) of ARMA processes {#estimARMA}
 
 ### Generalities {#Generalities}
 
@@ -1042,9 +1048,9 @@ f_{Y_t|Y_{t-1},Y_{t-2},\dots} = f_{Y_t|Y_{t-1},\dots,Y_{t-k}}.
 $$
 :::
 
-### Maximum Likelihood Estimation of AR processes {#estimAR}
+### Maximum likelihood estimation of AR processes {#estimAR}
 
-#### Maximum Likelihood Estimation of an AR(1) process {#estimAR1}
+#### Maximum likelihood estimation of an AR(1) process {#estimAR1}
 
 Let us start with the Gaussian AR(1) process (which is Markovian of order one):
 $$
@@ -1059,7 +1065,7 @@ $$
 f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(y_t - c - \phi_1 y_{t-1})^2}{2\sigma^2}\right).
 $$
 
-These expressions can be plugged into Eq. \@ref(eq:recursMLE) that ultimately takes the following form with $p=1$
+These expressions can be plugged into Equation \@ref(eq:recursMLE) that ultimately takes the following form with $p=1$
 $$
 f_{Y_T,\dots,Y_1}(y_T,\dots,y_1;\boldsymbol\theta) = f_{Y_1}(y_1;\boldsymbol\theta) \times \prod_{t=2}^{T} f_{Y_t|Y_{t-1}}(y_t,y_{t-1};\boldsymbol\theta)
 $$
@@ -1098,7 +1104,7 @@ X = \left[\begin{array}{cc}
 1&y_{T-1}
 \end{array}\right].
 $$
-Eq. \@ref(eq:Lstar) then rewrites:
+Equation \@ref(eq:Lstar) then rewrites:
 \begin{eqnarray}
 \log \mathcal{L}^*(\boldsymbol\theta;\bv{y})  &=& - \frac{T-1}{2} \log(2\pi) - (T-1)\log(\sigma) \nonumber \\
 && - \frac{1}{2\sigma^2} \underbrace{(Y-X[c,\phi_1]')'(Y-X[c,\phi_1]')}_{=\displaystyle \sum_{t=2}^T (y_t-c-\phi_1 y_{t-1})^2},
@@ -1113,7 +1119,7 @@ which is maximised for^[Writing $\beta=[c,\phi_1]'$, the residual sum of squares
 &=& \frac{1}{T-1} Y'(I - X(X'X)^{-1}X')Y. (\#eq:AROLSsigma)
 \end{eqnarray}
 
-#### Maximum Likelihood Estimation of an AR(p) process {#estimARp}
+#### Maximum likelihood estimation of an AR(p) process {#estimARp}
 
 Let us turn to a stable Gaussian AR(p), initialized in its stationary distribution, which is Markovian of order $p$. We have:
 \begin{eqnarray*}
@@ -1123,14 +1129,14 @@ Let us turn to a stable Gaussian AR(p), initialized in its stationary distributi
 where $f_{Y_p,\dots,Y_{1}}(y_p,\dots,y_{1};\boldsymbol\theta)$ is the marginal distribution of $\bv{y}_{1:p} := [y_p,\dots,y_1]'$. The marginal distribution of $\bv{y}_{1:p}$ is Gaussian; it is therefore fully characterised by its mean and covariance matrix:
 \begin{eqnarray*}
 \mathbb{E}(\bv{y}_{1:p})&=&\frac{c}{1-\phi_1-\dots-\phi_p} \bv{1}_{p\times 1} \\
-\mathbb{V}ar(\bv{y}_{1:p}) &=& \left[\begin{array}{cccc}
+\operatorname{Var}(\bv{y}_{1:p}) &=& \left[\begin{array}{cccc}
 \gamma_0 & \gamma_1 & \dots & \gamma_{p-1} \\
 \gamma_1 & \gamma_0 & \dots & \gamma_{p-2} \\
 \vdots &  & \ddots & \vdots \\
 \gamma_{p-1} & \gamma_{p-2} & \dots & \gamma_{0} \\
 \end{array}\right],
 \end{eqnarray*}
-where the $\gamma_i$'s are computed using the Yule-Walker equations (Eq. \@ref(eq:gammas)). Note that they depend, in a non-linear way, on the model parameters. Hence, the maximization of the exact log-likelihood necessitates numerical optimization procedures. By contrast, the maximization of the conditional log-likelihood $\log \mathcal{L}^*(\boldsymbol\theta;\bv{y})$ only requires OLS, using Eq. \@ref(eq:AROLSmean) for the coefficient vector and $\hat\sigma^2=\sum_{t=p+1}^T\hat\varepsilon_t^2/(T-p)$ for the variance. The divisor is the number of conditional observations, not $T-1$; the regression degrees-of-freedom correction is a different convention. Here:
+where the $\gamma_i$'s are computed using the Yule-Walker equations (Equation \@ref(eq:gammas)). Note that they depend, in a non-linear way, on the model parameters. Hence, the maximization of the exact log-likelihood necessitates numerical optimization procedures. By contrast, the maximization of the conditional log-likelihood $\log \mathcal{L}^*(\boldsymbol\theta;\bv{y})$ only requires OLS, using Equation \@ref(eq:AROLSmean) for the coefficient vector and $\hat\sigma^2=\sum_{t=p+1}^T\hat\varepsilon_t^2/(T-p)$ for the variance. The divisor is the number of conditional observations, not $T-1$; the regression degrees-of-freedom correction is a different convention. Here:
 $$
 Y = \left[\begin{array}{c}
 y_{p+1}\\
@@ -1161,7 +1167,7 @@ Assume $\{y_t\}$ follows the AR(p) process:
 $$
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t
 $$
-where $\{\varepsilon_t\}$ is i.i.d. with mean zero and finite variance $\sigma^2>0$. Assume the causal stationary solution of a stable AR polynomial; it is ergodic, and $Q=\mathbb E(x_tx_t\prime)$ is positive definite. If $\bv{b}$ is the OLS estimator of $\boldsymbol\beta$ (Eq. \@ref(eq:OLSregARp)), we have:
+where $\{\varepsilon_t\}$ is i.i.d. with mean zero and finite variance $\sigma^2>0$. Assume the causal stationary solution of a stable AR polynomial; it is ergodic, and $Q=\mathbb E(x_tx_t\prime)$ is positive definite. If $\bv{b}$ is the OLS estimator of $\boldsymbol\beta$ (Equation \@ref(eq:OLSregARp)), we have:
 $$
 \sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  \underbrace{\left[\frac{1}{T}\sum_{t=p+1}^T \bv{x}_t\bv{x}_t' \right]^{-1}}_{\overset{p}{\rightarrow} \bv{Q}^{-1}}
 \underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=p+1}^T \bv{x}_t\varepsilon_t \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2\bv{Q})},
@@ -1180,7 +1186,7 @@ where $\bv{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p+1}^T \bv{x}_t\bv{x}_t'$ is give
 \end{equation}
 :::
 :::{.proof}
-Rearranging Eq. \@ref(eq:olsar1), we have:
+Rearranging Equation \@ref(eq:olsar1), we have:
 $$
 \sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  (X'X/T)^{-1}\sqrt{T}(X'\boldsymbol\varepsilon/T).
 $$
@@ -1219,9 +1225,9 @@ rbind(ar3.Case1$coef,ar3.Case2$coef)
 
 The two sets of estimated coefficients can be compared directly. In `stats::arima`, the coefficient named `intercept` is the unconditional mean $\mu$, not the recursion constant $c$; convert with $c=\mu(1-\sum_i\phi_i)$.
 
-### Maximum Likelihood Estimation of MA processes {#estimMA}
+### Maximum likelihood estimation of MA processes {#estimMA}
 
-#### Maximum Likelihood Estimation of an MA(1) process {#estimMA1}
+#### Maximum likelihood estimation of an MA(1) process {#estimMA1}
 
 Let us now turn to Moving-Average processes. Start with the MA(1):
 $$
@@ -1247,7 +1253,7 @@ This objective fixes unobserved presample errors to zero; it is not the exact li
 
 Note that $\hat{\mathcal{L}}^*(\boldsymbol\theta;\bv{y})$ is a complicated nonlinear function of $\mu$ and $\theta$. Its maximization therefore has to be based on numerical optimization procedures.
 
-#### Maximum Likelihood Estimation of MA(q) processes {#estimMAq}
+#### Maximum likelihood estimation of MA(q) processes {#estimMAq}
 
 Let us now consider the case of a Gaussian MA($q$) process:
 \begin{equation}
@@ -1258,7 +1264,7 @@ Let us assume that this process is an **invertible MA process**. That is, assume
 \begin{equation}
 \lambda^q + \theta_1 \lambda^{q-1} + \dots + \theta_{q-1} \lambda + \theta_q = 0 (\#eq:invertible)
 \end{equation}
-lie strictly inside of the unit circle. In this case, the polynomial $\Theta(L)=1 + \theta_1 L + \dots + \theta_q L^q$ is *invertible* and Eq. \@ref(eq:estimMAq) writes:
+lie strictly inside of the unit circle. In this case, the polynomial $\Theta(L)=1 + \theta_1 L + \dots + \theta_q L^q$ is *invertible* and Equation \@ref(eq:estimMAq) writes:
 $$
 \varepsilon_t = \Theta(L)^{-1}(y_t - \mu),
 $$
@@ -1271,33 +1277,33 @@ with
 \hat\varepsilon_{0}=\dots=\hat\varepsilon_{-q+1}=0.(\#eq:condiVarepsiMA)
 \end{equation}
 
-In this context, the initialized CSS objective is still given by Eq. \@ref(eq:MALstar), using Eqs. \@ref(eq:condiVarepsiMABB) and \@ref(eq:condiVarepsiMA) to recursively compute the $\hat\varepsilon_t$'s.
+In this context, the initialized CSS objective is still given by Equation \@ref(eq:MALstar), using Equations \@ref(eq:condiVarepsiMABB) and \@ref(eq:condiVarepsiMA) to recursively compute the $\hat\varepsilon_t$'s.
 
 Note that we could determine the exact likelihood of an MA process. Indeed, vector $\bv{y} = [y_1,\dots,y_T]'$ is a Gaussian-distributed vector of mean $\boldsymbol\mu = [\mu,\dots,\mu]'$ and of variance:
 $$
 \Omega_{ij}=\gamma_{|i-j|},\qquad 1\le i,j\le T,
 $$
-where the $\gamma_j$'s are given by Eq. \@ref(eq:autocovMA). The p.d.f. of $\bv{y}$ is then given by (see Prop. \@ref(prp:pdfMultivarGaussian)):
+where the $\gamma_j$'s are given by Equation \@ref(eq:autocovMA). The p.d.f. of $\bv{y}$ is then given by (see Proposition \@ref(prp:pdfMultivarGaussian)):
 $$
 (2\pi)^{-T/2}|\boldsymbol\Omega|^{-1/2}\exp\left( -\frac{1}{2} (\bv{y}-\boldsymbol\mu)' \boldsymbol\Omega^{-1} (\bv{y}-\boldsymbol\mu)\right).
 $$
 A dense covariance calculation can be expensive; innovations or Kalman-filter algorithms compute the exact Gaussian likelihood efficiently without a dense matrix inverse.
 
-### Maximum Likelihood Estimation of an ARMA(p,q) process {#estimARMApq}
+### Maximum likelihood estimation of an ARMA(p,q) process {#estimARMApq}
 
 Finally, let us consider the MLE of an ARMA($p$,$q$) processes:
 $$
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} +
 \dots + \theta_q \varepsilon_{t-q} , \; \varepsilon_t \sim i.i.d.\,\mathcal{N}(0,\sigma^2).
 $$
-If the MA part of this process is invertible, the normalized log-likelihood can be approximated by its initialized CSS counterpart under stability, invertibility and regular identifiable interior parameters (of the form of Eq. \@ref(eq:MALstar)), using consistent estimates $\hat\varepsilon_t$ of the $\varepsilon_t$. The $\hat\varepsilon_t$'s are computed recursively as:
+If the MA part of this process is invertible, the normalized log-likelihood can be approximated by its initialized CSS counterpart under stability, invertibility and regular identifiable interior parameters (of the form of Equation \@ref(eq:MALstar)), using consistent estimates $\hat\varepsilon_t$ of the $\varepsilon_t$. The $\hat\varepsilon_t$'s are computed recursively as:
 \begin{equation}
 \hat\varepsilon_t = y_t - c - \phi_1 y_{t-1} - \dots - \phi_p y_{t-p} - \theta_1 \hat\varepsilon_{t-1} - \dots - \theta_q \hat\varepsilon_{t-q},(\#eq:recvareps)
 \end{equation}
 given some initial conditions, for instance:
 
-a. $\hat\varepsilon_0=\dots=\hat\varepsilon_{-q+1}=0$ and $y_{0}=\dots=y_{-p+1}=\mathbb{E}(y_i)=\mu$. (Recursions in Eq. \@ref(eq:recvareps) then start for $t=1$.)
-b. $\hat\varepsilon_p=\dots=\hat\varepsilon_{p-q+1}=0$ and actual values of the $y_{i}$'s for $i \in [1,p]$. In that case, the first $p$ observations of $y_t$ will not be used. Recursions in Eq. \@ref(eq:recvareps) then start for $t=p+1$.
+a. $\hat\varepsilon_0=\dots=\hat\varepsilon_{-q+1}=0$ and $y_{0}=\dots=y_{-p+1}=\mathbb{E}(y_i)=\mu$. (Recursions in Equation \@ref(eq:recvareps) then start for $t=1$.)
+b. $\hat\varepsilon_p=\dots=\hat\varepsilon_{p-q+1}=0$ and actual values of the $y_{i}$'s for $i \in [1,p]$. In that case, the first $p$ observations of $y_t$ will not be used. Recursions in Equation \@ref(eq:recvareps) then start for $t=p+1$.
 
 ## Specification choice
 
@@ -1310,7 +1316,7 @@ b. Too simple a specification may lead to potential omission of valuable informa
 
 The lag selection approach based on the so-called **information criteria** consists in maximizing the fit of the data, but adding a penalty for the "richness" of the model. More precisely, using this approach amounts to minimizing a loss function that (a) increases with fitting errors and (b) positively depends on the number of parameters in the model.
 
-:::{.definition #infocriteria name="Information Criteria"}
+:::{.definition #infocriteria name="Information criteria"}
 The Akaike (AIC), Hannan-Quinn (HQ) and Schwarz information (BIC) criteria are of the form
 $$
 c^{(i)}(k) = \underbrace{\frac{- 2 \log \mathcal{L}(\hat{\boldsymbol\theta}_T(k);\bv{y})}{T}}_{\mbox{nonincreasing for nested models}} \quad +
@@ -1405,9 +1411,14 @@ The main ideas of the chapter can be organized around the role of innovations:
 6. ARMA models estimate the infinite Wold coefficient sequence parsimoniously, while ARMA-X models extend the analysis to an observed exogenous variable.
 7. ACF and PACF diagnostics suggest candidate models; likelihood methods estimate them; information criteria balance fit against complexity.
 
+```{=latex}
+\clearpage
+\Needspace{28\baselineskip}
+```
+
 ## Exercises {#univariate-exercises}
 
-The following exercises consolidate stationarity, Wold representations, likelihood-based estimation, model identification, and impulse-response analysis. They come from PS1, PS2, and PS3.
+The following exercises consolidate stationarity, Wold representations, likelihood-based estimation, model identification, and impulse-response analysis. They come from PS1, PS2, PS3, and past exams.
 
 ```{r univariate-exercise-renderer, include=FALSE}
 source("R/exercises.R")
@@ -1425,8 +1436,6 @@ render_exercises("ps2")
 render_exercises("ps3", "ex-irf-forecasts")
 ```
 
-### Exercises from the 2024 exam
-
 ```{r univariate-exam-2024, results='asis'}
 render_exercises("exam-2024", c(
   "ex-exam2024-shared-ar1",
@@ -1435,8 +1444,6 @@ render_exercises("exam-2024", c(
   "ex-exam2024-dynamic-multiplier"
 ))
 ```
-
-### Exercises from the 2025 exam
 
 ```{r univariate-exam-2025, results='asis'}
 render_exercises("exam-2025", c(

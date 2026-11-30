@@ -34,7 +34,7 @@ We can also condition on strictly exogenous regressors and their coefficient pat
 Write $\mathcal I_t=\sigma(\bv y_1,\ldots,\bv y_t)$, with any conditioned-on exogenous information understood. Define
 $$
 a_{t\mid r}=\mathbb E(\boldsymbol\alpha_t\mid\mathcal I_r),\qquad
-\Sigma_{t\mid r}=\mathbb Var(\boldsymbol\alpha_t\mid\mathcal I_r).
+\Sigma_{t\mid r}=\operatorname{Var}(\boldsymbol\alpha_t\mid\mathcal I_r).
 $$
 Prediction uses $r=t-1$, filtering uses $r=t$, and smoothing uses $r=T\ge t$. These are estimates of a random state, distinct from estimates of the fixed model parameters $\theta$.
 
@@ -112,7 +112,7 @@ $$
 Z_t\Sigma_{t\mid t-1}&S_t
 \end{pmatrix}.
 $$
-Apply Proposition \@ref(prp:conditionalGaussian) conditionally on $\mathcal I_{t-1}$, taking $X=\boldsymbol\alpha_t$ and $Y=\bv y_t$. In its notation, $\Omega_{XY}=\Sigma_{t\mid t-1}Z_t'$ and $\Omega_{YY}=S_t$. Equations \@ref(eq:gaussian-conditional-mean) and \@ref(eq:gaussian-conditional-covariance) give the update mean and covariance in Eq. \@ref(eq:kf-update). The transition equation then gives the prediction in Eq. \@ref(eq:kf-prediction). This establishes the recursion without inverting the covariance of the entire observation history.
+Apply Proposition \@ref(prp:conditionalGaussian) conditionally on $\mathcal I_{t-1}$, taking $X=\boldsymbol\alpha_t$ and $Y=\bv y_t$. In its notation, $\Omega_{XY}=\Sigma_{t\mid t-1}Z_t'$ and $\Omega_{YY}=S_t$. Equations \@ref(eq:gaussian-conditional-mean) and \@ref(eq:gaussian-conditional-covariance) give the update mean and covariance in Equation \@ref(eq:kf-update). The transition equation then gives the prediction in Equation \@ref(eq:kf-prediction). This establishes the recursion without inverting the covariance of the entire observation history.
 :::
 
 The update reduces the covariance in the positive-semidefinite order:
@@ -121,7 +121,7 @@ $$
 $$
 It does not guarantee that every realized state error becomes smaller. There can also be no useful reduction for a direction uncorrelated with the measurement.
 
-Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best **linear** predictor, characterized by the orthogonality condition in Proposition \@ref(prp:smallestMSElinear), Eq. \@ref(eq:proj). They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.
+Without Gaussianity, with fixed linear coefficients, correctly specified second moments and disturbances orthogonal to the relevant past, these recursions still compute the best **linear** predictor, characterized by the orthogonality condition in Proposition \@ref(prp:smallestMSElinear), Equation \@ref(eq:proj). They need not compute the conditional mean, posterior Gaussian bands are no longer exact, and the Gaussian criterion is then a quasi-likelihood rather than the true density.
 
 ### Numerical implementation
 
@@ -215,12 +215,12 @@ a_{t\mid T}&=a_{t\mid t}+J_t(a_{t+1\mid T}-a_{t+1\mid t}),\\
 \end{equation}
 :::
 :::{.proof}
-Conditional on $\mathcal I_t$, the covariance between $\boldsymbol\alpha_t$ and $\boldsymbol\alpha_{t+1}$ is $\Sigma_{t\mid t}F_{t+1}'$. The Gaussian conditioning formula (Proposition \@ref(prp:conditionalGaussian), Eqs. \@ref(eq:gaussian-conditional-mean)--\@ref(eq:gaussian-conditional-covariance)), with $X=\boldsymbol\alpha_t$, $Y=\boldsymbol\alpha_{t+1}$ and conditioning on $\mathcal I_t$, gives
+Conditional on $\mathcal I_t$, the covariance between $\boldsymbol\alpha_t$ and $\boldsymbol\alpha_{t+1}$ is $\Sigma_{t\mid t}F_{t+1}'$. The Gaussian conditioning formula (Proposition \@ref(prp:conditionalGaussian), Equations \@ref(eq:gaussian-conditional-mean)--\@ref(eq:gaussian-conditional-covariance)), with $X=\boldsymbol\alpha_t$, $Y=\boldsymbol\alpha_{t+1}$ and conditioning on $\mathcal I_t$, gives
 $$
 \mathbb E(\boldsymbol\alpha_t\mid\boldsymbol\alpha_{t+1},\mathcal I_t)
 =a_{t\mid t}+J_t(\boldsymbol\alpha_{t+1}-a_{t+1\mid t}),
 $$
-with covariance $\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t'$. Given $\boldsymbol\alpha_{t+1}$ and the observed history, later measurements contain no further information about $\boldsymbol\alpha_t$. Use iterated expectation (Proposition \@ref(prp:conditionalMoments), Eq. \@ref(eq:iterated-expectation)) with $\mathcal F=\mathcal I_T$ and $\mathcal G=\sigma(\boldsymbol\alpha_{t+1},\mathcal I_T)$ to obtain the mean recursion. The conditional independence just stated reduces the inner conditional law to the one given $\boldsymbol\alpha_{t+1},\mathcal I_t$. The total-covariance formula, Eq. \@ref(eq:total-covariance), then adds $J_t\Sigma_{t+1\mid T}J_t'$ and gives the covariance recursion in Eq. \@ref(eq:kf-smoothing).
+with covariance $\Sigma_{t\mid t}-J_t\Sigma_{t+1\mid t}J_t'$. Given $\boldsymbol\alpha_{t+1}$ and the observed history, later measurements contain no further information about $\boldsymbol\alpha_t$. Use iterated expectation (Proposition \@ref(prp:conditionalMoments), Equation \@ref(eq:iterated-expectation)) with $\mathcal F=\mathcal I_T$ and $\mathcal G=\sigma(\boldsymbol\alpha_{t+1},\mathcal I_T)$ to obtain the mean recursion. The conditional independence just stated reduces the inner conditional law to the one given $\boldsymbol\alpha_{t+1},\mathcal I_t$. The total-covariance formula, Equation \@ref(eq:total-covariance), then adds $J_t\Sigma_{t+1\mid T}J_t'$ and gives the covariance recursion in Equation \@ref(eq:kf-smoothing).
 :::
 
 This is the fixed-interval smoother of @Rauch_Tung_Striebel_1965. In the linear Gaussian model with deterministic design and fixed parameters,
@@ -272,7 +272,7 @@ knitr::kable(data.frame(Variance=c("State: q","Measurement: r"),
 
 The routine uses three starting points and optimizes log variances with stated bounds. Its lower variance bound is `r level.fit$variance_floor`; its upper bound is `r round(level.fit$variance_upper,2)`. Neither binds here. The estimated states still have nonzero conditional uncertainty even if these variance parameters were known exactly.
 
-The ARMA representation above also computes the exact stationary Gaussian likelihood with a suitable initial covariance. R's [`stats::KalmanLike`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/KalmanLike.html) uses a profiled scale convention; its raw criterion should not be compared with Eq. \@ref(eq:kf-loglik) without aligning constants and variance treatment. Our regression checks also compare the ARMA likelihood with `stats::arima` at the same fitted innovation variance.
+The ARMA representation above also computes the exact stationary Gaussian likelihood with a suitable initial covariance. R's [`stats::KalmanLike`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/KalmanLike.html) uses a profiled scale convention; its raw criterion should not be compared with Equation \@ref(eq:kf-loglik) without aligning constants and variance treatment. Our regression checks also compare the ARMA likelihood with `stats::arima` at the same fitted innovation variance.
 
 ## Application: a statistical trend in U.S. real GDP {#kf-gdp}
 
@@ -350,7 +350,7 @@ mean.gdp <- forecast.gdp$mean[,1];sd.gdp <- sqrt(forecast.gdp$covariance[1,1,])
 par(mfrow=c(1,1),mar=c(4.2,4,2,1))
 plot(gdp.date[past.gdp],gdp.y[past.gdp],type="l",xlim=range(gdp.date[c(past.gdp,future.gdp)]),
   ylim=range(gdp.y[c(past.gdp,future.gdp)],mean.gdp-1.645*sd.gdp,mean.gdp+1.645*sd.gdp),
-  xlab="Date",ylab="100 log GDP index",main="Forecasting beyond the last observation")
+  xlab="Date",ylab="100 log GDP index",main="")
 polygon(c(gdp.date[future.gdp],rev(gdp.date[future.gdp])),
   c(mean.gdp-1.645*sd.gdp,rev(mean.gdp+1.645*sd.gdp)),col="grey90",border=NA)
 polygon(c(gdp.date[future.gdp],rev(gdp.date[future.gdp])),
@@ -417,7 +417,7 @@ $$
 y_t=\beta_t x_t+\varepsilon_t,\qquad
 \beta_t=\beta_{t-1}+\eta_t,
 $$
-where $x_t$ is treated as strictly exogenous for this illustration. Thus $Z_t=x_t$ and $F=1$. A constant loading is the special case $q=\mathbb Var(\eta_t)=0$; a small positive $q$ permits gradual changes. This is a statistical exposure model, rather than a derivation or a test of equilibrium asset pricing.
+where $x_t$ is treated as strictly exogenous for this illustration. Thus $Z_t=x_t$ and $F=1$. A constant loading is the special case $q=\operatorname{Var}(\eta_t)=0$; a small positive $q$ permits gradual changes. This is a statistical exposure model, rather than a derivation or a test of equilibrium asset pricing.
 
 Let $V_t=\Sigma_{t\mid t-1}>0$. With measurement variance $r>0$,
 $$
@@ -475,6 +475,11 @@ The inflation equation assumes adaptive expectations and omits supply controls f
 ## Chapter summary
 
 The transition equation predicts a latent continuous state. The measurement innovation updates that prediction, with a gain determined by covariance and measurement quality. Missing coordinates are omitted from the update, while state uncertainty propagates through the transition. Backward smoothing uses later observations and reduces conditional covariance under the Gaussian model. The same innovations produce the observed-data likelihood and forecasts, provided initialization, noise timing and covariance conventions are aligned. Economic interpretations of trends, gaps and changing coefficients require assumptions beyond the algorithm.
+
+```{=latex}
+\clearpage
+\Needspace{28\baselineskip}
+```
 
 ## Exercises {#kf-exercises}
 

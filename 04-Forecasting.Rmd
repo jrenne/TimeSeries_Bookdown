@@ -2,7 +2,7 @@
 
 Forecasting has always been an important part of the time series field (@DEGOOIJER2006443). Macroeconomic forecasts are done in many places: Public Administration (notably Treasuries), Central Banks, International Institutions (e.g. IMF, OECD), banks, big firms. These institutions are interested in the **point forecasts** (a single predicted value, chosen according to a loss function) of the variable of interest. They also sometimes need to measure the **uncertainty** ($\sim$ dispersion of likely outcomes) associated to the point estimates.[^FootnoteFamChart]
 
-[^FootnoteFamChart]: In its inflation report, the Bank of England displays charts showing the conditional distribution of future inflation, called fan charts. This fan charts show the uncertainty associated with future inflation. See  [this page](https://www.bankofengland.co.uk/quarterly-bulletin/1998/q1/the-inflation-report-projections-understanding-the-fan-chart).
+[^FootnoteFamChart]: In its inflation report, the Bank of England displays charts showing the conditional distribution of future inflation, called fan charts. These fan charts show the uncertainty associated with future inflation. See  [this page](https://www.bankofengland.co.uk/quarterly-bulletin/1998/q1/the-inflation-report-projections-understanding-the-fan-chart).
 
 Forecasts produced by professional forecasters are available on these web pages:
 
@@ -11,6 +11,8 @@ Forecasts produced by professional forecasters are available on these web pages:
 * [IMF World Economic Outlook](https://www.imf.org/external/pubs/ft/weo/2016/update/01/).
 * [OECD Global Economic Outlook](http://www.oecd.org/eco/economicoutlook.htm).
 * [European Commission Economic Forecasts](http://ec.europa.eu/economy_finance/eu/forecasts/index_en.htm).
+
+## Optimal point forecasts {#forecast-optimal}
 
 How to formalize the forecasting problem? Assume the current date is $t$. We want to forecast the value that variable $y_t$ will take on date $t+1$ (i.e., $y_{t+1}$) based on the observation of a set of variables gathered in vector $x_t$ ($x_t$ may contain lagged values of $y_t$).
 
@@ -27,7 +29,7 @@ If $\mathbb E(y_{t+1}^2)<\infty$, the conditional mean $\mathbb E(y_{t+1}\mid x_
 See Appendix \@ref(AppendixProof).
 :::
 
-:::{.proposition #smallestMSElinear names="Smallest MSE for linear forecasts"}
+:::{.proposition #smallestMSElinear name="Smallest MSE for linear forecasts"}
 Assume finite second moments for $y_{t+1}$ and $x_t$. Include a constant in $x_t$ when affine forecasts are desired. Among the class of linear forecasts, the smallest MSE is obtained with the linear projection of $y_{t+1}$ on $x_t$.
 This projection, denoted by $\hat{P}(y_{t+1}|x_t):=\boldsymbol\alpha'x_t$, satisfies:
 \begin{equation}
@@ -42,7 +44,7 @@ $$
 We have $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha = \mathbb{E}(-2 y_{t+1} x_t + 2 x_t x_t'\boldsymbol\alpha)$. The function is minimised for $\partial f(\boldsymbol\alpha)/\partial \boldsymbol\alpha =0$.
 :::
 
-Eq. \@ref(eq:proj) implies that $\mathbb{E}\left( y_{t+1}x_t \right)=\mathbb{E}\left(x_tx_t' \right)\boldsymbol\alpha$. (Note that $x_t x_t'\boldsymbol\alpha=x_t (x_t'\boldsymbol\alpha)=(\boldsymbol\alpha'x_t) x_t$.)
+Equation \@ref(eq:proj) implies that $\mathbb{E}\left( y_{t+1}x_t \right)=\mathbb{E}\left(x_tx_t' \right)\boldsymbol\alpha$. (Note that $x_t x_t'\boldsymbol\alpha=x_t (x_t'\boldsymbol\alpha)=(\boldsymbol\alpha'x_t) x_t$.)
 
 Hence, if $\mathbb{E}\left(x_tx_t' \right)$ is nonsingular,
 \begin{equation}
@@ -58,7 +60,9 @@ Consider the regression $y_{t+1} = \boldsymbol\beta'\bv{x}_t + \varepsilon_{t+1}
 $$
 \bv{b} = \left[ \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t\bv{x}_t'}_{\bv{m}_1} \right]^{-1}\left[  \underbrace{ \frac{1}{T} \sum_{t=1}^T \bv{x}_t y_{t+1}}_{\bv{m}_2} \right].
 $$
-If $\{x_t,y_t\}$ is covariance-stationary and ergodic for the second moments then the sample moments ($\bv{m}_1$ and $\bv{m}_2$) converge in probability to the associated population moments and $\bv{b} \overset{p}{\rightarrow} \boldsymbol\alpha$ (where $\boldsymbol\alpha$ is defined in Eq. \@ref(eq:linproj)).
+If $\{x_t,y_t\}$ is covariance-stationary and ergodic for the second moments then the sample moments ($\bv{m}_1$ and $\bv{m}_2$) converge in probability to the associated population moments and $\bv{b} \overset{p}{\rightarrow} \boldsymbol\alpha$ (where $\boldsymbol\alpha$ is defined in Equation \@ref(eq:linproj)).
+
+## Forecasts in ARMA models {#forecast-arma}
 
 :::{.example #fcstMAq name="Forecasting an MA(q) process"}
 
@@ -80,7 +84,7 @@ We have:^[The present reasoning relies on the assumption that the $\varepsilon_t
 \end{eqnarray*}
 and
 \begin{eqnarray*}
-&&\mathbb{V}ar(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)= \mathbb{E}\left( [y_{t+h} - \mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)]^2\mid\varepsilon_t,\varepsilon_{t-1},\dots \right) =\\
+&&\operatorname{Var}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)= \mathbb{E}\left( [y_{t+h} - \mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)]^2\mid\varepsilon_t,\varepsilon_{t-1},\dots \right) =\\
 &&\left\{
 \begin{array}{lll}
 \sigma^2(1+\theta_1^2+\dots+\theta_{h-1}^2) \quad &for& \quad h \in [1,q]\\
@@ -98,18 +102,18 @@ y_t = c + \phi_1 y_{t-1} + \phi_2 y_{t-2} + \dots + \phi_p y_{t-p} + \varepsilon
 $$
 where the innovations are i.i.d. with zero mean and variance $\sigma^2$, independent of past information. Parameters are treated as known.
 
-Using the notation of Eq. \@ref(eq:F), we have:
+Using the notation of Equation \@ref(eq:F), we have:
 $$
 \bv{y}_t - \boldsymbol\mu = F (\bv{y}_{t-1}- \boldsymbol\mu) + \boldsymbol\xi_t,
 $$
-with $\boldsymbol\mu = [\mu,\dots,\mu]'$ ($\mu$ is defined in Eq. \@ref(eq:EAR)). Hence:
+with $\boldsymbol\mu = [\mu,\dots,\mu]'$ ($\mu$ is defined in Equation \@ref(eq:EAR)). Hence:
 $$
 \bv{y}_{t+h} - \boldsymbol\mu = \boldsymbol\xi_{t+h} + F \boldsymbol\xi_{t+h-1} + \dots + F^{h-1} \boldsymbol\xi_{t+1} + F^h (\bv{y}_{t}- \boldsymbol\mu).
 $$
 Therefore:
 \begin{eqnarray*}
 \mathbb{E}(\bv{y}_{t+h}|y_{t},y_{t-1},\dots) &=& \boldsymbol\mu + F^{h}(\bv{y}_t - \boldsymbol\mu)\\
-\mathbb{V}ar\left( [\bv{y}_{t+h} - \mathbb{E}(\bv{y}_{t+h}|y_{t},y_{t-1},\dots)] \right) &=& \Sigma + F\Sigma F' + \dots + F^{h-1}\Sigma (F^{h-1})',
+\operatorname{Var}\left( [\bv{y}_{t+h} - \mathbb{E}(\bv{y}_{t+h}|y_{t},y_{t-1},\dots)] \right) &=& \Sigma + F\Sigma F' + \dots + F^{h-1}\Sigma (F^{h-1})',
 \end{eqnarray*}
 where:
 $$
@@ -144,9 +148,9 @@ Consider the process:
 \begin{equation}
 y_t = c + \phi_1 y_{t-1} + \dots + \phi_p y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \dots + \theta_q \varepsilon_{t-q},(\#eq:armaForecast)
 \end{equation}
-where the innovations are i.i.d. with zero mean and variance $\sigma^2$, independent of past information. Parameters are treated as known. We assume the causal stationary solution (stable AR polynomial) and that the MA part is invertible (see Eq. \@ref(eq:invertible)), which implies that the information contained in $\{y_{t},y_{t-1},y_{t-2},\dots\}$ is identical to that in $\{\varepsilon_{t},\varepsilon_{t-1},\varepsilon_{t-2},\dots\}$.
+where the innovations are i.i.d. with zero mean and variance $\sigma^2$, independent of past information. Parameters are treated as known. We assume the causal stationary solution (stable AR polynomial) and that the MA part is invertible (see Equation \@ref(eq:invertible)), which implies that current and past observations contain exactly the same information as current and past innovations.
 
-While one could use a recursive algorithm to compute the conditional mean (as in Example \@ref(exm:fcstARp)), it is convenient to employ the Wold decomposition of this process (see Theorem \@ref(thm:Wold) and Prop. \@ref(prp:computPsi) for the computation of the $\psi_i$'s in the context of ARMA processes):
+While one could use a recursive algorithm to compute the conditional mean (as in Example \@ref(exm:fcstARp)), it is convenient to employ the Wold decomposition of this process (see Theorem \@ref(thm:Wold) and Proposition \@ref(prp:computPsi) for the computation of the $\psi_i$'s in the context of ARMA processes):
 <!-- We have: -->
 <!-- \begin{eqnarray*} -->
 <!-- &&\mathbb{E}(y_{t+h}|y_{t},y_{t-1},\dots) =\\ -->
@@ -175,11 +179,11 @@ y_{t+h} &=& \mu + \sum_{i=0}^{h-1} \psi_i \varepsilon_{t+h-i} + \sum_{i=h}^{+\in
 
 Since $\mathbb{E}(y_{t+h}|y_t,y_{t-1},\dots)=\mu+\sum_{i=0}^{+\infty} \psi_{i+h} \varepsilon_{t-i}$, we get:
 $$
-\mathbb{V}ar(y_{t+h}|y_t,y_{t-1},\dots) =\mathbb{V}ar\left(\sum_{i=0}^{h-1} \psi_i \varepsilon_{t+h-i}\right)= \sigma^2 \sum_{i=0}^{h-1} \psi_i^2.
+\operatorname{Var}(y_{t+h}|y_t,y_{t-1},\dots) =\operatorname{Var}\left(\sum_{i=0}^{h-1} \psi_i \varepsilon_{t+h-i}\right)= \sigma^2 \sum_{i=0}^{h-1} \psi_i^2.
 $$
 :::
 
-How to use the previous formulas in practice?
+### Implementation and forecast uncertainty {#forecast-implementation}
 
 One first selects a specification and estimates its parameters. The preceding formulas assume the infinite past or known innovation histories. In practice, innovations are filtered from a finite sample, and plug-in prediction variances omit parameter-estimation uncertainty. For merely weak white noise, the same recursions describe best linear projections and unconditional linear forecast-error variances, not necessarily conditional expectations or conditional variances. Gaussian innovations justify Gaussian prediction intervals; non-Gaussian innovations need their own forecast-error distribution.
 Two methods to determine relevant specifications:
@@ -245,7 +249,7 @@ b. Box-Jenkins approach.
 <!-- $$ -->
 <!-- Besides, for $i,j>p$, $\hat\phi_{i,i}$ and $\hat\phi_{j,j}$ are asymptotically independent. -->
 
-**Assessing the performances of a forecasting model**
+## Forecast evaluation {#forecast-evaluation}
 
 Once one has fitted a model on a given dataset (of length $T$, say), one computes MSE (mean square errors) to evaluate the performance of the model. But this MSE is the **in-sample** one. It is easy to reduce in-sample MSE. Typically, if the model is estimated by OLS, adding covariates cannot increase the fitted MSE on the same observations. That is, even if additional data are irrelevant, the ordinary $R^2$ cannot decrease (with the same response, sample, and intercept). Additional irrelevant regressors can raise estimation variance and expected out-of-sample MSE. Their effect on a particular realized test sample is not predetermined.
 
@@ -254,7 +258,7 @@ Therefore, it is important to analyse **out-of-sample** performances of the fore
 a. Estimate a model on a sample of reduced size ($1,\dots,T^*$, with $T^*<T$)
 b. Use the remaining available periods ($T^*+1,\dots,T$) to compute **out-of-sample** forecasting errors (and compute their MSE). In an out-of-sample exercise, it is important to make sure that the data used to produce a forecast (as of date $T^*$) were indeed available on date $T^*$.
 
-**Diebold-Mariano test**
+### Diebold-Mariano test {#forecast-dm}
 
 This test compares forecast losses under an appropriate sampling scheme. When estimated models are nested, the loss differential can have a degenerate limit under the null, and conventional DM critical values need not be valid. See [Diebold (2015)](https://doi.org/10.1080/07350015.2014.983236).
 
@@ -273,7 +277,7 @@ $$
 $$	
 where the $\gamma_j$s are the autocovariances of $d_t$.
 
-Hence, assuming that $\hat{\sigma}^2$ is a consistent estimate of $\sum_{j=-\infty}^{+\infty} \gamma_j$ (for instance the one given by the Newey-West formula, see Eq. \@ref(eq:NWest)), we have, under $H_0$:
+Hence, assuming that $\hat{\sigma}^2$ is a consistent estimate of $\sum_{j=-\infty}^{+\infty} \gamma_j$ (for instance the one given by the Newey-West formula, see Equation \@ref(eq:NWest)), we have, under $H_0$:
 $$
 DM_T := \sqrt{T}\frac{\bar{d}_T}{\sqrt{\hat{\sigma}^2}} \overset{d}{\rightarrow}  \mathcal{N}(0,1).
 $$
@@ -314,7 +318,7 @@ res.DM
 ```
 With `alternative = "greater"` The alternative hypothesis is that method 2 is more accurate than method 1. The conventional p-value is `r round(res.DM$p.value,3)`. Because AR(1) is nested in ARMA(2,2), it should be read as an illustration of the software, not as a formally calibrated model-selection test. Report the forecast MSEs as descriptive evidence; failure to reject would not establish equal accuracy.
 
-Assume now that we want to compare the AR(1) process to a VAR model (see Def. \@ref(def:SVAR)). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation rate.
+Assume now that we want to compare the AR(1) process to a VAR model (see Definition \@ref(def:SVAR)). We consider a bivariate VAR, where GDP growth is complemented with CPI-based inflation rate.
 
 ```{r fcstVAR, warning=FALSE,message=FALSE}
 library(vars)
@@ -332,7 +336,12 @@ The VAR comparison also involves nested forecasting restrictions, so the convent
 :::
 
 
-## Exercise {#forecasting-exercises}
+```{=latex}
+\clearpage
+\Needspace{28\baselineskip}
+```
+
+## Exercises {#forecasting-exercises}
 
 ```{r forecasting-exercise-renderer, include=FALSE}
 source("R/exercises.R")
@@ -342,13 +351,9 @@ source("R/exercises.R")
 render_exercises("ps3", "ex-forecast-performance")
 ```
 
-### Exercise from the 2024 exam
-
 ```{r forecasting-exam-2024, results='asis'}
 render_exercises("exam-2024", "ex-exam2024-ma1-forecasting")
 ```
-
-### Exercise from the 2025 exam
 
 ```{r forecasting-exam-2025, results='asis'}
 render_exercises("exam-2025", "ex-exam2025-ma2-gdp-forecasting")

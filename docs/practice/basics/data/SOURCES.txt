@@ -1,0 +1,41 @@
+Data supplied with In practice, Chapter 1
+
+Swiss real-GDP growth: 1871-2020, 150 annual observations.
+Source: Jordà-Schularick-Taylor Macrohistory Database, release 6,
+as supplied by the checked IdSS 0.3.0 archive used by this course.
+https://www.macrohistory.net/database/
+The chapter supplies these observations in swiss-growth.csv.
+To reconstruct this file from IdSS, use:
+  data("JST", package = "IdSS")
+  ch <- JST[JST$iso == "CHE", ]
+  ch <- ch[order(ch$year), ]
+  real_gdp <- ch$rgdpmad * ch$pop
+  swiss <- data.frame(year = ch$year[-1],
+                      growth = 100 * diff(log(real_gdp)))
+Filter: iso == CHE, sorted by year.
+Aggregate real GDP index: rgdpmad (real GDP per capita) * pop (population).
+Growth: 100 * diff(log(rgdpmad * pop)), percent per year.
+This is the real-GDP construction used in the current chapter source.
+
+US macroeconomic data: 1966 Q1-2023 Q3, 231 quarterly observations.
+Source: U.S. Bureau of Economic Analysis (real GDP) and U.S. Office of
+Management and Budget / Federal Reserve Bank of St. Louis (federal debt/GDP),
+via FRED series GDPC1 and GFDEGDQ188S.
+The chapter supplies a local historical extract in us-macro.csv;
+no external teaching material or separate download is required.
+https://fred.stlouisfed.org/series/GDPC1
+https://fred.stlouisfed.org/series/GFDEGDQ188S
+real_gdp: billions of chained 2017 dollars, seasonally adjusted annual rate.
+growth: 100 * diff(log(GDPC1)), percent per quarter, NOT annualized.
+debt_gdp: federal debt as a percentage of GDP (FRED labels the ratio
+seasonally adjusted; its denominator is seasonally adjusted annual-rate GDP).
+Dates label the first day of the quarter.
+Growth is computed before selecting a common complete-case window.
+The chapter applies no additional seasonal adjustment to either series.
+The quarterly window is contiguous. No values are interpolated.
+This saved historical extract is supplied for reproducible classroom comparisons.
+It is not a new download of the latest revised FRED data. The original
+retrieval date was not recorded; 30 November 2026 is the preparation date
+of the chapter files, not a claimed retrieval date.
+
+Prepared for these activities on 30 November 2026.

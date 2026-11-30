@@ -37,7 +37,7 @@ As a consequence:
 y'Dy=\sum_{i=1}^{n}y_{i}^{2}\lambda_{i}\leq\lambda_{1}\sum_{i=1}^{n}y_{i}^{2}=\lambda_{1}.
 \]
 
-It is easily seen that the maximum is reached for $y=\left[1,0,\cdots,0\right]'$. Therefore, the maximum of the optimization program (Eq. \@ref(eq:PCA11)) is obtained for $u=P\left[1,0,\cdots,0\right]'$. That is, $u$ is a unit eigenvector associated with its largest eigenvalue. Its sign is arbitrary; with tied largest eigenvalues any unit vector in the corresponding eigenspace is optimal.
+It is easily seen that the maximum is reached for $y=\left[1,0,\cdots,0\right]'$. Therefore, the maximum of the optimization program (Equation \@ref(eq:PCA11)) is obtained for $u=P\left[1,0,\cdots,0\right]'$. That is, $u$ is a unit eigenvector associated with its largest eigenvalue. Its sign is arbitrary; with tied largest eigenvalues any unit vector in the corresponding eigenspace is optimal.
 
 Let us denote with $F$ the $T\times n$ matrix that is given by the matrix product $XP$. The columns of $F$, denoted by $F_{j}$, are called **factors**. We have:
 \[
@@ -78,7 +78,7 @@ PCA.yds <- prcomp(yds,center=TRUE,scale. = TRUE)
 
 Let us now visualize some results. The first plot of Figure \@ref(fig:USydsPCA1) shows the share of total variance explained by the different principal components (PCs). The second plot shows the factor loadings. The two bottom plots show how yields (in black) are fitted by linear combinations of the first two PCs only.
 
-```{r USydsPCA1, warning=FALSE,message=FALSE, fig.cap="Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED.", fig.align = 'left-aligned'}
+```{r USydsPCA1, warning=FALSE,message=FALSE, fig.cap="Principal-component analysis of eight monthly U.S. Treasury yields: (a) share of standardized yield variance explained by each component; (b) loadings of the first three components, shown respectively as solid black, dashed dark-grey, and dotted light-grey lines; (c) observed and two-component fitted one-year yield; and (d) observed and two-component fitted ten-year yield. In panels (c) and (d), observed yields are solid black and fitted yields are dashed grey. Source: Federal Reserve Board H.15 series retrieved through FRED.", fig.align = 'center'}
 par(mfrow=c(2,2))
 par(plt=c(.1,.95,.2,.8))
 pc.centres <- barplot(PCA.yds$sdev^2/sum(PCA.yds$sdev^2),
@@ -160,7 +160,7 @@ If $\lambda$ is an eigenvalue of an idempotent matrix $M$ then $\exists x \ne 0$
 The rank of a symmetric idempotent matrix is equal to its trace.
 :::
 :::{.proof}
-The result follows from Prop. \@ref(prp:rootsidempotent), combined with the fact that the rank of a symmetric matrix is equal to the number of its nonzero eigenvalues.
+The result follows from Proposition \@ref(prp:rootsidempotent), combined with the fact that the rank of a symmetric matrix is equal to the number of its nonzero eigenvalues.
 :::
 
 
@@ -274,16 +274,16 @@ $$
 :::{.theorem #CauchySchwarz name="Cauchy-Schwarz inequality"}
 We have:
 $$
-|\mathbb{C}ov(X,Y)| \le \sqrt{\mathbb{V}ar(X)\mathbb{V}ar(Y)}
+|\operatorname{Cov}(X,Y)| \le \sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}
 $$
 and, if both variances are positive, the equality holds iff $X$ and $Y$ are the same up to an affine transformation.
 :::
 :::{.proof}
-If $\mathbb{V}ar(X)=0$, this is trivial. If this is not the case, then let's define $Z$ as $Z = Y - \frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$. It is easily seen that $\mathbb{C}ov(X,Z)=0$. Then, the variance of $Y=Z+\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$ is equal to the sum of the variance of $Z$ and of the variance of $\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X$, that is:
+If $\operatorname{Var}(X)=0$, this is trivial. If this is not the case, then let's define $Z$ as $Z = Y - \frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}X$. It is easily seen that $\operatorname{Cov}(X,Z)=0$. Then, the variance of $Y=Z+\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}X$ is equal to the sum of the variance of $Z$ and of the variance of $\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}X$, that is:
 $$
-\mathbb{V}ar(Y) = \mathbb{V}ar(Z) + \left(\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}\right)^2\mathbb{V}ar(X) \ge \left(\frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}\right)^2\mathbb{V}ar(X).
+\operatorname{Var}(Y) = \operatorname{Var}(Z) + \left(\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}\right)^2\operatorname{Var}(X) \ge \left(\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}\right)^2\operatorname{Var}(X).
 $$
-The equality holds iff $\mathbb{V}ar(Z)=0$, i.e. iff $Y = \frac{\mathbb{C}ov(X,Y)}{\mathbb{V}ar(X)}X+cst$.
+The equality holds iff $\operatorname{Var}(Z)=0$, i.e. iff $Y = \frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}X+cst$.
 :::
 
 
@@ -320,7 +320,7 @@ For a positive integer $\nu$, $Z$ follows a Student-t (or $t$) distribution with
 $$
 Z = X_0 \bigg/ \sqrt{\frac{\sum_{i=1}^{\nu}X_i^2}{\nu}}, \quad X_i \sim i.i.d. \mathcal{N}(0,1).
 $$
-The distribution extends to any real $\nu>0$ by replacing the sum of squares with an independent $\chi^2_\nu$ variable. The mean exists and equals zero only for $\nu>1$, and $\mathbb{V}ar(Z)=\frac{\nu}{\nu-2}$ if $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
+The distribution extends to any real $\nu>0$ by replacing the sum of squares with an independent $\chi^2_\nu$ variable. The mean exists and equals zero only for $\nu>1$, and $\operatorname{Var}(Z)=\frac{\nu}{\nu-2}$ if $\nu>2$. (See Table \@ref(tab:Student) for quantiles.)
 :::
 
 :::{.definition #chi2 name="Chi-square distribution"}
@@ -334,7 +334,7 @@ $$
 f(x) = \frac{1}{\pi \gamma \left(1 + \left[\frac{x-\mu}{\gamma}\right]^2\right)}.
 $$
 The mean and variance of this distribution are undefined.
-```{r Cauchy, fig.cap="Pdf of the Cauchy distribution ($\\mu=0$, $\\gamma=1$).", fig.asp = .6, out.width = "95%", fig.align = "left-aligned",echo=FALSE,warning=FALSE}
+```{r Cauchy, fig.cap="Density of the Cauchy distribution ($\\mu=0$, $\\gamma=1$).", fig.asp = .6, out.width = "95%", fig.align = "center",echo=FALSE,warning=FALSE}
 x <- seq(-5,5,by=.1)
 plot(x,dcauchy(x),type="l",lwd=2,xlab="",ylab="")
 ```
@@ -349,7 +349,7 @@ $$
 :::{.proof}
 Because $\Sigma$ is a symmetrical definite positive matrix, it admits the spectral decomposition $PDP'$ where $P$ is an orthogonal matrix (i.e. $PP'=Id$) and D is a diagonal matrix with strictly positive entries. Denoting by $\sqrt{D^{-1}}$ the diagonal matrix whose diagonal entries are the inverse square roots of those of $D$, it is easily checked that the covariance matrix of $Y:=\sqrt{D^{-1}}P'X$ is $Id$. Therefore $Y$ is a vector of uncorrelated Gaussian variables. The properties of Gaussian variables imply that the components of $Y$ are then also independent. Hence $Y'Y=\sum_i Y_i^2 \sim \chi^2(n)$.
 
-It remains to note that $Y'Y=X'PD^{-1}P'X=X'\mathbb{V}ar(X)^{-1}X$ to conclude.
+It remains to note that $Y'Y=X'PD^{-1}P'X=X'\operatorname{Var}(X)^{-1}X$ to conclude.
 :::
 
 
@@ -431,16 +431,16 @@ Let the random vector $X$ have finite second moments, and let $\mathcal F\subset
 The corresponding conditional covariance decomposition is
 \begin{equation}
 \begin{aligned}
-\mathbb Var(X\mid\mathcal F)
-&=\mathbb E\{\mathbb Var(X\mid\mathcal G)\mid\mathcal F\}\\
-&\quad+\mathbb Var\{\mathbb E(X\mid\mathcal G)\mid\mathcal F\}.
+\operatorname{Var}(X\mid\mathcal F)
+&=\mathbb E\{\operatorname{Var}(X\mid\mathcal G)\mid\mathcal F\}\\
+&\quad+\operatorname{Var}\{\mathbb E(X\mid\mathcal G)\mid\mathcal F\}.
 \end{aligned}
 (\#eq:total-covariance)
 \end{equation}
 For a scalar $X$ this is the law of total variance. Taking $\mathcal F$ to be trivial gives the unconditional versions.
 :::
 :::{.proof}
-The defining property of conditional expectation gives the same integral for both sides of Eq. \@ref(eq:iterated-expectation) on every event in $\mathcal F$, proving their equality almost surely. Write $m_{\mathcal G}=\mathbb E(X\mid\mathcal G)$ and $m_{\mathcal F}=\mathbb E(X\mid\mathcal F)$. Decompose $X-m_{\mathcal F}=(X-m_{\mathcal G})+(m_{\mathcal G}-m_{\mathcal F})$. The conditional cross terms vanish because $\mathbb E(X-m_{\mathcal G}\mid\mathcal G)=0$. Taking conditional outer products and applying Eq. \@ref(eq:iterated-expectation) gives Eq. \@ref(eq:total-covariance).
+The defining property of conditional expectation gives the same integral for both sides of Equation \@ref(eq:iterated-expectation) on every event in $\mathcal F$, proving their equality almost surely. Write $m_{\mathcal G}=\mathbb E(X\mid\mathcal G)$ and $m_{\mathcal F}=\mathbb E(X\mid\mathcal F)$. Decompose $X-m_{\mathcal F}=(X-m_{\mathcal G})+(m_{\mathcal G}-m_{\mathcal F})$. The conditional cross terms vanish because $\mathbb E(X-m_{\mathcal G}\mid\mathcal G)=0$. Taking conditional outer products and applying Equation \@ref(eq:iterated-expectation) gives Equation \@ref(eq:total-covariance).
 :::
 
 ### Multivariate Gaussian distribution {#gaussian-results}
@@ -449,7 +449,7 @@ The defining property of conditional expectation gives the same integral for bot
 <span id="multivariate-gaussian-distribution"></span>
 ```
 
-:::{.proposition #pdfMultivarGaussian name="p.d.f. of a multivariate Gaussian variable"}
+:::{.proposition #pdfMultivarGaussian name="Density of a multivariate Gaussian variable"}
 If $Y \sim \mathcal{N}(\mu,\Omega)$ and if $Y$ is an $n$-dimensional vector with positive-definite covariance $\Omega$, then the density function of $Y$ is:
 $$
 \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)'\Omega^{-1}\left(Y-\mu\right)\right].
@@ -473,14 +473,14 @@ The conditional law of $X$ given $Y=y$ is Gaussian, with
 \end{equation}
 and
 \begin{equation}
-\mathbb Var(X\mid Y=y)
+\operatorname{Var}(X\mid Y=y)
 =\Omega_{XX}-\Omega_{XY}\Omega_{YY}^{-1}\Omega_{YX}.
 (\#eq:gaussian-conditional-covariance)
 \end{equation}
 Only the covariance of the conditioning vector must be invertible; the joint law and conditional covariance may be singular. The subtracted term is positive semidefinite.
 :::
 :::{.proof}
-Put $A=\Omega_{XY}\Omega_{YY}^{-1}$ and $U=X-\mu_X-A(Y-\mu_Y)$. Then $\mathbb E(U)=0$ and $\mathbb Cov(U,Y)=\Omega_{XY}-A\Omega_{YY}=0$. The Gaussian blocks $U,Y$ are independent: their joint Gaussian characteristic function factorizes when the cross-covariance is zero, including in the singular case. Thus conditioning leaves the law of $U$ unchanged. Its covariance is $\Omega_{XX}-\Omega_{XY}\Omega_{YY}^{-1}\Omega_{YX}$, proving both formulas. They also apply to a jointly Gaussian conditional law given earlier information, using its conditional means and covariances.
+Put $A=\Omega_{XY}\Omega_{YY}^{-1}$ and $U=X-\mu_X-A(Y-\mu_Y)$. Then $\mathbb E(U)=0$ and $\operatorname{Cov}(U,Y)=\Omega_{XY}-A\Omega_{YY}=0$. The Gaussian blocks $U,Y$ are independent: their joint Gaussian characteristic function factorizes when the cross-covariance is zero, including in the singular case. Thus conditioning leaves the law of $U$ unchanged. Its covariance is $\Omega_{XX}-\Omega_{XY}\Omega_{YY}^{-1}\Omega_{YX}$, proving both formulas. They also apply to a jointly Gaussian conditional law given earlier information, using its conditional means and covariances.
 :::
 
 ### Central limit theorem {#CLTappend}
@@ -524,7 +524,7 @@ Levy's continuity theorem gives the stated Gaussian limit. The remainder must be
 
 ## Proofs {#AppendixProof}
 
-**Proof of Eq. \@ref(eq:TCL2)**
+**Proof of Equation \@ref(eq:TCL2)**
 
 :::{.proof}
 Grouping covariance pairs by their lag gives
@@ -566,7 +566,7 @@ $\varepsilon/2$, as is the second. Hence $|D_T|<\varepsilon$, which proves the r
 **Proof of Proposition \@ref(prp:smallestMSE)**
 
 :::{.proof}
-We use iterated expectation (Proposition \@ref(prp:conditionalMoments), Eq. \@ref(eq:iterated-expectation)) to eliminate the cross term below. We have:
+We use iterated expectation (Proposition \@ref(prp:conditionalMoments), Equation \@ref(eq:iterated-expectation)) to eliminate the cross term below. We have:
 \begin{eqnarray}
 \mathbb{E}([y_{t+1} - y^*_{t+1}]^2) &=& \mathbb{E}\left([{\color{blue}\{y_{t+1} - \mathbb{E}(y_{t+1}|x_t)\}} + {\color{red}\{\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}\}}]^2\right)\nonumber\\
 &=&  \mathbb{E}\left({\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right) + \mathbb{E}\left({\color{red}[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)\nonumber\\
@@ -580,7 +580,7 @@ Let us focus on the last term. We have:
 &=& \mathbb{E}( {\color{red} [\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]} {\color{blue}\underbrace{[\mathbb{E}(y_{t+1}|x_t) - \mathbb{E}(y_{t+1}|x_t)]}_{=0}})=0.
 \end{eqnarray*}
 
-Therefore, Eq. \@ref(eq:1) becomes:
+Therefore, Equation \@ref(eq:1) becomes:
 \begin{eqnarray*}
 &&\mathbb{E}([y_{t+1} - y^*_{t+1}]^2) \\
 &=&  \underbrace{\mathbb{E}\left({\color{blue}[y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]}^2\right)}_{\mbox{$\ge 0$ and does not depend on $y^*_{t+1}$}} + \underbrace{\mathbb{E}\left({\color{red}[\mathbb{E}(y_{t+1}|x_t)  - y^*_{t+1}]}^2\right)}_{\mbox{$\ge 0$ and depends on $y^*_{t+1}$}}.
@@ -634,7 +634,7 @@ The criterion is strictly concave in positive-definite $K$ and has this unique m
 **Proof of Proposition \@ref(prp:OLSVAR)**
 
 :::{.proof}
-Let us drop the $i$ subscript. Rearranging Eq. \@ref(eq:olsvar1), we have:
+Let us drop the $i$ subscript. Rearranging Equation \@ref(eq:olsvar1), we have:
 $$
 \sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  (X'X/T)^{-1}\sqrt{T}(X'\boldsymbol\varepsilon/T).
 $$
@@ -642,7 +642,7 @@ Let us consider the autocovariances of $\bv{v}_t = x_t \varepsilon_t$, denoted b
 $$
 \gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}').
 $$
-If $j>0$, iterated expectation (Proposition \@ref(prp:conditionalMoments), Eq. \@ref(eq:iterated-expectation)) gives
+If $j>0$, iterated expectation (Proposition \@ref(prp:conditionalMoments), Equation \@ref(eq:iterated-expectation)) gives
 $$
 \begin{aligned}
 &\mathbb E(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}')\\
@@ -664,6 +664,8 @@ Under stable causal dynamics and i.i.d. innovations, $v_t$ is a stationary ergod
 
 ## Inference {#Inference}
 
+This section collects general tools for propagating estimation uncertainty. Their application to impulse responses is developed in Section \@ref(irf-inference).
+
 ### Monte Carlo method {#MonteCarlo}
 
 We use Monte Carlo when we need to approximate the distribution of a variable whose distribution is unknown but which is a function of another variable whose distribution is known. For instance, suppose we know the distribution of a random variable $X$, which takes values in $\mathbb{R}$, with density function $p$. Assume $\mathbb E|\varphi(X)|<\infty$ and that we want to compute its mean. We have:
@@ -676,16 +678,7 @@ $$
 $$
 where $\{X^{(i)}\}_{i=1,...,N}$ are $N$ independent draws of $X$. More generally, the distribution of $\varphi(X)$ can be approximated by the empirical distribution of the $\varphi(X^{(i)})$'s. Typically, if 10'000 values of $\varphi(X^{(i)})$ are drawn, the $5^{th}$ percentile of the distribution of $\varphi(X)$ can be approximated by the $500^{th}$ value of the 10'000 draws of $\varphi(X^{(i)})$ (after arranging these values in ascending order).
 
-For instance, as regards the computation of confidence intervals around IRFs, one has to think of $\{\widehat{\Phi}_j\}_{j=1,...,p}$, and of $\widehat{\Omega}$ as $X$ and $\{\widehat{\Psi}_j\}_{j=1,...}$ as $\varphi(X)$. (Proposition \@ref(prp:OLSVAR2) provides us with the asymptotic distribution of the "$X$.")
-
-To summarize, here are the steps one can implement to derive confidence intervals for the IRFs using the Monte-Carlo approach: For each iteration $k$,
-
-1. Draw the parameters from a plug-in normal approximation centered at the fitted estimates with covariance equal to the estimated asymptotic covariance divided by $T$ (using Proposition \@ref(prp:OLSVAR2)).
-2. Unconstrained normal draws of covariance elements can fail to be positive definite. Work with a Cholesky parameterization, or explicitly reject inadmissible draws while recognizing this changes the finite-sample approximation. Compute the matrix $B^{(k)}$ so that $\widehat{\Omega}^{(k)}=B^{(k)}B^{(k)'}$, according to your identification strategy.
-4. Compute the associated IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
-
-Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.
-
+For an application to the sampling uncertainty of estimated impulse responses, see Section \@ref(irf-monte-carlo).
 
 ### Delta method {#Delta}
 
@@ -699,53 +692,27 @@ Let $g(\beta) = (g_1(\beta),..., g_m(\beta))'$ be a continuously differentiable 
 $$
 \sqrt{T}(g(\hat\beta)-g(\beta))\overset{d}{\rightarrow}\mathcal{N}\left(0,\frac{\partial g}{\partial \beta'}\Sigma_\beta\frac{\partial g'}{\partial \beta}\right).
 $$
-Using this property, @Lutkepohl_1990 provides the asymptotic distributions of the $\Psi_j$'s. The following lines of code can be used to get approximate confidence intervals for IRFs.
 
-
-For the scalar ARX multiplier example in Section \@ref(ARMAIRF), the executed code computes the Jacobian by centered finite differences and uses $G\widehat{\operatorname{Var}}(\hat\beta)G'$. The covariance already contains the sample-size scaling; it must not be divided by $T$ again. The resulting bands are pointwise, not a simultaneous band for the whole response path.
-
-
-A limit of the last two approaches (Monte Carlo and the Delta method) is that they rely on asymptotic results. A bootstrap can improve finite-sample approximations under suitable assumptions, but is not automatically more accurate; near-unit-root dynamics, heteroskedasticity, and weak identification need special treatment.
-
+This follows from the first-order Taylor expansion
+$$
+g(\hat\beta)-g(\beta)
+=G(\beta)(\hat\beta-\beta)+o_p(T^{-1/2}),
+\qquad G(\beta)=\frac{\partial g(\beta)}{\partial\beta'}.
+$$
+Thus a smooth transformation propagates estimation uncertainty through its Jacobian. For practical standard errors, use
+$$
+\widehat{\operatorname{Var}}\{g(\hat\beta)\}
+=G(\hat\beta)\widehat{\operatorname{Var}}(\hat\beta)G(\hat\beta)'.
+$$
+If the supplied covariance is already $\widehat{\operatorname{Var}}(\hat\beta)$, do not divide by $T$ again. Section \@ref(irf-delta) develops the intuition and an AR(1) example, then applies the method to structural IRFs. The scalar ARX application in Section \@ref(ARMAXDynamic) uses the same formula with a HAC covariance.
 
 ### Bootstrap {#Bootstrap}
 
-A nominal 95\% confidence procedure covers the fixed true IRF at a given horizon in approximately 95\% of repeated samples under the maintained model. It is not a statement that 95\% of true IRFs vary within the observed interval. A residual bootstrap approximates the sampling distribution by generating new samples from the fitted model.
+A bootstrap approximates the sampling distribution of an estimator by repeatedly generating pseudo-samples from an estimated data-generating process and re-estimating the model. A parametric bootstrap draws from a fitted parametric distribution; a nonparametric bootstrap resamples observed data or fitted residuals. The resampling scheme must preserve the dependence relevant to the estimator: resampling individual time-series observations independently generally destroys their dynamics.
 
-Bootstrapping consists in:
+For a fitted VAR, recursively generate pseudo-series using the estimated coefficients and resampled residual vectors, then re-estimate and re-identify the model. Section \@ref(irf-bootstrap) gives the complete algorithm for IRFs. Bootstrap accuracy depends on regularity conditions and on a resampling scheme suited to the maintained model; it is not automatically better than a first-order asymptotic approximation.
 
-* re-sampling $N$ times, i.e., constructing $N$ samples of $T$ observations, using the estimated
-VAR coefficients and
-
-a. a sample of residuals from the distribution $N(0,BB')$ (**parametric approach**), or
-b. a sample of residuals drawn randomly from the set of the actual estimated residuals $\{\hat\varepsilon_t\}_{t=1,..,T}$. (**non-parametric approach**).
-
-* re-estimating the SVAR $N$ times.
-
-Here is the algorithm:
-
-1. Construct a sample
-$$
-y_t^{(k)}=\hat c+\widehat{\Phi}_1 y_{t-1}^{(k)} + \dots + \widehat{\Phi}_p y_{t-p}^{(k)} + \hat\varepsilon_t^{(k)},
-$$
-with $\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}$ (center the residual vectors before resampling), where $\{s_1^{(k)},..,s_T^{(k)}\}$ is a random set from $\{1,..,T\}^T$.
-Initialize each generated sample using specified presample values or a justified burn-in. Resample entire residual vectors jointly, preserving contemporaneous dependence. Independent residual resampling assumes serially independent innovations; a wild or dependent bootstrap is needed under appropriate heteroskedastic or dependent alternatives.
-2. Re-estimate the SVAR, reapply identification and column-sign normalizations, and compute the IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
-
-Keep the fitted-model IRF as the point estimate and use the simulated quantiles for approximate pointwise intervals. A componentwise median draw is optional and need not itself satisfy all model restrictions.
-
-
-
-
-
-
-
-
-
-
-
-
-## Statistical Tables
+## Statistical tables
 
 ```{r Normal,echo=FALSE}
 columns <- (0:9)/100

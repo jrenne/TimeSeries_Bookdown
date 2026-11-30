@@ -21,7 +21,7 @@ c. for all $s\ne t$, $\mathbb{E}(\varepsilon_t \varepsilon_s)=0$.
 
 White noise imposes zero serial correlation, but not necessarily serial independence. A different and important notion is that of a martingale difference sequence.
 
-:::{.definition #MDS name="Martingale Difference Sequence"}
+:::{.definition #MDS name="Martingale difference sequence"}
 The process $\{\varepsilon_t\}_{t\in\mathbb{Z}}$ is a martingale difference sequence (MDS) with respect to $\{\mathcal{I}_t\}$ if it is adapted ($\varepsilon_t$ is $\mathcal I_t$-measurable), $\mathbb{E}(|\varepsilon_t|)<\infty$, and, for every $t$,
 $$
 \mathbb{E}_{t-1}(\varepsilon_t)=0.
@@ -37,7 +37,7 @@ $$
 $$
 where $z_t \sim i.i.d.\,\mathcal{N}(0,1)$ and $\sigma_t^2 = w + \alpha \varepsilon_{t-1}^2$ (with $w>0$ and $0 < \alpha <1$).
 
-```{r simulGARCHointro, fig.cap="Simulated ARCH(1) innovation $\\varepsilon_t=\\sigma_tz_t$ with $z_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$ and $\\sigma_t^2=1+0.98\\varepsilon_{t-1}^2$. After discarding 5,000 initialization observations, the sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r simulGARCHointro, fig.cap="Simulated ARCH(1) innovation $\\varepsilon_t=\\sigma_tz_t$ with $z_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$ and $\\sigma_t^2=1+0.98\\varepsilon_{t-1}^2$. After discarding 5,000 initialization observations, the sample contains 500 observations and illustrates volatility clustering despite zero serial correlation in levels.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 set.seed(101)
 T <- 500
 burn.in <- 5000
@@ -107,8 +107,8 @@ The information set $\mathcal{I}_t$ introduced above leads to two complementary 
 
 | Perspective | Relevant moments | Interpretation |
 |:--|:--|:--|
-| Unconditional | $\mathbb{E}(y_t)$ and $\mathbb{V}ar(y_t)$ | The typical level and dispersion across all possible histories |
-| Conditional on $\mathcal{I}_t$ | $\mathbb{E}_t(y_{t+h}) := \mathbb{E}(y_{t+h}\mid\mathcal{I}_t)$ and $\mathbb{V}ar_t(y_{t+h}) := \mathbb{V}ar(y_{t+h}\mid\mathcal{I}_t)$ | The forecast at date $t$ and the uncertainty surrounding it |
+| Unconditional | $\mathbb{E}(y_t)$ and $\operatorname{Var}(y_t)$ | The typical level and dispersion across all possible histories |
+| Conditional on $\mathcal{I}_t$ | $\mathbb{E}_t(y_{t+h}) := \mathbb{E}(y_{t+h}\mid\mathcal{I}_t)$ and $\operatorname{Var}_t(y_{t+h}) := \operatorname{Var}(y_{t+h}\mid\mathcal{I}_t)$ | The forecast at date $t$ and the uncertainty surrounding it |
 
 Unconditional moments describe the distribution of the process without reference to a particular observed history. Conditional moments incorporate the information available today and are therefore the relevant objects for forecasting.
 
@@ -121,13 +121,13 @@ where the innovations are i.i.d. with mean zero and variance $\sigma^2$, indepen
 $$
 \mathbb{E}(y_t)=m
 \qquad\mbox{and}\qquad
-\mathbb{V}ar(y_t)=\frac{\sigma^2}{1-\phi^2}.
+\operatorname{Var}(y_t)=\frac{\sigma^2}{1-\phi^2}.
 $$
 By contrast, its one-step-ahead conditional moments are
 $$
 \mathbb{E}_t(y_{t+1})=(1-\phi)m+\phi y_t
 \qquad\mbox{and}\qquad
-\mathbb{V}ar_t(y_{t+1})=\sigma^2.
+\operatorname{Var}_t(y_{t+1})=\sigma^2.
 $$
 The process therefore fluctuates around the fixed long-run mean $m$, while its forecast varies with the latest observation $y_t$.
 
@@ -135,13 +135,13 @@ The process therefore fluctuates around the fixed long-run mean $m$, while its f
 
 For an integer $j$, the $j^{th}$ autocovariance of $y_t$ measures the linear association between observations separated by $|j|$ periods:
 $$
-\gamma_{j,t} := \mathbb{C}ov(y_t,y_{t-j})
+\gamma_{j,t} := \operatorname{Cov}(y_t,y_{t-j})
 = \mathbb{E}\bigl([y_t-\mathbb{E}(y_t)][y_{t-j}-\mathbb{E}(y_{t-j})]\bigr).
 $$
 A positive value means that observations $j$ periods apart tend to deviate from their means in the same direction; a negative value means that they tend to deviate in opposite directions.
 :::
 
-In particular, note that $\gamma_{0,t} = \mathbb{V}ar(y_t)$.
+In particular, note that $\gamma_{0,t} = \operatorname{Var}(y_t)$.
 
 :::{.definition #covstat name="Covariance stationarity"}
 The process $y_t$ is covariance stationary ---or weakly stationary--- if its second moments are finite, its mean is constant, and its autocovariances depend on the lag $j$, but not on the calendar date $t$. That is, for all $t$ and $j$,
@@ -150,11 +150,11 @@ $$
 $$
 :::
 
-For a covariance-stationary process, $\mathbb{V}ar(y_t)=\gamma_0$ at every date. Notice that stationarity does **not** imply that conditional moments or forecasts must be constant.
+For a covariance-stationary process, $\operatorname{Var}(y_t)=\gamma_0$ at every date. Notice that stationarity does **not** imply that conditional moments or forecasts must be constant.
 
 Figure \@ref(fig:NONNstat1) illustrates a process that is not covariance stationary. For $y_t=0.1t+\varepsilon_t$, where $\varepsilon_t\sim i.i.d.\,\mathcal{N}(0,1)$, the unconditional mean is $\mathbb{E}(y_t)=0.1t$ and therefore changes over time.
 
-```{r NONNstat1, fig.cap="Simulated nonstationary process $y_t=0.1t+\\varepsilon_t$, where $\\varepsilon_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$. Its unconditional mean increases linearly with time, so the process is not covariance stationary.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r NONNstat1, fig.cap="Simulated nonstationary process $y_t=0.1t+\\varepsilon_t$, where $\\varepsilon_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$. Its unconditional mean increases linearly with time, so the process is not covariance stationary.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 set.seed(102)
 T <- 200
 y <- 0.1*(1:T) + rnorm(T)
@@ -169,14 +169,34 @@ A stronger concept, **strict stationarity**, requires the entire joint distribut
 
 
 
+
+:::: {.practicebox #practice-basics-average data-latex=""}
+
+**In practice 1.1 — What does an average describe?**
+
+**Context.** You are preparing a short description of the US economy. A colleague proposes reporting the historical average of each series as its “normal” level.
+
+**Data.** [Download the quarterly US data](practice/basics/data/us-macro.csv): 231 observations from 1966 Q1 to 2023 Q3. The file contains `date`, `real_gdp`, `growth` and `debt_gdp`. The original series are real GDP ([FRED: GDPC1](https://fred.stlouisfed.org/series/GDPC1), billions of chained 2017 dollars, seasonally adjusted annual rate) and federal debt as a percentage of GDP ([FRED: GFDEGDQ188S](https://fred.stlouisfed.org/series/GFDEGDQ188S)). Growth is $100\Delta\log(GDP_t)$, in percent per quarter, without annualization. The [data notes](practice/basics/data/SOURCES.txt) document this saved historical extract and its transformations.
+
+**Question.** For each series, what does the full-sample average describe? Would you use it as a reference for the next few years? Explain what features of the data would make you hesitate.
+
+**Before running the code.** Inspect the three trajectories. Which average do you expect to depend most on the chosen observation window?
+
+**Explore.** Compare the full-sample averages with averages before and from 2000. Explain whether the differences change your interpretation. These are descriptive comparisons, not formal stationarity tests.
+
+**Starter code.** Use `01-average.R` in the [Chapter 1 starter folder](practice/basics-starter.zip). Extract the archive and run the script from the folder containing `practice`. Only base R is needed.
+
+::::
+
+
 :::{.proposition #gammaMinus}
 If $y_t$ is covariance stationary, then $\gamma_j = \gamma_{-j}$.
 :::
 :::{.proof}
 By symmetry of covariance and covariance stationarity,
 $$
-\gamma_{-j}=\mathbb{C}ov(y_t,y_{t+j})
-=\mathbb{C}ov(y_{t+j},y_t)=\gamma_j.
+\gamma_{-j}=\operatorname{Cov}(y_t,y_{t+j})
+=\operatorname{Cov}(y_{t+j},y_t)=\gamma_j.
 $$
 :::
 
@@ -193,7 +213,7 @@ The long historical series for Swiss real-GDP growth in Figure \@ref(fig:autocov
 
 [^FootnoteJST]: Release 6 of the [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/). Its `gdp` column is nominal GDP. We construct an aggregate real-GDP index as `rgdpmad * pop` (real GDP per capita times population); its constant scale cancels in log differences. The level sample is 1870--2020, giving annual log growth for 1871--2020. Growth is expressed in decimal log points, not percentage points. See the [release-6 variable documentation](https://sfff5b3ac9317c4be.jimcontent.com/download/version/1676279836/module/9834516169/name/JST_documentationR6.pdf).
 
-```{r autocov, fig.cap="Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r autocov, fig.cap="Annual Swiss real-GDP growth, computed as the log difference of real GDP. The dashed grey line indicates the sample mean. Source: Jordà-Schularick-Taylor Macrohistory Database, release 6.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 library(IdSS)
 data(JST);data <- subset(JST,iso=="CHE")
 data$real.gdp <- data$rgdpmad * data$pop
@@ -206,10 +226,10 @@ plot(data$year,data$growth,type="l",xlab="",ylab="",lwd=2)
 abline(h=mean(data$growth,na.rm = TRUE),col="grey45",lty=2,xlab="",ylab="")
 ```
 
-Figure \@ref(fig:autocov2) relates current GDP growth to its own lagged values. In panel (a), each point has coordinates $(y_{t-1},y_t)$. The slope of the OLS line is $\widehat{\mathbb{C}ov}(y_t,y_{t-1})/\widehat{\mathbb{V}ar}(y_{t-1})$. Under covariance stationarity and ergodicity for the required sample moments, it consistently estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation. These plots do not establish that the historical series is stationary.
+Figure \@ref(fig:autocov2) relates current GDP growth to its own lagged values. In panel (a), each point has coordinates $(y_{t-1},y_t)$. The slope of the OLS line is $\widehat{\operatorname{Cov}}(y_t,y_{t-1})/\widehat{\operatorname{Var}}(y_{t-1})$. Under covariance stationarity and ergodicity for the required sample moments, it consistently estimates the first-order autocorrelation. By the same argument, the slope in panel (b) estimates the third-order autocorrelation. These plots do not establish that the historical series is stationary.
 
 
-```{r autocov2, echo=FALSE, fig.cap="Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\\hat{\\gamma}_j/\\widehat{\\mathbb{V}ar}(y_t)$, where hats denote sample moments.", fig.asp = .6, out.width = "95%", fig.align = 'left-aligned'}
+```{r autocov2, echo=FALSE, fig.cap="Swiss real-GDP growth plotted against its own lags: (a) first lag and (b) third lag. The solid black lines are OLS fits. For lag $j$, the fitted slope is approximately $\\hat{\\gamma}_j/\\widehat{\\operatorname{Var}}(y_t)$, where hats denote sample moments.", fig.asp = .6, out.width = "95%", fig.align = 'center'}
 y <- data$growth
 j <- 1;y_1 <- c(rep(NaN,j),y[1:(T-j)])
 j <- 3;y_3 <- c(rep(NaN,j),y[1:(T-j)])
@@ -225,11 +245,31 @@ abline(lm(y~y_3),col="black",lwd=2)
 ```
 
 
-## Central Limit Theorem (CLT) under serial dependence
+
+:::: {.practicebox #practice-basics-order data-latex=""}
+
+**In practice 1.2 — Does the order of observations matter?**
+
+**Context.** Two analysts receive the same Swiss GDP-growth observations. One receives them in chronological order; the other receives a random permutation.
+
+**Data.** [Download the annual Swiss growth data](practice/basics/data/swiss-growth.csv): 150 observations from 1871 to 2020, with columns `year` and `growth`. These observations come from `JST` in IdSS (Jordà–Schularick–Taylor Macrohistory Database, release 6). Aggregate real GDP is constructed as `rgdpmad * pop`, and growth as $100\Delta\log(GDP_t)$, in percent per year. Both analysts receive exactly the same values. The [data notes](practice/basics/data/SOURCES.txt) give the source and construction.
+
+**Question.** Does shuffling the observations preserve the information needed for a time-series analysis?
+
+**Before running the code.** Predict what happens to the sample mean, variance and lag-one autocorrelation. Which features of the two trajectories could help you distinguish them?
+
+**Explore.** Plot both series and compare their summaries. Repeat with another random seed. Does shuffling always make the sample autocorrelation closer to zero? Explain why the dates attached to the shuffled values no longer have their original economic meaning.
+
+**Starter code.** Use `02-order.R` in the [Chapter 1 starter folder](practice/basics-starter.zip). Extract the archive and run the script from the folder containing `practice`. Only base R is needed.
+
+::::
+
+
+## Central limit theorem (CLT) under serial dependence
 
 Serial dependence changes the precision with which a sample mean estimates a population mean. Under suitable conditions, a Central Limit Theorem (CLT; see Theorem \@ref(thm:LindbergLevyCLT)) continues to apply, but its asymptotic variance depends on all the autocovariances of the process.
 
-:::{.theorem #CLTcovstat name="Central Limit Theorem for covariance-stationary processes"}
+:::{.theorem #CLTcovstat name="Central limit theorem for covariance-stationary processes"}
 
 Suppose that $y_t$ is covariance stationary, its autocovariances are absolutely summable,
 $$
@@ -254,15 +294,15 @@ Here, m.s. and d. denote mean-square and distributional convergence; see Definit
 :::{.proof}
 For a covariance-stationary process,
 $$
-\mathbb{V}ar(\bar y_T)
+\operatorname{Var}(\bar y_T)
 =\frac{1}{T}\left[\gamma_0+2\sum_{j=1}^{T-1}
 \left(1-\frac{j}{T}\right)\gamma_j\right].
 $$
-Absolute summability implies Eqs. \@ref(eq:TCL20) and \@ref(eq:TCL2); see Appendix \@ref(AppendixProof). Equation \@ref(eq:TCL4ts) follows from the additional CLT regularity conditions; see @Anderson_1971, p. 429.
+Absolute summability implies Equations \@ref(eq:TCL20) and \@ref(eq:TCL2); see Appendix \@ref(AppendixProof). Equation \@ref(eq:TCL4ts) follows from the additional CLT regularity conditions; see @Anderson_1971, p. 429.
 :::
 
 :::{.definition #LRV name="Long-run variance"}
-Under the assumptions of Theorem \@ref(thm:CLTcovstat), the limit in Eq. \@ref(eq:TCL2) is the **long-run variance**, denoted by $S$:
+Under the assumptions of Theorem \@ref(thm:CLTcovstat), the limit in Equation \@ref(eq:TCL2) is the **long-run variance**, denoted by $S$:
 $$
 S = \sum_{j=-\infty}^{+\infty}\gamma_j
 = \lim_{T\rightarrow+\infty}T\mathbb{E}[(\bar y_T-\mu)^2].
@@ -281,7 +321,7 @@ A truncated estimator of $S$ is then
 \end{equation}
 where the truncation lag $q$ may increase slowly with the sample size. A fixed $q$ estimates only a truncated covariance sum. Consistency for the full long-run variance requires suitable moment and dependence conditions as well as bandwidth restrictions (typically $q_T\to\infty$ and $q_T/T\to0$); bandwidth growth alone is insufficient.
 
-In finite samples, however, the estimate in Eq. \@ref(eq:covSmplMean) can be negative. The @Newey_West_1987 estimator avoids this problem by applying Bartlett weights:
+In finite samples, however, the estimate in Equation \@ref(eq:covSmplMean) can be negative. The @Newey_West_1987 estimator avoids this problem by applying Bartlett weights:
 \begin{equation}
 S^{NW}=\hat\gamma_0 + 2 \sum_{\nu=1}^{q}\left(1-\frac{\nu}{q+1}\right) \hat\gamma_\nu.(\#eq:NWest)
 \end{equation}
@@ -290,7 +330,7 @@ When autocorrelations are positive, greater persistence raises the long-run vari
 
 The same type of simulations can be performed using [this web interface](https://jrenne.shinyapps.io/MacroEc/) (use panel "AR(1)").
 
-```{r TVTCL, echo=FALSE, fig.cap="Simulated AR(1) processes $x_t = \\mu + \\rho(x_{t-1}-\\mu)+\\sqrt{1-\\rho^2}\\varepsilon_t$, with $\\varepsilon_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$, $\\mu=2$, and $\\mathbb{V}ar(x_t)=1$: (a) $\\rho=0$; (b) $\\rho=0.7$; and (c) $\\rho=0.999$. In each panel, the solid black line marks the population mean and the dashed grey line the sample mean.", fig.asp = .6, out.width = "100%", fig.align = 'left-aligned'}
+```{r TVTCL, echo=FALSE, fig.cap="Simulated AR(1) processes $x_t = \\mu + \\rho(x_{t-1}-\\mu)+\\sqrt{1-\\rho^2}\\varepsilon_t$, with $\\varepsilon_t\\sim i.i.d.\\,\\mathcal{N}(0,1)$, $\\mu=2$, and $\\operatorname{Var}(x_t)=1$: (a) $\\rho=0$; (b) $\\rho=0.7$; and (c) $\\rho=0.999$. In each panel, the solid black line marks the population mean and the dashed grey line the sample mean.", fig.asp = .6, out.width = "100%", fig.align = 'center'}
 set.seed(103)
 all.rho <- c(0,.7,.999)
 par(plt=c(0.1,0.95,0.2,0.75))
@@ -315,7 +355,32 @@ for(rho in all.rho){
 }
 ```
 
-## Exercises from past exams {#introduction-exercises}
+
+:::: {.practicebox #practice-basics-precision data-latex=""}
+
+**In practice 1.3 — How precisely do we know average growth?**
+
+**Context.** An analyst reports a 95% confidence interval for mean US GDP growth using the sample standard deviation divided by $\sqrt{T}$. This calculation treats observations as independent.
+
+**Data.** Use the `growth` column of the [quarterly US data file](practice/basics/data/us-macro.csv): 231 observations from 1966 Q1 to 2023 Q3, constructed as $100\Delta\log(GDP_t)$ from FRED series GDPC1. Growth is in percent per quarter, without annualization. The same file is used in In practice 1.1.
+
+**Question.** How sensitive is the reported precision to allowing for serial dependence? Under which assumptions would you trust either interval?
+
+**Before running the code.** Would accounting for serial dependence necessarily make the interval wider? Relate your answer to the autocovariances entering the long-run variance.
+
+**Explore.** Compare the independence-based interval with $\bar y_T\pm1.96\sqrt{\widehat S^{NW}/T}$ for truncation lags $q=4,8,12,20$. Interpret the differences and discuss sensitivity to $q$. These are intervals for a population mean under the stated assumptions, not prediction intervals for next quarter's growth. A dependence correction does not resolve a changing population mean.
+
+**Starter code.** Use `03-precision.R` in the [Chapter 1 starter folder](practice/basics-starter.zip). The Newey–West function is supplied. First explain the comparison; implementing the estimator yourself is an optional extension.
+
+::::
+
+
+```{=latex}
+\clearpage
+\Needspace{28\baselineskip}
+```
+
+## Exercises {#introduction-exercises}
 
 ```{r introduction-exercise-renderer, include=FALSE}
 source("R/exercises.R")

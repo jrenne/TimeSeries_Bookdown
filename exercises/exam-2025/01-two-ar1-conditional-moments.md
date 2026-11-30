@@ -20,8 +20,8 @@ Use causal stationary solutions for stable components and initial values indepen
 
 State whether each assertion is true or false and justify your answer.
 
-1. $\mathbb{V}ar(y_t)>\mathbb{V}ar(x_t)$.
-2. $\mathbb{V}ar_t(y_{t+2})=\mathbb{V}ar_t(x_{t+2})$.
+1. $\operatorname{Var}(y_t)>\operatorname{Var}(x_t)$.
+2. $\operatorname{Var}_t(y_{t+2})=\operatorname{Var}_t(x_{t+2})$.
 3. $\mathbb E(y_t)>\mathbb E(x_t)$.
 4. $\mathbb E_{t+1}(y_{t+h})=\rho_y^hy_{t+1}$ for $h\ge2$.
-5. $\mathbb{C}ov_t(y_{t+1},y_t)=0$.
+5. $\operatorname{Cov}_t(y_{t+1},y_t)=0$.

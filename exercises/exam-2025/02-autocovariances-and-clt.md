@@ -20,7 +20,7 @@ For the Gaussian approximation and confidence interval, additionally assume a CL
 State whether each assertion is true or false and justify your answer.
 
 1. The process can be a nondegenerate AR(4).
-2. $\mathbb{V}ar(\bar y_T)=3$.
+2. $\operatorname{Var}(\bar y_T)=3$.
 3. The correlation between $y_{t-3}$ and $y_{t-5}$ is zero.
 4. If $\bar y_T=1$ and $T=900$, an approximate 95% confidence interval for $\mathbb E(y_t)$ does not include zero.
 5. $\mathbb E(y_{t+1})=\mathbb E(y_{t-1})$.
