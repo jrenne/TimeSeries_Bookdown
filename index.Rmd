@@ -44,32 +44,24 @@ You may use AI to help understand or adapt code. Be ready to explain the quantit
 
 Each chapter has a downloadable **starter archive** containing its scripts, CSV files and data notes. Extract it, open the resulting folder in R or RStudio, and set the working directory to the folder containing `practice`. Run the named script from there. The default activities use **base R only**; optional recomputation requiring another package is identified explicitly. Every activity links to its own inputs and source notes, so no earlier lab files are needed.
 
-## Running the computational examples {#running-examples .unnumbered}
+## Running the examples in RStudio {#running-examples .unnumbered}
 
-The examples use the **IdSS** R package supplied with the course. You can set up and run everything from **RStudio**.
+The course uses **IdSS** for time-series functions and datasets.
 
-**First use.**
-
-1. [Download the course files](https://github.com/jrenne/TimeSeries_Bookdown/archive/refs/heads/main.zip) and extract the ZIP archive.
-2. Open `TimeSeries_Bookdown.Rproj` in RStudio. This sets the working directory to the course folder.
-
-In the **Console** pane, run:
+**Install once.** Open RStudio and click the **Console** tab (the pane with the `>` prompt). Paste these two lines and press **Enter**. An internet connection is needed for installation.
 
 ```{r setupCompanion, eval=FALSE, timeseries_hide_pdf_code=FALSE, class.source="fold-none"}
-source("scripts/setup.R")
+install.packages("remotes")
+remotes::install_github("jrenne/IdSS@v0.3.0", upgrade = "never")
 ```
 
-This installs the required packages, including the course version of IdSS (0.3.0). An internet connection is needed for this initial setup, which may take a few minutes.
-
-**At the start of each session.** With the course project open in RStudio, run these lines in the Console:
+**At the start of each session.** Run this line in the RStudio Console:
 
 ```{r installCompanion, eval=FALSE, timeseries_hide_pdf_code=FALSE, class.source="fold-none"}
-source("R/companion-packages.R")
-use_companion_packages()
 library(IdSS)
 ```
 
-You can then copy a chapter's R code into a new R script and run it from the editor. The In practice starter archives can also be used on their own, following the instructions above.
+You can then copy an example into a new R script and click **Run** to execute it. Additional R packages are introduced in the chapters that use them.
 
 **Useful (R) links:**
 

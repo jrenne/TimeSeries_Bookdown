@@ -245,43 +245,29 @@ You may use AI to help understand or adapt code. Be ready to explain the quantit
 
 Each chapter has a downloadable \textbf{starter archive} containing its scripts, CSV files and data notes. Extract it, open the resulting folder in R or RStudio, and set the working directory to the folder containing \texttt{practice}. Run the named script from there. The default activities use \textbf{base R only}; optional recomputation requiring another package is identified explicitly. Every activity links to its own inputs and source notes, so no earlier lab files are needed.
 
-\section*{Running the computational examples}\label{running-examples}
-\addcontentsline{toc}{section}{Running the computational examples}
+\section*{Running the examples in RStudio}\label{running-examples}
+\addcontentsline{toc}{section}{Running the examples in RStudio}
 
-The examples use the \textbf{IdSS} R package supplied with the course. You can set up and run everything from \textbf{RStudio}.
+The course uses \textbf{IdSS} for time-series functions and datasets.
 
-\textbf{First use.}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \href{https://github.com/jrenne/TimeSeries_Bookdown/archive/refs/heads/main.zip}{Download the course files} and extract the ZIP archive.
-\item
-  Open \texttt{TimeSeries\_Bookdown.Rproj} in RStudio. This sets the working directory to the course folder.
-\end{enumerate}
-
-In the \textbf{Console} pane, run:
+\textbf{Install once.} Open RStudio and click the \textbf{Console} tab (the pane with the \texttt{\textgreater{}} prompt). Paste these two lines and press \textbf{Enter}. An internet connection is needed for installation.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{source}\NormalTok{(}\StringTok{"scripts/setup.R"}\NormalTok{)}
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"remotes"}\NormalTok{)}
+\NormalTok{remotes}\SpecialCharTok{::}\FunctionTok{install\_github}\NormalTok{(}\StringTok{"jrenne/IdSS@v0.3.0"}\NormalTok{, }\AttributeTok{upgrade =} \StringTok{"never"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-This installs the required packages, including the course version of IdSS (0.3.0). An internet connection is needed for this initial setup, which may take a few minutes.
-
-\textbf{At the start of each session.} With the course project open in RStudio, run these lines in the Console:
+\textbf{At the start of each session.} Run this line in the RStudio Console:
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{source}\NormalTok{(}\StringTok{"R/companion{-}packages.R"}\NormalTok{)}
-\FunctionTok{use\_companion\_packages}\NormalTok{()}
 \FunctionTok{library}\NormalTok{(IdSS)}
 \end{Highlighting}
 \end{Shaded}
 
-You can then copy a chapter's R code into a new R script and run it from the editor. The In practice starter archives can also be used on their own, following the instructions above.
+You can then copy an example into a new R script and click \textbf{Run} to execute it. Additional R packages are introduced in the chapters that use them.
 
 \textbf{Useful (R) links:}
 

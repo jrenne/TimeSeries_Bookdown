@@ -1,23 +1,25 @@
-# Reproducible course environment — November 2026
+# Using the course examples in RStudio
 
-Companion package: **IdSS 0.3.0**, supplied as a source archive in
-`packages/`, with a SHA-256 manifest. The course does not install a moving
-GitHub branch or use an unrelated globally installed copy.
+The examples use IdSS. Install it once from the RStudio Console:
 
-Use R 4.5.1 to match the recorded environment. Download and extract the course
-source, then open `TimeSeries_Bookdown.Rproj` in RStudio. In the RStudio Console,
-run the setup once:
+```r
+install.packages("remotes")
+remotes::install_github("jrenne/IdSS@v0.3.0", upgrade = "never")
+```
+
+At the start of each session, load it with:
+
+```r
+library(IdSS)
+```
+
+## Rebuilding or editing the book
+
+Open `TimeSeries_Bookdown.Rproj` from the complete source project in RStudio. Run the following in its Console:
 
 ```r
 source("scripts/setup.R")
-```
-
-At the start of each session, select the course packages and load IdSS:
-
-```r
-source("R/companion-packages.R")
-use_companion_packages()
-library(IdSS)
+source("scripts/build.R")
 ```
 
 Setup restores the CRAN versions in `renv.lock` into `renv/library/`; it then

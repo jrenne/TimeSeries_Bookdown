@@ -396,21 +396,14 @@ div.csl-indent {
 <p>Each chapter has a downloadable <strong>starter archive</strong> containing its scripts, CSV files and data notes. Extract it, open the resulting folder in R or RStudio, and set the working directory to the folder containing <code>practice</code>. Run the named script from there. The default activities use <strong>base R only</strong>; optional recomputation requiring another package is identified explicitly. Every activity links to its own inputs and source notes, so no earlier lab files are needed.</p>
 </div>
 <div id="running-examples" class="section level2 unnumbered hasAnchor">
-<h2>Running the computational examples<a href="index.html#running-examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The examples use the <strong>IdSS</strong> R package supplied with the course. You can set up and run everything from <strong>RStudio</strong>.</p>
-<p><strong>First use.</strong></p>
-<ol style="list-style-type: decimal">
-<li><a href="https://github.com/jrenne/TimeSeries_Bookdown/archive/refs/heads/main.zip">Download the course files</a> and extract the ZIP archive.</li>
-<li>Open <code>TimeSeries_Bookdown.Rproj</code> in RStudio. This sets the working directory to the course folder.</li>
-</ol>
-<p>In the <strong>Console</strong> pane, run:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/setup.R&quot;</span>)</span></code></pre></div>
-<p>This installs the required packages, including the course version of IdSS (0.3.0). An internet connection is needed for this initial setup, which may take a few minutes.</p>
-<p><strong>At the start of each session.</strong> With the course project open in RStudio, run these lines in the Console:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/companion-packages.R&quot;</span>)</span>
-<span id="cb2-2"><a href="index.html#cb2-2" tabindex="-1"></a><span class="fu">use_companion_packages</span>()</span>
-<span id="cb2-3"><a href="index.html#cb2-3" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span></code></pre></div>
-<p>You can then copy a chapter’s R code into a new R script and run it from the editor. The In practice starter archives can also be used on their own, following the instructions above.</p>
+<h2>Running the examples in RStudio<a href="index.html#running-examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The course uses <strong>IdSS</strong> for time-series functions and datasets.</p>
+<p><strong>Install once.</strong> Open RStudio and click the <strong>Console</strong> tab (the pane with the <code>&gt;</code> prompt). Paste these two lines and press <strong>Enter</strong>. An internet connection is needed for installation.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;jrenne/IdSS@v0.3.0&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span></code></pre></div>
+<p><strong>At the start of each session.</strong> Run this line in the RStudio Console:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span></code></pre></div>
+<p>You can then copy an example into a new R script and click <strong>Run</strong> to execute it. Additional R packages are introduced in the chapters that use them.</p>
 <p><strong>Useful (R) links:</strong></p>
 <ul>
 <li><p>Download R:</p>
